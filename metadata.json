@@ -1,0 +1,8 @@
+{
+  "name": "MARVELVERSE",
+  "description": "Every Reality Has a Story — An interactive 3D cinematic Marvel multiverse discovery platform exploring universes, characters, films, and five distinct timeline experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

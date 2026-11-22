@@ -1,0 +1,206 @@
+import { useState } from 'react';
+import {
+  Bookmark,
+  Menu,
+  Search,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+import type { RouteName, RouteState } from '../../types/multiverse';
+
+interface TopNavigationProps {
+  currentRoute: RouteState;
+  watchlistCount: number;
+  audioEnabled: boolean;
+  onNavigate: (route: RouteState) => void;
+  onOpenSearch: () => void;
+  onToggleAudio: () => void;
+}
+
+const NAV_ITEMS: { label: string; route: RouteName }[] = [
+  { label: 'Universes', route: 'universes' },
+  { label: 'Characters', route: 'characters' },
+  { label: 'Movies', route: 'movies' },
+  { label: 'Timelines', route: 'timelines' },
+  { label: 'About', route: 'about' },
+];
+
+export function TopNavigation({
+  currentRoute,
+  watchlistCount,
+  audioEnabled,
+  onNavigate,
+  onOpenSearch,
+  onToggleAudio,
+}: TopNavigationProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isActive = (route: RouteName) => {
+    if (route === 'universes') {
+      return (
+        currentRoute.name === 'universes' || currentRoute.name === 'universe-detail'
+      );
+    }
+    if (route === 'characters') {
+      return (
+        currentRoute.name === 'characters' || currentRoute.name === 'character-detail'
+      );
+    }
+    if (route === 'movies') {
+      return currentRoute.name === 'movies' || currentRoute.name === 'movie-detail';
+    }
+    return currentRoute.name === route;
+  };
+
+  return (
+    <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 h-16 flex items-center justify-between gap-8 bg-gradient-to-b from-[#04060B]/92 via-[#04060B]/70 to-transparent">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <button
+          type="button"
+          onClick={() => {
+            setMobileOpen(false);
+            onNavigate({ name: 'home' });
+          }}
+          className="font-display text-lg sm:text-xl font-semibold tracking-[0.22em] text-white hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          aria-label="MARVELVERSE Home"
+        >
+          MARVELVERSE
+        </button>
+
+        {/* Zone 2: 5 clean single-line text navigation links */}
+        <nav
+          aria-label="Primary Multiverse Navigation"
+          className="hidden md:flex items-center gap-7 text-sm font-medium tracking-wide"
+        >
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.route);
+            return (
+              <button
+                key={item.route}
+                type="button"
+                onClick={() => onNavigate({ name: item.route })}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  active
+                    ? 'text-white'
+                    : 'text-[#A8B3C7] hover:text-white'
+                }`}
+              >
+                {item.label}
+                {active && (
+                  <span
+                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#38BDF8]"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Compact functional controls (Search, Watchlist, Audio, Mobile Drawer) */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            className="h-10 px-3 flex items-center gap-2 rounded-md text-xs font-medium text-[#D5DDEB] bg-[#0B1120]/85 border border-white/10 hover:border-[#38BDF8]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            aria-label="Search multiverse"
+            title="Search (⌘K)"
+          >
+            <Search className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+            <span className="hidden sm:inline">Search</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate({ name: 'watchlist' })}
+            className={`h-10 px-3 flex items-center gap-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              currentRoute.name === 'watchlist'
+                ? 'bg-[#38BDF8]/18 border-[#38BDF8]/70 text-white'
+                : 'bg-[#0B1120]/85 border-white/10 text-[#D5DDEB] hover:border-white/25 hover:text-white'
+            }`}
+            aria-label={`Watchlist and preferences (${watchlistCount} saved)`}
+          >
+            <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="hidden lg:inline">Watchlist</span>
+            {watchlistCount > 0 && (
+              <span className="font-mono-tabular text-[11px] text-[#38BDF8]">
+                {watchlistCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleAudio}
+            className={`w-10 h-10 flex items-center justify-center rounded-md border transition-colors shrink-0 cursor-pointer ${
+              audioEnabled
+                ? 'bg-[#E2B76E]/18 border-[#E2B76E]/65 text-[#E2B76E]'
+                : 'bg-[#0B1120]/85 border-white/10 text-[#A8B3C7] hover:text-white hover:border-white/25'
+            }`}
+            aria-label={audioEnabled ? 'Mute ambient audio' : 'Enable ambient audio'}
+            title={audioEnabled ? 'Mute ambience' : 'Enable ambient soundtrack'}
+          >
+            {audioEnabled ? (
+              <Volume2 className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <VolumeX className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-md bg-[#0B1120]/90 border border-white/10 text-white cursor-pointer"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Dedicated Mobile Navigation Sheet */}
+      {mobileOpen && (
+        <div className="md:hidden bg-[#060913]/96 border-b border-white/10 px-6 py-5 space-y-1">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onNavigate({ name: 'home' });
+            }}
+            className="w-full text-left py-3 text-base font-medium text-white border-b border-white/5"
+          >
+            Home
+          </button>
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.route}
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onNavigate({ name: item.route });
+              }}
+              className={`w-full text-left py-3 text-base font-medium border-b border-white/5 ${
+                isActive(item.route) ? 'text-[#38BDF8]' : 'text-[#D5DDEB]'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onNavigate({ name: 'watchlist' });
+            }}
+            className="w-full text-left py-3 text-base font-medium text-[#D5DDEB]"
+          >
+            Watchlist & Preferences ({watchlistCount})
+          </button>
+        </div>
+      )}
+    </header>
+  );
+}

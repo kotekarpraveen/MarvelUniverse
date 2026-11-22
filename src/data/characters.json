@@ -1,0 +1,425 @@
+[
+  {
+    "id": "doctor-strange",
+    "name": "Doctor Strange",
+    "alias": "Stephen Strange · Master of the Mystic Arts",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "firstAppearanceMovieId": "doctor-strange-2016",
+    "firstAppearanceLabel": "Doctor Strange (2016)",
+    "role": "Guardian of Dimensional Thresholds",
+    "summary": "A renowned neurosurgeon whose devastating accident leads him to Kamar-Taj, where he masters astral projection, eldritch geometry, and time manipulation—becoming Earth's foremost sentinel against multidimensional incursions.",
+    "portraitUrl": "/src/assets/images/portrait_astral_sorcerer_1795349852564.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original stylized concept artwork created as placeholder representation for MARVELVERSE; not official Marvel Studios imagery.",
+    "accentHex": "#E2B76E",
+    "secondaryHex": "#38BDF8",
+    "environmentPreset": "cosmic-blue",
+    "connectedMovieIds": [
+      "doctor-strange-2016",
+      "thor-ragnarok-2017",
+      "avengers-infinity-war-2018",
+      "avengers-endgame-2019",
+      "spider-man-no-way-home-2021",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
+    "storyArcs": [
+      "Surgeon to Mystic Guardian",
+      "Bargain in the Dark Dimension",
+      "14,000,605 Futures of the Infinity War",
+      "Multiversal Fracture & Incursion Reckoning"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Supreme Strange (Earth-838)",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Earth-838 · Illuminati Reality",
+        "note": "Resorted to the Darkhold to stop Thanos, triggering an incursion that cost him his life."
+      },
+      {
+        "name": "Defender Strange (Earth-617)",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Gap Junction Variant",
+        "note": "Attempted to claim America Chavez's power before sacrificing himself in the space between universes."
+      },
+      {
+        "name": "Sinister Strange (Incursion Earth)",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Collapsed Incursion Reality",
+        "note": "Corrupted by dreamwalking across realities in search of a life he could not keep."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2016",
+        "movieId": "doctor-strange-2016",
+        "title": "Awakening at Kamar-Taj",
+        "eventSummary": "Discovers the multiverse and traps Dormammu in an infinite temporal loop to protect Earth.",
+        "turningPoint": "Surrenders ego to become keeper of the New York Sanctum."
+      },
+      {
+        "year": "2018",
+        "movieId": "avengers-infinity-war-2018",
+        "title": "The One Winning Future",
+        "eventSummary": "Scans 14,000,605 possible outcomes on Titan and surrenders the Time Stone to spare Tony Stark.",
+        "turningPoint": "Sets the five-year Endgame gambit into motion."
+      },
+      {
+        "year": "2021",
+        "movieId": "spider-man-no-way-home-2021",
+        "title": "The Runes of Kof-Kol",
+        "eventSummary": "A disrupted memory spell tears open neighboring Spider-Man realities before being sealed at immense personal cost.",
+        "turningPoint": "Witnesses direct crossover convergence between film continuities."
+      },
+      {
+        "year": "2022",
+        "movieId": "doctor-strange-multiverse-of-madness-2022",
+        "title": "Journey Across Realities",
+        "eventSummary": "Travels with America Chavez through dozens of realities while confronting a Darkhold-corrupted Wanda Maximoff.",
+        "turningPoint": "Learns to relinquish control and trust others to hold the knife."
+      }
+    ]
+  },
+  {
+    "id": "iron-man",
+    "name": "Iron Man",
+    "alias": "Tony Stark · Armored Vanguard",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "firstAppearanceMovieId": "iron-man-2008",
+    "firstAppearanceLabel": "Iron Man (2008)",
+    "role": "Architect of the Avengers Era",
+    "summary": "Industrialist, futurist, and reluctant savior whose cave-forged armor ignited the Marvel Cinematic Universe—evolving from weapons manufacturer into the strategic conscience willing to pay the ultimate price for the cosmos.",
+    "portraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original stylized concept artwork created as placeholder representation for MARVELVERSE; not official Marvel Studios imagery.",
+    "accentHex": "#C81E3A",
+    "secondaryHex": "#38BDF8",
+    "environmentPreset": "dramatic-crimson",
+    "connectedMovieIds": [
+      "iron-man-2008",
+      "the-avengers-2012",
+      "avengers-infinity-war-2018",
+      "avengers-endgame-2019"
+    ],
+    "storyArcs": [
+      "Rebirth of the Futurist",
+      "The Battle of New York & Cosmic Dread",
+      "Mentorship & Legacy",
+      "The Time Heist & Final Sacrifice"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Earth-838 Ultron Program",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Earth-838 · Illuminati Continuity",
+        "note": "A reality where automated Ultron sentries successfully shielded Earth without rogue collapse."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2008",
+        "movieId": "iron-man-2008",
+        "title": "I Am Iron Man",
+        "eventSummary": "Escapes captivity in the Mark I suit, dismantles Stark Industries' weapons division, and reveals his identity to the world.",
+        "turningPoint": "Launches the modern superhero era in the MCU."
+      },
+      {
+        "year": "2012",
+        "movieId": "the-avengers-2012",
+        "title": "Through the Wormhole",
+        "eventSummary": "Redirects a nuclear missile through the Chitauri portal above Manhattan, glimpsing the cosmic threat awaiting beyond.",
+        "turningPoint": "Haunted by what lies beyond the stars."
+      },
+      {
+        "year": "2018",
+        "movieId": "avengers-infinity-war-2018",
+        "title": "Stand on Titan",
+        "eventSummary": "Leads an off-world ambush against Thanos in his nanotechnology armor, surviving only through Strange's bargain.",
+        "turningPoint": "Loses Peter Parker to the Blip."
+      },
+      {
+        "year": "2019",
+        "movieId": "avengers-endgame-2019",
+        "title": "Solving Time Travel",
+        "eventSummary": "Cracks the inverted Möbius strip GPS to restore half the universe and wields the Infinity Stones to end Thanos's campaign.",
+        "turningPoint": "Completes an eleven-year arc of selfless sacrifice."
+      }
+    ]
+  },
+  {
+    "id": "spider-man",
+    "name": "Spider-Man",
+    "alias": "Peter Parker · Multiverse Anchor",
+    "universeId": "spider-continuities",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "firstAppearanceMovieId": "spider-man-2002",
+    "firstAppearanceLabel": "Spider-Man (2002) · MCU Debut: Captain America: Civil War (2016)",
+    "role": "Cross-Reality Web-Slinger",
+    "summary": "Whether swinging through Sam Raimi's sunlit Manhattan, Marc Webb's kinetic New York, the MCU's high-tech skies, or the animated Spider-Verse, Peter Parker embodies the universal truth that great power demands unwavering responsibility.",
+    "portraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original stylized concept artwork created as placeholder representation for MARVELVERSE; not official Marvel or Sony Pictures imagery.",
+    "accentHex": "#38BDF8",
+    "secondaryHex": "#C81E3A",
+    "environmentPreset": "dramatic-crimson",
+    "connectedMovieIds": [
+      "spider-man-2002",
+      "the-amazing-spider-man-2012",
+      "spider-man-into-the-spider-verse-2018",
+      "avengers-infinity-war-2018",
+      "avengers-endgame-2019",
+      "spider-man-no-way-home-2021"
+    ],
+    "storyArcs": [
+      "Origin of Responsibility (Earth-96283)",
+      "Untold Lineage (Earth-120703)",
+      "Mentor's Shadow & Cosmic War (MCU)",
+      "Convergence of Three Spider-Men"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Peter Parker (Earth-96283 · Raimi Continuity)",
+        "universeId": "spider-continuities",
+        "universeLabel": "Sam Raimi Film Trilogy",
+        "note": "Veteran Spider-Man with organic webbing who mentors his younger counterparts during the Statue of Liberty convergence."
+      },
+      {
+        "name": "Peter Parker (Earth-120703 · Webb Continuity)",
+        "universeId": "spider-continuities",
+        "universeLabel": "The Amazing Spider-Man Duology",
+        "note": "Finds long-awaited redemption by saving Michelle Jones during the multiversal rift."
+      },
+      {
+        "name": "Miles Morales & Peter B. Parker (Spider-Verse)",
+        "universeId": "spider-continuities",
+        "universeLabel": "Earth-1610B / Earth-616B Animated Continuity",
+        "note": "Expands the Spider-Totem mythos across hand-crafted animated dimensions."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2002",
+        "movieId": "spider-man-2002",
+        "title": "Birth of the Cinematic Web-Slinger",
+        "eventSummary": "Peter Parker learns the defining creed of his life in Sam Raimi's landmark non-MCU continuity.",
+        "turningPoint": "Establishes the foundational Spider-Man film universe."
+      },
+      {
+        "year": "2012",
+        "movieId": "the-amazing-spider-man-2012",
+        "title": "A Parallel New York",
+        "eventSummary": "An alternate Peter Parker uncovers Oscorp secrets and mechanical web-shooters in Earth-120703.",
+        "turningPoint": "Creates a second distinct cinematic Spider-Man reality."
+      },
+      {
+        "year": "2018",
+        "movieId": "spider-man-into-the-spider-verse-2018",
+        "title": "Leap of Faith",
+        "eventSummary": "The Super-Collider pulls Spider-heroes from multiple animated realities into Brooklyn.",
+        "turningPoint": "Redefines multiverse storytelling in visual language."
+      },
+      {
+        "year": "2021",
+        "movieId": "spider-man-no-way-home-2021",
+        "title": "Three Realities United",
+        "eventSummary": "MCU Peter Parker teams with his Raimi and Webb variants to heal displaced foes, choosing anonymity to save reality.",
+        "turningPoint": "Forges a solitary, self-made Spider-Man."
+      }
+    ]
+  },
+  {
+    "id": "thor",
+    "name": "Thor Odinson",
+    "alias": "God of Thunder · Asgardian Sovereign",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "firstAppearanceMovieId": "thor-2011",
+    "firstAppearanceLabel": "Thor (2011)",
+    "role": "Cosmic Storm-Bringer",
+    "summary": "Exiled prince of Asgard humbled into worthiness, Thor spans mythic celestial architecture and deep-space comedy-tragedy—surviving the fall of his homeworld to forge a new path across the cosmos.",
+    "portraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original stylized concept artwork created as placeholder representation for MARVELVERSE; not official Marvel Studios imagery.",
+    "accentHex": "#60A5FA",
+    "secondaryHex": "#E2B76E",
+    "environmentPreset": "golden-celestial",
+    "connectedMovieIds": [
+      "thor-2011",
+      "the-avengers-2012",
+      "thor-ragnarok-2017",
+      "avengers-infinity-war-2018",
+      "avengers-endgame-2019"
+    ],
+    "storyArcs": [
+      "Banishment & Worthiness",
+      "Fall of Asgard & Awakening of the Storm",
+      "Forging Stormbreaker at Nidavellir",
+      "Grief, Redemption, and Passing the Crown"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Party Thor & Multiverse Variants",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Branched MCU Timelines",
+        "note": "Explored across animated What If...? branches showing how Asgardian lineage reshapes galactic history."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2011",
+        "movieId": "thor-2011",
+        "title": "Worthy of Mjolnir",
+        "eventSummary": "Stripped of power in New Mexico, Thor sacrifices himself before the Destroyer to reclaim his hammer.",
+        "turningPoint": "Bridges mythic Asgard with Earth's emerging heroes."
+      },
+      {
+        "year": "2017",
+        "movieId": "thor-ragnarok-2017",
+        "title": "Asgard Is a People",
+        "eventSummary": "Loses Mjolnir and his throne world on Sakaar and Asgard, unlocking lightning power from within.",
+        "turningPoint": "Transforms from warrior prince into protector of survivors."
+      },
+      {
+        "year": "2018",
+        "movieId": "avengers-infinity-war-2018",
+        "title": "Arrival in Wakanda",
+        "eventSummary": "Endures the heat of a dying star at Nidavellir to forge Stormbreaker and turn the tide in Wakanda.",
+        "turningPoint": "Carries the burden of failing to stop the Snap."
+      },
+      {
+        "year": "2019",
+        "movieId": "avengers-endgame-2019",
+        "title": "Still Worthy",
+        "eventSummary": "Confronts five years of grief, reclaims his inner resolve in 2013 Asgard, and passes leadership of New Asgard to Valkyrie.",
+        "turningPoint": "Chooses to discover who he is beyond destiny."
+      }
+    ]
+  },
+  {
+    "id": "wolverine",
+    "name": "Wolverine",
+    "alias": "Logan · Weapon X",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "firstAppearanceMovieId": "x-men-2000",
+    "firstAppearanceLabel": "X-Men (2000)",
+    "role": "Reluctant Anchor of Mutant History",
+    "summary": "A fiercely guarded mutant haunted by erased memories and an adamantium skeleton, Logan serves as the emotional spine of the X-Men film continuity—travelling through time to save his kind and ultimately sacrificing himself for the next generation.",
+    "portraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original stylized concept artwork created as placeholder representation for MARVELVERSE; not official 20th Century Studios or Marvel imagery.",
+    "accentHex": "#E2B76E",
+    "secondaryHex": "#94A3B8",
+    "environmentPreset": "golden-celestial",
+    "connectedMovieIds": [
+      "x-men-2000",
+      "x-men-days-of-future-past-2014",
+      "logan-2017",
+      "deadpool-and-wolverine-2024"
+    ],
+    "storyArcs": [
+      "Loner to X-Man (Earth-10005)",
+      "Temporal Envoy to 1973",
+      "The Road to Eden (Logan)",
+      "Multiversal Variant Redemption"
+    ],
+    "alternateVersions": [
+      {
+        "name": "The Worst Wolverine (Deadpool & Wolverine)",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Divergent Mutant Reality",
+        "note": "A guilt-ridden variant pulled from another earth to save Earth-10005 from decay as an Anchor Being replacement."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2000",
+        "movieId": "x-men-2000",
+        "title": "Arrival at Xavier's School",
+        "eventSummary": "Crosses paths with Rogue and Professor Xavier, drawn reluctantly into the ideological war with Magneto.",
+        "turningPoint": "Finds a found family despite his instincts."
+      },
+      {
+        "year": "2014",
+        "movieId": "x-men-days-of-future-past-2014",
+        "title": "Consciousness Sent to 1973",
+        "eventSummary": "Survives Kitty Pryde's temporal projection to reunite young Charles and Erik and avert the Sentinel apocalypse.",
+        "turningPoint": "Rewrites decades of mutant continuity."
+      },
+      {
+        "year": "2017",
+        "movieId": "logan-2017",
+        "title": "So This Is What It Feels Like",
+        "eventSummary": "Aging and poisoned by adamantium in 2029, escorts young Laura to safety across the border.",
+        "turningPoint": "Finds peace in his final act as Earth-10005's Anchor Being."
+      },
+      {
+        "year": "2024",
+        "movieId": "deadpool-and-wolverine-2024",
+        "title": "The Void & Renewal",
+        "eventSummary": "An alternate-universe Logan joins Wade Wilson across the Void to preserve a universe worth saving.",
+        "turningPoint": "Bridges the legacy Fox continuity into the wider MCU multiverse."
+      }
+    ]
+  },
+  {
+    "id": "scarlet-witch",
+    "name": "Scarlet Witch",
+    "alias": "Wanda Maximoff · Nexus Weaver",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "firstAppearanceMovieId": "avengers-infinity-war-2018",
+    "firstAppearanceLabel": "Captain America: The Winter Soldier (2014 cameo) · Featured in Infinity War & Multiverse of Madness",
+    "role": "Sovereign of Chaos Magic",
+    "summary": "Forged through loss and amplified by the Mind Stone, Wanda Maximoff wields spontaneous reality-warping Chaos Magic—her grief resonating across alternate dimensions through the Darkhold and reshaping multiverse fate.",
+    "portraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original stylized concept artwork created as placeholder representation for MARVELVERSE; not official Marvel Studios imagery.",
+    "accentHex": "#C81E3A",
+    "secondaryHex": "#9333EA",
+    "environmentPreset": "dark-dimension",
+    "connectedMovieIds": [
+      "avengers-infinity-war-2018",
+      "avengers-endgame-2019",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
+    "storyArcs": [
+      "Sokovian Survivor & Avenger",
+      "Sacrifice in Wakanda",
+      "The Darkhold & Dreamwalking",
+      "Collapse of Mount Wundagore"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Wanda Maximoff (Earth-838)",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Earth-838 · Suburban Sanctuary",
+        "note": "Lives peacefully with Billy and Tommy until dreamwalked by her Earth-616 counterpart."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2018",
+        "movieId": "avengers-infinity-war-2018",
+        "title": "The Impossible Choice",
+        "eventSummary": "Destroys the Mind Stone while holding back Thanos with a single hand, only to watch time reversed.",
+        "turningPoint": "Suffers the loss that defines her future."
+      },
+      {
+        "year": "2019",
+        "movieId": "avengers-endgame-2019",
+        "title": "Wrath on the Battlefield",
+        "eventSummary": "Returns from the Blip and nearly overwhelms Thanos single-handedly before the final snap.",
+        "turningPoint": "Demonstrates unmatched raw Chaos Magic potential."
+      },
+      {
+        "year": "2022",
+        "movieId": "doctor-strange-multiverse-of-madness-2022",
+        "title": "Mount Wundagore",
+        "eventSummary": "Pursues multiversal travel to reunite with her children before recognizing the cost and destroying the Darkhold across every universe.",
+        "turningPoint": "Seals the Darkhold's corruption across the multiverse."
+      }
+    ]
+  }
+]

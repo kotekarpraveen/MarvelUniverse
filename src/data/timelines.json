@@ -1,0 +1,101 @@
+[
+  {
+    "id": "evt-daywalker-dawn",
+    "era": "1998 · Pre-MCU Independent Era",
+    "title": "The Nocturnal Vanguard Emerges",
+    "description": "Blade debuts in his own gothic continuity, demonstrating the theatrical power of mature Marvel cinema years before shared universes.",
+    "movieId": "blade-1998",
+    "universeId": "other-marvel-continuities",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "evt-xavier-school",
+    "era": "2000 · Earth-10005 Origin",
+    "title": "Mutantkind Steps Into the Light",
+    "description": "Logan enters Professor Xavier's sanctuary as the ideological schism between coexistence and supremacy erupts.",
+    "movieId": "x-men-2000",
+    "universeId": "xmen-earth-10005",
+    "confidence": "approximate"
+  },
+  {
+    "id": "evt-raimi-spider",
+    "era": "2002 · Earth-96283",
+    "title": "The First Cinematic Web-Slinger",
+    "description": "Sam Raimi's Peter Parker embraces his defining oath over New York's skyline.",
+    "movieId": "spider-man-2002",
+    "universeId": "spider-continuities",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "evt-stark-reveal",
+    "era": "2008 · MCU Genesis",
+    "title": "Tony Stark Declares 'I Am Iron Man'",
+    "description": "Stark breaks S.H.I.E.L.D.'s cover story, triggering Nick Fury's Avengers Initiative.",
+    "movieId": "iron-man-2008",
+    "universeId": "mcu-earth-199999",
+    "confidence": "approximate"
+  },
+  {
+    "id": "evt-battle-new-york",
+    "era": "May 2012 · MCU Anchor",
+    "title": "The Battle of New York",
+    "description": "Earth's first assembled defense against a cosmic incursion—an event that reverberates across every subsequent MCU phase.",
+    "movieId": "the-avengers-2012",
+    "universeId": "mcu-earth-199999",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "evt-1973-reset",
+    "era": "1973 / 2023 · Mutant Divergence",
+    "title": "The Sentinel Timeline Is Rewritten",
+    "description": "Wolverine's temporal consciousness jump splits Earth-10005 away from extinction into a revised history.",
+    "movieId": "x-men-days-of-future-past-2014",
+    "universeId": "xmen-earth-10005",
+    "confidence": "disputed"
+  },
+  {
+    "id": "evt-kamar-taj",
+    "era": "2016 · Mystic Awakening",
+    "title": "Dormammu's Temporal Bargain",
+    "description": "Stephen Strange opens the MCU to astral geometry, the Mirror Dimension, and extratemporal realms.",
+    "movieId": "doctor-strange-2016",
+    "universeId": "mcu-earth-199999",
+    "confidence": "approximate"
+  },
+  {
+    "id": "evt-the-blip",
+    "era": "2018 – 2023 · The Infinity Reckoning",
+    "title": "The Blip & The Time Heist",
+    "description": "Thanos halves all life across the universe until the Avengers harness Quantum Realm navigation five years later.",
+    "movieId": "avengers-endgame-2019",
+    "universeId": "mcu-earth-199999",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "evt-spider-convergence",
+    "era": "2024 · Cross-Studio Convergence",
+    "title": "Three Realities Collide at Liberty Island",
+    "description": "A broken mystic spell bridges Earth-96283, Earth-120703, and the MCU in a historic multiversal crossover.",
+    "movieId": "spider-man-no-way-home-2021",
+    "universeId": "mcu-earth-199999",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "evt-wundagore-incursion",
+    "era": "Late 2024 · Earth-838 & Darkhold",
+    "title": "Incursion Across Realities",
+    "description": "Doctor Strange and America Chavez traverse parallel worlds while Wanda destroys the Darkhold across every universe.",
+    "movieId": "doctor-strange-multiverse-of-madness-2022",
+    "universeId": "alternate-realities-nexus",
+    "confidence": "approximate"
+  },
+  {
+    "id": "evt-void-anchor",
+    "era": "2024 / 2029 · The Void Paradox",
+    "title": "Saving Earth-10005's Anchor Legacy",
+    "description": "Deadpool recruits an alternate Logan across TVA timelines to preserve the legacy X-Men universe.",
+    "movieId": "deadpool-and-wolverine-2024",
+    "universeId": "xmen-earth-10005",
+    "confidence": "disputed"
+  }
+]

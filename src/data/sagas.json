@@ -1,0 +1,101 @@
+[
+  {
+    "id": "infinity-saga",
+    "name": "The Infinity Saga",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "span": "2008 – 2019 (Phases 1 – 3)",
+    "description": "An eleven-year serialized cinematic arc uniting grounded engineers, mythic gods, and mystic guardians toward a single cosmic reckoning over the six Infinity Stones.",
+    "keyThemes": ["Found Family", "Responsibility of Power", "Sacrifice & Legacy"],
+    "accentHex": "#38BDF8",
+    "phases": [
+      {
+        "name": "Phase One: Assembly",
+        "movieIds": ["iron-man-2008", "thor-2011", "the-avengers-2012"],
+        "focus": "Establishing Earth's foundational heroes and testing them against an extraterrestrial breach."
+      },
+      {
+        "name": "Phase Three: Cosmic Convergence",
+        "movieIds": [
+          "doctor-strange-2016",
+          "thor-ragnarok-2017",
+          "avengers-infinity-war-2018",
+          "avengers-endgame-2019"
+        ],
+        "focus": "Mystic expansion, Asgard's fall, the Blip, and the Quantum Time Heist."
+      }
+    ],
+    "keyCharacterIds": ["iron-man", "thor", "doctor-strange", "spider-man", "scarlet-witch"]
+  },
+  {
+    "id": "multiverse-saga",
+    "name": "The Multiverse Saga",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "span": "2021 – Present (Phases 4 – 6)",
+    "description": "Following the Time Heist and fracturing of the Sacred Timeline, dimensional walls thin—drawing neighboring Marvel film continuities, variants, and existential incursions into collision.",
+    "keyThemes": ["Alternate Identities", "Grief Across Realities", "Incursion Consequences"],
+    "accentHex": "#9333EA",
+    "phases": [
+      {
+        "name": "Phase Four: Fracture",
+        "movieIds": [
+          "spider-man-no-way-home-2021",
+          "doctor-strange-multiverse-of-madness-2022"
+        ],
+        "focus": "Cross-continuity Spider-Man convergence and the Darkhold incursion crisis."
+      },
+      {
+        "name": "Phase Five: Anchor Realities",
+        "movieIds": ["deadpool-and-wolverine-2024"],
+        "focus": "TVA intervention and the direct bridging of Earth-10005 with the MCU multiverse."
+      }
+    ],
+    "keyCharacterIds": ["doctor-strange", "scarlet-witch", "spider-man", "wolverine"]
+  },
+  {
+    "id": "xmen-legacy-saga",
+    "name": "The X-Men Legacy Continuity",
+    "continuityCategory": "X-Men Film Continuity",
+    "span": "2000 – 2024 (Earth-10005)",
+    "description": "Over two decades of mutant cinema exploring coexistence, temporal rewriting, and mortality—anchored across eras by Logan.",
+    "keyThemes": ["Evolution & Fear", "Rewriting Fate", "Survival & Grace"],
+    "accentHex": "#E2B76E",
+    "phases": [
+      {
+        "name": "Original Timeline & Temporal Reset",
+        "movieIds": ["x-men-2000", "x-men-days-of-future-past-2014"],
+        "focus": "From the Mutant Registration Act to the 1973 temporal divergence."
+      },
+      {
+        "name": "Future Elegy & Multiverse Echo",
+        "movieIds": ["logan-2017", "deadpool-and-wolverine-2024"],
+        "focus": "Logan's final stand in 2029 and the Void mission preserving Earth-10005."
+      }
+    ],
+    "keyCharacterIds": ["wolverine"]
+  },
+  {
+    "id": "spider-multiverse-web",
+    "name": "The Spider-Verse Web",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "span": "2002 – Present (Multi-Continuity)",
+    "description": "Multiple independent cinematic visions of Spider-Man—Raimi, Webb, MCU, and animated Spider-Verse—woven together by shared motifs and dimensional gateways.",
+    "keyThemes": ["Power & Responsibility", "Mentorship Across Worlds", "Leap of Faith"],
+    "accentHex": "#C81E3A",
+    "phases": [
+      {
+        "name": "Independent Live-Action Realities",
+        "movieIds": ["spider-man-2002", "the-amazing-spider-man-2012"],
+        "focus": "Earth-96283 and Earth-120703 standalone origins."
+      },
+      {
+        "name": "Multiversal Convergence",
+        "movieIds": [
+          "spider-man-into-the-spider-verse-2018",
+          "spider-man-no-way-home-2021"
+        ],
+        "focus": "Animated collider rifts and the live-action gathering of three Peter Parkers."
+      }
+    ],
+    "keyCharacterIds": ["spider-man", "doctor-strange"]
+  }
+]

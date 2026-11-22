@@ -1,0 +1,160 @@
+[
+  {
+    "id": "mcu-earth-199999",
+    "designation": "Earth-199999 / 616 (MCU)",
+    "name": "Marvel Cinematic Universe",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "shortTagline": "The Sacred Continuity where earthbound ingenuity meets cosmic destiny.",
+    "description": "Anchored by the Avengers initiative, Asgardian cosmology, and the Mystic Arts, the Marvel Cinematic Universe weaves interconnected solo chronicles into grand multi-phase sagas spanning Earth, the Nine Realms, and the Quantum frontier.",
+    "eraSpan": "2008 – Present (Theatrical) · 1940s – 2020s (In-Universe)",
+    "canonNote": "Primary Marvel Studios theatrical continuity. Referred to internally as Earth-616 in Doctor Strange in the Multiverse of Madness and historically catalogued as Earth-199999 in broader Marvel handbooks.",
+    "featuredCharacterId": "doctor-strange",
+    "characterIds": ["doctor-strange", "iron-man", "spider-man", "thor", "scarlet-witch"],
+    "movieIds": [
+      "iron-man-2008",
+      "thor-2011",
+      "the-avengers-2012",
+      "doctor-strange-2016",
+      "thor-ragnarok-2017",
+      "avengers-infinity-war-2018",
+      "avengers-endgame-2019",
+      "spider-man-no-way-home-2021",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
+    "relatedUniverseIds": [
+      "xmen-earth-10005",
+      "spider-continuities",
+      "alternate-realities-nexus"
+    ],
+    "visualTheme": {
+      "environment": "cosmic-blue",
+      "archetype": "cosmic-gateway",
+      "primaryHex": "#38BDF8",
+      "secondaryHex": "#E2B76E",
+      "fogHex": "#050A18",
+      "ambientIntensity": 0.9,
+      "particleIntensity": 0.85,
+      "portalStyle": "Concentric titanium-and-arcane dimensional gateway",
+      "portalPosition": [0, 1.15, 0]
+    },
+    "audioProfile": "cosmic-blue"
+  },
+  {
+    "id": "xmen-earth-10005",
+    "designation": "Earth-10005 (Revised & Legacy)",
+    "name": "X-Men Film Continuity",
+    "continuityCategory": "X-Men Film Continuity",
+    "shortTagline": "Mutant evolution, fractured timelines, and hard-won survival.",
+    "description": "Originating outside the MCU under 20th Century Fox, the X-Men film continuity chronicles mutantkind across shifting decades—including an intentional timeline reset in Days of Future Past and an elegiac future coda in Logan.",
+    "eraSpan": "2000 – 2024 (Theatrical) · Multiple Branched Timelines",
+    "canonNote": "Distinct film continuity separate from the primary MCU Sacred Timeline, later connected through multiverse traversal in Deadpool & Wolverine (2024).",
+    "featuredCharacterId": "wolverine",
+    "characterIds": ["wolverine"],
+    "movieIds": [
+      "x-men-2000",
+      "x-men-days-of-future-past-2014",
+      "logan-2017",
+      "deadpool-and-wolverine-2024"
+    ],
+    "relatedUniverseIds": ["mcu-earth-199999", "alternate-realities-nexus"],
+    "visualTheme": {
+      "environment": "golden-celestial",
+      "archetype": "celestial-realm",
+      "primaryHex": "#E2B76E",
+      "secondaryHex": "#60A5FA",
+      "fogHex": "#100D08",
+      "ambientIntensity": 0.85,
+      "particleIntensity": 0.72,
+      "portalStyle": "Monolithic weathered bronze and amber obelisk aperture",
+      "portalPosition": [-5.8, 1.45, -2.4]
+    },
+    "audioProfile": "golden-celestial"
+  },
+  {
+    "id": "spider-continuities",
+    "designation": "Earth-96283 · Earth-120703 · Earth-1610B",
+    "name": "Spider-Man Film Continuities",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "shortTagline": "Parallel webs of responsibility converging across live-action and animation.",
+    "description": "Spanning Sam Raimi's foundational trilogy, Marc Webb's modern reimagining, and Sony Pictures Animation's kinetic Spider-Verse, these distinct Spider-Man continuities operate independently yet intersect through multiverse convergence.",
+    "eraSpan": "2002 – Present",
+    "canonNote": "Independent Sony/Columbia continuities distinct from MCU canon, bridged directly with the MCU in Spider-Man: No Way Home (2021) and referenced across the animated Spider-Verse.",
+    "featuredCharacterId": "spider-man",
+    "characterIds": ["spider-man"],
+    "movieIds": [
+      "spider-man-2002",
+      "the-amazing-spider-man-2012",
+      "spider-man-into-the-spider-verse-2018",
+      "spider-man-no-way-home-2021"
+    ],
+    "relatedUniverseIds": ["mcu-earth-199999", "alternate-realities-nexus"],
+    "visualTheme": {
+      "environment": "dramatic-crimson",
+      "archetype": "multiverse-nexus",
+      "primaryHex": "#C81E3A",
+      "secondaryHex": "#38BDF8",
+      "fogHex": "#110712",
+      "ambientIntensity": 0.88,
+      "particleIntensity": 0.9,
+      "portalStyle": "Kinetic crimson-indigo dimensional rift with luminous filaments",
+      "portalPosition": [5.8, 1.35, -2.2]
+    },
+    "audioProfile": "dramatic-crimson"
+  },
+  {
+    "id": "alternate-realities-nexus",
+    "designation": "Earth-838 · The Void · Dark Dimension",
+    "name": "Alternate Realities & Crossover Zones",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "shortTagline": "Incursion thresholds, dreamwalked realms, and timelines beyond the veil.",
+    "description": "Where reality fractures, incursion zones and pocket dimensions emerge—from Earth-838's Illuminati stronghold and the timeless Dark Dimension to the Void at the End of Time where pruned realities collide.",
+    "eraSpan": "Timeless · Outside Linear Chronology",
+    "canonNote": "Encompasses divergent alternate universes and cross-franchise nexus events rather than a single linear film continuity.",
+    "featuredCharacterId": "scarlet-witch",
+    "characterIds": ["scarlet-witch", "doctor-strange", "wolverine"],
+    "movieIds": [
+      "doctor-strange-2016",
+      "doctor-strange-multiverse-of-madness-2022",
+      "deadpool-and-wolverine-2024"
+    ],
+    "relatedUniverseIds": ["mcu-earth-199999", "xmen-earth-10005", "spider-continuities"],
+    "visualTheme": {
+      "environment": "dark-dimension",
+      "archetype": "dark-dimension",
+      "primaryHex": "#9333EA",
+      "secondaryHex": "#C81E3A",
+      "fogHex": "#090512",
+      "ambientIntensity": 0.8,
+      "particleIntensity": 0.95,
+      "portalStyle": "Fractured obsidian-violet rift surrounded by drifting basalt shards",
+      "portalPosition": [-3.4, 0.55, -6.2]
+    },
+    "audioProfile": "dark-dimension"
+  },
+  {
+    "id": "other-marvel-continuities",
+    "designation": "Earth-26320 · Independent Film Realities",
+    "name": "Other Marvel Film Continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "shortTagline": "The nocturnal pioneers that forged modern superhero cinema.",
+    "description": "Before shared cinematic universes became standard, standalone Marvel adaptations such as Blade (1998) established dark gothic aesthetics and proved mature comic-book cinema could command global audiences.",
+    "eraSpan": "1998 – 2015 (Independent Era)",
+    "canonNote": "Standalone non-MCU continuities maintained separately so historical Marvel cinema is preserved without mislabeling it as MCU canon.",
+    "featuredCharacterId": "thor",
+    "characterIds": ["thor", "iron-man"],
+    "movieIds": ["blade-1998"],
+    "relatedUniverseIds": ["alternate-realities-nexus"],
+    "visualTheme": {
+      "environment": "violet-multiverse",
+      "archetype": "astral-frontier",
+      "primaryHex": "#818CF8",
+      "secondaryHex": "#E2B76E",
+      "fogHex": "#070914",
+      "ambientIntensity": 0.78,
+      "particleIntensity": 0.65,
+      "portalStyle": "Minimal monolithic silver-slate astral ring",
+      "portalPosition": [3.5, 0.65, -6.4]
+    },
+    "audioProfile": "violet-multiverse"
+  }
+]

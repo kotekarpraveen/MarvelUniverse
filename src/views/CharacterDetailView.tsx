@@ -1,0 +1,345 @@
+import { ArrowLeft, ArrowRight, GitFork, Heart } from 'lucide-react';
+import {
+  getCharacterConnections,
+  MOVIE_BY_ID,
+  UNIVERSE_BY_ID,
+} from '../data';
+import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import type { Character } from '../types/multiverse';
+
+interface CharacterDetailViewProps {
+  character: Character;
+  isFavorite: boolean;
+  onToggleFavorite: (characterId: string) => void;
+  onBack: () => void;
+  onOpenUniverse: (universeId: string) => void;
+  onOpenCharacter: (characterId: string) => void;
+  onOpenMovie: (movieId: string) => void;
+  onOpenCharacterTimeline: (characterId: string) => void;
+}
+
+export function CharacterDetailView({
+  character,
+  isFavorite,
+  onToggleFavorite,
+  onBack,
+  onOpenUniverse,
+  onOpenCharacter,
+  onOpenMovie,
+  onOpenCharacterTimeline,
+}: CharacterDetailViewProps) {
+  const universe = UNIVERSE_BY_ID[character.universeId];
+  const connectedMovies = character.connectedMovieIds
+    .map((id) => MOVIE_BY_ID[id])
+    .filter(Boolean);
+  const relationships = getCharacterConnections(character.id);
+
+  return (
+    <main className="relative z-10 min-h-screen pt-24 pb-20 px-4 sm:px-8">
+      <div className="mx-auto max-w-[1260px] space-y-12">
+        {/* Top Action Row */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#080E1C]/90 border border-white/12 text-xs font-medium text-[#D5DDEB] hover:text-white cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Character Gallery</span>
+          </button>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onOpenCharacterTimeline(character.id)}
+              className="h-9 px-3.5 rounded-lg bg-[#080E1C]/90 border border-white/12 text-xs font-medium text-[#D5DDEB] hover:text-white hover:border-[#38BDF8]/50 inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <GitFork className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+              <span>Full Timeline Mode</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onToggleFavorite(character.id)}
+              className={`h-9 px-4 rounded-lg text-xs font-medium border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                isFavorite
+                  ? 'bg-[#C81E3A]/22 border-[#C81E3A]/70 text-white'
+                  : 'bg-[#080E1C]/90 border-white/12 text-[#D5DDEB] hover:text-white'
+              }`}
+            >
+              <Heart
+                className={`w-3.5 h-3.5 ${isFavorite ? 'fill-[#C81E3A] text-[#C81E3A]' : ''}`}
+                aria-hidden="true"
+              />
+              <span>{isFavorite ? 'Saved Favourite' : 'Save Favourite'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Hero 2-Column Editorial Split */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/12 bg-[#070C18]/90 flex flex-col">
+            <div className="relative flex-1 min-h-[380px] sm:min-h-[460px]">
+              <ResilientPortrait
+                src={character.portraitUrl}
+                alt={character.name}
+                accentHex={character.accentHex}
+                fallbackTitle={character.name}
+                className="w-full h-full"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050811] via-[#050811]/60 to-transparent" />
+              <div className="absolute bottom-4 inset-x-5">
+                <p className="text-[11px] text-[#A8B3C7]">
+                  {character.artworkType === 'original-placeholder'
+                    ? 'Original placeholder concept portrait · Not official studio artwork'
+                    : 'Licensed artwork'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 rounded-2xl bg-[#070C18]/90 border border-white/12 p-6 sm:p-9 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#A8B3C7]">
+                <button
+                  type="button"
+                  onClick={() => onOpenUniverse(character.universeId)}
+                  className="font-mono-tabular hover:underline cursor-pointer"
+                  style={{ color: character.accentHex }}
+                >
+                  {universe?.designation ?? character.continuityCategory}
+                </button>
+                <span aria-hidden="true">·</span>
+                <span>{character.role}</span>
+              </div>
+
+              <h1 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide">
+                {character.name}
+              </h1>
+              <p className="text-sm font-medium text-[#A8B3C7]">{character.alias}</p>
+              <p className="text-sm sm:text-base text-[#D5DDEB] leading-relaxed">
+                {character.summary}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/8 text-xs">
+                <div>
+                  <span className="text-[#8B98B0] block">Primary Continuity</span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenUniverse(character.universeId)}
+                    className="text-white font-medium hover:text-[#38BDF8] mt-1 cursor-pointer text-left"
+                  >
+                    {universe?.name ?? character.continuityCategory}
+                  </button>
+                </div>
+                <div>
+                  <span className="text-[#8B98B0] block">Verified First Appearance</span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenMovie(character.firstAppearanceMovieId)}
+                    className="text-white font-medium hover:text-[#38BDF8] mt-1 cursor-pointer text-left"
+                  >
+                    {character.firstAppearanceLabel}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Major Story Arcs */}
+            <div className="pt-4 border-t border-white/8 space-y-2.5">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8B98B0]">
+                Defining Story Arcs
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {character.storyArcs.map((arc, index) => (
+                  <div
+                    key={arc}
+                    className="py-2 px-3 rounded-lg bg-white/[0.03] border border-white/8 text-xs text-[#D5DDEB]"
+                  >
+                    <span className="font-mono-tabular text-[#8B98B0] mr-2">
+                      0{index + 1}.
+                    </span>
+                    {arc}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Character Visual Journey Timeline */}
+        <section className="space-y-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-3">
+            <div>
+              <h2 className="font-display text-2xl text-white tracking-wide">
+                Character Story Journey
+              </h2>
+              <p className="text-xs text-[#A8B3C7] mt-1">
+                Follow pivotal chapters across {character.name}&apos;s screen history. Select any chapter to open its film realm.
+              </p>
+            </div>
+            <span className="text-xs font-mono-tabular text-[#8B98B0]">
+              {character.milestones.length} pivotal chapters
+            </span>
+          </div>
+
+          <div className="relative pl-6 sm:pl-10 space-y-6">
+            <div
+              className="absolute left-2 sm:left-3.5 top-2 bottom-2 w-px"
+              style={{
+                background: `linear-gradient(to bottom, ${character.accentHex}, rgba(255,255,255,0.08))`,
+              }}
+              aria-hidden="true"
+            />
+
+            {character.milestones.map((m, idx) => {
+              const movie = MOVIE_BY_ID[m.movieId];
+              return (
+                <article
+                  key={`${m.movieId}-${idx}`}
+                  className="relative rounded-xl bg-[#070C18]/92 border border-white/10 hover:border-white/25 transition-colors p-5 sm:p-6"
+                >
+                  <span
+                    className="absolute -left-[22px] sm:-left-[34px] top-6 w-3 h-3 rounded-full border-2 border-[#04060B]"
+                    style={{ backgroundColor: character.accentHex }}
+                    aria-hidden="true"
+                  />
+
+                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                    <div className="space-y-2 max-w-2xl">
+                      <div className="flex items-center gap-2 text-xs text-[#A8B3C7] font-mono-tabular">
+                        <span style={{ color: character.accentHex }}>{m.year}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{movie?.title ?? m.movieId}</span>
+                      </div>
+                      <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
+                        {m.title}
+                      </h3>
+                      <p className="text-sm text-[#C1CCDF] leading-relaxed">
+                        {m.eventSummary}
+                      </p>
+                      <p className="text-xs text-[#9AA8C0] pt-1">
+                        <strong className="text-white font-medium">Turning Point:</strong>{' '}
+                        {m.turningPoint}
+                      </p>
+                    </div>
+
+                    {movie && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenMovie(movie.id)}
+                        className="h-9 px-4 rounded-lg bg-white/6 hover:bg-[#38BDF8] hover:text-[#04060B] text-white text-xs font-medium inline-flex items-center gap-1.5 self-start whitespace-nowrap cursor-pointer transition-colors"
+                      >
+                        <span>Explore Film</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Alternate Versions & Character Relationships */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Alternate Reality Variants */}
+          <div className="space-y-4">
+            <h2 className="font-display text-xl text-white tracking-wide border-b border-white/10 pb-3">
+              Alternate Reality Versions
+            </h2>
+            <div className="space-y-3">
+              {character.alternateVersions.map((variant) => (
+                <div
+                  key={variant.name}
+                  className="p-4 rounded-xl bg-[#070C18]/90 border border-white/10 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-sm font-semibold text-white">
+                      {variant.name}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => onOpenUniverse(variant.universeId)}
+                      className="text-[11px] font-mono-tabular text-[#38BDF8] hover:underline cursor-pointer shrink-0"
+                    >
+                      {variant.universeLabel}
+                    </button>
+                  </div>
+                  <p className="text-xs text-[#A8B3C7] leading-relaxed">
+                    {variant.note}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Character Relationships */}
+          <div className="space-y-4">
+            <h2 className="font-display text-xl text-white tracking-wide border-b border-white/10 pb-3">
+              Connected Characters
+            </h2>
+            {relationships.length === 0 ? (
+              <p className="text-sm text-[#A8B3C7]">
+                Primary standalone nexus anchor within {universe?.name}.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {relationships.map(({ target, relationship, description }) => (
+                  <button
+                    key={target.id}
+                    type="button"
+                    onClick={() => onOpenCharacter(target.id)}
+                    className="w-full text-left p-4 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-[#38BDF8]/50 transition-colors flex items-center gap-4 cursor-pointer"
+                  >
+                    <ResilientPortrait
+                      src={target.portraitUrl}
+                      alt={target.name}
+                      accentHex={target.accentHex}
+                      fallbackTitle={target.name}
+                      className="w-14 h-14 rounded-full shrink-0 border border-white/15"
+                    />
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-display text-sm font-semibold text-white">
+                          {target.name}
+                        </span>
+                        <span className="text-xs text-[#E2B76E]">· {relationship}</span>
+                      </div>
+                      <p className="text-xs text-[#A8B3C7] line-clamp-2">{description}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Connected Filmography Strip */}
+        <section className="space-y-4">
+          <h2 className="font-display text-xl text-white tracking-wide border-b border-white/10 pb-3">
+            Connected Films ({connectedMovies.length})
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {connectedMovies.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => onOpenMovie(m.id)}
+                className="p-4 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-white/30 text-left transition-colors cursor-pointer space-y-1.5"
+              >
+                <div className="text-xs font-mono-tabular text-[#8B98B0]">
+                  {m.releaseYear} · {m.continuityCategory}
+                </div>
+                <div className="font-display text-base font-semibold text-white">
+                  {m.title}
+                </div>
+                <div className="text-xs text-[#A8B3C7]">Dir. {m.director}</div>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

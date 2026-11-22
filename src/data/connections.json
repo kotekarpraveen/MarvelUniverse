@@ -1,0 +1,101 @@
+[
+  {
+    "id": "conn-strange-spider",
+    "sourceType": "character",
+    "sourceId": "doctor-strange",
+    "targetType": "character",
+    "targetId": "spider-man",
+    "relationship": "Multiversal Allies",
+    "description": "Fought side-by-side on Titan before a disrupted memory spell fractured the walls between Spider-Man film continuities."
+  },
+  {
+    "id": "conn-strange-scarlet",
+    "sourceType": "character",
+    "sourceId": "doctor-strange",
+    "targetType": "character",
+    "targetId": "scarlet-witch",
+    "relationship": "Mystic Adversaries",
+    "description": "Clashed across Earth-616, Earth-838, and Mount Wundagore over the Darkhold and America Chavez's dimensional power."
+  },
+  {
+    "id": "conn-ironman-spider",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "character",
+    "targetId": "spider-man",
+    "relationship": "Mentor & Protégé",
+    "description": "Tony Stark recruited young Peter Parker into the Avengers orbit and shaped his technological and moral evolution."
+  },
+  {
+    "id": "conn-ironman-strange",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "character",
+    "targetId": "doctor-strange",
+    "relationship": "Strategic Counterparts",
+    "description": "Clashing intellects who forged the decisive 1-in-14,000,605 endgame plan."
+  },
+  {
+    "id": "conn-ironman-thor",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "character",
+    "targetId": "thor",
+    "relationship": "Founding Avengers",
+    "description": "Science and Asgardian myth united from the Battle of New York through the final stand against Thanos."
+  },
+  {
+    "id": "conn-thor-strange",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "character",
+    "targetId": "doctor-strange",
+    "relationship": "Cosmic Guardians",
+    "description": "Strange guided Thor and Loki to Odin in Norway before Ragnarok unfolded."
+  },
+  {
+    "id": "conn-univ-mcu-spider",
+    "sourceType": "universe",
+    "sourceId": "mcu-earth-199999",
+    "targetType": "universe",
+    "targetId": "spider-continuities",
+    "relationship": "No Way Home Rift",
+    "description": "Earth-96283 and Earth-120703 crossed directly into MCU New York through the fractured Runes of Kof-Kol."
+  },
+  {
+    "id": "conn-univ-mcu-xmen",
+    "sourceType": "universe",
+    "sourceId": "mcu-earth-199999",
+    "targetType": "universe",
+    "targetId": "xmen-earth-10005",
+    "relationship": "TVA & Void Bridge",
+    "description": "Connected via the Time Variance Authority, Anchor Being mechanics, and Earth-838 crossover echoes."
+  },
+  {
+    "id": "conn-univ-mcu-alt",
+    "sourceType": "universe",
+    "sourceId": "mcu-earth-199999",
+    "targetType": "universe",
+    "targetId": "alternate-realities-nexus",
+    "relationship": "Incursion Threshold",
+    "description": "Linked via America Chavez's star-shaped portals, dreamwalking, and the Dark Dimension."
+  },
+  {
+    "id": "conn-univ-xmen-alt",
+    "sourceType": "universe",
+    "sourceId": "xmen-earth-10005",
+    "targetType": "universe",
+    "targetId": "alternate-realities-nexus",
+    "relationship": "The Void Convergence",
+    "description": "Pruned timelines and legacy heroes intersect inside the Void at the End of Time."
+  },
+  {
+    "id": "conn-univ-other-alt",
+    "sourceType": "universe",
+    "sourceId": "other-marvel-continuities",
+    "targetType": "universe",
+    "targetId": "alternate-realities-nexus",
+    "relationship": "Legacy Echoes",
+    "description": "Independent pre-MCU film continuities resurface inside multiversal exile zones."
+  }
+]
