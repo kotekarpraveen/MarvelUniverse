@@ -3,99 +3,214 @@
     "id": "infinity-saga",
     "name": "The Infinity Saga",
     "continuityCategory": "Marvel Cinematic Universe",
-    "span": "2008 – 2019 (Phases 1 – 3)",
-    "description": "An eleven-year serialized cinematic arc uniting grounded engineers, mythic gods, and mystic guardians toward a single cosmic reckoning over the six Infinity Stones.",
+    "span": "2008 – 2019 (Phases 1 – 3 · 23 Films)",
+    "description": "An eleven-year serialized cinematic architecture uniting earthbound engineers, soldiers, Asgardian gods, cosmic misfits, and mystic guardians toward a single reckoning over the six Infinity Stones.",
     "keyThemes": ["Found Family", "Responsibility of Power", "Sacrifice & Legacy"],
     "accentHex": "#38BDF8",
     "phases": [
       {
-        "name": "Phase One: Assembly",
-        "movieIds": ["iron-man-2008", "thor-2011", "the-avengers-2012"],
-        "focus": "Establishing Earth's foundational heroes and testing them against an extraterrestrial breach."
+        "name": "Phase One: Assembly (2008 – 2012)",
+        "movieIds": [
+          "iron-man-2008",
+          "the-incredible-hulk-2008",
+          "iron-man-2-2010",
+          "thor-2011",
+          "captain-america-the-first-avenger-2011",
+          "the-avengers-2012"
+        ],
+        "focus": "Establishing Earth's six founding Avengers and testing them against Loki's extraterrestrial incursion in Manhattan."
       },
       {
-        "name": "Phase Three: Cosmic Convergence",
+        "name": "Phase Two: Expansion & Fracture (2013 – 2015)",
         "movieIds": [
-          "doctor-strange-2016",
-          "thor-ragnarok-2017",
-          "avengers-infinity-war-2018",
-          "avengers-endgame-2019"
+          "iron-man-3-2013",
+          "thor-the-dark-world-2013",
+          "captain-america-the-winter-soldier-2014",
+          "guardians-of-the-galaxy-2014",
+          "avengers-age-of-ultron-2015",
+          "ant-man-2015"
         ],
-        "focus": "Mystic expansion, Asgard's fall, the Blip, and the Quantum Time Heist."
+        "focus": "The fall of S.H.I.E.L.D., cosmic expansion with the Guardians, Ultron's Sokovia crisis, and the discovery of the Quantum Realm."
+      },
+      {
+        "name": "Phase Three: Cosmic Convergence (2016 – 2019)",
+        "movieIds": [
+          "captain-america-civil-war-2016",
+          "doctor-strange-2016",
+          "guardians-of-the-galaxy-vol-2-2017",
+          "spider-man-homecoming-2017",
+          "thor-ragnarok-2017",
+          "black-panther-2018",
+          "avengers-infinity-war-2018",
+          "ant-man-and-the-wasp-2018",
+          "captain-marvel-2019",
+          "avengers-endgame-2019",
+          "spider-man-far-from-home-2019"
+        ],
+        "focus": "The Avengers schism, Mystic Arts & Wakanda, Asgard's fall, Thanos's Snap, and the Quantum Time Heist finale."
       }
     ],
-    "keyCharacterIds": ["iron-man", "thor", "doctor-strange", "spider-man", "scarlet-witch"]
+    "keyCharacterIds": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "hulk",
+      "black-widow",
+      "hawkeye",
+      "thanos",
+      "nick-fury"
+    ]
   },
   {
     "id": "multiverse-saga",
     "name": "The Multiverse Saga",
     "continuityCategory": "Marvel Cinematic Universe",
-    "span": "2021 – Present (Phases 4 – 6)",
-    "description": "Following the Time Heist and fracturing of the Sacred Timeline, dimensional walls thin—drawing neighboring Marvel film continuities, variants, and existential incursions into collision.",
+    "span": "2021 – Present (Phases 4 – 6 · 14 Theatrical Films)",
+    "description": "In the aftermath of the Time Heist and the fracturing of the Sacred Timeline, dimensional boundaries erode—drawing legacy Spider-Man and X-Men continuities, alternate Earths, and existential incursions into collision.",
     "keyThemes": ["Alternate Identities", "Grief Across Realities", "Incursion Consequences"],
     "accentHex": "#9333EA",
     "phases": [
       {
-        "name": "Phase Four: Fracture",
+        "name": "Phase Four: Grief & Fracture (2021 – 2022)",
         "movieIds": [
+          "black-widow-2021",
+          "shang-chi-2021",
+          "eternals-2021",
           "spider-man-no-way-home-2021",
-          "doctor-strange-multiverse-of-madness-2022"
+          "doctor-strange-multiverse-of-madness-2022",
+          "thor-love-and-thunder-2022",
+          "black-panther-wakanda-forever-2022"
         ],
-        "focus": "Cross-continuity Spider-Man convergence and the Darkhold incursion crisis."
+        "focus": "New mantles, the Ten Rings, Celestial Emergence, the cross-studio Spider-Man rift, and the Darkhold incursion crisis."
       },
       {
-        "name": "Phase Five: Anchor Realities",
-        "movieIds": ["deadpool-and-wolverine-2024"],
-        "focus": "TVA intervention and the direct bridging of Earth-10005 with the MCU multiverse."
+        "name": "Phase Five: Quantum & Anchor Realities (2023 – 2025)",
+        "movieIds": [
+          "ant-man-quantumania-2023",
+          "guardians-of-the-galaxy-vol-3-2023",
+          "the-marvels-2023",
+          "deadpool-and-wolverine-2024",
+          "captain-america-brave-new-world-2025",
+          "thunderbolts-2025"
+        ],
+        "focus": "Quantum empires, the Guardians' farewell, jump-point rifts, the TVA bridging Earth-10005, and a new world order on Earth."
+      },
+      {
+        "name": "Phase Six: New Horizon Launch (2025 – Present)",
+        "movieIds": [
+          "fantastic-four-first-steps-2025"
+        ],
+        "focus": "Entering a retro-futuristic alternate Earth with Marvel's First Family as the Multiverse Saga builds toward convergence."
       }
     ],
-    "keyCharacterIds": ["doctor-strange", "scarlet-witch", "spider-man", "wolverine"]
+    "keyCharacterIds": [
+      "doctor-strange",
+      "scarlet-witch",
+      "spider-man",
+      "shang-chi",
+      "ant-man",
+      "captain-marvel",
+      "deadpool",
+      "wolverine"
+    ]
   },
   {
     "id": "xmen-legacy-saga",
     "name": "The X-Men Legacy Continuity",
     "continuityCategory": "X-Men Film Continuity",
-    "span": "2000 – 2024 (Earth-10005)",
-    "description": "Over two decades of mutant cinema exploring coexistence, temporal rewriting, and mortality—anchored across eras by Logan.",
+    "span": "2000 – 2024 (Earth-10005 · 8 Films + Crossover)",
+    "description": "Over two decades of mutant cinema spanning original, prequel, reset, and dystopian timelines—anchored by Wolverine's endurance and Deadpool's irreverent fight to save Earth-10005.",
     "keyThemes": ["Evolution & Fear", "Rewriting Fate", "Survival & Grace"],
     "accentHex": "#E2B76E",
     "phases": [
       {
-        "name": "Original Timeline & Temporal Reset",
-        "movieIds": ["x-men-2000", "x-men-days-of-future-past-2014"],
-        "focus": "From the Mutant Registration Act to the 1973 temporal divergence."
+        "name": "Original Trilogy (2000 – 2006)",
+        "movieIds": [
+          "x-men-2000",
+          "x2-2003",
+          "x-men-the-last-stand-2006"
+        ],
+        "focus": "Xavier vs. Magneto, Stryker's Alkali Lake raid, and the Phoenix crisis."
       },
       {
-        "name": "Future Elegy & Multiverse Echo",
-        "movieIds": ["logan-2017", "deadpool-and-wolverine-2024"],
-        "focus": "Logan's final stand in 2029 and the Void mission preserving Earth-10005."
+        "name": "Prequel & Temporal Reset Era (2011 – 2018)",
+        "movieIds": [
+          "x-men-first-class-2011",
+          "x-men-days-of-future-past-2014",
+          "deadpool-2016",
+          "deadpool-2-2018"
+        ],
+        "focus": "The 1962 origins, Wolverine's 1973 temporal rewrite, and Deadpool's chaotic arrival in the revised branch."
+      },
+      {
+        "name": "Future Elegy & Multiverse Bridge (2017 – 2024)",
+        "movieIds": [
+          "logan-2017",
+          "deadpool-and-wolverine-2024"
+        ],
+        "focus": "Logan's 2029 frontier sacrifice and the Void mission preserving Earth-10005's Anchor legacy."
       }
     ],
-    "keyCharacterIds": ["wolverine"]
+    "keyCharacterIds": ["wolverine", "deadpool"]
   },
   {
     "id": "spider-multiverse-web",
     "name": "The Spider-Verse Web",
     "continuityCategory": "Spider-Man Film Continuities",
-    "span": "2002 – Present (Multi-Continuity)",
-    "description": "Multiple independent cinematic visions of Spider-Man—Raimi, Webb, MCU, and animated Spider-Verse—woven together by shared motifs and dimensional gateways.",
+    "span": "2002 – Present (Multi-Continuity · 7 Standalone + MCU Convergence)",
+    "description": "Four distinct cinematic Spider-Man visions—Sam Raimi, Marc Webb, MCU Peter Parker, and Sony's animated Spider-Verse—woven together by shared motifs and dimensional gateways.",
     "keyThemes": ["Power & Responsibility", "Mentorship Across Worlds", "Leap of Faith"],
     "accentHex": "#C81E3A",
     "phases": [
       {
-        "name": "Independent Live-Action Realities",
-        "movieIds": ["spider-man-2002", "the-amazing-spider-man-2012"],
-        "focus": "Earth-96283 and Earth-120703 standalone origins."
+        "name": "Raimi Trilogy — Earth-96283 (2002 – 2007)",
+        "movieIds": [
+          "spider-man-2002",
+          "spider-man-2-2004",
+          "spider-man-3-2007"
+        ],
+        "focus": "Foundational live-action Spider-Man saga facing Green Goblin, Doc Ock, and the Symbiote."
       },
       {
-        "name": "Multiversal Convergence",
+        "name": "Webb Duology — Earth-120703 (2012 – 2014)",
+        "movieIds": [
+          "the-amazing-spider-man-2012",
+          "the-amazing-spider-man-2-2014"
+        ],
+        "focus": "Oscorp's secrets, Gwen Stacy, Lizard, and Electro."
+      },
+      {
+        "name": "Spider-Verse & Multiversal Convergence (2018 – 2023)",
         "movieIds": [
           "spider-man-into-the-spider-verse-2018",
-          "spider-man-no-way-home-2021"
+          "spider-man-no-way-home-2021",
+          "spider-man-across-the-spider-verse-2023"
         ],
-        "focus": "Animated collider rifts and the live-action gathering of three Peter Parkers."
+        "focus": "Animated collider rifts, live-action convergence of three Peter Parkers, and Earth-928's Spider-Society."
       }
     ],
     "keyCharacterIds": ["spider-man", "doctor-strange"]
+  },
+  {
+    "id": "independent-pioneer-era",
+    "name": "Independent & Pre-MCU Realities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "span": "1998 – 2018 (Standalone Continuities)",
+    "description": "Standalone theatrical Marvel realities operating outside the MCU—from Blade's gothic vanguard that launched modern superhero cinema to early Fantastic Four and Sony's Earth-688 Venom.",
+    "keyThemes": ["Nocturnal Pioneers", "Standalone Mythos", "Multiverse Echoes"],
+    "accentHex": "#818CF8",
+    "phases": [
+      {
+        "name": "Pre-MCU Foundations & Standalone Worlds",
+        "movieIds": [
+          "blade-1998",
+          "blade-2-2002",
+          "fantastic-four-2005",
+          "venom-2018"
+        ],
+        "focus": "Preserving non-MCU Marvel film history cleanly without mislabeling standalone realities as MCU canon."
+      }
+    ],
+    "keyCharacterIds": ["blade", "spider-man", "deadpool"]
   }
 ]

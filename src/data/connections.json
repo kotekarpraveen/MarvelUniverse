@@ -1,5 +1,95 @@
 [
   {
+    "id": "conn-ironman-cap",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "character",
+    "targetId": "captain-america",
+    "relationship": "Co-Founders & Ideological Counterparts",
+    "description": "From the Battle of New York through the Sokovia Accords schism to their final reunion in Endgame, Tony Stark and Steve Rogers defined the moral axis of the Infinity Saga."
+  },
+  {
+    "id": "conn-ironman-spider",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "character",
+    "targetId": "spider-man",
+    "relationship": "Mentor & Protégé",
+    "description": "Tony Stark recruited young Peter Parker into the Avengers orbit and shaped his technological and moral evolution."
+  },
+  {
+    "id": "conn-ironman-strange",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "character",
+    "targetId": "doctor-strange",
+    "relationship": "Strategic Counterparts",
+    "description": "Clashing intellects who forged the decisive 1-in-14,000,605 endgame plan on Titan and Earth."
+  },
+  {
+    "id": "conn-ironman-thor",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "character",
+    "targetId": "thor",
+    "relationship": "Founding Avengers",
+    "description": "Science and Asgardian myth united from the Battle of New York through the final stand against Thanos."
+  },
+  {
+    "id": "conn-ironman-hulk",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "character",
+    "targetId": "hulk",
+    "relationship": "Science Bros",
+    "description": "Tony Stark and Bruce Banner collaborated on the Helicarrier, Ultron, Veronica, and the Nano Gauntlet that reversed the Blip."
+  },
+  {
+    "id": "conn-widow-hawkeye",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "character",
+    "targetId": "hawkeye",
+    "relationship": "Unbreakable Bond",
+    "description": "Clint Barton spared Natasha Romanoff in Budapest, bringing her into S.H.I.E.L.D.—a bond sealed forever on Vormir."
+  },
+  {
+    "id": "conn-widow-cap",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "character",
+    "targetId": "captain-america",
+    "relationship": "Trusted Field Partners",
+    "description": "Exposed Hydra inside S.H.I.E.L.D. together and kept the Avengers standing during the five-year Blip."
+  },
+  {
+    "id": "conn-thor-loki",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "character",
+    "targetId": "loki",
+    "relationship": "Brothers of Asgard",
+    "description": "Centuries of rivalry, betrayal, and hard-won reconciliation from the Bifrost to the evacuation of Asgard."
+  },
+  {
+    "id": "conn-thor-hulk",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "character",
+    "targetId": "hulk",
+    "relationship": "Friends from Work",
+    "description": "Gladiatorial rivals on Sakaar who formed the Revengers to save Asgard's people from Hela."
+  },
+  {
+    "id": "conn-thor-strange",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "character",
+    "targetId": "doctor-strange",
+    "relationship": "Cosmic Guardians",
+    "description": "Strange guided Thor and Loki to Odin in Norway before Ragnarok unfolded."
+  },
+  {
     "id": "conn-strange-spider",
     "sourceType": "character",
     "sourceId": "doctor-strange",
@@ -18,40 +108,67 @@
     "description": "Clashed across Earth-616, Earth-838, and Mount Wundagore over the Darkhold and America Chavez's dimensional power."
   },
   {
-    "id": "conn-ironman-spider",
+    "id": "conn-cap-panther",
     "sourceType": "character",
-    "sourceId": "iron-man",
+    "sourceId": "captain-america",
     "targetType": "character",
-    "targetId": "spider-man",
-    "relationship": "Mentor & Protégé",
-    "description": "Tony Stark recruited young Peter Parker into the Avengers orbit and shaped his technological and moral evolution."
+    "targetId": "black-panther",
+    "relationship": "Allies of Wakanda",
+    "description": "T'Challa sheltered Steve Rogers and healed Bucky Barnes in Wakanda before standing together against Thanos's Outriders."
   },
   {
-    "id": "conn-ironman-strange",
+    "id": "conn-fury-marvel",
     "sourceType": "character",
-    "sourceId": "iron-man",
+    "sourceId": "nick-fury",
     "targetType": "character",
-    "targetId": "doctor-strange",
-    "relationship": "Strategic Counterparts",
-    "description": "Clashing intellects who forged the decisive 1-in-14,000,605 endgame plan."
+    "targetId": "captain-marvel",
+    "relationship": "1995 Inspiration",
+    "description": "Carol Danvers' 1995 defense of Earth inspired Nick Fury to name and build the Avengers Initiative."
   },
   {
-    "id": "conn-ironman-thor",
+    "id": "conn-antman-ironman",
     "sourceType": "character",
-    "sourceId": "iron-man",
+    "sourceId": "ant-man",
     "targetType": "character",
-    "targetId": "thor",
-    "relationship": "Founding Avengers",
-    "description": "Science and Asgardian myth united from the Battle of New York through the final stand against Thanos."
+    "targetId": "iron-man",
+    "relationship": "Time Heist Architects",
+    "description": "Scott Lang's Quantum Realm survival gave Tony Stark the missing clue needed to build stable time navigation."
   },
   {
-    "id": "conn-thor-strange",
+    "id": "conn-starlord-thanos",
     "sourceType": "character",
-    "sourceId": "thor",
+    "sourceId": "star-lord",
     "targetType": "character",
-    "targetId": "doctor-strange",
-    "relationship": "Cosmic Guardians",
-    "description": "Strange guided Thor and Loki to Odin in Norway before Ragnarok unfolded."
+    "targetId": "thanos",
+    "relationship": "Cosmic Nemeses",
+    "description": "Thanos's sacrifice of Gamora on Vormir drove Peter Quill's fateful confrontation on Titan."
+  },
+  {
+    "id": "conn-shangchi-hulk",
+    "sourceType": "character",
+    "sourceId": "shang-chi",
+    "targetType": "character",
+    "targetId": "hulk",
+    "relationship": "New Era Induction",
+    "description": "Bruce Banner and Carol Danvers welcomed Shang-Chi into Earth's wider heroic network to analyze the Ten Rings beacon."
+  },
+  {
+    "id": "conn-wolverine-deadpool",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "character",
+    "targetId": "deadpool",
+    "relationship": "Reluctant Void Partners",
+    "description": "Forced together by TVA crisis, Wade Wilson and an alternate Logan saved Earth-10005 from Cassandra Nova's Time Ripper."
+  },
+  {
+    "id": "conn-deadpool-blade",
+    "sourceType": "character",
+    "sourceId": "deadpool",
+    "targetType": "character",
+    "targetId": "blade",
+    "relationship": "Void Resistance",
+    "description": "Eric Brooks joined Deadpool and Wolverine inside the Void to storm Cassandra Nova's compound."
   },
   {
     "id": "conn-univ-mcu-spider",
@@ -78,7 +195,7 @@
     "targetType": "universe",
     "targetId": "alternate-realities-nexus",
     "relationship": "Incursion Threshold",
-    "description": "Linked via America Chavez's star-shaped portals, dreamwalking, and the Dark Dimension."
+    "description": "Linked via America Chavez's star-shaped portals, dreamwalking, and Phase Six's alternate retro-Earth."
   },
   {
     "id": "conn-univ-xmen-alt",

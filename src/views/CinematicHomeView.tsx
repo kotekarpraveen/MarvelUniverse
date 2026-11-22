@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, ChevronDown, ChevronUp, FastForward, Sparkles } from 'lucide-react';
-import { CHARACTERS, UNIVERSE_BY_ID } from '../data';
+import { CHARACTERS, MOVIES, UNIVERSE_BY_ID } from '../data';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Character } from '../types/multiverse';
 
@@ -15,6 +15,18 @@ interface CinematicHomeViewProps {
   onEnterMultiverse: () => void;
   onInspectCharacter: (characterId: string) => void;
 }
+
+const FEATURED_GATEWAY_IDS = [
+  'doctor-strange',
+  'iron-man',
+  'captain-america',
+  'thor',
+  'spider-man',
+  'scarlet-witch',
+  'black-panther',
+  'wolverine',
+  'deadpool',
+];
 
 export function CinematicHomeView({
   featuredCharacter,
@@ -48,6 +60,9 @@ export function CinematicHomeView({
   }, [introCompleted, reducedMotion, onCompleteIntro]);
 
   const universe = UNIVERSE_BY_ID[featuredCharacter.universeId];
+  const featuredGateways = FEATURED_GATEWAY_IDS.map((id) =>
+    CHARACTERS.find((c) => c.id === id),
+  ).filter((c): c is Character => Boolean(c));
 
   return (
     <main className="relative z-10 min-h-screen flex flex-col justify-between pointer-events-none pt-20 pb-5 px-4 sm:px-8">
@@ -79,7 +94,7 @@ export function CinematicHomeView({
           className="space-y-2"
         >
           <p className="text-xs sm:text-sm tracking-[0.26em] uppercase text-[#A8B3C7]">
-            Interactive Multiverse Observatory
+            Interactive Multiverse Observatory · {MOVIES.length} Films · Phases 1–6 · {CHARACTERS.length} Characters
           </p>
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[0.14em] text-white text-balance-safe drop-shadow-[0_4px_24px_rgba(4,6,11,0.9)]">
             MARVELVERSE
@@ -108,7 +123,7 @@ export function CinematicHomeView({
       </AnimatePresence>
 
       {/* Bottom Cinematic Action & Collapsible Gateway Selector Dock */}
-      <div className="mx-auto w-full max-w-[940px] flex flex-col items-center gap-3">
+      <div className="mx-auto w-full max-w-[1040px] flex flex-col items-center gap-3">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 16 }}
@@ -142,7 +157,7 @@ export function CinematicHomeView({
           </div>
         </motion.div>
 
-        {/* Collapsible Unified Bottom Control Dock (Cinema / Zen Toggle) */}
+        {/* Collapsible Unified Bottom Control Dock */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 18 }}
@@ -169,7 +184,7 @@ export function CinematicHomeView({
           </button>
 
           {dockOpen && (
-            <div className="w-full rounded-xl bg-[#070C18]/92 border border-white/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="w-full rounded-xl bg-[#070C18]/92 border border-white/10 px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="min-w-0 text-left">
                 <div className="flex items-center gap-2 text-xs text-[#A8B3C7]">
                   <Sparkles className="w-3.5 h-3.5 text-[#E2B76E] shrink-0" aria-hidden="true" />
@@ -186,11 +201,11 @@ export function CinematicHomeView({
               </div>
 
               <div
-                className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0"
+                className="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0"
                 role="tablist"
                 aria-label="Select featured dimensional gateway character"
               >
-                {CHARACTERS.map((char) => {
+                {featuredGateways.map((char) => {
                   const active = char.id === featuredCharacter.id;
                   return (
                     <button
@@ -199,7 +214,7 @@ export function CinematicHomeView({
                       role="tab"
                       aria-selected={active}
                       onClick={() => onSelectFeaturedCharacter(char)}
-                      className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                         active
                           ? 'bg-white text-[#04060B] font-semibold'
                           : 'bg-white/5 text-[#C1CCDF] hover:bg-white/10 hover:text-white'

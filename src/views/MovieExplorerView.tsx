@@ -4,11 +4,18 @@ import {
   Bookmark,
   Check,
   CheckCircle2,
+  Film,
+  Layers,
+  Search,
   Volume2,
 } from 'lucide-react';
-import { getMoviesByReleaseDate, UNIVERSE_BY_ID } from '../data';
+import {
+  CHARACTER_BY_ID,
+  getMoviesByReleaseDate,
+  UNIVERSE_BY_ID,
+} from '../data';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
-import type { ContinuityCategory, Movie } from '../types/multiverse';
+import type { Movie } from '../types/multiverse';
 
 interface MovieExplorerViewProps {
   watchlist: string[];
@@ -21,14 +28,68 @@ interface MovieExplorerViewProps {
   onToggleAudio: () => void;
 }
 
-const CONTINUITY_FILTERS: ('All' | ContinuityCategory)[] = [
-  'All',
-  'Marvel Cinematic Universe',
-  'X-Men Film Continuity',
-  'Spider-Man Film Continuities',
-  'Alternate Realities & Crossovers',
-  'Other Marvel Film Continuities',
+type PhaseFilterId =
+  | 'all'
+  | 'mcu-all'
+  | 'Phase One'
+  | 'Phase Two'
+  | 'Phase Three'
+  | 'Phase Four'
+  | 'Phase Five'
+  | 'Phase Six'
+  | 'xmen'
+  | 'spider'
+  | 'independent';
+
+const PHASE_FILTERS: { id: PhaseFilterId; label: string }[] = [
+  { id: 'all', label: 'All Realms' },
+  { id: 'mcu-all', label: 'All MCU (Phases 1–6)' },
+  { id: 'Phase One', label: 'Phase One' },
+  { id: 'Phase Two', label: 'Phase Two' },
+  { id: 'Phase Three', label: 'Phase Three' },
+  { id: 'Phase Four', label: 'Phase Four' },
+  { id: 'Phase Five', label: 'Phase Five' },
+  { id: 'Phase Six', label: 'Phase Six' },
+  { id: 'xmen', label: 'X-Men Continuity' },
+  { id: 'spider', label: 'Spider-Man Continuities' },
+  { id: 'independent', label: 'Independent Realities' },
 ];
+
+const PHASE_GROUP_ORDER = [
+  'Phase One',
+  'Phase Two',
+  'Phase Three',
+  'Phase Four',
+  'Phase Five',
+  'Phase Six',
+  'X-Men Original Trilogy',
+  'X-Men Prequel & Reset Era',
+  'X-Men Revised Timeline',
+  'X-Men Future Elegy',
+  'Raimi Trilogy (Earth-96283)',
+  'Webb Duology (Earth-120703)',
+  'Animated Spider-Verse (Earth-1610B)',
+  'New Line Gothic Continuity (Earth-26320)',
+  '20th Century Fox Standalone (Earth-121698)',
+  'Sony Spider-Man Universe (Earth-688)',
+];
+
+function matchesPhaseFilter(movie: Movie, filter: PhaseFilterId): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'mcu-all') {
+    return movie.continuityCategory === 'Marvel Cinematic Universe';
+  }
+  if (filter === 'xmen') {
+    return movie.continuityCategory === 'X-Men Film Continuity';
+  }
+  if (filter === 'spider') {
+    return movie.continuityCategory === 'Spider-Man Film Continuities';
+  }
+  if (filter === 'independent') {
+    return movie.continuityCategory === 'Other Marvel Film Continuities';
+  }
+  return movie.phaseLabel === filter;
+}
 
 export function MovieExplorerView({
   watchlist,
@@ -40,13 +101,47 @@ export function MovieExplorerView({
   onToggleWatched,
   onToggleAudio,
 }: MovieExplorerViewProps) {
-  const [filter, setFilter] = useState<'All' | ContinuityCategory>('All');
+  const [filter, setFilter] = useState<PhaseFilterId>('all');
+  const [viewMode, setViewMode] = useState<'directory' | 'cinematic'>('directory');
+  const [query, setQuery] = useState('');
   const allMovies = useMemo(() => getMoviesByReleaseDate(), []);
 
   const filteredMovies = useMemo(() => {
-    if (filter === 'All') return allMovies;
-    return allMovies.filter((m) => m.continuityCategory === filter);
-  }, [allMovies, filter]);
+    const q = query.trim().toLowerCase();
+    return allMovies.filter((m) => {
+      if (!matchesPhaseFilter(m, filter)) return false;
+      if (!q) return true;
+      const charNames = m.mainCharacterIds
+        .map((id) => CHARACTER_BY_ID[id]?.name ?? '')
+        .join(' ')
+        .toLowerCase();
+      return (
+        m.title.toLowerCase().includes(q) ||
+        m.director.toLowerCase().includes(q) ||
+        m.phaseLabel.toLowerCase().includes(q) ||
+        String(m.releaseYear).includes(q) ||
+        charNames.includes(q)
+      );
+    });
+  }, [allMovies, filter, query]);
+
+  const groupedByPhase = useMemo(() => {
+    const groups = new Map<string, Movie[]>();
+    for (const movie of filteredMovies) {
+      const key = movie.phaseLabel;
+      const list = groups.get(key) ?? [];
+      list.push(movie);
+      groups.set(key, list);
+    }
+    return Array.from(groups.entries()).sort((a, b) => {
+      const idxA = PHASE_GROUP_ORDER.indexOf(a[0]);
+      const idxB = PHASE_GROUP_ORDER.indexOf(b[0]);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return a[0].localeCompare(b[0]);
+    });
+  }, [filteredMovies]);
 
   const [activeMovieId, setActiveMovieId] = useState<string>(
     filteredMovies[0]?.id ?? allMovies[0].id,
@@ -59,8 +154,9 @@ export function MovieExplorerView({
     }
   }, [filteredMovies, activeMovieId]);
 
-  // Observe active cinematic film chapter while scrolling to morph 3D environment & crossfade audio
+  // Observe active cinematic film chapter while scrolling in Cinematic mode
   useEffect(() => {
+    if (viewMode !== 'cinematic') return;
     const observer = new IntersectionObserver(
       (entries) => {
         let bestEntry: IntersectionObserverEntry | null = null;
@@ -86,7 +182,7 @@ export function MovieExplorerView({
     });
 
     return () => observer.disconnect();
-  }, [filteredMovies]);
+  }, [filteredMovies, viewMode]);
 
   const activeMovie =
     filteredMovies.find((m) => m.id === activeMovieId) ?? filteredMovies[0];
@@ -107,187 +203,416 @@ export function MovieExplorerView({
 
   return (
     <main className="relative z-10 min-h-screen pt-20 pb-28 px-4 sm:px-8">
-      <div className="mx-auto max-w-[1320px]">
-        {/* Editorial Intro & Filter Bar */}
+      <div className="mx-auto max-w-[1360px]">
+        {/* Editorial Intro & Phase Filter Controls */}
         <header className="pt-4 pb-8 space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <p className="text-xs tracking-[0.22em] uppercase text-[#38BDF8]">
-                Cinematic Environment Scroll
+                Complete Multiverse Filmography · Phases One Through Six
               </p>
               <h1 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide">
-                Multiverse Film Chronicles
+                Marvel Films & Phases
               </h1>
               <p className="text-sm text-[#A8B3C7] max-w-2xl">
-                Scroll through verified Marvel film realms. As each chapter enters focus, the live 3D cosmic environment and ambient soundscape morph automatically.
+                Explore all {allMovies.length} catalogued theatrical films—covering every MCU Phase (Phases 1–6) alongside X-Men, Spider-Man, and standalone continuities. Hover or scroll any film to morph the live 3D environment.
               </p>
             </div>
 
-            {!audioEnabled && (
-              <button
-                type="button"
-                onClick={onToggleAudio}
-                className="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#080E1C]/92 border border-[#E2B76E]/45 text-xs font-medium text-[#E2B76E] hover:bg-[#E2B76E]/15 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Volume2 className="w-4 h-4" aria-hidden="true" />
-                <span>Enable Ambient Crossfade Score</span>
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2.5">
+              {!audioEnabled && (
+                <button
+                  type="button"
+                  onClick={onToggleAudio}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#080E1C]/92 border border-[#E2B76E]/45 text-xs font-medium text-[#E2B76E] hover:bg-[#E2B76E]/15 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Volume2 className="w-4 h-4" aria-hidden="true" />
+                  <span>Enable Ambient Score</span>
+                </button>
+              )}
+
+              <div className="inline-flex items-center p-1 rounded-lg bg-[#080E1C]/92 border border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('directory')}
+                  className={`px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    viewMode === 'directory'
+                      ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                      : 'text-[#A8B3C7] hover:text-white'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>By Phase</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('cinematic')}
+                  className={`px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    viewMode === 'cinematic'
+                      ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                      : 'text-[#A8B3C7] hover:text-white'
+                  }`}
+                >
+                  <Film className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Cinematic Scroll</span>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div
-            className="flex items-center gap-1.5 overflow-x-auto pb-1"
-            role="tablist"
-            aria-label="Filter movies by continuity"
-          >
-            {CONTINUITY_FILTERS.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={filter === cat}
-                onClick={() => setFilter(cat)}
-                className={`px-3.5 py-2 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  filter === cat
-                    ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
-                    : 'bg-[#080E1C]/88 border border-white/10 text-[#A8B3C7] hover:text-white'
-                }`}
-              >
-                {cat === 'All' ? `All Films (${allMovies.length})` : cat}
-              </button>
-            ))}
+          {/* Search & Phase Filter Row */}
+          <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div
+              className="flex items-center gap-1.5 overflow-x-auto pb-1"
+              role="tablist"
+              aria-label="Filter movies by MCU phase or continuity"
+            >
+              {PHASE_FILTERS.map((tab) => {
+                const count = allMovies.filter((m) => matchesPhaseFilter(m, tab.id)).length;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={filter === tab.id}
+                    onClick={() => setFilter(tab.id)}
+                    className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      filter === tab.id
+                        ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                        : 'bg-[#080E1C]/88 border border-white/10 text-[#A8B3C7] hover:text-white'
+                    }`}
+                  >
+                    {tab.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full md:w-64 shrink-0">
+              <Search
+                className="w-4 h-4 text-[#8B98B0] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Filter by title, hero, director..."
+                aria-label="Filter movies"
+                className="w-full h-9 pl-9 pr-3 rounded-lg bg-[#080E1C]/92 border border-white/12 text-xs text-white placeholder:text-[#8B98B0] focus:outline-none focus:border-[#38BDF8]"
+              />
+            </div>
           </div>
         </header>
 
-        {/* Full-Scale Cinematic Film Chapters (NOT a poster grid) */}
-        <div className="space-y-16 sm:space-y-24">
-          {filteredMovies.map((movie, idx) => {
-            const isActive = movie.id === activeMovie?.id;
-            const inWatchlist = watchlist.includes(movie.id);
-            const isWatched = watched.includes(movie.id);
-            const universe = UNIVERSE_BY_ID[movie.universeId];
+        {filteredMovies.length === 0 ? (
+          <div className="rounded-2xl bg-[#070C18]/90 border border-white/10 p-10 text-center space-y-3">
+            <p className="text-sm text-[#D5DDEB]">
+              No films match “{query}” in the selected phase filter.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setFilter('all');
+              }}
+              className="px-4 py-2 rounded-lg bg-[#38BDF8] text-[#04060B] text-xs font-semibold cursor-pointer"
+            >
+              Show All {allMovies.length} Films
+            </button>
+          </div>
+        ) : viewMode === 'directory' ? (
+          /* ================================================================
+             PHASE-GROUPED EDITORIAL DIRECTORY — All Phases 1–6 Clearly Listed
+             ================================================================ */
+          <div className="space-y-12">
+            {groupedByPhase.map(([phaseName, phaseMovies]) => {
+              const watchedInPhase = phaseMovies.filter((m) =>
+                watched.includes(m.id),
+              ).length;
+              const yearRange =
+                phaseMovies.length > 1
+                  ? `${phaseMovies[0].releaseYear} – ${phaseMovies[phaseMovies.length - 1].releaseYear}`
+                  : String(phaseMovies[0].releaseYear);
 
-            return (
-              <section
-                key={movie.id}
-                data-movie-id={movie.id}
-                ref={(el) => {
-                  sectionRefs.current[movie.id] = el;
-                }}
-                className={`min-h-[62vh] flex items-center transition-opacity duration-500 ${
-                  isActive ? 'opacity-100' : 'opacity-72'
-                }`}
-              >
-                <div className="w-full rounded-2xl bg-[#070C18]/86 border border-white/12 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  {/* Editorial Narrative Column */}
-                  <div className="lg:col-span-7 space-y-5">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#A8B3C7] font-mono-tabular">
-                      <span style={{ color: movie.visualExperience.primaryHex }}>
-                        {String(idx + 1).padStart(2, '0')} / {movie.releaseYear}
+              return (
+                <section key={phaseName} className="space-y-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-3">
+                    <div className="flex flex-wrap items-baseline gap-3">
+                      <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-wide">
+                        {phaseName}
+                      </h2>
+                      <span className="text-xs font-mono-tabular text-[#38BDF8]">
+                        {phaseMovies.length} {phaseMovies.length === 1 ? 'Film' : 'Films'} · {yearRange}
                       </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{universe?.designation ?? movie.continuityCategory}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{movie.phaseLabel}</span>
                     </div>
-
-                    <h2 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide text-balance-safe">
-                      {movie.title}
-                    </h2>
-
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#B8C4D8]">
-                      <span>Directed by {movie.director}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono-tabular">
-                        {movie.runtimeMinutes ? `${movie.runtimeMinutes} min` : 'Runtime unverified'}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>{movie.audio.trackLabel}</span>
-                    </div>
-
-                    <p className="text-sm sm:text-base text-[#D5DDEB] leading-relaxed max-w-2xl">
-                      {movie.storySummary}
-                    </p>
-
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => onOpenMovie(movie.id)}
-                        className="h-11 px-6 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
-                      >
-                        <span>Enter Film Realm</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => onToggleWatchlist(movie.id)}
-                        className={`h-11 px-4 rounded-lg border text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer ${
-                          inWatchlist
-                            ? 'bg-[#38BDF8]/18 border-[#38BDF8]/65 text-white'
-                            : 'bg-white/5 border-white/12 text-[#D5DDEB] hover:text-white'
-                        }`}
-                      >
-                        {inWatchlist ? (
-                          <Check className="w-4 h-4 text-[#38BDF8]" />
-                        ) : (
-                          <Bookmark className="w-4 h-4" />
-                        )}
-                        <span>{inWatchlist ? 'In Watchlist' : 'Add to Watchlist'}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => onToggleWatched(movie.id)}
-                        className={`h-11 px-4 rounded-lg border text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer ${
-                          isWatched
-                            ? 'bg-[#E2B76E]/20 border-[#E2B76E]/70 text-[#E2B76E]'
-                            : 'bg-white/5 border-white/12 text-[#D5DDEB] hover:text-white'
-                        }`}
-                      >
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>{isWatched ? 'Watched' : 'Mark Watched'}</span>
-                      </button>
-                    </div>
+                    <span className="text-xs font-mono-tabular text-[#8B98B0]">
+                      {watchedInPhase}/{phaseMovies.length} Watched · {phaseMovies[0].continuityCategory}
+                    </span>
                   </div>
 
-                  {/* Visual Focal Artwork & Atmospheric Preset Readout */}
-                  <div className="lg:col-span-5 flex flex-col gap-3">
-                    <div
-                      className="relative aspect-[4/3] sm:aspect-[16/11] rounded-xl overflow-hidden border border-white/12 cursor-pointer"
-                      onClick={() => onOpenMovie(movie.id)}
-                    >
-                      <ResilientPortrait
-                        src={movie.featuredPortraitUrl}
-                        alt={movie.title}
-                        accentHex={movie.visualExperience.primaryHex}
-                        fallbackTitle={movie.title}
-                        className="w-full h-full"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050811]/90 via-transparent to-transparent" />
-                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-[#D5DDEB]">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    {phaseMovies.map((movie) => {
+                      const inWatchlist = watchlist.includes(movie.id);
+                      const isWatched = watched.includes(movie.id);
+                      const featuredChars = movie.mainCharacterIds
+                        .slice(0, 4)
+                        .map((cid) => CHARACTER_BY_ID[cid]?.name)
+                        .filter(Boolean);
+
+                      return (
+                        <article
+                          key={movie.id}
+                          onMouseEnter={() => setActiveMovieId(movie.id)}
+                          className="group rounded-xl bg-[#070C18]/92 border border-white/10 hover:border-[#38BDF8]/55 overflow-hidden flex flex-col justify-between transition-colors"
+                        >
+                          <div>
+                            <div
+                              onClick={() => onOpenMovie(movie.id)}
+                              className="relative h-40 w-full cursor-pointer overflow-hidden"
+                            >
+                              <ResilientPortrait
+                                src={movie.featuredPortraitUrl}
+                                alt={movie.title}
+                                accentHex={movie.visualExperience.primaryHex}
+                                fallbackTitle={movie.title}
+                                className="w-full h-full transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#070C18] via-[#070C18]/35 to-transparent" />
+                              <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-[11px] font-mono-tabular text-[#D5DDEB]">
+                                <span style={{ color: movie.visualExperience.primaryHex }}>
+                                  {movie.releaseDate}
+                                </span>
+                                <span>
+                                  {movie.runtimeMinutes ? `${movie.runtimeMinutes} min` : 'Runtime unverified'}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="p-4 sm:p-5 space-y-2.5">
+                              <button
+                                type="button"
+                                onClick={() => onOpenMovie(movie.id)}
+                                className="text-left block w-full cursor-pointer"
+                              >
+                                <h3 className="font-display text-lg font-semibold text-white group-hover:text-[#38BDF8] transition-colors">
+                                  {movie.title}
+                                </h3>
+                              </button>
+
+                              <div className="text-xs text-[#9AA8C0]">
+                                Dir. {movie.director} · {movie.chronologyEra}
+                              </div>
+
+                              <p className="text-xs text-[#C1CCDF] leading-relaxed line-clamp-2">
+                                {movie.storySummary}
+                              </p>
+
+                              {featuredChars.length > 0 && (
+                                <div className="text-[11px] text-[#8B98B0] pt-1">
+                                  <span className="text-[#A8B3C7]">Featuring: </span>
+                                  {featuredChars.join(' · ')}
+                                  {movie.mainCharacterIds.length > 4
+                                    ? ` +${movie.mainCharacterIds.length - 4} more`
+                                    : ''}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-white/6 flex items-center justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => onOpenMovie(movie.id)}
+                              className="text-xs font-semibold text-[#38BDF8] hover:text-white inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            >
+                              <span>Inspect Film</span>
+                              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
+
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => onToggleWatchlist(movie.id)}
+                                aria-label={inWatchlist ? 'Remove from watchlist' : 'Add to watchlist'}
+                                className={`h-8 px-2.5 rounded-md border text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                                  inWatchlist
+                                    ? 'bg-[#38BDF8]/18 border-[#38BDF8]/65 text-white'
+                                    : 'bg-white/5 border-white/10 text-[#A8B3C7] hover:text-white'
+                                }`}
+                              >
+                                {inWatchlist ? (
+                                  <Check className="w-3 h-3 text-[#38BDF8]" />
+                                ) : (
+                                  <Bookmark className="w-3 h-3" />
+                                )}
+                                <span>{inWatchlist ? 'Saved' : 'Save'}</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => onToggleWatched(movie.id)}
+                                aria-label={isWatched ? 'Unmark watched' : 'Mark watched'}
+                                className={`h-8 px-2.5 rounded-md border text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                                  isWatched
+                                    ? 'bg-[#E2B76E]/20 border-[#E2B76E]/70 text-[#E2B76E]'
+                                    : 'bg-white/5 border-white/10 text-[#A8B3C7] hover:text-white'
+                                }`}
+                              >
+                                <CheckCircle2 className="w-3 h-3" />
+                                <span>{isWatched ? 'Watched' : 'Watch'}</span>
+                              </button>
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        ) : (
+          /* ================================================================
+             CINEMATIC SCROLL MODE — Full-Scale Environment-Morphing Chapters
+             ================================================================ */
+          <div className="space-y-16 sm:space-y-24">
+            {filteredMovies.map((movie, idx) => {
+              const isActive = movie.id === activeMovie?.id;
+              const inWatchlist = watchlist.includes(movie.id);
+              const isWatched = watched.includes(movie.id);
+              const universe = UNIVERSE_BY_ID[movie.universeId];
+              const featuredChars = movie.mainCharacterIds
+                .slice(0, 6)
+                .map((cid) => CHARACTER_BY_ID[cid]?.name)
+                .filter(Boolean);
+
+              return (
+                <section
+                  key={movie.id}
+                  data-movie-id={movie.id}
+                  ref={(el) => {
+                    sectionRefs.current[movie.id] = el;
+                  }}
+                  className={`min-h-[60vh] flex items-center transition-opacity duration-500 ${
+                    isActive ? 'opacity-100' : 'opacity-72'
+                  }`}
+                >
+                  <div className="w-full rounded-2xl bg-[#070C18]/86 border border-white/12 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-7 space-y-5">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#A8B3C7] font-mono-tabular">
+                        <span style={{ color: movie.visualExperience.primaryHex }}>
+                          {String(idx + 1).padStart(2, '0')} / {movie.releaseYear}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{universe?.designation ?? movie.continuityCategory}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{movie.phaseLabel}</span>
+                      </div>
+
+                      <h2 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide text-balance-safe">
+                        {movie.title}
+                      </h2>
+
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#B8C4D8]">
+                        <span>Directed by {movie.director}</span>
+                        <span aria-hidden="true">·</span>
                         <span className="font-mono-tabular">
-                          Preset: {movie.visualExperience.environment}
+                          {movie.runtimeMinutes ? `${movie.runtimeMinutes} min` : 'Runtime unverified'}
                         </span>
-                        <span className="font-mono-tabular text-[#A8B3C7]">
-                          {movie.chronologyEra}
-                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{movie.audio.trackLabel}</span>
+                      </div>
+
+                      <p className="text-sm sm:text-base text-[#D5DDEB] leading-relaxed max-w-2xl">
+                        {movie.storySummary}
+                      </p>
+
+                      {featuredChars.length > 0 && (
+                        <p className="text-xs text-[#9AA8C0]">
+                          Key Characters: <span className="text-white">{featuredChars.join(' · ')}</span>
+                        </p>
+                      )}
+
+                      <div className="pt-2 flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => onOpenMovie(movie.id)}
+                          className="h-11 px-6 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#04060B] font-semibold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
+                        >
+                          <span>Enter Film Realm</span>
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => onToggleWatchlist(movie.id)}
+                          className={`h-11 px-4 rounded-lg border text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                            inWatchlist
+                              ? 'bg-[#38BDF8]/18 border-[#38BDF8]/65 text-white'
+                              : 'bg-white/5 border-white/12 text-[#D5DDEB] hover:text-white'
+                          }`}
+                        >
+                          {inWatchlist ? (
+                            <Check className="w-4 h-4 text-[#38BDF8]" />
+                          ) : (
+                            <Bookmark className="w-4 h-4" />
+                          )}
+                          <span>{inWatchlist ? 'In Watchlist' : 'Add to Watchlist'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => onToggleWatched(movie.id)}
+                          className={`h-11 px-4 rounded-lg border text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                            isWatched
+                              ? 'bg-[#E2B76E]/20 border-[#E2B76E]/70 text-[#E2B76E]'
+                              : 'bg-white/5 border-white/12 text-[#D5DDEB] hover:text-white'
+                          }`}
+                        >
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>{isWatched ? 'Watched' : 'Mark Watched'}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-5 flex flex-col gap-3">
+                      <div
+                        className="relative aspect-[4/3] sm:aspect-[16/11] rounded-xl overflow-hidden border border-white/12 cursor-pointer"
+                        onClick={() => onOpenMovie(movie.id)}
+                      >
+                        <ResilientPortrait
+                          src={movie.featuredPortraitUrl}
+                          alt={movie.title}
+                          accentHex={movie.visualExperience.primaryHex}
+                          fallbackTitle={movie.title}
+                          className="w-full h-full"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#050811]/90 via-transparent to-transparent" />
+                        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-[#D5DDEB]">
+                          <span className="font-mono-tabular">
+                            Preset: {movie.visualExperience.environment}
+                          </span>
+                          <span className="font-mono-tabular text-[#A8B3C7]">
+                            {movie.chronologyEra}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </section>
-            );
-          })}
-        </div>
+                </section>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      {/* Persistent Compact Bottom Film Chapter Scrubber */}
-      {activeMovie && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[min(920px,94vw)] rounded-xl bg-[#070C18]/94 border border-white/12 px-4 py-2.5 flex items-center justify-between gap-4">
+      {/* Persistent Compact Bottom Film Chapter Scrubber in Cinematic Mode */}
+      {viewMode === 'cinematic' && activeMovie && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[min(960px,94vw)] rounded-xl bg-[#070C18]/94 border border-white/12 px-4 py-2.5 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="text-[11px] font-mono-tabular text-[#8B98B0]">
-              Active Environment · {activeMovie.visualExperience.environment}
+              {activeMovie.phaseLabel} · {activeMovie.visualExperience.environment}
             </div>
             <div className="text-xs sm:text-sm font-semibold text-white truncate">
               {activeMovie.title} ({activeMovie.releaseYear})

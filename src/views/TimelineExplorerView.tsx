@@ -90,10 +90,56 @@ export function TimelineExplorerView({
   const releaseMovies = useMemo(() => getMoviesByReleaseDate(), []);
   const chronoMovies = useMemo(() => getMoviesByChronology(), []);
 
-  // Mode A state: horizontal vs vertical dimensional pathway
+  // Mode A state: horizontal vs vertical dimensional pathway + Phase filter
   const [releaseOrientation, setReleaseOrientation] = useState<'horizontal' | 'vertical'>(
     'horizontal',
   );
+  const [releasePhaseFilter, setReleasePhaseFilter] = useState<string>('all');
+
+  const releasePhaseOptions = useMemo(
+    () => [
+      { id: 'all', label: `All (${releaseMovies.length})` },
+      {
+        id: 'mcu',
+        label: `MCU Phases 1–6 (${releaseMovies.filter((m) => m.continuityCategory === 'Marvel Cinematic Universe').length})`,
+      },
+      { id: 'Phase One', label: 'Phase One (6)' },
+      { id: 'Phase Two', label: 'Phase Two (6)' },
+      { id: 'Phase Three', label: 'Phase Three (11)' },
+      { id: 'Phase Four', label: 'Phase Four (7)' },
+      { id: 'Phase Five', label: 'Phase Five (6)' },
+      { id: 'Phase Six', label: 'Phase Six (1)' },
+      { id: 'xmen', label: 'X-Men (8)' },
+      { id: 'spider', label: 'Spider-Man (7)' },
+      { id: 'independent', label: 'Independent (4)' },
+    ],
+    [releaseMovies],
+  );
+
+  const visibleReleaseMovies = useMemo(() => {
+    if (releasePhaseFilter === 'all') return releaseMovies;
+    if (releasePhaseFilter === 'mcu') {
+      return releaseMovies.filter(
+        (m) => m.continuityCategory === 'Marvel Cinematic Universe',
+      );
+    }
+    if (releasePhaseFilter === 'xmen') {
+      return releaseMovies.filter(
+        (m) => m.continuityCategory === 'X-Men Film Continuity',
+      );
+    }
+    if (releasePhaseFilter === 'spider') {
+      return releaseMovies.filter(
+        (m) => m.continuityCategory === 'Spider-Man Film Continuities',
+      );
+    }
+    if (releasePhaseFilter === 'independent') {
+      return releaseMovies.filter(
+        (m) => m.continuityCategory === 'Other Marvel Film Continuities',
+      );
+    }
+    return releaseMovies.filter((m) => m.phaseLabel === releasePhaseFilter);
+  }, [releaseMovies, releasePhaseFilter]);
 
   // Mode B state: Story Chronology active era step
   const [chronoIndex, setChronoIndex] = useState(0);
@@ -175,37 +221,63 @@ export function TimelineExplorerView({
            ================================================================ */}
         {mode === 'release' && (
           <section className="space-y-6" aria-label="Theatrical Release Timeline">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-[#A8B3C7]">
-                Sorted strictly by verified theatrical release date ({releaseMovies[0]?.releaseYear} –{' '}
-                {releaseMovies[releaseMovies.length - 1]?.releaseYear}). Select any gateway to inspect its film realm.
-              </p>
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-[#A8B3C7]">
+                  Showing {visibleReleaseMovies.length} verified theatrical releases (
+                  {visibleReleaseMovies[0]?.releaseYear ?? '—'} –{' '}
+                  {visibleReleaseMovies[visibleReleaseMovies.length - 1]?.releaseYear ?? '—'}). Select any gateway to inspect its film realm.
+                </p>
 
-              <div className="inline-flex items-center p-1 rounded-lg bg-[#080E1C]/90 border border-white/10">
-                <button
-                  type="button"
-                  onClick={() => setReleaseOrientation('horizontal')}
-                  className={`px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
-                    releaseOrientation === 'horizontal'
-                      ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
-                      : 'text-[#A8B3C7] hover:text-white'
-                  }`}
-                >
-                  <Columns className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Horizontal Path</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setReleaseOrientation('vertical')}
-                  className={`px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
-                    releaseOrientation === 'vertical'
-                      ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
-                      : 'text-[#A8B3C7] hover:text-white'
-                  }`}
-                >
-                  <Rows className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Vertical Path</span>
-                </button>
+                <div className="inline-flex items-center p-1 rounded-lg bg-[#080E1C]/90 border border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => setReleaseOrientation('horizontal')}
+                    className={`px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
+                      releaseOrientation === 'horizontal'
+                        ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                        : 'text-[#A8B3C7] hover:text-white'
+                    }`}
+                  >
+                    <Columns className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Horizontal Path</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setReleaseOrientation('vertical')}
+                    className={`px-3 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
+                      releaseOrientation === 'vertical'
+                        ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                        : 'text-[#A8B3C7] hover:text-white'
+                    }`}
+                  >
+                    <Rows className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Vertical Path</span>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                className="flex items-center gap-1.5 overflow-x-auto pb-1"
+                role="tablist"
+                aria-label="Filter release timeline by phase"
+              >
+                {releasePhaseOptions.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={releasePhaseFilter === opt.id}
+                    onClick={() => setReleasePhaseFilter(opt.id)}
+                    className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      releasePhaseFilter === opt.id
+                        ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                        : 'bg-[#080E1C]/88 border border-white/10 text-[#A8B3C7] hover:text-white'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -218,7 +290,7 @@ export function TimelineExplorerView({
                     aria-hidden="true"
                   />
 
-                  {releaseMovies.map((movie) => {
+                  {visibleReleaseMovies.map((movie) => {
                     const watched = watchedMovieIds.includes(movie.id);
                     return (
                       <button
@@ -277,7 +349,7 @@ export function TimelineExplorerView({
                   className="absolute left-3 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#38BDF8] via-[#9333EA] to-[#E2B76E]"
                   aria-hidden="true"
                 />
-                {releaseMovies.map((movie) => (
+                {visibleReleaseMovies.map((movie) => (
                   <button
                     key={movie.id}
                     type="button"
@@ -581,6 +653,44 @@ export function TimelineExplorerView({
                     </div>
                   </div>
                 )}
+
+                {/* Complete Character Filmography Strip */}
+                <div className="rounded-xl bg-[#070C18]/92 border border-white/10 p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base text-white">
+                      Complete Connected Filmography ({activeCharacter.connectedMovieIds.length} Films)
+                    </h3>
+                    <span className="text-[11px] font-mono-tabular text-[#8B98B0]">
+                      Click any film to inspect
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {activeCharacter.connectedMovieIds.map((mid) => {
+                      const m = MOVIE_BY_ID[mid];
+                      if (!m) return null;
+                      const seen = watchedMovieIds.includes(m.id);
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => onOpenMovie(m.id)}
+                          className="px-3 py-1.5 rounded-md bg-[#0B1222] hover:bg-[#38BDF8]/20 border border-white/10 text-xs text-[#E2E8F5] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                        >
+                          {seen && (
+                            <CheckCircle2
+                              className="w-3.5 h-3.5 text-[#E2B76E]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>{m.title}</span>
+                          <span className="font-mono-tabular text-[11px] text-[#8B98B0]">
+                            {m.releaseYear} · {m.phaseLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
           </section>

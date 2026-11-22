@@ -1,9 +1,27 @@
 [
   {
+    "id": "evt-first-avenger",
+    "era": "1942 – 1945 · MCU Phase One Chronology",
+    "title": "Birth of the First Avenger",
+    "description": "Steve Rogers receives the Super Soldier Serum and halts Red Skull's Tesseract weapon, sacrificing himself in the Arctic ice.",
+    "movieId": "captain-america-the-first-avenger-2011",
+    "universeId": "mcu-earth-199999",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "evt-1995-marvel",
+    "era": "1995 · Cosmic Prelude",
+    "title": "Carol Danvers Inspires the Avengers Initiative",
+    "description": "Witnessing Kree and Skrull warfare on Earth, Nick Fury drafts the Avengers Initiative named after Carol Danvers' flight callsign.",
+    "movieId": "captain-marvel-2019",
+    "universeId": "mcu-earth-199999",
+    "confidence": "confirmed"
+  },
+  {
     "id": "evt-daywalker-dawn",
     "era": "1998 · Pre-MCU Independent Era",
     "title": "The Nocturnal Vanguard Emerges",
-    "description": "Blade debuts in his own gothic continuity, demonstrating the theatrical power of mature Marvel cinema years before shared universes.",
+    "description": "Blade debuts in his standalone gothic continuity (Earth-26320), pioneering modern theatrical Marvel cinema.",
     "movieId": "blade-1998",
     "universeId": "other-marvel-continuities",
     "confidence": "confirmed"
@@ -28,19 +46,28 @@
   },
   {
     "id": "evt-stark-reveal",
-    "era": "2008 · MCU Genesis",
+    "era": "2008 · Phase One Genesis",
     "title": "Tony Stark Declares 'I Am Iron Man'",
-    "description": "Stark breaks S.H.I.E.L.D.'s cover story, triggering Nick Fury's Avengers Initiative.",
+    "description": "Stark breaks S.H.I.E.L.D.'s cover story, formally launching the Marvel Cinematic Universe.",
     "movieId": "iron-man-2008",
     "universeId": "mcu-earth-199999",
     "confidence": "approximate"
   },
   {
     "id": "evt-battle-new-york",
-    "era": "May 2012 · MCU Anchor",
+    "era": "May 2012 · Phase One Climax",
     "title": "The Battle of New York",
-    "description": "Earth's first assembled defense against a cosmic incursion—an event that reverberates across every subsequent MCU phase.",
+    "description": "Earth's six founding Avengers assemble against Loki and the Chitauri armada—an anchor event felt across every MCU phase.",
     "movieId": "the-avengers-2012",
+    "universeId": "mcu-earth-199999",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "evt-shield-fall",
+    "era": "2014 · Phase Two Turning Point",
+    "title": "Hydra Unveiled & S.H.I.E.L.D. Dismantled",
+    "description": "Steve Rogers and Natasha Romanoff bring down Project Insight while Peter Quill forms the Guardians of the Galaxy across deep space.",
+    "movieId": "captain-america-the-winter-soldier-2014",
     "universeId": "mcu-earth-199999",
     "confidence": "confirmed"
   },
@@ -54,6 +81,15 @@
     "confidence": "disputed"
   },
   {
+    "id": "evt-civil-war-schism",
+    "era": "2016 · Phase Three Fracture",
+    "title": "The Sokovia Accords Split the Avengers",
+    "description": "Iron Man and Captain America clash while Black Panther and Spider-Man enter the MCU stage.",
+    "movieId": "captain-america-civil-war-2016",
+    "universeId": "mcu-earth-199999",
+    "confidence": "confirmed"
+  },
+  {
     "id": "evt-kamar-taj",
     "era": "2016 · Mystic Awakening",
     "title": "Dormammu's Temporal Bargain",
@@ -64,17 +100,17 @@
   },
   {
     "id": "evt-the-blip",
-    "era": "2018 – 2023 · The Infinity Reckoning",
-    "title": "The Blip & The Time Heist",
-    "description": "Thanos halves all life across the universe until the Avengers harness Quantum Realm navigation five years later.",
+    "era": "2018 – 2023 · Phase Three Finale",
+    "title": "The Blip & The Quantum Time Heist",
+    "description": "Thanos halves all life across the cosmos until the surviving Avengers harness Quantum Realm navigation five years later.",
     "movieId": "avengers-endgame-2019",
     "universeId": "mcu-earth-199999",
     "confidence": "confirmed"
   },
   {
     "id": "evt-spider-convergence",
-    "era": "2024 · Cross-Studio Convergence",
-    "title": "Three Realities Collide at Liberty Island",
+    "era": "2024 · Phase Four Convergence",
+    "title": "Three Spider-Man Realities Collide",
     "description": "A broken mystic spell bridges Earth-96283, Earth-120703, and the MCU in a historic multiversal crossover.",
     "movieId": "spider-man-no-way-home-2021",
     "universeId": "mcu-earth-199999",
@@ -91,11 +127,20 @@
   },
   {
     "id": "evt-void-anchor",
-    "era": "2024 / 2029 · The Void Paradox",
+    "era": "2024 / 2029 · Phase Five Bridge",
     "title": "Saving Earth-10005's Anchor Legacy",
     "description": "Deadpool recruits an alternate Logan across TVA timelines to preserve the legacy X-Men universe.",
     "movieId": "deadpool-and-wolverine-2024",
     "universeId": "xmen-earth-10005",
     "confidence": "disputed"
+  },
+  {
+    "id": "evt-phase-six-launch",
+    "era": "Retro-1960s Alternate Earth · Phase Six Launch",
+    "title": "Marvel's First Family Steps Forward",
+    "description": "The Fantastic Four: First Steps inaugurates MCU Phase Six inside a retro-futuristic alternate reality facing Galactus.",
+    "movieId": "fantastic-four-first-steps-2025",
+    "universeId": "alternate-realities-nexus",
+    "confidence": "approximate"
   }
 ]

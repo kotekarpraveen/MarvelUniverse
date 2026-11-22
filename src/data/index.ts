@@ -96,14 +96,16 @@ export interface SearchResultItem {
 }
 
 export const SEARCH_SUGGESTIONS = [
+  'Phase One',
+  'Phase Three',
+  'Phase Five',
   'Doctor Strange',
+  'Iron Man',
+  'Black Panther',
   'Spider-Man',
+  'Thanos',
+  'Deadpool',
   'Earth-10005',
-  'Infinity Saga',
-  'Wolverine',
-  'Endgame',
-  'Dark Dimension',
-  'Scarlet Witch',
 ];
 
 export function searchMultiverse(
