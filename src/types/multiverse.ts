@@ -2,6 +2,7 @@ export type ContinuityCategory =
   | 'Marvel Cinematic Universe'
   | 'X-Men Film Continuity'
   | 'Spider-Man Film Continuities'
+  | 'Sony Spider-Man Universe'
   | 'Alternate Realities & Crossovers'
   | 'Other Marvel Film Continuities';
 
@@ -10,6 +11,7 @@ export type EnvironmentPresetId =
   | 'golden-celestial'
   | 'violet-multiverse'
   | 'dramatic-crimson'
+  | 'celestial-cosmos'
   | 'dark-dimension';
 
 export type EnvironmentArchetype =
@@ -40,6 +42,10 @@ export type TimelineMode =
   | 'saga';
 
 export type VisualQuality = 'high' | 'balanced' | 'performance';
+
+export type MovieType = 'live-action' | 'animated';
+
+export type DecadeBucket = '1990s' | '2000s' | '2010s' | '2020s';
 
 export interface RouteState {
   name: RouteName;
@@ -134,6 +140,10 @@ export interface Movie {
   title: string;
   releaseDate: string;
   releaseYear: number;
+  decade: DecadeBucket;
+  movieType: MovieType;
+  isMilestone?: boolean;
+  milestoneLabel?: string;
   universeId: string;
   continuityCategory: ContinuityCategory;
   sagaId: string;
@@ -149,8 +159,27 @@ export interface Movie {
   chronologyNote: string;
   officialTrailerUrl: string;
   featuredPortraitUrl: string;
+  backdropUrl: string;
   visualExperience: MovieVisualExperience;
   audio: MovieAudioConfig;
+}
+
+export interface SeriesItem {
+  id: string;
+  title: string;
+  releaseYear: number;
+  seasons: string;
+  universeId: string;
+  continuityCategory: ContinuityCategory;
+  phaseLabel: string;
+  chronologyOrder: number;
+  chronologyEra: string;
+  chronologyConfidence: 'confirmed' | 'approximate' | 'disputed';
+  chronologyNote: string;
+  storySummary: string;
+  mainCharacterIds: string[];
+  connectedMovieIds: string[];
+  accentHex: string;
 }
 
 export interface Saga {

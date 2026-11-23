@@ -110,16 +110,17 @@
       "shang-chi",
       "ant-man",
       "captain-marvel",
+      "mister-fantastic",
       "deadpool",
       "wolverine"
     ]
   },
   {
     "id": "xmen-legacy-saga",
-    "name": "The X-Men Legacy Continuity",
+    "name": "Fox X-Men, Wolverine & Deadpool Saga",
     "continuityCategory": "X-Men Film Continuity",
-    "span": "2000 – 2024 (Earth-10005 · 8 Films + Crossover)",
-    "description": "Over two decades of mutant cinema spanning original, prequel, reset, and dystopian timelines—anchored by Wolverine's endurance and Deadpool's irreverent fight to save Earth-10005.",
+    "span": "2000 – 2024 (Earth-10005 · 13 Films + Crossover)",
+    "description": "Twenty-four years of mutant cinema across original, prequel, Wolverine solo, Deadpool, and spin-off chapters—anchored by Logan's endurance and Charles Xavier's dream.",
     "keyThemes": ["Evolution & Fear", "Rewriting Fate", "Survival & Grace"],
     "accentHex": "#E2B76E",
     "phases": [
@@ -133,37 +134,48 @@
         "focus": "Xavier vs. Magneto, Stryker's Alkali Lake raid, and the Phoenix crisis."
       },
       {
-        "name": "Prequel & Temporal Reset Era (2011 – 2018)",
+        "name": "Wolverine Solo Trilogy (2009 – 2017)",
+        "movieIds": [
+          "x-men-origins-wolverine-2009",
+          "the-wolverine-2013",
+          "logan-2017"
+        ],
+        "focus": "Weapon X origins, Logan's reckoning in Japan, and his 2029 frontier elegy."
+      },
+      {
+        "name": "First Class Prequel & Reset Tetralogy (2011 – 2019)",
         "movieIds": [
           "x-men-first-class-2011",
           "x-men-days-of-future-past-2014",
-          "deadpool-2016",
-          "deadpool-2-2018"
+          "x-men-apocalypse-2016",
+          "dark-phoenix-2019"
         ],
-        "focus": "The 1962 origins, Wolverine's 1973 temporal rewrite, and Deadpool's chaotic arrival in the revised branch."
+        "focus": "1962 origins, the 1973 Sentinel temporal rewrite, En Sabah Nur, and the cosmic Phoenix."
       },
       {
-        "name": "Future Elegy & Multiverse Bridge (2017 – 2024)",
+        "name": "Deadpool, New Mutants & Void Bridge (2016 – 2024)",
         "movieIds": [
-          "logan-2017",
+          "deadpool-2016",
+          "deadpool-2-2018",
+          "the-new-mutants-2020",
           "deadpool-and-wolverine-2024"
         ],
-        "focus": "Logan's 2029 frontier sacrifice and the Void mission preserving Earth-10005's Anchor legacy."
+        "focus": "Wade Wilson's chaotic rise, gothic young-mutant survival, and the TVA mission saving Earth-10005."
       }
     ],
-    "keyCharacterIds": ["wolverine", "deadpool"]
+    "keyCharacterIds": ["wolverine", "deadpool", "professor-x"]
   },
   {
     "id": "spider-multiverse-web",
-    "name": "The Spider-Verse Web",
+    "name": "The Spider-Man & Spider-Verse Web",
     "continuityCategory": "Spider-Man Film Continuities",
-    "span": "2002 – Present (Multi-Continuity · 7 Standalone + MCU Convergence)",
-    "description": "Four distinct cinematic Spider-Man visions—Sam Raimi, Marc Webb, MCU Peter Parker, and Sony's animated Spider-Verse—woven together by shared motifs and dimensional gateways.",
+    "span": "2002 – Present (Raimi · Webb · Animated Spider-Verse)",
+    "description": "Three independent Sony Spider-Man lineages—Sam Raimi's trilogy, Marc Webb's duology, and the Oscar-winning animated Spider-Verse—intertwining with MCU Peter Parker across realities.",
     "keyThemes": ["Power & Responsibility", "Mentorship Across Worlds", "Leap of Faith"],
     "accentHex": "#C81E3A",
     "phases": [
       {
-        "name": "Raimi Trilogy — Earth-96283 (2002 – 2007)",
+        "name": "Sam Raimi Trilogy — Earth-96283 (2002 – 2007)",
         "movieIds": [
           "spider-man-2002",
           "spider-man-2-2004",
@@ -172,7 +184,7 @@
         "focus": "Foundational live-action Spider-Man saga facing Green Goblin, Doc Ock, and the Symbiote."
       },
       {
-        "name": "Webb Duology — Earth-120703 (2012 – 2014)",
+        "name": "Marc Webb Duology — Earth-120703 (2012 – 2014)",
         "movieIds": [
           "the-amazing-spider-man-2012",
           "the-amazing-spider-man-2-2014"
@@ -180,7 +192,7 @@
         "focus": "Oscorp's secrets, Gwen Stacy, Lizard, and Electro."
       },
       {
-        "name": "Spider-Verse & Multiversal Convergence (2018 – 2023)",
+        "name": "Animated Spider-Verse & Multiversal Rift (2018 – 2023)",
         "movieIds": [
           "spider-man-into-the-spider-verse-2018",
           "spider-man-no-way-home-2021",
@@ -192,25 +204,93 @@
     "keyCharacterIds": ["spider-man", "doctor-strange"]
   },
   {
-    "id": "independent-pioneer-era",
-    "name": "Independent & Pre-MCU Realities",
-    "continuityCategory": "Other Marvel Film Continuities",
-    "span": "1998 – 2018 (Standalone Continuities)",
-    "description": "Standalone theatrical Marvel realities operating outside the MCU—from Blade's gothic vanguard that launched modern superhero cinema to early Fantastic Four and Sony's Earth-688 Venom.",
-    "keyThemes": ["Nocturnal Pioneers", "Standalone Mythos", "Multiverse Echoes"],
+    "id": "ssu-symbiote-saga",
+    "name": "Sony's Spider-Man Universe (SSU)",
+    "continuityCategory": "Sony Spider-Man Universe",
+    "span": "2018 – 2024 (Earth-688 · 6 Theatrical Films)",
+    "description": "Sony Pictures' standalone anti-hero continuity led by Tom Hardy's Venom trilogy alongside Morbius, Madame Web, and Kraven the Hunter—kept clearly distinct from MCU canon.",
+    "keyThemes": ["Symbiotic Duality", "Anti-Hero Survival", "Adjacent Realities"],
     "accentHex": "#818CF8",
     "phases": [
       {
-        "name": "Pre-MCU Foundations & Standalone Worlds",
+        "name": "The Venom Trilogy (2018 – 2024)",
+        "movieIds": [
+          "venom-2018",
+          "venom-let-there-be-carnage-2021",
+          "venom-the-last-dance-2024"
+        ],
+        "focus": "Eddie Brock and the Venom symbiote battling Riot, Carnage, and Knull's Xenophages."
+      },
+      {
+        "name": "Expanded Earth-688 Chronicles (2022 – 2024)",
+        "movieIds": [
+          "morbius-2022",
+          "madame-web-2024",
+          "kraven-the-hunter-2024"
+        ],
+        "focus": "Living vampire science, clairvoyant origins, and Sergei Kravinoff's hunt."
+      }
+    ],
+    "keyCharacterIds": ["venom", "spider-man"]
+  },
+  {
+    "id": "fantastic-four-continuities",
+    "name": "Fantastic Four Film Continuities",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "span": "2005 – 2025 (3 Separate Cinematic Realities)",
+    "description": "Marvel's First Family across three distinct cinematic interpretations: Tim Story's 2005–2007 duology (Earth-121698), Josh Trank's 2015 reimagining (Earth-15866), and MCU Phase Six's retro-1960s First Steps.",
+    "keyThemes": ["Cosmic Exploration", "Scientific Curiosity", "First Family Bond"],
+    "accentHex": "#38BDF8",
+    "phases": [
+      {
+        "name": "20th Century Fox Duology — Earth-121698 (2005 – 2007)",
+        "movieIds": [
+          "fantastic-four-2005",
+          "fantastic-four-rise-of-the-silver-surfer-2007"
+        ],
+        "focus": "The cosmic storm origin, Victor Von Doom, and the herald Silver Surfer."
+      },
+      {
+        "name": "2015 Reboot & MCU Phase Six Launch (2015 – 2025)",
+        "movieIds": [
+          "fantastic-four-2015",
+          "fantastic-four-first-steps-2025"
+        ],
+        "focus": "Planet Zero's darker reimagining contrasted with Marvel Studios' retro-futuristic First Steps."
+      }
+    ],
+    "keyCharacterIds": ["mister-fantastic", "deadpool"]
+  },
+  {
+    "id": "independent-pioneer-era",
+    "name": "Blade & Independent Marvel Adaptations",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "span": "1998 – 2014 (8 Standalone Realities)",
+    "description": "The gothic Blade trilogy that ignited modern superhero cinema alongside standalone pre-MCU dramas (Ang Lee's Hulk, Daredevil, The Punisher, Ghost Rider) and Disney Animation's Marvel-inspired Big Hero 6.",
+    "keyThemes": ["Nocturnal Pioneers", "Standalone Mythos", "Animated Innovation"],
+    "accentHex": "#C81E3A",
+    "phases": [
+      {
+        "name": "The Blade Trilogy — Earth-26320 (1998 – 2004)",
         "movieIds": [
           "blade-1998",
           "blade-2-2002",
-          "fantastic-four-2005",
-          "venom-2018"
+          "blade-trinity-2004"
         ],
-        "focus": "Preserving non-MCU Marvel film history cleanly without mislabeling standalone realities as MCU canon."
+        "focus": "Eric Brooks' war against Deacon Frost, Prague Reapers, and Drake."
+      },
+      {
+        "name": "Standalone Theatrical & Animated Adaptations (2003 – 2014)",
+        "movieIds": [
+          "daredevil-2003",
+          "hulk-2003",
+          "the-punisher-2004",
+          "ghost-rider-2007",
+          "big-hero-6-2014"
+        ],
+        "focus": "Independent Marvel theatrical realities preserved cleanly outside MCU canon."
       }
     ],
-    "keyCharacterIds": ["blade", "spider-man", "deadpool"]
+    "keyCharacterIds": ["blade", "daredevil", "hulk"]
   }
 ]

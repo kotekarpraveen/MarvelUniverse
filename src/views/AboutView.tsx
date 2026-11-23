@@ -1,4 +1,12 @@
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { useMemo } from 'react';
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  ClipboardList,
+  ShieldCheck,
+} from 'lucide-react';
+import { getContentCoverageReport } from '../data';
 import type { RouteState } from '../types/multiverse';
 
 interface AboutViewProps {
@@ -6,20 +14,193 @@ interface AboutViewProps {
 }
 
 export function AboutView({ onNavigate }: AboutViewProps) {
+  const report = useMemo(() => getContentCoverageReport(), []);
+
   return (
     <main className="relative z-10 min-h-screen pt-24 pb-20 px-4 sm:px-8">
-      <div className="mx-auto max-w-[1040px] space-y-10">
+      <div className="mx-auto max-w-[1120px] space-y-10">
         <header className="rounded-2xl bg-[#070C18]/92 border border-white/12 p-6 sm:p-10 space-y-4">
           <p className="text-xs tracking-[0.22em] uppercase text-[#E2B76E]">
-            About the Platform
+            About MARVELVERSE & Audited Dataset Report
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide">
             MARVELVERSE
           </h1>
           <p className="text-base text-[#D5DDEB] leading-relaxed max-w-3xl">
-            Every Reality Has a Story. MARVELVERSE is an independent, fan-made interactive 3D multiverse discovery platform crafted to let fans explore Marvel film continuities, characters, release orders, and chronological debates inside a living spatial cosmos rather than a static movie catalogue.
+            Every Reality Has a Story. MARVELVERSE is an independent, fan-made interactive 3D multiverse discovery platform crafted to showcase Marvel-based theatrical cinema across its separate film continuities—paired with five interactive timeline engines, layered character dossiers, and six original procedural ambient soundscapes.
           </p>
         </header>
+
+        {/* Live Audited Content Coverage Report */}
+        <section
+          aria-label="Content Coverage Report"
+          className="rounded-2xl bg-[#070C18]/94 border border-[#38BDF8]/30 p-6 sm:p-8 space-y-6"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
+                <ClipboardList className="w-4 h-4" aria-hidden="true" />
+                <span>Live Dataset Verification</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl text-white">
+                Content Coverage Report
+              </h2>
+            </div>
+            <div className="text-xs font-mono-tabular text-[#A8B3C7]">
+              {report.totalMovies} Theatrical Films · {report.totalCharacters} Characters · {report.totalSeries} Optional MCU Series
+            </div>
+          </div>
+
+          {/* Top Summary Metrics */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="rounded-xl bg-[#0B1222] border border-white/8 p-4">
+              <div className="text-xs text-[#8B98B0]">Theatrical Films</div>
+              <div className="font-mono-tabular text-2xl font-semibold text-white mt-1">
+                {report.totalMovies}
+              </div>
+              <div className="text-[11px] text-[#A8B3C7] mt-0.5">
+                {report.liveActionMovies} Live-Action · {report.animatedMovies} Animated
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-[#0B1222] border border-white/8 p-4">
+              <div className="text-xs text-[#8B98B0]">Separate Continuities</div>
+              <div className="font-mono-tabular text-2xl font-semibold text-white mt-1">
+                {report.totalUniverses}
+              </div>
+              <div className="text-[11px] text-[#A8B3C7] mt-0.5">
+                {report.totalSagas} Sagas · Never mixed into MCU
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-[#0B1222] border border-white/8 p-4">
+              <div className="text-xs text-[#8B98B0]">Disney+ MCU Series</div>
+              <div className="font-mono-tabular text-2xl font-semibold text-[#C084FC] mt-1">
+                {report.totalSeries}
+              </div>
+              <div className="text-[11px] text-[#A8B3C7] mt-0.5">
+                Opt-in inside MCU Chronology only
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-[#0B1222] border border-white/8 p-4">
+              <div className="text-xs text-[#8B98B0]">Metadata Honesty</div>
+              <div className="font-mono-tabular text-2xl font-semibold text-[#E2B76E] mt-1">
+                {report.unverifiedRuntimeMovies.length}
+              </div>
+              <div className="text-[11px] text-[#A8B3C7] mt-0.5">
+                Unverified runtimes flagged explicitly
+              </div>
+            </div>
+          </div>
+
+          {/* Per-Continuity Breakdown Table */}
+          <div className="space-y-3">
+            <h3 className="font-display text-lg text-white">
+              Included Titles by Continuity (Kept Strictly Separate)
+            </h3>
+            <div className="divide-y divide-white/8 rounded-xl border border-white/10 bg-[#0A101E] overflow-hidden">
+              {report.continuityBreakdown.map((row) => (
+                <div
+                  key={row.category}
+                  className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-white">
+                      {row.category}
+                    </div>
+                    <div className="text-xs text-[#9AA8C0]">{row.canonStatus}</div>
+                  </div>
+                  <div className="flex items-center gap-4 text-xs font-mono-tabular shrink-0">
+                    <span className="text-[#A8B3C7]">{row.span}</span>
+                    <span className="text-[#38BDF8] font-semibold">
+                      {row.count} {row.count === 1 ? 'Film' : 'Films'}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* MCU Phases 1-6 Breakdown */}
+          <div className="space-y-2.5">
+            <h3 className="font-display text-base text-white">
+              MCU Theatrical Coverage Across Phases One – Six
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              {report.mcuPhaseBreakdown.map((p) => (
+                <div
+                  key={p.phase}
+                  className="rounded-lg bg-[#0B1222] border border-white/8 p-3 text-center"
+                >
+                  <div className="text-xs text-[#A8B3C7]">{p.phase}</div>
+                  <div className="font-mono-tabular text-lg font-semibold text-white mt-0.5">
+                    {p.count} {p.count === 1 ? 'film' : 'films'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Uncertain Continuity & Unverified Metadata Transparency */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div className="rounded-xl bg-[#0B1222] border border-white/10 p-5 space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#E2B76E]">
+                <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Disputed & Approximate Chronology Notes</span>
+              </div>
+              <p className="text-xs text-[#B8C4D8] leading-relaxed">
+                {report.approximateChronologyCount} titles carry{' '}
+                <strong className="text-white">approximate</strong> chronological placement and{' '}
+                {report.disputedChronologyMovies.length} titles are flagged{' '}
+                <strong className="text-white">disputed</strong> due to multi-branch timeline rewrites or unconfirmed cross-studio canon links:
+              </p>
+              <ul className="space-y-1 text-xs text-[#9AA8C0]">
+                {report.disputedChronologyMovies.map((m) => (
+                  <li key={m.id}>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate({ name: 'movie-detail', id: m.id })}
+                      className="text-[#38BDF8] hover:underline cursor-pointer"
+                    >
+                      {m.title} ({m.releaseYear})
+                    </button>{' '}
+                    — {m.chronologyEra}
+                  </li>
+                ))}
+              </ul>
+              {report.unverifiedRuntimeMovies.length > 0 && (
+                <p className="text-xs text-[#9AA8C0] pt-2 border-t border-white/8">
+                  <strong className="text-white">Missing / Unverified Runtime:</strong>{' '}
+                  {report.unverifiedRuntimeMovies
+                    .map((m) => `${m.title} (${m.releaseYear})`)
+                    .join(', ')}{' '}
+                  — intentionally preserved as unverified rather than fabricated.
+                </p>
+              )}
+            </div>
+
+            <div className="rounded-xl bg-[#0B1222] border border-white/10 p-5 space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#38BDF8]">
+                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Future Theatrical & Archival Additions</span>
+              </div>
+              <ul className="space-y-2 text-xs text-[#B8C4D8]">
+                {report.futurePlannedAdditions.map((item) => (
+                  <li key={item.title}>
+                    <div className="text-white font-medium">
+                      {item.title}{' '}
+                      <span className="font-mono-tabular text-[#8B98B0]">
+                        ({item.expectedWindow} · {item.continuity})
+                      </span>
+                    </div>
+                    <div className="text-[#9AA8C0]">{item.note}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
         {/* Independent Disclaimer & IP Stewardship */}
         <section className="rounded-2xl bg-[#070C18]/92 border border-white/10 p-6 sm:p-8 space-y-4">
@@ -31,74 +212,40 @@ export function AboutView({ onNavigate }: AboutViewProps) {
           </div>
           <div className="space-y-3 text-sm text-[#C1CCDF] leading-relaxed">
             <p>
-              MARVELVERSE is an independent fan-created educational and discovery project. It is <strong className="text-white">not</strong> affiliated with, endorsed by, sponsored by, or connected to Marvel Entertainment, Marvel Studios, Sony Pictures, 20th Century Studios, or The Walt Disney Company.
+              MARVELVERSE is an independent fan-created discovery platform. It is <strong className="text-white">not</strong> affiliated with, endorsed by, sponsored by, or connected to Marvel Entertainment, Marvel Studios, Sony Pictures, 20th Century Studios, or The Walt Disney Company.
             </p>
             <p>
-              All character portraits displayed inside the 3D dimensional portals are <strong className="text-white">original stylized placeholder concept artworks</strong> generated specifically to demonstrate the 3D composition and lighting architecture without infringing upon copyrighted film stills or official promotional posters. Ambient soundtracks are synthesized procedurally in real time via the Web Audio API without extracting or rehosting copyrighted film scores.
+              All character portraits and widescreen 16:9 environmental backdrops are <strong className="text-white">original concept artworks</strong> crafted specifically for this platform without infringing upon copyrighted film stills or official posters. All six ambient soundscapes are synthesized procedurally in real time via the Web Audio API with zero copyrighted film score audio.
             </p>
             <p>
-              Official trailers link directly out to public trailer searches rather than rehosting video footage, and no unverified streaming or OTT availability claims are invented.
+              Official trailers link directly out to public trailer searches rather than rehosting video footage, and no unverified streaming or OTT claims are fabricated.
             </p>
           </div>
         </section>
 
-        {/* Continuity Classification Methodology */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-[#070C18]/92 border border-white/10 p-6 space-y-3">
-            <h2 className="font-display text-lg text-white">
-              Continuity Boundaries
-            </h2>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#C1CCDF]">
-              <li>
-                <strong className="text-white">MCU Continuity:</strong> Primary Marvel Studios theatrical canon (Earth-199999 / 616).
-              </li>
-              <li>
-                <strong className="text-white">X-Men & Spider-Man Continuities:</strong> Preserved in their own distinct universe records (Earth-10005, Earth-96283, Earth-120703, Earth-1610B) rather than mislabeled as MCU canon.
-              </li>
-              <li>
-                <strong className="text-white">Alternate Realities:</strong> Earth-838, the Void, and crossover incursion zones explicitly marked as divergent realities.
-              </li>
-              <li>
-                <strong className="text-white">Chronology Honesty:</strong> Approximate or disputed story chronology placements are explicitly tagged and annotated instead of presented as absolute fact.
-              </li>
-            </ul>
+        {/* Footer Return CTA */}
+        <section className="rounded-xl border border-white/10 bg-[#060A14]/75 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="text-xs text-[#9AA8C0]">
+            Explore all {report.totalMovies} theatrical films in the Cinematic Showcase or inspect the 5-mode Timeline Explorer.
           </div>
-
-          <div className="rounded-2xl bg-[#070C18]/92 border border-white/10 p-6 space-y-3">
-            <h2 className="font-display text-lg text-white">
-              Architecture & Future Phases
-            </h2>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#C1CCDF]">
-              <li>
-                <strong className="text-white">Persistent 3D Engine:</strong> Single shared Three.js WebGL scene with custom GLSL portal & nebula shaders, PBR `RoomEnvironment` IBL, GSAP camera choreography, instanced depth particles, and automatic WebGL/software-rendering resilience.
-              </li>
-              <li>
-                <strong className="text-white">Local-First Privacy:</strong> Watchlist, watched status, favourite characters, and rendering preferences persist entirely in browser LocalStorage with zero login or backend database required.
-              </li>
-              <li>
-                <strong className="text-white">Reserved Future Placement:</strong> Free access model with clean architectural placement slots reserved for future non-intrusive sponsorship—no fake ads or ad trackers are present in this release.
-              </li>
-            </ul>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate({ name: 'movies' })}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8] hover:text-white whitespace-nowrap cursor-pointer"
+            >
+              <span>Open Movie Showcase</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate({ name: 'timelines', timelineMode: 'chronology' })}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E2B76E] hover:text-white whitespace-nowrap cursor-pointer"
+            >
+              <span>Open MCU Chronology</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
-        </section>
-
-        {/* Subtle Architectural Future Placement Slot (Cleanly Reserved, Zero Fake Ads) */}
-        <section
-          aria-label="Reserved future partner placement"
-          className="rounded-xl border border-dashed border-white/12 bg-[#060A14]/70 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-        >
-          <div className="text-xs text-[#8B98B0]">
-            <span className="text-[#C1CCDF] font-medium">Future Sustainability Slot:</span>{' '}
-            Architectural container reserved for future non-intrusive sponsorship in Phase 2. No third-party ad scripts are loaded.
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate({ name: 'universes' })}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8] hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>Return to Multiverse Explorer</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
         </section>
       </div>
     </main>

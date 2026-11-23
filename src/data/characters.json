@@ -308,6 +308,7 @@
     "secondaryHex": "#38BDF8",
     "environmentPreset": "cosmic-blue",
     "connectedMovieIds": [
+      "hulk-2003",
       "the-incredible-hulk-2008",
       "the-avengers-2012",
       "iron-man-3-2013",
@@ -772,7 +773,8 @@
       "spider-man-far-from-home-2019",
       "spider-man-no-way-home-2021",
       "spider-man-across-the-spider-verse-2023",
-      "venom-2018"
+      "venom-2018",
+      "madame-web-2024"
     ],
     "storyArcs": [
       "Queens Origins & Stark Mentorship",
@@ -1019,7 +1021,9 @@
     "accentHex": "#E2B76E",
     "secondaryHex": "#C81E3A",
     "environmentPreset": "golden-celestial",
-    "connectedMovieIds": ["shang-chi-2021"],
+    "connectedMovieIds": [
+      "shang-chi-2021"
+    ],
     "storyArcs": [
       "San Francisco Escape & Macau Confrontation",
       "Awakening in Ta Lo & Mastering the Ten Rings",
@@ -1056,9 +1060,13 @@
       "x-men-2000",
       "x2-2003",
       "x-men-the-last-stand-2006",
+      "x-men-origins-wolverine-2009",
       "x-men-first-class-2011",
+      "the-wolverine-2013",
       "x-men-days-of-future-past-2014",
+      "x-men-apocalypse-2016",
       "logan-2017",
+      "the-new-mutants-2020",
       "deadpool-and-wolverine-2024"
     ],
     "storyArcs": [
@@ -1129,6 +1137,7 @@
     "secondaryHex": "#E2B76E",
     "environmentPreset": "dramatic-crimson",
     "connectedMovieIds": [
+      "x-men-origins-wolverine-2009",
       "deadpool-2016",
       "deadpool-2-2018",
       "deadpool-and-wolverine-2024",
@@ -1190,6 +1199,8 @@
     "connectedMovieIds": [
       "blade-1998",
       "blade-2-2002",
+      "blade-trinity-2004",
+      "ghost-rider-2007",
       "eternals-2021",
       "deadpool-and-wolverine-2024"
     ],
@@ -1220,6 +1231,266 @@
         "title": "One Last Fight in the Void",
         "eventSummary": "Joins Elektra, Gambit, and X-23 to storm Cassandra Nova's fortress and earn a worthy legacy.",
         "turningPoint": "Reunites Marvel's pre-MCU pioneer era with the Multiverse Saga."
+      }
+    ]
+  },
+  {
+    "id": "mister-fantastic",
+    "name": "Mister Fantastic",
+    "alias": "Dr. Reed Richards",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "firstAppearanceMovieId": "fantastic-four-2005",
+    "firstAppearanceLabel": "Fantastic Four (2005) · MCU Phase Six in First Steps (2025)",
+    "role": "Cosmic Polymath & Leader of Marvel's First Family",
+    "summary": "Peerless physicist, explorer, and patriarch of the Fantastic Four across three distinct film continuities—from 2005's cosmic storm and Earth-838's Illuminati to MCU Phase Six's retro-1960s world.",
+    "portraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original Marvelverse retro-cosmic explorer concept artwork.",
+    "accentHex": "#38BDF8",
+    "secondaryHex": "#E2E8F0",
+    "environmentPreset": "celestial-cosmos",
+    "connectedMovieIds": [
+      "fantastic-four-2005",
+      "fantastic-four-rise-of-the-silver-surfer-2007",
+      "fantastic-four-2015",
+      "doctor-strange-multiverse-of-madness-2022",
+      "fantastic-four-first-steps-2025"
+    ],
+    "storyArcs": [
+      "Cosmic Ray Transformation & Earth-121698 (2005–2007)",
+      "Planet Zero Reimagining (2015)",
+      "Illuminati Council on Earth-838 (2022)",
+      "Facing Galactus & Inaugurating MCU Phase Six (2025)"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Earth-121698 Reed Richards",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Earth-121698 (2005–2007)",
+        "note": "Led Fox's first theatrical Fantastic Four against Doctor Doom and Galactus."
+      },
+      {
+        "name": "Earth-838 Reed Richards (Illuminati)",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Earth-838",
+        "note": "Smartest man alive on Earth-838 who confronted the Scarlet Witch alongside Professor Xavier."
+      },
+      {
+        "name": "Retro-1960s Earth Reed Richards",
+        "universeId": "mcu-earth-199999",
+        "universeLabel": "MCU Phase Six Alternate Earth",
+        "note": "Anchor of Marvel Studios' The Fantastic Four: First Steps (2025)."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2005",
+        "movieId": "fantastic-four-2005",
+        "title": "Birth of the Fantastic Four",
+        "eventSummary": "Leads his crew into a cosmic radiation storm that grants them extraordinary powers.",
+        "turningPoint": "Brings Marvel's First Family to mainstream theatrical cinema."
+      },
+      {
+        "year": "2022",
+        "movieId": "doctor-strange-multiverse-of-madness-2022",
+        "title": "Illuminati Encounter on Earth-838",
+        "eventSummary": "Judges Earth-616's Doctor Strange over incursion dangers before falling to Wanda Maximoff.",
+        "turningPoint": "Introduces the Fantastic Four mantle into the MCU Multiverse Saga."
+      },
+      {
+        "year": "2025",
+        "movieId": "fantastic-four-first-steps-2025",
+        "title": "First Steps Against Galactus",
+        "eventSummary": "Protects his retro-futuristic world and newborn family against the Silver Surfer and Galactus.",
+        "turningPoint": "Launches MCU Phase Six toward multiversal convergence."
+      }
+    ]
+  },
+  {
+    "id": "venom",
+    "name": "Venom",
+    "alias": "Eddie Brock & The Klyntar Symbiote",
+    "universeId": "ssu-earth-688",
+    "continuityCategory": "Sony Spider-Man Universe",
+    "firstAppearanceMovieId": "venom-2018",
+    "firstAppearanceLabel": "Venom (2018) · Earlier variant in Spider-Man 3 (2007)",
+    "role": "Lethal Protector of Earth-688",
+    "summary": "Bonded with investigative journalist Eddie Brock on Sony's Earth-688, the extraterrestrial Klyntar symbiote evolved from alien invader into San Francisco's chaotic Lethal Protector across three standalone films.",
+    "portraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original Marvelverse obsidian symbiote concept artwork.",
+    "accentHex": "#818CF8",
+    "secondaryHex": "#C81E3A",
+    "environmentPreset": "dark-dimension",
+    "connectedMovieIds": [
+      "spider-man-3-2007",
+      "venom-2018",
+      "venom-let-there-be-carnage-2021",
+      "spider-man-no-way-home-2021",
+      "morbius-2022",
+      "venom-the-last-dance-2024",
+      "kraven-the-hunter-2024"
+    ],
+    "storyArcs": [
+      "Life Foundation Escape & Bonding in San Francisco",
+      "Rivalry with Cletus Kasady's Carnage",
+      "Brief Displacement into MCU Earth-616",
+      "Defending the Codex Against Knull's Xenophages"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Earth-96283 Eddie Brock (Raimi)",
+        "universeId": "spider-continuities",
+        "universeLabel": "Earth-96283 (Spider-Man 3)",
+        "note": "Rival photographer bonded to the black symbiote after Peter Parker rejected it in 2007."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2018",
+        "movieId": "venom-2018",
+        "title": "We Are Venom",
+        "eventSummary": "Rebels against symbiote leader Riot to save Earth and adopt Eddie Brock as his permanent partner.",
+        "turningPoint": "Launches Sony's standalone Earth-688 anti-hero continuity."
+      },
+      {
+        "year": "2021",
+        "movieId": "venom-let-there-be-carnage-2021",
+        "title": "Cathedral Clash & Multiverse Pull",
+        "eventSummary": "Vanquishes Carnage before Doctor Strange's spell momentarily drags Eddie into the MCU.",
+        "turningPoint": "Leaves a symbiote drop behind in MCU Mexico before returning home."
+      },
+      {
+        "year": "2024",
+        "movieId": "venom-the-last-dance-2024",
+        "title": "The Final Sacrifice at Area 51",
+        "eventSummary": "Sacrifices himself to destroy the Codex and seal Knull's prison so Eddie can survive.",
+        "turningPoint": "Concludes the Earth-688 Venom trilogy."
+      }
+    ]
+  },
+  {
+    "id": "professor-x",
+    "name": "Professor X",
+    "alias": "Charles Francis Xavier",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "firstAppearanceMovieId": "x-men-2000",
+    "firstAppearanceLabel": "X-Men (2000)",
+    "role": "Telepathic Visionary & Founder of the X-Men",
+    "summary": "The world's most powerful telepath and founder of Xavier's School for Gifted Youngsters, Charles Xavier anchored 24 years of Fox mutant cinema with an unwavering belief in human-mutant coexistence.",
+    "portraitUrl": "/src/assets/images/portrait_trickster_sovereign_1795358291599.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original Marvelverse telepathic sovereign concept artwork.",
+    "accentHex": "#E2B76E",
+    "secondaryHex": "#38BDF8",
+    "environmentPreset": "golden-celestial",
+    "connectedMovieIds": [
+      "x-men-2000",
+      "x2-2003",
+      "x-men-the-last-stand-2006",
+      "x-men-origins-wolverine-2009",
+      "x-men-first-class-2011",
+      "the-wolverine-2013",
+      "x-men-days-of-future-past-2014",
+      "x-men-apocalypse-2016",
+      "logan-2017",
+      "dark-phoenix-2019",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
+    "storyArcs": [
+      "1962 Cuban Missile Crisis & Schism with Magneto",
+      "Guiding Logan & Defending Cerebro (2000–2006)",
+      "Meeting His Younger Self Across Time (2014)",
+      "Final Twilight in 2029 & Earth-838 Illuminati Echo"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Earth-838 Professor Xavier",
+        "universeId": "alternate-realities-nexus",
+        "universeLabel": "Earth-838 (Illuminati)",
+        "note": "Led Earth-838's Illuminati in his hoverchair and attempted to free Earth-838 Wanda from dreamwalking."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "1962",
+        "movieId": "x-men-first-class-2011",
+        "title": "Birth of the X-Men",
+        "eventSummary": "Recruits the first class of mutants alongside Erik Lehnsherr before ideological tragedy divides them.",
+        "turningPoint": "Defines the enduring philosophical core of the X-Men saga."
+      },
+      {
+        "year": "1973 / 2023",
+        "movieId": "x-men-days-of-future-past-2014",
+        "title": "Hope Across Fifty Years",
+        "eventSummary": "Through Logan's mind, elder Xavier reaches his disillusioned 1973 self to restore faith in coexistence.",
+        "turningPoint": "Prevents the Sentinel apocalypse and rewrites mutant history."
+      },
+      {
+        "year": "2029",
+        "movieId": "logan-2017",
+        "title": "A Perfect Night Before the End",
+        "eventSummary": "Even in fragile twilight, Xavier inspires Logan to protect Laura and believe in Eden.",
+        "turningPoint": "Passes the dream of mutant sanctuary to the next generation."
+      }
+    ]
+  },
+  {
+    "id": "daredevil",
+    "name": "Daredevil",
+    "alias": "Matthew Michael 'Matt' Murdock",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "firstAppearanceMovieId": "daredevil-2003",
+    "firstAppearanceLabel": "Daredevil (2003) · MCU film cameo in No Way Home (2021)",
+    "role": "The Man Without Fear · Hell's Kitchen Guardian",
+    "summary": "Defense attorney by day and radar-sensed vigilante by night, Matt Murdock spans both 2003's standalone theatrical adaptation (Earth-701306) and the MCU's street-level legal and heroic frontier.",
+    "portraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "Original Marvelverse crimson vigilante concept artwork.",
+    "accentHex": "#C81E3A",
+    "secondaryHex": "#94A3B8",
+    "environmentPreset": "dramatic-crimson",
+    "connectedMovieIds": [
+      "daredevil-2003",
+      "the-punisher-2004",
+      "spider-man-no-way-home-2021"
+    ],
+    "storyArcs": [
+      "Hell's Kitchen Justice Against Kingpin & Bullseye (2003)",
+      "Defending Peter Parker in MCU New York (2021)",
+      "Bridge Between Independent Street-Level Cinema & MCU"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Earth-701306 Matt Murdock (2003)",
+        "universeId": "other-marvel-continuities",
+        "universeLabel": "Earth-701306 (Fox)",
+        "note": "Pre-MCU standalone film Daredevil whose partner Elektra later surfaced in Deadpool & Wolverine's Void."
+      },
+      {
+        "name": "Earth-616 Matt Murdock (MCU)",
+        "universeId": "mcu-earth-199999",
+        "universeLabel": "Earth-616 (MCU)",
+        "note": "A 'really good lawyer' who cleared Peter Parker's legal charges in Spider-Man: No Way Home."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2003",
+        "movieId": "daredevil-2003",
+        "title": "Reclaiming Hell's Kitchen",
+        "eventSummary": "Defeats Wilson Fisk without crossing his moral line, leaving Kingpin to the justice system.",
+        "turningPoint": "Established Daredevil's theatrical street-level ethos."
+      },
+      {
+        "year": "2024",
+        "movieId": "spider-man-no-way-home-2021",
+        "title": "A Really Good Lawyer",
+        "eventSummary": "Represents Peter Parker after Mysterio's identity reveal and catches a flying brick mid-air without looking.",
+        "turningPoint": "Formally integrates Matt Murdock into MCU theatrical cinema."
       }
     ]
   }

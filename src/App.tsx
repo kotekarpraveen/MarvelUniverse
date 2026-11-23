@@ -127,6 +127,7 @@ export default function App() {
   homeCharRef.current = homeCharacter;
   const galleryCharRef = useRef(galleryCharacter);
   galleryCharRef.current = galleryCharacter;
+  const activeShowcaseMovieRef = useRef<Movie>(MOVIES[0]);
 
   // Compute the declarative 3D SceneDirector configuration for the single persistent WebGL scene
   const sceneConfig = useMemo<SceneDirectorConfig>(() => {
@@ -254,6 +255,34 @@ export default function App() {
       };
     }
 
+    if (route.name === 'movies') {
+      const activeMov = activeShowcaseMovieRef.current ?? MOVIES[0];
+      const u = getUniverseById(activeMov.universeId);
+      return {
+        mode: 'movie-stage',
+        environment: activeMov.visualExperience.environment,
+        archetype: u?.visualTheme.archetype ?? 'cosmic-gateway',
+        cameraPos: [1.4, 0.4, 10.8],
+        cameraLookAt: [0.5, 0.15, -2.2],
+        portals: [
+          {
+            id: `showcase-${activeMov.id}`,
+            label: activeMov.title,
+            sublabel: `${activeMov.releaseYear} · ${activeMov.continuityCategory}`,
+            meta: activeMov.phaseLabel,
+            portraitUrl: activeMov.featuredPortraitUrl,
+            primaryHex: activeMov.visualExperience.primaryHex,
+            secondaryHex: activeMov.visualExperience.accentHex,
+            radius: 2.22,
+            position: [3.6, 0.35, -2.2],
+            rotationY: -0.28,
+            entityType: 'movie',
+            entityId: activeMov.id,
+          },
+        ],
+      };
+    }
+
     if (route.name === 'movie-detail') {
       const m = getMovieById(route.id) ?? MOVIES[0];
       const u = getUniverseById(m.universeId);
@@ -298,7 +327,7 @@ export default function App() {
       };
     }
 
-    // Movie Explorer, Watchlist, Search, About share an atmospheric cosmic stage
+    // Watchlist, Search, About share an atmospheric cosmic stage
     return {
       mode: 'movie-stage',
       environment: 'cosmic-blue',
@@ -324,6 +353,20 @@ export default function App() {
       setAudioEnabled(true);
     }
   }, [progress.audioEnabled, progress.audioVolume, sceneConfig.environment, setAudioEnabled]);
+
+  const handlePreviewSoundscape = useCallback(
+    (preset: EnvironmentPresetId) => {
+      AudioDirector.setVolume(progress.audioVolume);
+      if (!progress.audioEnabled) {
+        AudioDirector.enable(preset);
+        setAudioEnabled(true);
+      } else {
+        AudioDirector.crossfadeTo(preset, 1200);
+      }
+      sceneManagerRef.current?.setEnvironmentPreset(preset);
+    },
+    [progress.audioEnabled, progress.audioVolume, setAudioEnabled],
+  );
 
   const [warpFlash, setWarpFlash] = useState(false);
 
@@ -397,8 +440,34 @@ export default function App() {
   }, []);
 
   const handleActiveMovieScroll = useCallback((movie: Movie) => {
-    sceneManagerRef.current?.setEnvironmentPreset(movie.visualExperience.environment);
-    AudioDirector.crossfadeTo(movie.audio.trackId, movie.audio.transitionDuration);
+    activeShowcaseMovieRef.current = movie;
+    const u = getUniverseById(movie.universeId);
+    sceneManagerRef.current?.setEnvironmentPreset(
+      movie.visualExperience.environment,
+      u?.visualTheme.archetype ?? 'cosmic-gateway',
+      movie.visualExperience.particleIntensity,
+    );
+    sceneManagerRef.current?.updateHeroPortal(
+      movie.featuredPortraitUrl,
+      movie.visualExperience.primaryHex,
+      movie.visualExperience.accentHex,
+      {
+        id: `showcase-${movie.id}`,
+        label: movie.title,
+        sublabel: `${movie.releaseYear} · ${movie.continuityCategory}`,
+        meta: movie.phaseLabel,
+        entityType: 'movie',
+        entityId: movie.id,
+      },
+    );
+    AudioDirector.crossfadeTo(
+      movie.audio.trackId,
+      Math.round((movie.audio.transitionDuration || 1.5) * 1000),
+    );
+  }, []);
+
+  const handleMovieScrollProgress = useCallback((progress01: number) => {
+    sceneManagerRef.current?.setScrollMotion(progress01);
   }, []);
 
   const handleTimelineEnvShift = useCallback((preset: EnvironmentPresetId) => {
@@ -569,7 +638,9 @@ export default function App() {
           watched={progress.watched}
           audioEnabled={progress.audioEnabled}
           onActiveMovieChange={handleActiveMovieScroll}
+          onScrollProgress={handleMovieScrollProgress}
           onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}
+          onOpenCharacter={(id) => navigate({ name: 'character-detail', id })}
           onToggleWatchlist={toggleWatchlist}
           onToggleWatched={toggleWatched}
           onToggleAudio={handleToggleAudio}
@@ -619,6 +690,7 @@ export default function App() {
           onSetPreferredUniverse={setPreferredUniverse}
           onToggleAudio={handleToggleAudio}
           onChangeVolume={setAudioVolume}
+          onPreviewSoundscape={handlePreviewSoundscape}
           onChangeQuality={setVisualQuality}
           onToggleReducedMotion={setReducedMotion}
           onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}

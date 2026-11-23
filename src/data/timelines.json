@@ -142,5 +142,23 @@
     "movieId": "fantastic-four-first-steps-2025",
     "universeId": "alternate-realities-nexus",
     "confidence": "approximate"
+  },
+  {
+    "id": "evt-ff-2005",
+    "era": "2005 · Earth-121698",
+    "title": "Marvel's First Family Enters Cinema",
+    "description": "Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm gain their cosmic powers in Fox's standalone Earth-121698 continuity.",
+    "movieId": "fantastic-four-2005",
+    "universeId": "alternate-realities-nexus",
+    "confidence": "confirmed"
+  },
+  {
+    "id": "evt-ssu-venom",
+    "era": "2018 · Sony Earth-688",
+    "title": "Rise of the Lethal Protector",
+    "description": "Eddie Brock bonds with the Venom symbiote in San Francisco, launching Sony's standalone Spider-Man Universe outside MCU canon.",
+    "movieId": "venom-2018",
+    "universeId": "ssu-earth-688",
+    "confidence": "confirmed"
   }
 ]

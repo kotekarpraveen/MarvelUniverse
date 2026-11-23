@@ -214,5 +214,50 @@
     "targetId": "alternate-realities-nexus",
     "relationship": "Legacy Echoes",
     "description": "Independent pre-MCU film continuities resurface inside multiversal exile zones."
+  },
+  {
+    "id": "conn-wolverine-prof-x",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "character",
+    "targetId": "professor-x",
+    "relationship": "Mentor & Anchor Bond",
+    "description": "Charles Xavier gave Logan sanctuary in 2000, guided his 1973 temporal mission, and was sheltered by Logan until his final days in 2029."
+  },
+  {
+    "id": "conn-reed-strange",
+    "sourceType": "character",
+    "sourceId": "mister-fantastic",
+    "targetType": "character",
+    "targetId": "doctor-strange",
+    "relationship": "Multiverse Polymaths",
+    "description": "On Earth-838, Reed Richards warned Earth-616's Doctor Strange about the catastrophic mechanics of dimensional incursions."
+  },
+  {
+    "id": "conn-venom-spider",
+    "sourceType": "character",
+    "sourceId": "venom",
+    "targetType": "character",
+    "targetId": "spider-man",
+    "relationship": "Cross-Continuity Symbiote Echo",
+    "description": "Displaced from Sony's Earth-688 into the MCU during No Way Home, Venom learned of Peter Parker and left behind a sliver of symbiote."
+  },
+  {
+    "id": "conn-daredevil-spider",
+    "sourceType": "character",
+    "sourceId": "daredevil",
+    "targetType": "character",
+    "targetId": "spider-man",
+    "relationship": "New York Legal & Vigilante Allies",
+    "description": "Matt Murdock cleared Peter Parker of Mysterio's false charges in No Way Home while guarding New York's streets."
+  },
+  {
+    "id": "conn-univ-ssu-spider",
+    "sourceType": "universe",
+    "sourceId": "ssu-earth-688",
+    "targetType": "universe",
+    "targetId": "spider-continuities",
+    "relationship": "Adjacent Sony Continuity",
+    "description": "Sony's Earth-688 operates independently of Raimi, Webb, and MCU continuities while crossing paths via the No Way Home rift."
   }
 ]

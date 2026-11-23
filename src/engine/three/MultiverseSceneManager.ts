@@ -117,6 +117,11 @@ export class MultiverseSceneManager {
   private quality: VisualQuality = 'high';
   private reducedMotion = false;
   private targetRecipe: EnvironmentRecipe = ENVIRONMENT_RECIPES['cosmic-blue'];
+  private scrollOffsetX = 0;
+  private scrollOffsetY = 0;
+  private scrollOffsetZ = 0;
+  private particleSpeedFactor = 1.0;
+  private targetParticleSpeed = 1.0;
   private frameId = 0;
   private disposed = false;
 
@@ -296,15 +301,36 @@ export class MultiverseSceneManager {
   public setEnvironmentPreset(
     env: EnvironmentPresetId,
     archetype?: EnvironmentArchetype | 'timeline',
+    particleIntensity?: number,
   ) {
     this.targetRecipe = ENVIRONMENT_RECIPES[env] ?? ENVIRONMENT_RECIPES['cosmic-blue'];
     if (archetype) {
       this.worldRig.setActiveArchetype(archetype);
     }
+    if (typeof particleIntensity === 'number') {
+      this.targetParticleSpeed = 0.65 + particleIntensity * 1.15;
+    }
+  }
+
+  public setScrollMotion(progress01: number) {
+    if (this.reducedMotion) {
+      this.scrollOffsetX = 0;
+      this.scrollOffsetY = 0;
+      this.scrollOffsetZ = 0;
+      return;
+    }
+    const clamped = Math.max(0, Math.min(1, progress01));
+    // Gentle organic S-curve orbital drift coordinated with scroll
+    this.scrollOffsetX = Math.sin(clamped * Math.PI * 3.0) * 0.85;
+    this.scrollOffsetY = Math.cos(clamped * Math.PI * 2.0) * 0.42;
+    this.scrollOffsetZ = -Math.sin(clamped * Math.PI) * 1.1;
   }
 
   public configureScene(cfg: SceneDirectorConfig) {
-    this.setEnvironmentPreset(cfg.environment, cfg.archetype);
+    this.setEnvironmentPreset(cfg.environment, cfg.archetype, 0.85);
+    this.scrollOffsetX = 0;
+    this.scrollOffsetY = 0;
+    this.scrollOffsetZ = 0;
 
     // Clear previous portals cleanly
     this.clearPortals();
@@ -742,10 +768,16 @@ export class MultiverseSceneManager {
       }
     }
 
-    // 4. Animate instanced depth particles (zero GC)
+    // 4. Animate instanced depth particles (zero GC) with environment-driven velocity
+    this.particleSpeedFactor = THREE.MathUtils.damp(
+      this.particleSpeedFactor,
+      this.targetParticleSpeed,
+      2.4,
+      rawDelta,
+    );
     for (let i = 0; i < this.particleCount; i++) {
       const d = this.dustData[i];
-      d.y += dt * d.speed;
+      d.y += dt * d.speed * this.particleSpeedFactor;
       if (d.y > 13) d.y = -13;
       const swayX = d.x + Math.sin(elapsed * 0.3 + d.phase) * 0.28;
       _dummy.position.set(swayX, d.y, d.z);
@@ -756,14 +788,14 @@ export class MultiverseSceneManager {
     }
     this.dustMesh.instanceMatrix.needsUpdate = true;
 
-    // 5. CameraDirector subtle pointer parallax & smooth lookAt damping
+    // 5. CameraDirector subtle pointer parallax + scroll choreography & smooth lookAt damping
     const parallaxStrength = this.isTransitioning || this.reducedMotion ? 0 : 0.45;
     _vec3A.set(
-      this.cameraBasePos.x + this.pointerX * parallaxStrength,
-      this.cameraBasePos.y + this.pointerY * (parallaxStrength * 0.65),
-      this.cameraBasePos.z,
+      this.cameraBasePos.x + this.pointerX * parallaxStrength + this.scrollOffsetX,
+      this.cameraBasePos.y + this.pointerY * (parallaxStrength * 0.65) + this.scrollOffsetY,
+      this.cameraBasePos.z + this.scrollOffsetZ,
     );
-    this.camera.position.lerp(_vec3A, 1 - Math.exp(-4.5 * rawDelta));
+    this.camera.position.lerp(_vec3A, 1 - Math.exp(-4.2 * rawDelta));
 
     // Gently nudge lookTarget toward hovered portal for cinematic focus
     _vec3B.copy(this.cameraLookTarget);

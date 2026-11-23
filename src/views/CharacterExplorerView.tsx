@@ -17,6 +17,8 @@ const FILTERS: ('All' | ContinuityCategory)[] = [
   'Marvel Cinematic Universe',
   'X-Men Film Continuity',
   'Spider-Man Film Continuities',
+  'Sony Spider-Man Universe',
+  'Alternate Realities & Crossovers',
   'Other Marvel Film Continuities',
 ];
 

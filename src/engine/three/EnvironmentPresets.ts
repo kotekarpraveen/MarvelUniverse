@@ -21,7 +21,7 @@ export interface EnvironmentRecipe {
 export const ENVIRONMENT_RECIPES: Record<EnvironmentPresetId, EnvironmentRecipe> = {
   'cosmic-blue': {
     id: 'cosmic-blue',
-    name: 'Cosmic Gateway',
+    name: 'MCU Cosmic Gateway',
     fogHex: '#040814',
     fogDensity: 0.022,
     nebulaDeep: '#04060B',
@@ -38,7 +38,7 @@ export const ENVIRONMENT_RECIPES: Record<EnvironmentPresetId, EnvironmentRecipe>
   },
   'golden-celestial': {
     id: 'golden-celestial',
-    name: 'Celestial Realm',
+    name: 'X-Men Amber Sanctuary',
     fogHex: '#0D0A06',
     fogDensity: 0.02,
     nebulaDeep: '#070503',
@@ -55,7 +55,7 @@ export const ENVIRONMENT_RECIPES: Record<EnvironmentPresetId, EnvironmentRecipe>
   },
   'violet-multiverse': {
     id: 'violet-multiverse',
-    name: 'Astral Multiverse',
+    name: 'Astral Multiverse Nexus',
     fogHex: '#080514',
     fogDensity: 0.023,
     nebulaDeep: '#05030D',
@@ -72,7 +72,7 @@ export const ENVIRONMENT_RECIPES: Record<EnvironmentPresetId, EnvironmentRecipe>
   },
   'dramatic-crimson': {
     id: 'dramatic-crimson',
-    name: 'Crimson Horizon',
+    name: 'Spider-Man Metropolis Rift',
     fogHex: '#10050A',
     fogDensity: 0.024,
     nebulaDeep: '#080306',
@@ -87,9 +87,26 @@ export const ENVIRONMENT_RECIPES: Record<EnvironmentPresetId, EnvironmentRecipe>
     shaftHex: '#C81E3A',
     particleHex: '#FDA4AF',
   },
+  'celestial-cosmos': {
+    id: 'celestial-cosmos',
+    name: 'Cosmic & Celestial Expanse',
+    fogHex: '#050918',
+    fogDensity: 0.019,
+    nebulaDeep: '#030612',
+    nebulaPrimary: '#172554',
+    nebulaAccent: '#3B2810',
+    nebulaHighlight: '#FBBF24',
+    keyLightHex: '#FFF1D6',
+    keyIntensity: 2.05,
+    hemiSkyHex: '#60A5FA',
+    hemiGroundHex: '#140F08',
+    rimLightHex: '#F59E0B',
+    shaftHex: '#FDE68A',
+    particleHex: '#FDE68A',
+  },
   'dark-dimension': {
     id: 'dark-dimension',
-    name: 'Dark Dimension',
+    name: 'Dark Dimension Abyss',
     fogHex: '#07040E',
     fogDensity: 0.026,
     nebulaDeep: '#030208',

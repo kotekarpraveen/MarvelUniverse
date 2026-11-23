@@ -10,8 +10,15 @@
     "phaseLabel": "Phase One",
     "runtimeMinutes": 126,
     "director": "Jon Favreau",
-    "mainCharacterIds": ["iron-man", "nick-fury"],
-    "connectedMovieIds": ["iron-man-2-2010", "the-incredible-hulk-2008", "the-avengers-2012"],
+    "mainCharacterIds": [
+      "iron-man",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "iron-man-2-2010",
+      "the-incredible-hulk-2008",
+      "the-avengers-2012"
+    ],
     "storySummary": "After surviving captivity in Afghanistan by engineering an armored prototype, industrialist Tony Stark dismantles Stark Industries' weapons division and publicly claims the identity of Iron Man.",
     "chronologyOrder": 3,
     "chronologyEra": "2008 · MCU Genesis",
@@ -30,7 +37,12 @@
       "trackId": "golden-celestial",
       "trackLabel": "Forge of Titanium",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Inaugurated the Marvel Cinematic Universe",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "the-incredible-hulk-2008",
@@ -43,8 +55,15 @@
     "phaseLabel": "Phase One",
     "runtimeMinutes": 112,
     "director": "Louis Leterrier",
-    "mainCharacterIds": ["hulk", "iron-man"],
-    "connectedMovieIds": ["iron-man-2008", "the-avengers-2012", "captain-america-brave-new-world-2025"],
+    "mainCharacterIds": [
+      "hulk",
+      "iron-man"
+    ],
+    "connectedMovieIds": [
+      "iron-man-2008",
+      "the-avengers-2012",
+      "captain-america-brave-new-world-2025"
+    ],
     "storySummary": "Fugitive scientist Bruce Banner searches for a cure to his gamma-induced transformations while hunted by General Thaddeus Ross and the monstrous Abomination across Brazil and Harlem.",
     "chronologyOrder": 5,
     "chronologyEra": "2010 · Fury's Big Week",
@@ -63,7 +82,10 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Gamma Pulse",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "iron-man-2-2010",
@@ -76,8 +98,16 @@
     "phaseLabel": "Phase One",
     "runtimeMinutes": 124,
     "director": "Jon Favreau",
-    "mainCharacterIds": ["iron-man", "black-widow", "nick-fury"],
-    "connectedMovieIds": ["iron-man-2008", "thor-2011", "the-avengers-2012"],
+    "mainCharacterIds": [
+      "iron-man",
+      "black-widow",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "iron-man-2008",
+      "thor-2011",
+      "the-avengers-2012"
+    ],
     "storySummary": "Confronting palladium poisoning from his arc reactor and pressure to surrender his armor, Tony Stark encounters Natasha Romanoff, Nick Fury, and vengeful physicist Ivan Vanko.",
     "chronologyOrder": 4,
     "chronologyEra": "2010 · Fury's Big Week",
@@ -96,7 +126,10 @@
       "trackId": "golden-celestial",
       "trackLabel": "Arc Synthesis",
       "transitionDuration": 1.5
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "thor-2011",
@@ -109,8 +142,17 @@
     "phaseLabel": "Phase One",
     "runtimeMinutes": 115,
     "director": "Kenneth Branagh",
-    "mainCharacterIds": ["thor", "loki", "hawkeye", "nick-fury"],
-    "connectedMovieIds": ["iron-man-2-2010", "the-avengers-2012", "thor-the-dark-world-2013"],
+    "mainCharacterIds": [
+      "thor",
+      "loki",
+      "hawkeye",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "iron-man-2-2010",
+      "the-avengers-2012",
+      "thor-the-dark-world-2013"
+    ],
     "storySummary": "Stripped of his godly power and banished to New Mexico by Odin, Asgard's prince must learn humility to reclaim Mjölnir and halt Loki's scheme against the Nine Realms.",
     "chronologyOrder": 6,
     "chronologyEra": "2010 · Nine Realms Convergence",
@@ -129,7 +171,10 @@
       "trackId": "golden-celestial",
       "trackLabel": "Bifrost Resonance",
       "transitionDuration": 1.8
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "captain-america-the-first-avenger-2011",
@@ -142,8 +187,15 @@
     "phaseLabel": "Phase One",
     "runtimeMinutes": 124,
     "director": "Joe Johnston",
-    "mainCharacterIds": ["captain-america", "nick-fury"],
-    "connectedMovieIds": ["the-avengers-2012", "captain-america-the-winter-soldier-2014", "avengers-endgame-2019"],
+    "mainCharacterIds": [
+      "captain-america",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "the-avengers-2012",
+      "captain-america-the-winter-soldier-2014",
+      "avengers-endgame-2019"
+    ],
     "storySummary": "Transformed by Dr. Abraham Erskine's Super Soldier Serum during World War II, Brooklyn's Steve Rogers battles Hydra and the Red Skull over the Tesseract before sacrificing himself in the Arctic ice.",
     "chronologyOrder": 1,
     "chronologyEra": "1942 – 1945 · World War II Foundation",
@@ -162,7 +214,10 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Valor March",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "the-avengers-2012",
@@ -175,8 +230,24 @@
     "phaseLabel": "Phase One",
     "runtimeMinutes": 143,
     "director": "Joss Whedon",
-    "mainCharacterIds": ["iron-man", "captain-america", "thor", "hulk", "black-widow", "hawkeye", "loki", "nick-fury", "thanos"],
-    "connectedMovieIds": ["iron-man-2008", "thor-2011", "captain-america-the-first-avenger-2011", "avengers-age-of-ultron-2015", "avengers-endgame-2019"],
+    "mainCharacterIds": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "hulk",
+      "black-widow",
+      "hawkeye",
+      "loki",
+      "nick-fury",
+      "thanos"
+    ],
+    "connectedMovieIds": [
+      "iron-man-2008",
+      "thor-2011",
+      "captain-america-the-first-avenger-2011",
+      "avengers-age-of-ultron-2015",
+      "avengers-endgame-2019"
+    ],
     "storySummary": "When Loki seizes the Tesseract and opens a wormhole above Manhattan for the Chitauri armada, Nick Fury unites Earth's six founding heroes into the Avengers.",
     "chronologyOrder": 7,
     "chronologyEra": "May 2012 · Battle of New York",
@@ -195,7 +266,12 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Assemble Horizon",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "First shared-universe superhero ensemble",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "iron-man-3-2013",
@@ -208,8 +284,15 @@
     "phaseLabel": "Phase Two",
     "runtimeMinutes": 130,
     "director": "Shane Black",
-    "mainCharacterIds": ["iron-man", "hulk"],
-    "connectedMovieIds": ["the-avengers-2012", "avengers-age-of-ultron-2015", "shang-chi-2021"],
+    "mainCharacterIds": [
+      "iron-man",
+      "hulk"
+    ],
+    "connectedMovieIds": [
+      "the-avengers-2012",
+      "avengers-age-of-ultron-2015",
+      "shang-chi-2021"
+    ],
     "storySummary": "Haunted by trauma from the Battle of New York, Tony Stark confronts Aldrich Killian's Extremis conspiracy after his Malibu home is destroyed, rediscovering his identity beyond the suit.",
     "chronologyOrder": 8,
     "chronologyEra": "December 2012 / 2013 · Post-Invasion Reckoning",
@@ -228,7 +311,10 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Extremis Ember",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "thor-the-dark-world-2013",
@@ -241,8 +327,15 @@
     "phaseLabel": "Phase Two",
     "runtimeMinutes": 112,
     "director": "Alan Taylor",
-    "mainCharacterIds": ["thor", "loki"],
-    "connectedMovieIds": ["thor-2011", "thor-ragnarok-2017", "avengers-endgame-2019"],
+    "mainCharacterIds": [
+      "thor",
+      "loki"
+    ],
+    "connectedMovieIds": [
+      "thor-2011",
+      "thor-ragnarok-2017",
+      "avengers-endgame-2019"
+    ],
     "storySummary": "When Jane Foster absorbs the Reality Stone known as the Aether, Thor must forge an uneasy alliance with imprisoned Loki to stop Malekith and the Dark Elves during the Convergence.",
     "chronologyOrder": 9,
     "chronologyEra": "2013 · The Nine Realms Convergence",
@@ -261,7 +354,10 @@
       "trackId": "dark-dimension",
       "trackLabel": "Svartalfheim Shadow",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
   },
   {
     "id": "captain-america-the-winter-soldier-2014",
@@ -274,8 +370,16 @@
     "phaseLabel": "Phase Two",
     "runtimeMinutes": 136,
     "director": "Anthony & Joe Russo",
-    "mainCharacterIds": ["captain-america", "black-widow", "nick-fury"],
-    "connectedMovieIds": ["captain-america-the-first-avenger-2011", "avengers-age-of-ultron-2015", "captain-america-civil-war-2016"],
+    "mainCharacterIds": [
+      "captain-america",
+      "black-widow",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "captain-america-the-first-avenger-2011",
+      "avengers-age-of-ultron-2015",
+      "captain-america-civil-war-2016"
+    ],
     "storySummary": "Uncovering a Hydra conspiracy rooted inside S.H.I.E.L.D. since World War II, Steve Rogers and Natasha Romanoff go on the run while confronting the lethal assassin known as the Winter Soldier.",
     "chronologyOrder": 10,
     "chronologyEra": "2014 · Collapse of S.H.I.E.L.D.",
@@ -294,7 +398,10 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Insight Protocol",
       "transitionDuration": 1.5
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "guardians-of-the-galaxy-2014",
@@ -307,8 +414,15 @@
     "phaseLabel": "Phase Two",
     "runtimeMinutes": 121,
     "director": "James Gunn",
-    "mainCharacterIds": ["star-lord", "thanos"],
-    "connectedMovieIds": ["guardians-of-the-galaxy-vol-2-2017", "avengers-infinity-war-2018", "guardians-of-the-galaxy-vol-3-2023"],
+    "mainCharacterIds": [
+      "star-lord",
+      "thanos"
+    ],
+    "connectedMovieIds": [
+      "guardians-of-the-galaxy-vol-2-2017",
+      "avengers-infinity-war-2018",
+      "guardians-of-the-galaxy-vol-3-2023"
+    ],
     "storySummary": "Space outlaw Peter Quill unites with Gamora, Drax, Rocket, and Groot to keep the Power Stone out of Ronan the Accuser's hands above Xandar.",
     "chronologyOrder": 11,
     "chronologyEra": "2014 · Andromeda Cosmic Frontier",
@@ -317,17 +431,22 @@
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=Guardians+of+the+Galaxy+2014+official+trailer",
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
-      "environment": "violet-multiverse",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.92,
       "primaryHex": "#9333EA",
       "accentHex": "#38BDF8"
     },
     "audio": {
-      "trackId": "violet-multiverse",
+      "trackId": "celestial-cosmos",
       "trackLabel": "Xandar Starfield",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Expanded the MCU into cosmic space opera",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "avengers-age-of-ultron-2015",
@@ -340,8 +459,22 @@
     "phaseLabel": "Phase Two",
     "runtimeMinutes": 141,
     "director": "Joss Whedon",
-    "mainCharacterIds": ["iron-man", "captain-america", "thor", "hulk", "black-widow", "hawkeye", "scarlet-witch", "nick-fury", "thanos"],
-    "connectedMovieIds": ["the-avengers-2012", "captain-america-civil-war-2016", "thor-ragnarok-2017"],
+    "mainCharacterIds": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "hulk",
+      "black-widow",
+      "hawkeye",
+      "scarlet-witch",
+      "nick-fury",
+      "thanos"
+    ],
+    "connectedMovieIds": [
+      "the-avengers-2012",
+      "captain-america-civil-war-2016",
+      "thor-ragnarok-2017"
+    ],
     "storySummary": "When Tony Stark and Bruce Banner's peacekeeping AI Ultron turns genocidal in Sokovia, the Avengers fight alongside newly awakened twins Wanda and Pietro Maximoff and the Mind Stone-forged Vision.",
     "chronologyOrder": 13,
     "chronologyEra": "2015 · The Sokovia Crisis",
@@ -360,7 +493,10 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Sokovia Reckoning",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "ant-man-2015",
@@ -373,8 +509,14 @@
     "phaseLabel": "Phase Two",
     "runtimeMinutes": 117,
     "director": "Peyton Reed",
-    "mainCharacterIds": ["ant-man"],
-    "connectedMovieIds": ["captain-america-civil-war-2016", "ant-man-and-the-wasp-2018", "avengers-endgame-2019"],
+    "mainCharacterIds": [
+      "ant-man"
+    ],
+    "connectedMovieIds": [
+      "captain-america-civil-war-2016",
+      "ant-man-and-the-wasp-2018",
+      "avengers-endgame-2019"
+    ],
     "storySummary": "Ex-convict engineer Scott Lang is recruited by Dr. Hank Pym and Hope van Dyne to don the Pym Particle suit and pull off a heist to stop Darren Cross's Yellowjacket weapon.",
     "chronologyOrder": 14,
     "chronologyEra": "2015 · Quantum Threshold",
@@ -393,7 +535,10 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Subatomic Drift",
       "transitionDuration": 1.5
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "captain-america-civil-war-2016",
@@ -406,8 +551,23 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 147,
     "director": "Anthony & Joe Russo",
-    "mainCharacterIds": ["captain-america", "iron-man", "black-widow", "hawkeye", "scarlet-witch", "ant-man", "black-panther", "spider-man"],
-    "connectedMovieIds": ["avengers-age-of-ultron-2015", "black-panther-2018", "spider-man-homecoming-2017", "black-widow-2021", "avengers-infinity-war-2018"],
+    "mainCharacterIds": [
+      "captain-america",
+      "iron-man",
+      "black-widow",
+      "hawkeye",
+      "scarlet-witch",
+      "ant-man",
+      "black-panther",
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "avengers-age-of-ultron-2015",
+      "black-panther-2018",
+      "spider-man-homecoming-2017",
+      "black-widow-2021",
+      "avengers-infinity-war-2018"
+    ],
     "storySummary": "Global oversight under the Sokovia Accords and Helmut Zemo's hidden vengeance fracture the Avengers into opposing camps led by Steve Rogers and Tony Stark, introducing T'Challa and Peter Parker.",
     "chronologyOrder": 15,
     "chronologyEra": "2016 · The Avengers Schism",
@@ -426,7 +586,10 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Fractured Oath",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "doctor-strange-2016",
@@ -439,8 +602,15 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 115,
     "director": "Scott Derrickson",
-    "mainCharacterIds": ["doctor-strange", "thor"],
-    "connectedMovieIds": ["thor-ragnarok-2017", "avengers-infinity-war-2018", "doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "doctor-strange",
+      "thor"
+    ],
+    "connectedMovieIds": [
+      "thor-ragnarok-2017",
+      "avengers-infinity-war-2018",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "storySummary": "After a devastating accident ends his surgical career, Dr. Stephen Strange journeys to Kamar-Taj, mastering the Mystic Arts and the Time Stone to trap Dormammu in an eternal time loop.",
     "chronologyOrder": 19,
     "chronologyEra": "2016 – 2017 · Mystic Awakening",
@@ -459,7 +629,10 @@
       "trackId": "violet-multiverse",
       "trackLabel": "Sanctum Mirror Harmonic",
       "transitionDuration": 1.9
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "guardians-of-the-galaxy-vol-2-2017",
@@ -472,8 +645,14 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 136,
     "director": "James Gunn",
-    "mainCharacterIds": ["star-lord"],
-    "connectedMovieIds": ["guardians-of-the-galaxy-2014", "avengers-infinity-war-2018", "guardians-of-the-galaxy-vol-3-2023"],
+    "mainCharacterIds": [
+      "star-lord"
+    ],
+    "connectedMovieIds": [
+      "guardians-of-the-galaxy-2014",
+      "avengers-infinity-war-2018",
+      "guardians-of-the-galaxy-vol-3-2023"
+    ],
     "storySummary": "Months after defending Xandar, Peter Quill discovers his Celestial parentage in Ego the Living Planet while Yondu, Rocket, Gamora, and Nebula confront what family truly means.",
     "chronologyOrder": 12,
     "chronologyEra": "Late 2014 · Celestial Expansion",
@@ -482,17 +661,20 @@
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=Guardians+of+the+Galaxy+Vol+2+2017+official+trailer",
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.9,
       "primaryHex": "#E2B76E",
       "accentHex": "#9333EA"
     },
     "audio": {
-      "trackId": "golden-celestial",
+      "trackId": "celestial-cosmos",
       "trackLabel": "Ego Horizon",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "spider-man-homecoming-2017",
@@ -505,8 +687,16 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 133,
     "director": "Jon Watts",
-    "mainCharacterIds": ["spider-man", "iron-man", "captain-america"],
-    "connectedMovieIds": ["captain-america-civil-war-2016", "avengers-infinity-war-2018", "spider-man-far-from-home-2019"],
+    "mainCharacterIds": [
+      "spider-man",
+      "iron-man",
+      "captain-america"
+    ],
+    "connectedMovieIds": [
+      "captain-america-civil-war-2016",
+      "avengers-infinity-war-2018",
+      "spider-man-far-from-home-2019"
+    ],
     "storySummary": "Balancing Queens high school life with Tony Stark's mentorship, young Peter Parker uncovers Adrian Toomes' black-market alien weapons ring and learns who he is without a high-tech suit.",
     "chronologyOrder": 18,
     "chronologyEra": "Autumn 2016 · Queens Vigil",
@@ -525,7 +715,10 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Queens Skyline",
       "transitionDuration": 1.5
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "thor-ragnarok-2017",
@@ -538,8 +731,17 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 130,
     "director": "Taika Waititi",
-    "mainCharacterIds": ["thor", "hulk", "loki", "doctor-strange"],
-    "connectedMovieIds": ["thor-the-dark-world-2013", "doctor-strange-2016", "avengers-infinity-war-2018"],
+    "mainCharacterIds": [
+      "thor",
+      "hulk",
+      "loki",
+      "doctor-strange"
+    ],
+    "connectedMovieIds": [
+      "thor-the-dark-world-2013",
+      "doctor-strange-2016",
+      "avengers-infinity-war-2018"
+    ],
     "storySummary": "Following Odin's passing and Hela's shattering of Mjölnir, Thor is stranded on Sakaar's gladiator world alongside Hulk and Loki before racing home to evacuate Asgard's people.",
     "chronologyOrder": 20,
     "chronologyEra": "Late 2017 · Fall of Asgard",
@@ -548,17 +750,20 @@
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=Thor+Ragnarok+2017+official+trailer",
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.94,
       "primaryHex": "#E2B76E",
       "accentHex": "#38BDF8"
     },
     "audio": {
-      "trackId": "golden-celestial",
+      "trackId": "celestial-cosmos",
       "trackLabel": "Sakaar Lightning Drift",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "black-panther-2018",
@@ -571,8 +776,14 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 134,
     "director": "Ryan Coogler",
-    "mainCharacterIds": ["black-panther"],
-    "connectedMovieIds": ["captain-america-civil-war-2016", "avengers-infinity-war-2018", "black-panther-wakanda-forever-2022"],
+    "mainCharacterIds": [
+      "black-panther"
+    ],
+    "connectedMovieIds": [
+      "captain-america-civil-war-2016",
+      "avengers-infinity-war-2018",
+      "black-panther-wakanda-forever-2022"
+    ],
     "storySummary": "Returning to the hidden vibranium nation of Wakanda to assume the throne after his father's death, King T'Challa faces Erik Killmonger's challenge to Wakanda's isolationist legacy.",
     "chronologyOrder": 17,
     "chronologyEra": "2016 · Wakanda's Reckoning",
@@ -591,7 +802,12 @@
       "trackId": "violet-multiverse",
       "trackLabel": "Ancestral Vibranium",
       "transitionDuration": 1.8
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "First superhero film nominated for Best Picture",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "avengers-infinity-war-2018",
@@ -604,8 +820,26 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 149,
     "director": "Anthony & Joe Russo",
-    "mainCharacterIds": ["thanos", "iron-man", "captain-america", "thor", "hulk", "black-widow", "doctor-strange", "spider-man", "scarlet-witch", "black-panther", "star-lord", "loki", "nick-fury"],
-    "connectedMovieIds": ["thor-ragnarok-2017", "ant-man-and-the-wasp-2018", "avengers-endgame-2019"],
+    "mainCharacterIds": [
+      "thanos",
+      "iron-man",
+      "captain-america",
+      "thor",
+      "hulk",
+      "black-widow",
+      "doctor-strange",
+      "spider-man",
+      "scarlet-witch",
+      "black-panther",
+      "star-lord",
+      "loki",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "thor-ragnarok-2017",
+      "ant-man-and-the-wasp-2018",
+      "avengers-endgame-2019"
+    ],
     "storySummary": "Across Wakanda, Nidavellir, Knowhere, and Titan, the fractured Avengers, Guardians, and Masters of the Mystic Arts race to stop Thanos from uniting all six Infinity Stones.",
     "chronologyOrder": 22,
     "chronologyEra": "2018 · The Snap",
@@ -624,7 +858,12 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Titan Requiem",
       "transitionDuration": 1.8
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Culmination of ten years of MCU storytelling",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "ant-man-and-the-wasp-2018",
@@ -637,8 +876,14 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 118,
     "director": "Peyton Reed",
-    "mainCharacterIds": ["ant-man"],
-    "connectedMovieIds": ["ant-man-2015", "avengers-infinity-war-2018", "avengers-endgame-2019"],
+    "mainCharacterIds": [
+      "ant-man"
+    ],
+    "connectedMovieIds": [
+      "ant-man-2015",
+      "avengers-infinity-war-2018",
+      "avengers-endgame-2019"
+    ],
     "storySummary": "Under house arrest after Civil War, Scott Lang teams with Hope van Dyne and Hank Pym to rescue Janet van Dyne from the Quantum Realm before Thanos's Snap strands Scott in subatomic space.",
     "chronologyOrder": 21,
     "chronologyEra": "2018 · Quantum Rescue",
@@ -657,7 +902,10 @@
       "trackId": "violet-multiverse",
       "trackLabel": "Quantum Entanglement",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "captain-marvel-2019",
@@ -670,8 +918,15 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 123,
     "director": "Anna Boden & Ryan Fleck",
-    "mainCharacterIds": ["captain-marvel", "nick-fury"],
-    "connectedMovieIds": ["the-avengers-2012", "avengers-endgame-2019", "the-marvels-2023"],
+    "mainCharacterIds": [
+      "captain-marvel",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "the-avengers-2012",
+      "avengers-endgame-2019",
+      "the-marvels-2023"
+    ],
     "storySummary": "Crash-landing on 1995 Earth amid a Kree-Skrull conflict, Kree Starforce warrior Vers uncovers her true past as USAF pilot Carol Danvers and inspires Nick Fury to conceive the Avengers Initiative.",
     "chronologyOrder": 2,
     "chronologyEra": "1995 · Cosmic Awakening",
@@ -680,17 +935,20 @@
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=Captain+Marvel+2019+official+trailer",
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.9,
       "primaryHex": "#F59E0B",
       "accentHex": "#38BDF8"
     },
     "audio": {
-      "trackId": "golden-celestial",
+      "trackId": "celestial-cosmos",
       "trackLabel": "Binary Supernova",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "avengers-endgame-2019",
@@ -703,8 +961,29 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 181,
     "director": "Anthony & Joe Russo",
-    "mainCharacterIds": ["iron-man", "captain-america", "thor", "hulk", "black-widow", "hawkeye", "ant-man", "captain-marvel", "doctor-strange", "spider-man", "scarlet-witch", "black-panther", "star-lord", "loki", "thanos", "nick-fury"],
-    "connectedMovieIds": ["avengers-infinity-war-2018", "spider-man-far-from-home-2019", "doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "hulk",
+      "black-widow",
+      "hawkeye",
+      "ant-man",
+      "captain-marvel",
+      "doctor-strange",
+      "spider-man",
+      "scarlet-witch",
+      "black-panther",
+      "star-lord",
+      "loki",
+      "thanos",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "avengers-infinity-war-2018",
+      "spider-man-far-from-home-2019",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "storySummary": "Five years after the Blip, Scott Lang's return from the Quantum Realm unlocks a Time Heist across MCU history—culminating in an all-out battle for the universe and Tony Stark's final sacrifice.",
     "chronologyOrder": 23,
     "chronologyEra": "2023 · The Time Heist & Return",
@@ -722,8 +1001,13 @@
     "audio": {
       "trackId": "cosmic-blue",
       "trackLabel": "Portals of Dawn",
-      "transitionDuration": 2.0
-    }
+      "transitionDuration": 2
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Climax of the 23-film Infinity Saga",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "spider-man-far-from-home-2019",
@@ -736,8 +1020,14 @@
     "phaseLabel": "Phase Three",
     "runtimeMinutes": 129,
     "director": "Jon Watts",
-    "mainCharacterIds": ["spider-man", "nick-fury"],
-    "connectedMovieIds": ["avengers-endgame-2019", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "spider-man",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "avengers-endgame-2019",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "Grieving Tony Stark during a European school trip, Peter Parker is drawn into Quentin Beck's illusory Mysterio plot—ending with Spider-Man's secret identity broadcast to the world.",
     "chronologyOrder": 26,
     "chronologyEra": "Summer 2024 · Epilogue to Infinity",
@@ -756,7 +1046,10 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Illusion Protocol",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "black-widow-2021",
@@ -769,8 +1062,14 @@
     "phaseLabel": "Phase Four",
     "runtimeMinutes": 134,
     "director": "Cate Shortland",
-    "mainCharacterIds": ["black-widow"],
-    "connectedMovieIds": ["captain-america-civil-war-2016", "avengers-infinity-war-2018", "thunderbolts-2025"],
+    "mainCharacterIds": [
+      "black-widow"
+    ],
+    "connectedMovieIds": [
+      "captain-america-civil-war-2016",
+      "avengers-infinity-war-2018",
+      "thunderbolts-2025"
+    ],
     "storySummary": "On the run after Civil War, Natasha Romanoff reunites with Yelena Belova, Alexei Shostakov, and Melina Vostokoff to dismantle Dreykov's airborne Red Room program once and for all.",
     "chronologyOrder": 16,
     "chronologyEra": "2016 · Between Civil War & Infinity War",
@@ -789,7 +1088,10 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Red Room Ledger",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "shang-chi-2021",
@@ -802,8 +1104,16 @@
     "phaseLabel": "Phase Four",
     "runtimeMinutes": 132,
     "director": "Destin Daniel Cretton",
-    "mainCharacterIds": ["shang-chi", "hulk", "captain-marvel"],
-    "connectedMovieIds": ["iron-man-3-2013", "avengers-endgame-2019", "doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "shang-chi",
+      "hulk",
+      "captain-marvel"
+    ],
+    "connectedMovieIds": [
+      "iron-man-3-2013",
+      "avengers-endgame-2019",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "storySummary": "Drawn back into the shadow of his immortal father Wenwu's Ten Rings organization, Shang-Chi journeys to the mystical realm of Ta Lo to awaken his heritage and stop the Dweller-in-Darkness.",
     "chronologyOrder": 24,
     "chronologyEra": "Spring 2024 · Realm of Ta Lo",
@@ -822,7 +1132,10 @@
       "trackId": "golden-celestial",
       "trackLabel": "Ta Lo Resonance",
       "transitionDuration": 1.8
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "eternals-2021",
@@ -835,8 +1148,13 @@
     "phaseLabel": "Phase Four",
     "runtimeMinutes": 156,
     "director": "Chloé Zhao",
-    "mainCharacterIds": ["blade"],
-    "connectedMovieIds": ["avengers-endgame-2019", "captain-america-brave-new-world-2025"],
+    "mainCharacterIds": [
+      "blade"
+    ],
+    "connectedMovieIds": [
+      "avengers-endgame-2019",
+      "captain-america-brave-new-world-2025"
+    ],
     "storySummary": "Immortal beings shaped by the Celestials reunite after millennia in hiding when the energy of the reversed Blip accelerates the Emergence of Tiamut from inside Earth's core.",
     "chronologyOrder": 25,
     "chronologyEra": "5000 BCE – 2024 · Celestial Emergence",
@@ -845,17 +1163,20 @@
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=Eternals+2021+official+trailer",
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_titan_1795358289678.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.88,
       "primaryHex": "#E2B76E",
       "accentHex": "#38BDF8"
     },
     "audio": {
-      "trackId": "golden-celestial",
+      "trackId": "celestial-cosmos",
       "trackLabel": "Celestial Forge",
-      "transitionDuration": 2.0
-    }
+      "transitionDuration": 2
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "spider-man-no-way-home-2021",
@@ -868,8 +1189,18 @@
     "phaseLabel": "Phase Four",
     "runtimeMinutes": 148,
     "director": "Jon Watts",
-    "mainCharacterIds": ["spider-man", "doctor-strange"],
-    "connectedMovieIds": ["spider-man-far-from-home-2019", "spider-man-2002", "the-amazing-spider-man-2012", "doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "spider-man",
+      "doctor-strange",
+      "daredevil",
+      "venom"
+    ],
+    "connectedMovieIds": [
+      "spider-man-far-from-home-2019",
+      "spider-man-2002",
+      "the-amazing-spider-man-2012",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "storySummary": "When a fractured Runes of Kof-Kol spell cracks the multiverse, villains and two alternate Peter Parkers from Earth-96283 and Earth-120703 cross into MCU New York, forcing Peter's ultimate sacrifice.",
     "chronologyOrder": 27,
     "chronologyEra": "Late 2024 · Multiversal Rift",
@@ -888,7 +1219,12 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Convergence of Three",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Converged three live-action Spider-Man realities",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "doctor-strange-multiverse-of-madness-2022",
@@ -901,8 +1237,17 @@
     "phaseLabel": "Phase Four",
     "runtimeMinutes": 126,
     "director": "Sam Raimi",
-    "mainCharacterIds": ["doctor-strange", "scarlet-witch"],
-    "connectedMovieIds": ["doctor-strange-2016", "spider-man-no-way-home-2021", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "doctor-strange",
+      "scarlet-witch",
+      "professor-x",
+      "mister-fantastic"
+    ],
+    "connectedMovieIds": [
+      "doctor-strange-2016",
+      "spider-man-no-way-home-2021",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "Protecting dimensional traveler America Chavez from a Darkhold-corrupted Scarlet Witch, Stephen Strange crosses into Earth-838 and an incursion-shattered universe to confront his own variants.",
     "chronologyOrder": 28,
     "chronologyEra": "Late 2024 · Earth-838 & Wundagore",
@@ -921,7 +1266,10 @@
       "trackId": "dark-dimension",
       "trackLabel": "Darkhold Incursion",
       "transitionDuration": 1.9
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
   },
   {
     "id": "thor-love-and-thunder-2022",
@@ -934,8 +1282,15 @@
     "phaseLabel": "Phase Four",
     "runtimeMinutes": 119,
     "director": "Taika Waititi",
-    "mainCharacterIds": ["thor", "star-lord"],
-    "connectedMovieIds": ["thor-ragnarok-2017", "avengers-endgame-2019", "guardians-of-the-galaxy-vol-3-2023"],
+    "mainCharacterIds": [
+      "thor",
+      "star-lord"
+    ],
+    "connectedMovieIds": [
+      "thor-ragnarok-2017",
+      "avengers-endgame-2019",
+      "guardians-of-the-galaxy-vol-3-2023"
+    ],
     "storySummary": "Seeking inner peace alongside the Guardians, Thor returns to New Asgard where Jane Foster wields a reforged Mjölnir as the Mighty Thor against Gorr the God Butcher's quest for Eternity.",
     "chronologyOrder": 29,
     "chronologyEra": "2025 · Shadow Realm & Eternity",
@@ -954,7 +1309,10 @@
       "trackId": "golden-celestial",
       "trackLabel": "Gates of Eternity",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "black-panther-wakanda-forever-2022",
@@ -967,8 +1325,14 @@
     "phaseLabel": "Phase Four",
     "runtimeMinutes": 161,
     "director": "Ryan Coogler",
-    "mainCharacterIds": ["black-panther"],
-    "connectedMovieIds": ["black-panther-2018", "avengers-endgame-2019", "thunderbolts-2025"],
+    "mainCharacterIds": [
+      "black-panther"
+    ],
+    "connectedMovieIds": [
+      "black-panther-2018",
+      "avengers-endgame-2019",
+      "thunderbolts-2025"
+    ],
     "storySummary": "Mourning the passing of King T'Challa, Queen Ramonda, Shuri, Okoye, and M'Baku defend Wakanda from global powers and Namor's hidden underwater kingdom of Talokan.",
     "chronologyOrder": 30,
     "chronologyEra": "2025 · Legacy of the Panther",
@@ -987,7 +1351,10 @@
       "trackId": "violet-multiverse",
       "trackLabel": "Talokan Tide",
       "transitionDuration": 1.9
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "ant-man-quantumania-2023",
@@ -1000,8 +1367,15 @@
     "phaseLabel": "Phase Five",
     "runtimeMinutes": 124,
     "director": "Peyton Reed",
-    "mainCharacterIds": ["ant-man", "loki"],
-    "connectedMovieIds": ["ant-man-and-the-wasp-2018", "avengers-endgame-2019", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "ant-man",
+      "loki"
+    ],
+    "connectedMovieIds": [
+      "ant-man-and-the-wasp-2018",
+      "avengers-endgame-2019",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "Pulled deep into the Quantum Realm by Cassie Lang's subatomic signal, Scott, Hope, Hank, and Janet confront Kang the Conqueror and a hidden empire beneath space-time.",
     "chronologyOrder": 31,
     "chronologyEra": "2026 · Quantum Empire",
@@ -1020,7 +1394,10 @@
       "trackId": "violet-multiverse",
       "trackLabel": "Probability Storm",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "guardians-of-the-galaxy-vol-3-2023",
@@ -1033,8 +1410,14 @@
     "phaseLabel": "Phase Five",
     "runtimeMinutes": 150,
     "director": "James Gunn",
-    "mainCharacterIds": ["star-lord"],
-    "connectedMovieIds": ["guardians-of-the-galaxy-2014", "guardians-of-the-galaxy-vol-2-2017", "thor-love-and-thunder-2022"],
+    "mainCharacterIds": [
+      "star-lord"
+    ],
+    "connectedMovieIds": [
+      "guardians-of-the-galaxy-2014",
+      "guardians-of-the-galaxy-vol-2-2017",
+      "thor-love-and-thunder-2022"
+    ],
     "storySummary": "When Adam Warlock's assault on Knowhere leaves Rocket critically wounded, Peter Quill leads the Guardians on a final mission against the High Evolutionary to save their friend's life.",
     "chronologyOrder": 32,
     "chronologyEra": "2026 · Knowhere Farewell",
@@ -1043,17 +1426,20 @@
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=Guardians+of+the+Galaxy+Vol+3+2023+official+trailer",
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.92,
       "primaryHex": "#38BDF8",
       "accentHex": "#E2B76E"
     },
     "audio": {
-      "trackId": "cosmic-blue",
+      "trackId": "celestial-cosmos",
       "trackLabel": "Knowhere Starlight",
       "transitionDuration": 1.8
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "the-marvels-2023",
@@ -1066,8 +1452,14 @@
     "phaseLabel": "Phase Five",
     "runtimeMinutes": 105,
     "director": "Nia DaCosta",
-    "mainCharacterIds": ["captain-marvel", "nick-fury"],
-    "connectedMovieIds": ["captain-marvel-2019", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "captain-marvel",
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "captain-marvel-2019",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "When Kree leader Dar-Benn fractures jump-point space-time, Carol Danvers, Monica Rambeau, and Kamala Khan become light-entangled—culminating in an incursion tear into an alternate mutant reality.",
     "chronologyOrder": 33,
     "chronologyEra": "2026 · Jump-Point Tear",
@@ -1076,17 +1468,20 @@
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Marvels+2023+official+trailer",
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
-      "environment": "violet-multiverse",
+      "environment": "celestial-cosmos",
       "lighting": "kinetic",
       "particleIntensity": 0.9,
       "primaryHex": "#F59E0B",
       "accentHex": "#9333EA"
     },
     "audio": {
-      "trackId": "violet-multiverse",
+      "trackId": "celestial-cosmos",
       "trackLabel": "Quantum Entangled Light",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "deadpool-and-wolverine-2024",
@@ -1099,8 +1494,17 @@
     "phaseLabel": "Phase Five",
     "runtimeMinutes": 128,
     "director": "Shawn Levy",
-    "mainCharacterIds": ["deadpool", "wolverine", "blade"],
-    "connectedMovieIds": ["logan-2017", "deadpool-2-2018", "blade-1998", "doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "deadpool",
+      "wolverine",
+      "blade"
+    ],
+    "connectedMovieIds": [
+      "logan-2017",
+      "deadpool-2-2018",
+      "blade-1998",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "storySummary": "Summoned by the Time Variance Authority as Earth-10005 decays following Logan's death, Wade Wilson recruits a broken alternate Wolverine across the Void alongside exiled legacy heroes.",
     "chronologyOrder": 34,
     "chronologyEra": "2024 / The Void (Outside Time)",
@@ -1119,7 +1523,12 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Void Anchor Resonance",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Bridged Fox Earth-10005 into the MCU multiverse",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "captain-america-brave-new-world-2025",
@@ -1132,8 +1541,15 @@
     "phaseLabel": "Phase Five",
     "runtimeMinutes": 118,
     "director": "Julius Onah",
-    "mainCharacterIds": ["captain-america", "hulk"],
-    "connectedMovieIds": ["the-incredible-hulk-2008", "eternals-2021", "thunderbolts-2025"],
+    "mainCharacterIds": [
+      "captain-america",
+      "hulk"
+    ],
+    "connectedMovieIds": [
+      "the-incredible-hulk-2008",
+      "eternals-2021",
+      "thunderbolts-2025"
+    ],
     "storySummary": "Wielding the shield as Captain America, Sam Wilson navigates an international crisis over Celestial Island's adamantium deposits while uncovering Samuel Sterns' conspiracy against President Thaddeus Ross.",
     "chronologyOrder": 35,
     "chronologyEra": "2026 – 2027 · Adamantium Accord",
@@ -1152,7 +1568,10 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Celestial Summit",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
   },
   {
     "id": "thunderbolts-2025",
@@ -1165,8 +1584,15 @@
     "phaseLabel": "Phase Five",
     "runtimeMinutes": 127,
     "director": "Jake Schreier",
-    "mainCharacterIds": ["black-widow", "captain-america"],
-    "connectedMovieIds": ["black-widow-2021", "captain-america-brave-new-world-2025", "fantastic-four-first-steps-2025"],
+    "mainCharacterIds": [
+      "black-widow",
+      "captain-america"
+    ],
+    "connectedMovieIds": [
+      "black-widow-2021",
+      "captain-america-brave-new-world-2025",
+      "fantastic-four-first-steps-2025"
+    ],
     "storySummary": "Caught in a covert death trap orchestrated by Valentina Allegra de Fontaine, disillusioned operatives Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and U.S. Agent confront the Void inside Sentry.",
     "chronologyOrder": 36,
     "chronologyEra": "2027 · The New Assembly",
@@ -1185,7 +1611,10 @@
       "trackId": "dark-dimension",
       "trackLabel": "Shadow Ledger",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
   },
   {
     "id": "fantastic-four-first-steps-2025",
@@ -1198,27 +1627,37 @@
     "phaseLabel": "Phase Six",
     "runtimeMinutes": null,
     "director": "Matt Shakman",
-    "mainCharacterIds": ["doctor-strange"],
-    "connectedMovieIds": ["thunderbolts-2025", "fantastic-four-2005", "doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "mister-fantastic"
+    ],
+    "connectedMovieIds": [
+      "thunderbolts-2025",
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "storySummary": "Set on a retro-futuristic 1960s alternate Earth, Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm face the cosmic threat of Galactus and the Silver Surfer to launch MCU Phase Six.",
     "chronologyOrder": 37,
     "chronologyEra": "Retro-1960s Alternate Earth · Phase Six Launch",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Launches MCU Phase Six inside an alternate retro-futuristic reality prior to future multiversal convergence; theatrical runtime marked unverified until finalized.",
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Fantastic+Four+First+Steps+2025+official+trailer",
-    "featuredPortraitUrl": "/src/assets/images/portrait_astral_sorcerer_1795349852564.jpg",
+    "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.94,
       "primaryHex": "#38BDF8",
       "accentHex": "#E2E8F0"
     },
     "audio": {
-      "trackId": "cosmic-blue",
+      "trackId": "celestial-cosmos",
       "trackLabel": "Retro-Cosmic Horizon",
       "transitionDuration": 1.8
-    }
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Inaugurated MCU Phase Six in a retro-1960s world",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "x-men-2000",
@@ -1231,8 +1670,15 @@
     "phaseLabel": "X-Men Original Trilogy",
     "runtimeMinutes": 104,
     "director": "Bryan Singer",
-    "mainCharacterIds": ["wolverine"],
-    "connectedMovieIds": ["x2-2003", "x-men-days-of-future-past-2014", "logan-2017"],
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x2-2003",
+      "x-men-days-of-future-past-2014",
+      "logan-2017"
+    ],
     "storySummary": "Drifter Logan and runaway Rogue are drawn into Professor Charles Xavier's sanctuary as Magneto prepares a mutagenic machine at Ellis Island in response to the Mutant Registration Act.",
     "chronologyOrder": 40,
     "chronologyEra": "Early 2000s · Earth-10005 Original Branch",
@@ -1251,7 +1697,12 @@
       "trackId": "golden-celestial",
       "trackLabel": "Westchester Echo",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Launched the 24-year Fox mutant saga",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "x2-2003",
@@ -1264,8 +1715,15 @@
     "phaseLabel": "X-Men Original Trilogy",
     "runtimeMinutes": 134,
     "director": "Bryan Singer",
-    "mainCharacterIds": ["wolverine"],
-    "connectedMovieIds": ["x-men-2000", "x-men-the-last-stand-2006", "x-men-days-of-future-past-2014"],
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x-men-2000",
+      "x-men-the-last-stand-2006",
+      "x-men-days-of-future-past-2014"
+    ],
     "storySummary": "When military zealot William Stryker raids Xavier's School to weaponize Cerebro against all mutants, the X-Men and Magneto's Brotherhood forge a fragile truce while Logan uncovers his Alkali Lake past.",
     "chronologyOrder": 41,
     "chronologyEra": "Early 2000s · Alkali Lake Confrontation",
@@ -1284,7 +1742,10 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Cerebro Chamber",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "x-men-the-last-stand-2006",
@@ -1297,8 +1758,14 @@
     "phaseLabel": "X-Men Original Trilogy",
     "runtimeMinutes": 104,
     "director": "Brett Ratner",
-    "mainCharacterIds": ["wolverine"],
-    "connectedMovieIds": ["x2-2003", "x-men-days-of-future-past-2014"],
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x2-2003",
+      "x-men-days-of-future-past-2014"
+    ],
     "storySummary": "A pharmaceutical 'cure' for mutation ignites open war at Alcatraz while Jean Grey resurfaces as the uncontrollable Phoenix, forcing Logan into an agonizing final choice.",
     "chronologyOrder": 42,
     "chronologyEra": "Mid-2000s · Phoenix Divergence",
@@ -1317,7 +1784,10 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Alcatraz Ember",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "x-men-first-class-2011",
@@ -1330,8 +1800,14 @@
     "phaseLabel": "X-Men Prequel & Reset Era",
     "runtimeMinutes": 131,
     "director": "Matthew Vaughn",
-    "mainCharacterIds": ["wolverine"],
-    "connectedMovieIds": ["x-men-2000", "x-men-days-of-future-past-2014"],
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x-men-2000",
+      "x-men-days-of-future-past-2014"
+    ],
     "storySummary": "During the 1962 Cuban Missile Crisis, young telepath Charles Xavier and metal-wielder Erik Lehnsherr assemble the first team of mutant recruits to halt Sebastian Shaw—before ideological fracture divides them forever.",
     "chronologyOrder": 38,
     "chronologyEra": "1962 · Earth-10005 Origin",
@@ -1350,7 +1826,10 @@
       "trackId": "golden-celestial",
       "trackLabel": "1962 Horizon",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "x-men-days-of-future-past-2014",
@@ -1363,8 +1842,15 @@
     "phaseLabel": "X-Men Prequel & Reset Era",
     "runtimeMinutes": 132,
     "director": "Bryan Singer",
-    "mainCharacterIds": ["wolverine"],
-    "connectedMovieIds": ["x-men-first-class-2011", "x-men-2000", "logan-2017"],
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x-men-first-class-2011",
+      "x-men-2000",
+      "logan-2017"
+    ],
     "storySummary": "In a dystopian 2023 overrun by adaptive Sentinels, Logan's mind is projected back to 1973 to unite younger Charles Xavier and Erik Lehnsherr and rewrite mutant history.",
     "chronologyOrder": 39,
     "chronologyEra": "1973 / 2023 · Temporal Reset",
@@ -1383,7 +1869,12 @@
       "trackId": "golden-celestial",
       "trackLabel": "Temporal Divergence",
       "transitionDuration": 1.8
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Rewrote Earth-10005 mutant history",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "deadpool-2016",
@@ -1396,8 +1887,13 @@
     "phaseLabel": "X-Men Revised Timeline",
     "runtimeMinutes": 108,
     "director": "Tim Miller",
-    "mainCharacterIds": ["deadpool"],
-    "connectedMovieIds": ["deadpool-2-2018", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "deadpool"
+    ],
+    "connectedMovieIds": [
+      "deadpool-2-2018",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "After a rogue experiment triggers accelerated healing at the cost of severe scarring, former mercenary Wade Wilson adopts the Deadpool persona to hunt down Ajax and reclaim his life with Vanessa.",
     "chronologyOrder": 43,
     "chronologyEra": "2016 · Earth-10005 Revised Branch",
@@ -1416,7 +1912,12 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Crimson Static",
       "transitionDuration": 1.5
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Redefined R-rated superhero satire",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "logan-2017",
@@ -1429,8 +1930,15 @@
     "phaseLabel": "X-Men Future Elegy",
     "runtimeMinutes": 137,
     "director": "James Mangold",
-    "mainCharacterIds": ["wolverine"],
-    "connectedMovieIds": ["x-men-2000", "x-men-days-of-future-past-2014", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x-men-2000",
+      "x-men-days-of-future-past-2014",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "In a desolate 2029 where mutant births have ceased, an aging, adamantium-poisoned Logan shelters ailing Charles Xavier and escorts young Laura across the frontier toward Eden.",
     "chronologyOrder": 45,
     "chronologyEra": "2029 · The Frontier Twilight",
@@ -1448,8 +1956,13 @@
     "audio": {
       "trackId": "golden-celestial",
       "trackLabel": "Dust & Adamantium",
-      "transitionDuration": 2.0
-    }
+      "transitionDuration": 2
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Landmark elegiac frontier mutant drama",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "deadpool-2-2018",
@@ -1462,8 +1975,13 @@
     "phaseLabel": "X-Men Revised Timeline",
     "runtimeMinutes": 119,
     "director": "David Leitch",
-    "mainCharacterIds": ["deadpool"],
-    "connectedMovieIds": ["deadpool-2016", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "deadpool"
+    ],
+    "connectedMovieIds": [
+      "deadpool-2016",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "Forming the chaotic X-Force team to protect young mutant Russell from time-traveling soldier Cable, Wade Wilson later commandeers Cable's temporal device—triggering TVA scrutiny.",
     "chronologyOrder": 44,
     "chronologyEra": "2018 · Temporal Meddling",
@@ -1482,7 +2000,10 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Time-Slide Pulse",
       "transitionDuration": 1.5
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
   },
   {
     "id": "spider-man-2002",
@@ -1495,8 +2016,14 @@
     "phaseLabel": "Raimi Trilogy (Earth-96283)",
     "runtimeMinutes": 121,
     "director": "Sam Raimi",
-    "mainCharacterIds": ["spider-man"],
-    "connectedMovieIds": ["spider-man-2-2004", "spider-man-3-2007", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "spider-man-2-2004",
+      "spider-man-3-2007",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "Bitten by a genetically altered spider, Queens student Peter Parker learns that with great power comes great responsibility while confronting Norman Osborn's Green Goblin.",
     "chronologyOrder": 46,
     "chronologyEra": "2002 · Earth-96283 Origin",
@@ -1515,7 +2042,12 @@
       "trackId": "dramatic-crimson",
       "trackLabel": "Manhattan Thread",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Shattered box-office records & defined superhero cinema",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "spider-man-2-2004",
@@ -1528,8 +2060,14 @@
     "phaseLabel": "Raimi Trilogy (Earth-96283)",
     "runtimeMinutes": 127,
     "director": "Sam Raimi",
-    "mainCharacterIds": ["spider-man"],
-    "connectedMovieIds": ["spider-man-2002", "spider-man-3-2007", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "spider-man-2002",
+      "spider-man-3-2007",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "Torn between his personal dreams and his duty to New York, Peter Parker loses his powers just as brilliant scientist Otto Octavius transforms into the fusion-driven Doctor Octopus.",
     "chronologyOrder": 47,
     "chronologyEra": "2004 · Earth-96283 Fusion Crisis",
@@ -1548,7 +2086,10 @@
       "trackId": "golden-celestial",
       "trackLabel": "Tritium Sun",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "spider-man-3-2007",
@@ -1561,8 +2102,13 @@
     "phaseLabel": "Raimi Trilogy (Earth-96283)",
     "runtimeMinutes": 139,
     "director": "Sam Raimi",
-    "mainCharacterIds": ["spider-man"],
-    "connectedMovieIds": ["spider-man-2-2004", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "spider-man-2-2004",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "Corrupted by an extraterrestrial black symbiote while facing Sandman, New Goblin, and Eddie Brock's Venom, Peter Parker confronts the cost of vengeance and forgiveness.",
     "chronologyOrder": 48,
     "chronologyEra": "2007 · Earth-96283 Symbiote Reckoning",
@@ -1581,7 +2127,10 @@
       "trackId": "dark-dimension",
       "trackLabel": "Symbiote Bell",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "the-amazing-spider-man-2012",
@@ -1594,8 +2143,13 @@
     "phaseLabel": "Webb Duology (Earth-120703)",
     "runtimeMinutes": 136,
     "director": "Marc Webb",
-    "mainCharacterIds": ["spider-man"],
-    "connectedMovieIds": ["the-amazing-spider-man-2-2014", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "the-amazing-spider-man-2-2014",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "Investigating his parents' disappearance at Oscorp alongside Gwen Stacy, Peter Parker becomes Spider-Man and battles Dr. Curt Connors after cross-species genetics transform him into the Lizard.",
     "chronologyOrder": 49,
     "chronologyEra": "2012 · Earth-120703 Origin",
@@ -1614,7 +2168,10 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Oscorp Spire",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "the-amazing-spider-man-2-2014",
@@ -1627,8 +2184,13 @@
     "phaseLabel": "Webb Duology (Earth-120703)",
     "runtimeMinutes": 142,
     "director": "Marc Webb",
-    "mainCharacterIds": ["spider-man"],
-    "connectedMovieIds": ["the-amazing-spider-man-2012", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "the-amazing-spider-man-2012",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "Confronting Oscorp's secrets, Electro, and Harry Osborn's Green Goblin, Peter Parker endures a devastating loss at the clock tower that defines his later redemption across universes.",
     "chronologyOrder": 50,
     "chronologyEra": "2014 · Earth-120703 Clock Tower",
@@ -1647,7 +2209,10 @@
       "trackId": "cosmic-blue",
       "trackLabel": "High Voltage Arc",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "spider-man-into-the-spider-verse-2018",
@@ -1660,8 +2225,13 @@
     "phaseLabel": "Animated Spider-Verse (Earth-1610B)",
     "runtimeMinutes": 117,
     "director": "Bob Persichetti, Peter Ramsey & Rodney Rothman",
-    "mainCharacterIds": ["spider-man"],
-    "connectedMovieIds": ["spider-man-across-the-spider-verse-2023", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "spider-man-across-the-spider-verse-2023",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "After Kingpin's Super-Collider fractures Brooklyn's dimensional fabric, newly bitten Miles Morales teams with Peter B. Parker, Gwen Stacy, and alternate Spider-Heroes to take his Leap of Faith.",
     "chronologyOrder": 51,
     "chronologyEra": "2018 · Earth-1610B Collider Rift",
@@ -1680,7 +2250,12 @@
       "trackId": "violet-multiverse",
       "trackLabel": "Brooklyn Collider",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2010s",
+    "movieType": "animated",
+    "isMilestone": true,
+    "milestoneLabel": "Oscar-winning animated multiverse breakthrough",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "spider-man-across-the-spider-verse-2023",
@@ -1693,8 +2268,13 @@
     "phaseLabel": "Animated Spider-Verse (Earth-1610B)",
     "runtimeMinutes": 140,
     "director": "Joaquim Dos Santos, Kemp Powers & Justin K. Thompson",
-    "mainCharacterIds": ["spider-man"],
-    "connectedMovieIds": ["spider-man-into-the-spider-verse-2018", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "spider-man-into-the-spider-verse-2018",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "Catapulted across Nueva York and Earth-928's Spider-Society led by Miguel O'Hara, Miles Morales challenges the dogma of 'canon events' while pursued by the dimensional anomaly known as the Spot.",
     "chronologyOrder": 52,
     "chronologyEra": "2019 – 2020 (Relative) · Spider-Society Web",
@@ -1713,7 +2293,10 @@
       "trackId": "violet-multiverse",
       "trackLabel": "Nueva York Loom",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2020s",
+    "movieType": "animated",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
   },
   {
     "id": "blade-1998",
@@ -1726,8 +2309,13 @@
     "phaseLabel": "New Line Gothic Continuity (Earth-26320)",
     "runtimeMinutes": 120,
     "director": "Stephen Norrington",
-    "mainCharacterIds": ["blade"],
-    "connectedMovieIds": ["blade-2-2002", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "blade"
+    ],
+    "connectedMovieIds": [
+      "blade-2-2002",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "Half-mortal, half-immortal Daywalker Eric Brooks wages a nocturnal war against Deacon Frost's blood-god conspiracy—pioneering modern theatrical Marvel cinema ten years before the MCU.",
     "chronologyOrder": 53,
     "chronologyEra": "1998 · Pre-MCU Independent Dawn",
@@ -1746,7 +2334,12 @@
       "trackId": "dark-dimension",
       "trackLabel": "Daywalker Nocturne",
       "transitionDuration": 1.8
-    }
+    },
+    "decade": "1990s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Ignited modern theatrical Marvel cinema",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
   },
   {
     "id": "blade-2-2002",
@@ -1759,8 +2352,13 @@
     "phaseLabel": "New Line Gothic Continuity (Earth-26320)",
     "runtimeMinutes": 117,
     "director": "Guillermo del Toro",
-    "mainCharacterIds": ["blade"],
-    "connectedMovieIds": ["blade-1998", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "blade"
+    ],
+    "connectedMovieIds": [
+      "blade-1998",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "In Prague's gothic underworld, Blade forms a tense alliance with the vampire Bloodpack to hunt a mutated strain of Reapers threatening both vampires and humanity.",
     "chronologyOrder": 54,
     "chronologyEra": "2002 · Prague Underworld",
@@ -1779,28 +2377,37 @@
       "trackId": "dark-dimension",
       "trackLabel": "Prague Bloodpack",
       "transitionDuration": 1.7
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
   },
   {
     "id": "fantastic-four-2005",
     "title": "Fantastic Four",
     "releaseDate": "2005-07-08",
     "releaseYear": 2005,
-    "universeId": "other-marvel-continuities",
-    "continuityCategory": "Other Marvel Film Continuities",
-    "sagaId": "independent-pioneer-era",
-    "phaseLabel": "20th Century Fox Standalone (Earth-121698)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "sagaId": "fantastic-four-continuities",
+    "phaseLabel": "Fox Fantastic Four · Earth-121698",
     "runtimeMinutes": 106,
     "director": "Tim Story",
-    "mainCharacterIds": ["deadpool"],
-    "connectedMovieIds": ["fantastic-four-first-steps-2025", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "mister-fantastic",
+      "deadpool"
+    ],
+    "connectedMovieIds": [
+      "fantastic-four-rise-of-the-silver-surfer-2007",
+      "deadpool-and-wolverine-2024"
+    ],
     "storySummary": "Exposed to an orbital cosmic storm, four astronauts and their benefactor Victor Von Doom return to Earth forever altered—becoming Marvel's First Family in an independent pre-MCU reality.",
-    "chronologyOrder": 55,
+    "chronologyOrder": 230,
     "chronologyEra": "2005 · Earth-121698 Cosmic Storm",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Standalone Fox continuity distinct from both the MCU and Phase Six's First Steps; Chris Evans' Johnny Storm later appears in the Void.",
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=Fantastic+Four+2005+official+trailer",
-    "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
+    "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
     "visualExperience": {
       "environment": "cosmic-blue",
       "lighting": "celestial",
@@ -1812,24 +2419,34 @@
       "trackId": "cosmic-blue",
       "trackLabel": "Baxter Orbit",
       "transitionDuration": 1.6
-    }
+    },
+    "decade": "2000s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
   },
   {
     "id": "venom-2018",
     "title": "Venom",
     "releaseDate": "2018-10-05",
     "releaseYear": 2018,
-    "universeId": "other-marvel-continuities",
-    "continuityCategory": "Other Marvel Film Continuities",
-    "sagaId": "independent-pioneer-era",
-    "phaseLabel": "Sony Spider-Man Universe (Earth-688)",
+    "universeId": "ssu-earth-688",
+    "continuityCategory": "Sony Spider-Man Universe",
+    "sagaId": "ssu-symbiote-saga",
+    "phaseLabel": "SSU · Earth-688",
     "runtimeMinutes": 112,
     "director": "Ruben Fleischer",
-    "mainCharacterIds": ["spider-man"],
-    "connectedMovieIds": ["spider-man-no-way-home-2021", "spider-man-3-2007"],
+    "mainCharacterIds": [
+      "venom",
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "venom-let-there-be-carnage-2021",
+      "venom-the-last-dance-2024",
+      "spider-man-no-way-home-2021"
+    ],
     "storySummary": "Investigative journalist Eddie Brock bonds with an extraterrestrial symbiote inside the Life Foundation's San Francisco labs, forming an unruly lethal-protector alliance against Riot.",
-    "chronologyOrder": 56,
-    "chronologyEra": "2018 · Earth-688 San Francisco",
+    "chronologyOrder": 210,
+    "chronologyEra": "2018 · Sony Spider-Man Universe (Earth-688)",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Operates in Sony's separate Earth-688 continuity, briefly brushed by the No Way Home multiversal spell.",
     "officialTrailerUrl": "https://www.youtube.com/results?search_query=Venom+2018+official+trailer",
@@ -1845,6 +2462,757 @@
       "trackId": "dark-dimension",
       "trackLabel": "Symbiote Nocturne",
       "transitionDuration": 1.6
+    },
+    "decade": "2010s",
+    "movieType": "live-action",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
+  },
+  {
+    "id": "venom-let-there-be-carnage-2021",
+    "title": "Venom: Let There Be Carnage",
+    "releaseDate": "2021-10-01",
+    "releaseYear": 2021,
+    "decade": "2020s",
+    "movieType": "live-action",
+    "universeId": "ssu-earth-688",
+    "continuityCategory": "Sony Spider-Man Universe",
+    "sagaId": "ssu-symbiote-saga",
+    "phaseLabel": "SSU · Earth-688",
+    "runtimeMinutes": 97,
+    "director": "Andy Serkis",
+    "mainCharacterIds": [
+      "venom"
+    ],
+    "connectedMovieIds": [
+      "venom-2018",
+      "venom-the-last-dance-2024",
+      "spider-man-no-way-home-2021"
+    ],
+    "storySummary": "Eddie Brock attempts to reignite his journalism career by interviewing serial killer Cletus Kasady, who becomes host to the deadly red symbiote Carnage and breaks free from San Quentin.",
+    "chronologyOrder": 211,
+    "chronologyEra": "2021 · Sony Spider-Man Universe (Earth-688)",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Direct sequel to Venom (2018) on Earth-688; its post-credits scene momentarily pulls Eddie Brock into the MCU via Doctor Strange's No Way Home spell.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Venom+Let+There+Be+Carnage+2021+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dark-dimension",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.85,
+      "primaryHex": "#C81E3A",
+      "accentHex": "#818CF8"
+    },
+    "audio": {
+      "trackId": "dark-dimension",
+      "trackLabel": "Crimson Symbiote",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "morbius-2022",
+    "title": "Morbius",
+    "releaseDate": "2022-04-01",
+    "releaseYear": 2022,
+    "decade": "2020s",
+    "movieType": "live-action",
+    "universeId": "ssu-earth-688",
+    "continuityCategory": "Sony Spider-Man Universe",
+    "sagaId": "ssu-symbiote-saga",
+    "phaseLabel": "SSU · Earth-688",
+    "runtimeMinutes": 104,
+    "director": "Daniel Espinosa",
+    "mainCharacterIds": [
+      "venom"
+    ],
+    "connectedMovieIds": [
+      "venom-2018",
+      "spider-man-no-way-home-2021"
+    ],
+    "storySummary": "Dangerously ill with a rare blood disorder, biochemist Dr. Michael Morbius undergoes a radical vampire-bat experiment that grants superhuman strength alongside an insatiable bloodlust.",
+    "chronologyOrder": 212,
+    "chronologyEra": "2022 · Sony Spider-Man Universe (Earth-688)",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Standalone SSU entry on Earth-688 featuring a disputed multiverse incursion cameo by Adrian Toomes.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Morbius+2022+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dark-dimension",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.78,
+      "primaryHex": "#818CF8",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "dark-dimension",
+      "trackLabel": "Nocturnal Echolocation",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "madame-web-2024",
+    "title": "Madame Web",
+    "releaseDate": "2024-02-14",
+    "releaseYear": 2024,
+    "decade": "2020s",
+    "movieType": "live-action",
+    "universeId": "ssu-earth-688",
+    "continuityCategory": "Sony Spider-Man Universe",
+    "sagaId": "ssu-symbiote-saga",
+    "phaseLabel": "SSU · 2003 Timeline",
+    "runtimeMinutes": 116,
+    "director": "S. J. Clarkson",
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [
+      "venom-2018",
+      "kraven-the-hunter-2024"
+    ],
+    "storySummary": "Manhattan paramedic Cassandra Webb develops clairvoyant visions of branching futures and must protect three young women targeted by spider-enhanced adversary Ezekiel Sims.",
+    "chronologyOrder": 209,
+    "chronologyEra": "2003 · Standalone Sony Timeline",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "Set in 2003 within Sony's broader Spider-Man film catalog; its exact continuity link to Venom's Earth-688 remains intentionally unconfirmed.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Madame+Web+2024+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "visualExperience": {
+      "environment": "violet-multiverse",
+      "lighting": "mystic",
+      "particleIntensity": 0.76,
+      "primaryHex": "#9333EA",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "violet-multiverse",
+      "trackLabel": "Threads of Foresight",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "venom-the-last-dance-2024",
+    "title": "Venom: The Last Dance",
+    "releaseDate": "2024-10-25",
+    "releaseYear": 2024,
+    "decade": "2020s",
+    "movieType": "live-action",
+    "universeId": "ssu-earth-688",
+    "continuityCategory": "Sony Spider-Man Universe",
+    "sagaId": "ssu-symbiote-saga",
+    "phaseLabel": "SSU · Earth-688",
+    "runtimeMinutes": 109,
+    "director": "Kelly Marcel",
+    "mainCharacterIds": [
+      "venom"
+    ],
+    "connectedMovieIds": [
+      "venom-2018",
+      "venom-let-there-be-carnage-2021",
+      "spider-man-no-way-home-2021"
+    ],
+    "storySummary": "Hunted by military operatives at Area 51 and monstrous Xenophages dispatched by the symbiote creator Knull, Eddie Brock and Venom face a final road-trip reckoning that demands the ultimate sacrifice.",
+    "chronologyOrder": 213,
+    "chronologyEra": "2024 · Sony Spider-Man Universe (Earth-688)",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Directly follows Eddie and Venom's return to Earth-688 after their brief No Way Home displacement.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Venom+The+Last+Dance+2024+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dark-dimension",
+      "lighting": "dramatic",
+      "particleIntensity": 0.88,
+      "primaryHex": "#818CF8",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "dark-dimension",
+      "trackLabel": "The Codex Reckoning",
+      "transitionDuration": 1.6
+    }
+  },
+  {
+    "id": "kraven-the-hunter-2024",
+    "title": "Kraven the Hunter",
+    "releaseDate": "2024-12-13",
+    "releaseYear": 2024,
+    "decade": "2020s",
+    "movieType": "live-action",
+    "universeId": "ssu-earth-688",
+    "continuityCategory": "Sony Spider-Man Universe",
+    "sagaId": "ssu-symbiote-saga",
+    "phaseLabel": "SSU · Earth-688",
+    "runtimeMinutes": 127,
+    "director": "J. C. Chandor",
+    "mainCharacterIds": [
+      "venom"
+    ],
+    "connectedMovieIds": [
+      "venom-2018",
+      "morbius-2022"
+    ],
+    "storySummary": "Forged by a ruthless crime-lord father and transformed after a near-fatal lion attack in the wild, Sergei Kravinoff embarks on a brutal quest to become the world's deadliest apex hunter.",
+    "chronologyOrder": 214,
+    "chronologyEra": "2024 · Sony Spider-Man Universe (Earth-688)",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Standalone R-rated chapter within Sony's Spider-Man Universe, independent of MCU canon.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Kraven+the+Hunter+2024+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dark-dimension",
+      "lighting": "dramatic",
+      "particleIntensity": 0.74,
+      "primaryHex": "#E2B76E",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "dark-dimension",
+      "trackLabel": "Apex Predator",
+      "transitionDuration": 1.6
+    }
+  },
+  {
+    "id": "x-men-origins-wolverine-2009",
+    "title": "X-Men Origins: Wolverine",
+    "releaseDate": "2009-05-01",
+    "releaseYear": 2009,
+    "decade": "2000s",
+    "movieType": "live-action",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "sagaId": "xmen-legacy-saga",
+    "phaseLabel": "Wolverine Solo · Earth-10005",
+    "runtimeMinutes": 107,
+    "director": "Gavin Hood",
+    "mainCharacterIds": [
+      "wolverine",
+      "deadpool",
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x-men-2000",
+      "x2-2003",
+      "the-wolverine-2013",
+      "deadpool-2-2018"
+    ],
+    "storySummary": "Spanning over a century of warfare beside Victor Creed, James 'Logan' Howlett joins William Stryker's Team X and undergoes the agonizing adamantium Weapon X bonding that defines his destiny.",
+    "chronologyOrder": 102,
+    "chronologyEra": "1845 – 1979 · Original Earth-10005 Past",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "Several character ages and events conflict with X-Men: First Class and Deadpool, later playfully erased in Deadpool 2.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X-Men+Origins+Wolverine+2009+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "visualExperience": {
+      "environment": "golden-celestial",
+      "lighting": "dramatic",
+      "particleIntensity": 0.76,
+      "primaryHex": "#E2B76E",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "golden-celestial",
+      "trackLabel": "Alkali Adamantium",
+      "transitionDuration": 1.6
+    }
+  },
+  {
+    "id": "the-wolverine-2013",
+    "title": "The Wolverine",
+    "releaseDate": "2013-07-26",
+    "releaseYear": 2013,
+    "decade": "2010s",
+    "movieType": "live-action",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "sagaId": "xmen-legacy-saga",
+    "phaseLabel": "Wolverine Solo · Earth-10005",
+    "runtimeMinutes": 126,
+    "director": "James Mangold",
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x-men-the-last-stand-2006",
+      "x-men-days-of-future-past-2014",
+      "logan-2017"
+    ],
+    "storySummary": "Haunted by Jean Grey's loss, Logan travels to modern Japan at the summons of an old acquaintance from Nagasaki, where his healing factor is compromised amidst yakuza blades and the Silver Samurai.",
+    "chronologyOrder": 108,
+    "chronologyEra": "2013 · Original Earth-10005 Post-Last Stand",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Follows X-Men: The Last Stand and transitions via its airport epilogue directly into the 2023 Sentinel future of Days of Future Past.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Wolverine+2013+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "visualExperience": {
+      "environment": "golden-celestial",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.72,
+      "primaryHex": "#E2B76E",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "golden-celestial",
+      "trackLabel": "Ronin of Steel",
+      "transitionDuration": 1.6
+    }
+  },
+  {
+    "id": "x-men-apocalypse-2016",
+    "title": "X-Men: Apocalypse",
+    "releaseDate": "2016-05-27",
+    "releaseYear": 2016,
+    "decade": "2010s",
+    "movieType": "live-action",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "sagaId": "xmen-legacy-saga",
+    "phaseLabel": "Revised Earth-10005 · 1983",
+    "runtimeMinutes": 144,
+    "director": "Bryan Singer",
+    "mainCharacterIds": [
+      "professor-x",
+      "wolverine"
+    ],
+    "connectedMovieIds": [
+      "x-men-days-of-future-past-2014",
+      "dark-phoenix-2019"
+    ],
+    "storySummary": "Awakened after millennia in 1983 Egypt, the world's first mutant En Sabah Nur recruits Four Horsemen—including Magneto—forcing Xavier, Mystique, and young Jean Grey to unite a new X-Men team.",
+    "chronologyOrder": 112,
+    "chronologyEra": "1983 · Revised Earth-10005 Timeline",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Unfolds ten years after the 1973 temporal rewrite of Days of Future Past.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X-Men+Apocalypse+2016+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_trickster_sovereign_1795358291599.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "visualExperience": {
+      "environment": "golden-celestial",
+      "lighting": "dramatic",
+      "particleIntensity": 0.86,
+      "primaryHex": "#E2B76E",
+      "accentHex": "#38BDF8"
+    },
+    "audio": {
+      "trackId": "golden-celestial",
+      "trackLabel": "Four Horsemen Rising",
+      "transitionDuration": 1.6
+    }
+  },
+  {
+    "id": "dark-phoenix-2019",
+    "title": "Dark Phoenix",
+    "releaseDate": "2019-06-07",
+    "releaseYear": 2019,
+    "decade": "2010s",
+    "movieType": "live-action",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "sagaId": "xmen-legacy-saga",
+    "phaseLabel": "Revised Earth-10005 · 1992",
+    "runtimeMinutes": 114,
+    "director": "Simon Kinberg",
+    "mainCharacterIds": [
+      "professor-x"
+    ],
+    "connectedMovieIds": [
+      "x-men-apocalypse-2016",
+      "x-men-days-of-future-past-2014"
+    ],
+    "storySummary": "During a 1992 orbital rescue mission, Jean Grey absorbs an immense cosmic solar force that amplifies her telepathy and fractures the bonds of Xavier's X-Men family.",
+    "chronologyOrder": 113,
+    "chronologyEra": "1992 · Revised Earth-10005 Timeline",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Final mainline ensemble film of 20th Century Fox's X-Men continuity, set nine years after Apocalypse.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Dark+Phoenix+2019+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "visualExperience": {
+      "environment": "dramatic-crimson",
+      "lighting": "celestial",
+      "particleIntensity": 0.88,
+      "primaryHex": "#C81E3A",
+      "accentHex": "#E2B76E"
+    },
+    "audio": {
+      "trackId": "dramatic-crimson",
+      "trackLabel": "Solar Phoenix",
+      "transitionDuration": 1.6
+    }
+  },
+  {
+    "id": "the-new-mutants-2020",
+    "title": "The New Mutants",
+    "releaseDate": "2020-08-28",
+    "releaseYear": 2020,
+    "decade": "2020s",
+    "movieType": "live-action",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "sagaId": "xmen-legacy-saga",
+    "phaseLabel": "Earth-10005 Spin-Off",
+    "runtimeMinutes": 94,
+    "director": "Josh Boone",
+    "mainCharacterIds": [
+      "wolverine"
+    ],
+    "connectedMovieIds": [
+      "logan-2017",
+      "dark-phoenix-2019"
+    ],
+    "storySummary": "Five young mutants discovering their volatile abilities are confined inside an isolated hospital facility where their deepest traumas begin manifesting as deadly physical nightmares.",
+    "chronologyOrder": 118,
+    "chronologyEra": "2020s · Adjacent Earth-10005 Spin-Off",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Final Fox-era mutant film, linked indirectly to Essex Corp and the Transigen imagery seen in Logan.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+New+Mutants+2020+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dark-dimension",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.72,
+      "primaryHex": "#9333EA",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "dark-dimension",
+      "trackLabel": "Demon Bear Echo",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "fantastic-four-rise-of-the-silver-surfer-2007",
+    "title": "Fantastic Four: Rise of the Silver Surfer",
+    "releaseDate": "2007-06-15",
+    "releaseYear": 2007,
+    "decade": "2000s",
+    "movieType": "live-action",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "sagaId": "fantastic-four-continuities",
+    "phaseLabel": "Fox Fantastic Four · Earth-121698",
+    "runtimeMinutes": 92,
+    "director": "Tim Story",
+    "mainCharacterIds": [
+      "mister-fantastic"
+    ],
+    "connectedMovieIds": [
+      "fantastic-four-2005",
+      "fantastic-four-first-steps-2025"
+    ],
+    "storySummary": "As Reed Richards and Sue Storm prepare to marry, an enigmatic cosmic herald known as the Silver Surfer streaks across Earth—heralding the planet-devouring arrival of Galactus and Doctor Doom's return.",
+    "chronologyOrder": 231,
+    "chronologyEra": "2007 · Earth-121698 Continuity",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Direct sequel to 2005's Fantastic Four within Fox's standalone Earth-121698 continuity, distinct from the MCU.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Fantastic+Four+Rise+of+the+Silver+Surfer+2007+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "visualExperience": {
+      "environment": "celestial-cosmos",
+      "lighting": "celestial",
+      "particleIntensity": 0.84,
+      "primaryHex": "#38BDF8",
+      "accentHex": "#E2E8F0"
+    },
+    "audio": {
+      "trackId": "celestial-cosmos",
+      "trackLabel": "Silver Herald",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "fantastic-four-2015",
+    "title": "Fantastic Four (2015)",
+    "releaseDate": "2015-08-07",
+    "releaseYear": 2015,
+    "decade": "2010s",
+    "movieType": "live-action",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "sagaId": "fantastic-four-continuities",
+    "phaseLabel": "2015 Reboot · Earth-15866",
+    "runtimeMinutes": 100,
+    "director": "Josh Trank",
+    "mainCharacterIds": [
+      "mister-fantastic"
+    ],
+    "connectedMovieIds": [
+      "fantastic-four-2005",
+      "fantastic-four-first-steps-2025"
+    ],
+    "storySummary": "Four gifted young outsiders teleport to the perilous alternate dimension Planet Zero, returning physically transformed as they must unite against a corrupted Victor Von Doom.",
+    "chronologyOrder": 232,
+    "chronologyEra": "2015 · Standalone Reboot (Earth-15866)",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Standalone 20th Century Fox reboot unrelated to either the 2005 duology or Marvel Studios' MCU Phase Six film.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Fantastic+Four+2015+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "visualExperience": {
+      "environment": "dark-dimension",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.78,
+      "primaryHex": "#38BDF8",
+      "accentHex": "#818CF8"
+    },
+    "audio": {
+      "trackId": "dark-dimension",
+      "trackLabel": "Planet Zero Rift",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "blade-trinity-2004",
+    "title": "Blade: Trinity",
+    "releaseDate": "2004-12-08",
+    "releaseYear": 2004,
+    "decade": "2000s",
+    "movieType": "live-action",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "sagaId": "independent-pioneer-era",
+    "phaseLabel": "Blade Trilogy · Earth-26320",
+    "runtimeMinutes": 113,
+    "director": "David S. Goyer",
+    "mainCharacterIds": [
+      "blade"
+    ],
+    "connectedMovieIds": [
+      "blade-1998",
+      "blade-2-2002",
+      "deadpool-and-wolverine-2024"
+    ],
+    "storySummary": "Framed by vampire leadership and hunted by the FBI, Blade joins forces with the Nightstalkers to confront the resurrected progenitor of all vampires, Drake.",
+    "chronologyOrder": 303,
+    "chronologyEra": "2004 · Earth-26320 Finale",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Concludes the original Wesley Snipes Blade trilogy inside its standalone Earth-26320 continuity.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Blade+Trinity+2004+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dark-dimension",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.76,
+      "primaryHex": "#C81E3A",
+      "accentHex": "#818CF8"
+    },
+    "audio": {
+      "trackId": "dark-dimension",
+      "trackLabel": "Daywalker's Eclipse",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "daredevil-2003",
+    "title": "Daredevil",
+    "releaseDate": "2003-02-14",
+    "releaseYear": 2003,
+    "decade": "2000s",
+    "movieType": "live-action",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "sagaId": "independent-pioneer-era",
+    "phaseLabel": "Standalone Adaptation · Earth-701306",
+    "runtimeMinutes": 103,
+    "director": "Mark Steven Johnson",
+    "mainCharacterIds": [
+      "daredevil"
+    ],
+    "connectedMovieIds": [
+      "deadpool-and-wolverine-2024",
+      "spider-man-no-way-home-2021"
+    ],
+    "storySummary": "Blinded in childhood by radioactive waste that heightened his remaining senses into radar perception, Hell's Kitchen attorney Matt Murdock fights Kingpin and Bullseye by night as Daredevil.",
+    "chronologyOrder": 305,
+    "chronologyEra": "2003 · Standalone Earth-701306",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Standalone 20th Century Fox continuity (Earth-701306), distinct from Charlie Cox's MCU Matt Murdock; echoed via Elektra in Deadpool & Wolverine.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Daredevil+2003+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dramatic-crimson",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.74,
+      "primaryHex": "#C81E3A",
+      "accentHex": "#94A3B8"
+    },
+    "audio": {
+      "trackId": "dramatic-crimson",
+      "trackLabel": "Rain Over Hell's Kitchen",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "hulk-2003",
+    "title": "Hulk (2003)",
+    "releaseDate": "2003-06-20",
+    "releaseYear": 2003,
+    "decade": "2000s",
+    "movieType": "live-action",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "sagaId": "independent-pioneer-era",
+    "phaseLabel": "Standalone Adaptation · Earth-400083",
+    "runtimeMinutes": 138,
+    "director": "Ang Lee",
+    "mainCharacterIds": [
+      "hulk"
+    ],
+    "connectedMovieIds": [
+      "the-incredible-hulk-2008"
+    ],
+    "storySummary": "Following a gamma laboratory accident that unlocks repressed genetic trauma inherited from his father, scientist Bruce Banner transforms into a towering emerald behemoth pursued across the desert by the U.S. military.",
+    "chronologyOrder": 306,
+    "chronologyEra": "2003 · Standalone Earth-400083",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Independent Universal Pictures adaptation directed by Ang Lee; completely separate from 2008's MCU The Incredible Hulk.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Hulk+2003+Ang+Lee+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "visualExperience": {
+      "environment": "cosmic-blue",
+      "lighting": "dramatic",
+      "particleIntensity": 0.78,
+      "primaryHex": "#34D399",
+      "accentHex": "#38BDF8"
+    },
+    "audio": {
+      "trackId": "cosmic-blue",
+      "trackLabel": "Desert Gamma Fracture",
+      "transitionDuration": 1.6
+    }
+  },
+  {
+    "id": "the-punisher-2004",
+    "title": "The Punisher",
+    "releaseDate": "2004-04-16",
+    "releaseYear": 2004,
+    "decade": "2000s",
+    "movieType": "live-action",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "sagaId": "independent-pioneer-era",
+    "phaseLabel": "Standalone Adaptation · Earth-58732",
+    "runtimeMinutes": 124,
+    "director": "Jonathan Hensleigh",
+    "mainCharacterIds": [
+      "daredevil"
+    ],
+    "connectedMovieIds": [
+      "daredevil-2003",
+      "blade-1998"
+    ],
+    "storySummary": "After an undercover sting ends in the massacre of his entire family by Tampa crime syndicate boss Howard Saint, former FBI agent Frank Castle wages a methodical one-man war of retribution.",
+    "chronologyOrder": 307,
+    "chronologyEra": "2004 · Standalone Earth-58732",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Standalone Lionsgate/Artisan theatrical adaptation separate from MCU canon and later series iterations.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Punisher+2004+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dark-dimension",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.65,
+      "primaryHex": "#94A3B8",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "dark-dimension",
+      "trackLabel": "Nocturne of Vengeance",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "ghost-rider-2007",
+    "title": "Ghost Rider",
+    "releaseDate": "2007-02-16",
+    "releaseYear": 2007,
+    "decade": "2000s",
+    "movieType": "live-action",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "sagaId": "independent-pioneer-era",
+    "phaseLabel": "Standalone Adaptation · Earth-121347",
+    "runtimeMinutes": 110,
+    "director": "Mark Steven Johnson",
+    "mainCharacterIds": [
+      "blade"
+    ],
+    "connectedMovieIds": [
+      "blade-1998",
+      "daredevil-2003"
+    ],
+    "storySummary": "Motorcycle stuntman Johnny Blaze sells his soul to Mephistopheles to save his father, becoming the blazing supernatural bounty hunter Ghost Rider tasked with stopping Blackheart.",
+    "chronologyOrder": 308,
+    "chronologyEra": "2007 · Standalone Earth-121347",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Standalone Columbia Pictures supernatural Marvel adaptation outside MCU canon.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Ghost+Rider+2007+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "visualExperience": {
+      "environment": "dramatic-crimson",
+      "lighting": "nocturnal",
+      "particleIntensity": 0.85,
+      "primaryHex": "#F97316",
+      "accentHex": "#C81E3A"
+    },
+    "audio": {
+      "trackId": "dramatic-crimson",
+      "trackLabel": "Hellfire Highway",
+      "transitionDuration": 1.5
+    }
+  },
+  {
+    "id": "big-hero-6-2014",
+    "title": "Big Hero 6",
+    "releaseDate": "2014-11-07",
+    "releaseYear": 2014,
+    "decade": "2010s",
+    "movieType": "animated",
+    "isMilestone": true,
+    "milestoneLabel": "Academy Award-winning animated Marvel adaptation",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "sagaId": "independent-pioneer-era",
+    "phaseLabel": "Animated Adaptation · Earth-14123",
+    "runtimeMinutes": 102,
+    "director": "Don Hall & Chris Williams",
+    "mainCharacterIds": [
+      "iron-man"
+    ],
+    "connectedMovieIds": [
+      "spider-man-into-the-spider-verse-2018"
+    ],
+    "storySummary": "In futuristic San Fransokyo, robotics prodigy Hiro Hamada and his compassionate inflatable healthcare companion Baymax assemble a high-tech team of friends to uncover a microbot conspiracy.",
+    "chronologyOrder": 310,
+    "chronologyEra": "2014 · Animated Marvel Continuity (Earth-14123)",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Walt Disney Animation Studios feature loosely adapted from Marvel Comics' Big Hero 6; strictly separate from MCU canon.",
+    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Big+Hero+6+2014+official+trailer",
+    "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "visualExperience": {
+      "environment": "celestial-cosmos",
+      "lighting": "kinetic",
+      "particleIntensity": 0.82,
+      "primaryHex": "#38BDF8",
+      "accentHex": "#EF4444"
+    },
+    "audio": {
+      "trackId": "celestial-cosmos",
+      "trackLabel": "San Fransokyo Horizon",
+      "transitionDuration": 1.5
     }
   }
 ]

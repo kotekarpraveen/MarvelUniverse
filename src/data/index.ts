@@ -1,14 +1,17 @@
 import universesRaw from './universes.json';
 import charactersRaw from './characters.json';
 import moviesRaw from './movies.json';
+import seriesRaw from './series.json';
 import sagasRaw from './sagas.json';
 import timelinesRaw from './timelines.json';
 import connectionsRaw from './connections.json';
 import type {
   Character,
   ConnectionLink,
+  ContinuityCategory,
   Movie,
   Saga,
+  SeriesItem,
   TimelineEventItem,
   Universe,
 } from '../types/multiverse';
@@ -16,6 +19,7 @@ import type {
 export const UNIVERSES: Universe[] = universesRaw as Universe[];
 export const CHARACTERS: Character[] = charactersRaw as Character[];
 export const MOVIES: Movie[] = moviesRaw as Movie[];
+export const SERIES: SeriesItem[] = seriesRaw as SeriesItem[];
 export const SAGAS: Saga[] = sagasRaw as Saga[];
 export const TIMELINE_EVENTS: TimelineEventItem[] = timelinesRaw as TimelineEventItem[];
 export const CONNECTIONS: ConnectionLink[] = connectionsRaw as ConnectionLink[];
@@ -28,6 +32,9 @@ export const CHARACTER_BY_ID: Record<string, Character> = Object.fromEntries(
 );
 export const MOVIE_BY_ID: Record<string, Movie> = Object.fromEntries(
   MOVIES.map((m) => [m.id, m]),
+);
+export const SERIES_BY_ID: Record<string, SeriesItem> = Object.fromEntries(
+  SERIES.map((s) => [s.id, s]),
 );
 export const SAGA_BY_ID: Record<string, Saga> = Object.fromEntries(
   SAGAS.map((s) => [s.id, s]),
@@ -53,6 +60,207 @@ export function getMoviesByReleaseDate(): Movie[] {
 
 export function getMoviesByChronology(): Movie[] {
   return [...MOVIES].sort((a, b) => a.chronologyOrder - b.chronologyOrder);
+}
+
+export function getMovieReleasePosition(movieId: string): number {
+  const sorted = getMoviesByReleaseDate();
+  const idx = sorted.findIndex((m) => m.id === movieId);
+  return idx >= 0 ? idx + 1 : 0;
+}
+
+export function getMovieChronologyPosition(movieId: string): {
+  position: number;
+  totalInContinuity: number;
+} {
+  const movie = MOVIE_BY_ID[movieId];
+  if (!movie) return { position: 0, totalInContinuity: 0 };
+  const sameContinuity = MOVIES.filter(
+    (m) => m.continuityCategory === movie.continuityCategory,
+  ).sort((a, b) => a.chronologyOrder - b.chronologyOrder);
+  const idx = sameContinuity.findIndex((m) => m.id === movieId);
+  return {
+    position: idx >= 0 ? idx + 1 : 0,
+    totalInContinuity: sameContinuity.length,
+  };
+}
+
+export type McuChronologyEntry =
+  | {
+      kind: 'movie';
+      id: string;
+      chronologyOrder: number;
+      phaseLabel: string;
+      chronologyEra: string;
+      chronologyConfidence: 'confirmed' | 'approximate' | 'disputed';
+      chronologyNote: string;
+      movie: Movie;
+    }
+  | {
+      kind: 'series';
+      id: string;
+      chronologyOrder: number;
+      phaseLabel: string;
+      chronologyEra: string;
+      chronologyConfidence: 'confirmed' | 'approximate' | 'disputed';
+      chronologyNote: string;
+      series: SeriesItem;
+    };
+
+export function getMcuChronologyEntries(includeSeries: boolean): McuChronologyEntry[] {
+  const mcuMovies: McuChronologyEntry[] = MOVIES.filter(
+    (m) => m.continuityCategory === 'Marvel Cinematic Universe',
+  ).map((m) => ({
+    kind: 'movie',
+    id: m.id,
+    chronologyOrder: m.chronologyOrder,
+    phaseLabel: m.phaseLabel,
+    chronologyEra: m.chronologyEra,
+    chronologyConfidence: m.chronologyConfidence,
+    chronologyNote: m.chronologyNote,
+    movie: m,
+  }));
+
+  const mcuSeries: McuChronologyEntry[] = includeSeries
+    ? SERIES.map((s) => ({
+        kind: 'series',
+        id: s.id,
+        chronologyOrder: s.chronologyOrder,
+        phaseLabel: s.phaseLabel,
+        chronologyEra: s.chronologyEra,
+        chronologyConfidence: s.chronologyConfidence,
+        chronologyNote: s.chronologyNote,
+        series: s,
+      }))
+    : [];
+
+  return [...mcuMovies, ...mcuSeries].sort(
+    (a, b) => a.chronologyOrder - b.chronologyOrder,
+  );
+}
+
+export interface ContentCoverageReport {
+  totalMovies: number;
+  liveActionMovies: number;
+  animatedMovies: number;
+  totalCharacters: number;
+  totalSeries: number;
+  totalUniverses: number;
+  totalSagas: number;
+  continuityBreakdown: {
+    category: ContinuityCategory;
+    count: number;
+    span: string;
+    canonStatus: string;
+  }[];
+  mcuPhaseBreakdown: {
+    phase: string;
+    count: number;
+  }[];
+  unverifiedRuntimeMovies: Movie[];
+  approximateChronologyCount: number;
+  disputedChronologyMovies: Movie[];
+  futurePlannedAdditions: {
+    title: string;
+    continuity: string;
+    expectedWindow: string;
+    note: string;
+  }[];
+}
+
+export function getContentCoverageReport(): ContentCoverageReport {
+  const categories: { category: ContinuityCategory; canonStatus: string }[] = [
+    { category: 'Marvel Cinematic Universe', canonStatus: 'Primary Marvel Studios Canon (Phases 1–6)' },
+    { category: 'X-Men Film Continuity', canonStatus: 'Separate 20th Century Fox Continuity (Earth-10005)' },
+    { category: 'Spider-Man Film Continuities', canonStatus: 'Separate Sony Live-Action & Animated Realities' },
+    { category: 'Sony Spider-Man Universe', canonStatus: 'Separate Sony Anti-Hero Continuity (Earth-688)' },
+    { category: 'Alternate Realities & Crossovers', canonStatus: 'Standalone Fantastic Four Realities (2005/2007, 2015)' },
+    { category: 'Other Marvel Film Continuities', canonStatus: 'Blade Trilogy & Independent Marvel Adaptations' },
+  ];
+
+  const continuityBreakdown = categories.map(({ category, canonStatus }) => {
+    const items = MOVIES.filter((m) => m.continuityCategory === category);
+    const years = items.map((m) => m.releaseYear).sort((a, b) => a - b);
+    const span =
+      years.length > 0
+        ? years[0] === years[years.length - 1]
+          ? String(years[0])
+          : `${years[0]} – ${years[years.length - 1]}`
+        : '—';
+    return {
+      category,
+      count: items.length,
+      span,
+      canonStatus,
+    };
+  });
+
+  const mcuPhases = [
+    'Phase One',
+    'Phase Two',
+    'Phase Three',
+    'Phase Four',
+    'Phase Five',
+    'Phase Six',
+  ];
+  const mcuPhaseBreakdown = mcuPhases.map((phase) => ({
+    phase,
+    count: MOVIES.filter(
+      (m) =>
+        m.continuityCategory === 'Marvel Cinematic Universe' &&
+        m.phaseLabel === phase,
+    ).length,
+  }));
+
+  return {
+    totalMovies: MOVIES.length,
+    liveActionMovies: MOVIES.filter((m) => m.movieType === 'live-action').length,
+    animatedMovies: MOVIES.filter((m) => m.movieType === 'animated').length,
+    totalCharacters: CHARACTERS.length,
+    totalSeries: SERIES.length,
+    totalUniverses: UNIVERSES.length,
+    totalSagas: SAGAS.length,
+    continuityBreakdown,
+    mcuPhaseBreakdown,
+    unverifiedRuntimeMovies: MOVIES.filter((m) => m.runtimeMinutes === null),
+    approximateChronologyCount: MOVIES.filter(
+      (m) => m.chronologyConfidence === 'approximate',
+    ).length,
+    disputedChronologyMovies: MOVIES.filter(
+      (m) => m.chronologyConfidence === 'disputed',
+    ),
+    futurePlannedAdditions: [
+      {
+        title: 'Spider-Man: Brand New Day',
+        continuity: 'Marvel Cinematic Universe (Phase Six)',
+        expectedWindow: '2026',
+        note: 'Upcoming theatrical release — metadata held until official theatrical verification.',
+      },
+      {
+        title: 'Avengers: Doomsday',
+        continuity: 'Marvel Cinematic Universe (Phase Six)',
+        expectedWindow: '2026',
+        note: 'Upcoming Multiverse Saga convergence event; runtime and final chronology pending.',
+      },
+      {
+        title: 'Avengers: Secret Wars',
+        continuity: 'Marvel Cinematic Universe (Phase Six)',
+        expectedWindow: '2027',
+        note: 'Planned Multiverse Saga climax bridging MCU and legacy film continuities.',
+      },
+      {
+        title: 'Spider-Man: Beyond the Spider-Verse',
+        continuity: 'Animated Spider-Verse Continuity',
+        expectedWindow: '2027',
+        note: 'Concluding animated trilogy chapter; held out of verified theatrical catalog until release.',
+      },
+      {
+        title: 'Legacy Pre-1998 Adaptations (Howard the Duck, Punisher 1989)',
+        continuity: 'Historical Independent Adaptations',
+        expectedWindow: 'Archival Expansion',
+        note: 'Queued for future archival catalog expansion outside modern theatrical canon.',
+      },
+    ],
+  };
 }
 
 export function getCharacterConnections(characterId: string): {
@@ -97,15 +305,15 @@ export interface SearchResultItem {
 
 export const SEARCH_SUGGESTIONS = [
   'Phase One',
-  'Phase Three',
-  'Phase Five',
+  'Phase Six',
   'Doctor Strange',
-  'Iron Man',
-  'Black Panther',
+  'Fantastic Four',
+  'Venom',
+  'Professor X',
   'Spider-Man',
-  'Thanos',
-  'Deadpool',
-  'Earth-10005',
+  'Wolverine',
+  'Daredevil',
+  'Earth-688',
 ];
 
 export function searchMultiverse(
@@ -152,7 +360,7 @@ export function searchMultiverse(
     for (const m of MOVIES) {
       const score = matchScore(
         m.title,
-        `${m.director} ${m.releaseYear} ${m.storySummary} ${m.phaseLabel} ${m.continuityCategory}`,
+        `${m.director} ${m.releaseYear} ${m.decade} ${m.movieType} ${m.storySummary} ${m.phaseLabel} ${m.continuityCategory}`,
       );
       if (score > 0) {
         results.push({

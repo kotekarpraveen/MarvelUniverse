@@ -16,8 +16,10 @@ import {
   UNIVERSE_BY_ID,
   UNIVERSES,
 } from '../data';
+import { AudioDirector } from '../engine/audio/AudioDirector';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import type {
+  EnvironmentPresetId,
   UserProgressState,
   VisualQuality,
 } from '../types/multiverse';
@@ -30,6 +32,7 @@ interface WatchlistViewProps {
   onSetPreferredUniverse: (universeId: string | null) => void;
   onToggleAudio: () => void;
   onChangeVolume: (vol: number) => void;
+  onPreviewSoundscape?: (preset: EnvironmentPresetId) => void;
   onChangeQuality: (q: VisualQuality) => void;
   onToggleReducedMotion: (reduced: boolean) => void;
   onOpenMovie: (movieId: string) => void;
@@ -45,6 +48,7 @@ export function WatchlistView({
   onSetPreferredUniverse,
   onToggleAudio,
   onChangeVolume,
+  onPreviewSoundscape,
   onChangeQuality,
   onToggleReducedMotion,
   onOpenMovie,
@@ -341,6 +345,40 @@ export function WatchlistView({
                     aria-label="Master ambient volume"
                   />
                 </label>
+
+                {onPreviewSoundscape && (
+                  <div className="pt-2 space-y-2">
+                    <div className="text-xs text-[#8B98B0]">
+                      Original Procedural Soundscapes (6 Profiles)
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {AudioDirector.getAllSoundscapes().map((track) => {
+                        const active =
+                          progress.audioEnabled &&
+                          AudioDirector.getCurrentPreset() === track.id;
+                        return (
+                          <button
+                            key={track.id}
+                            type="button"
+                            onClick={() => onPreviewSoundscape(track.id)}
+                            className={`px-2.5 py-2 rounded-lg text-left border transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-[#E2B76E]/18 border-[#E2B76E]/65 text-white'
+                                : 'bg-white/[0.03] border-white/8 text-[#B8C4D8] hover:text-white hover:border-white/25'
+                            }`}
+                          >
+                            <div className="text-[11px] font-semibold truncate">
+                              {track.label}
+                            </div>
+                            <div className="text-[10px] text-[#8B98B0] truncate">
+                              {track.environmentTitle}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* 3D Visual Quality */}

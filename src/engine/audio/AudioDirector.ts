@@ -2,47 +2,76 @@ import type { EnvironmentPresetId } from '../../types/multiverse';
 
 interface SoundscapeRecipe {
   label: string;
+  environmentTitle: string;
   baseFreq: number;
   chordRatios: number[];
   filterFreq: number;
   shimmerFreq: number;
+  motifIntervals: number[];
+  motifTempoMs: number;
 }
 
+// Six original procedural ambient soundscapes—zero copyrighted Marvel scores
 const SOUNDSCAPES: Record<EnvironmentPresetId, SoundscapeRecipe> = {
   'cosmic-blue': {
-    label: 'Cosmic Gateway Ambience',
+    label: 'MCU Horizon Ambience',
+    environmentTitle: 'MCU Environment',
     baseFreq: 55.0, // A1
-    chordRatios: [1, 1.5, 2.0, 2.5],
-    filterFreq: 420,
+    chordRatios: [1, 1.5, 2.0, 2.5, 3.0],
+    filterFreq: 440,
     shimmerFreq: 440,
+    motifIntervals: [1, 1.5, 1.875, 2.0],
+    motifTempoMs: 2800,
+  },
+  'dramatic-crimson': {
+    label: 'Metropolis Web Pulse',
+    environmentTitle: 'Spider-Man Environment',
+    baseFreq: 49.0, // G1
+    chordRatios: [1, 1.2, 1.5, 2.0, 2.4],
+    filterFreq: 410,
+    shimmerFreq: 392.0,
+    motifIntervals: [1, 1.2, 1.5, 1.8],
+    motifTempoMs: 2100,
   },
   'golden-celestial': {
-    label: 'Celestial Realm Resonance',
+    label: 'Sanctuary Amber Elegy',
+    environmentTitle: 'X-Men Environment',
     baseFreq: 65.41, // C2
     chordRatios: [1, 1.25, 1.5, 2.25],
-    filterFreq: 540,
+    filterFreq: 520,
     shimmerFreq: 523.25,
+    motifIntervals: [1, 1.125, 1.5, 1.875],
+    motifTempoMs: 3100,
   },
   'violet-multiverse': {
     label: 'Astral Multiverse Drift',
+    environmentTitle: 'Multiverse Environment',
     baseFreq: 61.74, // B1
     chordRatios: [1, 1.333, 1.8, 2.4],
-    filterFreq: 480,
+    filterFreq: 490,
     shimmerFreq: 493.88,
+    motifIntervals: [1, 1.333, 1.667, 2.25],
+    motifTempoMs: 2500,
   },
-  'dramatic-crimson': {
-    label: 'Crimson Horizon Pulse',
-    baseFreq: 49.0, // G1
-    chordRatios: [1, 1.2, 1.5, 2.0],
-    filterFreq: 380,
-    shimmerFreq: 392.0,
+  'celestial-cosmos': {
+    label: 'Eternity Starfield Choir',
+    environmentTitle: 'Cosmic & Celestial Environment',
+    baseFreq: 73.42, // D2
+    chordRatios: [1, 1.5, 2.0, 2.25, 3.0],
+    filterFreq: 620,
+    shimmerFreq: 587.33,
+    motifIntervals: [1, 1.5, 2.0, 2.5],
+    motifTempoMs: 3400,
   },
   'dark-dimension': {
     label: 'Dark Dimension Echoes',
+    environmentTitle: 'Dark Dimension Environment',
     baseFreq: 43.65, // F1
     chordRatios: [1, 1.189, 1.5, 1.88],
     filterFreq: 310,
     shimmerFreq: 349.23,
+    motifIntervals: [1, 1.06, 1.414, 1.5],
+    motifTempoMs: 3600,
   },
 };
 
@@ -52,16 +81,28 @@ interface ActiveVoiceGroup {
   oscillators: OscillatorNode[];
   noiseSource?: AudioBufferSourceNode;
   lfo?: OscillatorNode;
+  motifTimer?: number;
 }
 
 class AudioDirectorEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private activeGroup: ActiveVoiceGroup | null = null;
+  private outgoingGroups: ActiveVoiceGroup[] = [];
   private isEnabled = false;
   private volume = 0.45;
   private currentPreset: EnvironmentPresetId = 'cosmic-blue';
   private noiseBuffer: AudioBuffer | null = null;
+  private listeners = new Set<() => void>();
+
+  public subscribe(listener: () => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  private notify() {
+    this.listeners.forEach((fn) => fn());
+  }
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -89,7 +130,6 @@ class AudioDirectorEngine {
     let lastOut = 0;
     for (let i = 0; i < length; i++) {
       const white = Math.random() * 2 - 1;
-      // Soft brownian cosmic wind noise
       data[i] = (lastOut + 0.02 * white) / 1.02;
       lastOut = data[i];
       data[i] *= 1.8;
@@ -117,32 +157,35 @@ class AudioDirectorEngine {
 
     const oscillators: OscillatorNode[] = [];
 
-    // Warm evolving harmonic pad
+    // Layered warm cinematic drone & harmonic fifth/ninth pad
     recipe.chordRatios.forEach((ratio, idx) => {
       const osc = ctx.createOscillator();
       osc.type = idx === 0 ? 'sine' : idx % 2 === 1 ? 'triangle' : 'sine';
       osc.frequency.setValueAtTime(recipe.baseFreq * ratio, ctx.currentTime);
-      osc.detune.setValueAtTime((idx - 1.5) * 6, ctx.currentTime);
+      osc.detune.setValueAtTime((idx - 1.5) * 5.5, ctx.currentTime);
 
       const voiceGain = ctx.createGain();
-      voiceGain.gain.setValueAtTime(idx === 0 ? 0.34 : 0.14 / (idx + 0.5), ctx.currentTime);
+      voiceGain.gain.setValueAtTime(
+        idx === 0 ? 0.34 : 0.13 / (idx + 0.45),
+        ctx.currentTime,
+      );
       osc.connect(voiceGain);
       voiceGain.connect(filter);
       osc.start();
       oscillators.push(osc);
     });
 
-    // Subtle slow breathing LFO on filter cutoff
+    // Slow breathing filter modulation
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
     lfo.type = 'sine';
-    lfo.frequency.setValueAtTime(0.09, ctx.currentTime);
-    lfoGain.gain.setValueAtTime(90, ctx.currentTime);
+    lfo.frequency.setValueAtTime(0.085, ctx.currentTime);
+    lfoGain.gain.setValueAtTime(95, ctx.currentTime);
     lfo.connect(lfoGain);
     lfoGain.connect(filter.frequency);
     lfo.start();
 
-    // Soft filtered cosmic dust breeze
+    // Soft filtered cosmic wind texture
     let noiseSource: AudioBufferSourceNode | undefined;
     if (this.noiseBuffer) {
       noiseSource = ctx.createBufferSource();
@@ -151,14 +194,37 @@ class AudioDirectorEngine {
       const noiseFilter = ctx.createBiquadFilter();
       noiseFilter.type = 'bandpass';
       noiseFilter.frequency.setValueAtTime(240, ctx.currentTime);
-      noiseFilter.Q.setValueAtTime(0.9, ctx.currentTime);
+      noiseFilter.Q.setValueAtTime(0.85, ctx.currentTime);
       const noiseGain = ctx.createGain();
-      noiseGain.gain.setValueAtTime(0.08, ctx.currentTime);
+      noiseGain.gain.setValueAtTime(0.075, ctx.currentTime);
       noiseSource.connect(noiseFilter);
       noiseFilter.connect(noiseGain);
       noiseGain.connect(groupGain);
       noiseSource.start();
     }
+
+    // Subtle generative crystalline shimmer motif unique to each universe
+    let step = 0;
+    const motifTimer = window.setInterval(() => {
+      if (!this.isEnabled || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const interval = recipe.motifIntervals[step % recipe.motifIntervals.length];
+      step += 1;
+
+      const noteOsc = this.ctx.createOscillator();
+      const noteGain = this.ctx.createGain();
+      noteOsc.type = 'sine';
+      noteOsc.frequency.setValueAtTime(recipe.shimmerFreq * interval * 0.5, now);
+
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.linearRampToValueAtTime(0.045, now + 0.45);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+      noteOsc.connect(noteGain);
+      noteGain.connect(groupGain);
+      noteOsc.start(now);
+      noteOsc.stop(now + 2.3);
+    }, recipe.motifTempoMs);
 
     return {
       preset,
@@ -166,11 +232,18 @@ class AudioDirectorEngine {
       oscillators,
       noiseSource,
       lfo,
+      motifTimer,
     };
   }
 
   private teardownGroup(group: ActiveVoiceGroup, delayMs: number) {
+    if (group.motifTimer !== undefined) {
+      window.clearInterval(group.motifTimer);
+      group.motifTimer = undefined;
+    }
+    this.outgoingGroups.push(group);
     window.setTimeout(() => {
+      this.outgoingGroups = this.outgoingGroups.filter((g) => g !== group);
       group.oscillators.forEach((osc) => {
         try {
           osc.stop();
@@ -188,7 +261,7 @@ class AudioDirectorEngine {
       } catch {
         // ignore cleanup race
       }
-    }, delayMs + 120);
+    }, delayMs + 140);
   }
 
   public enable(preset?: EnvironmentPresetId) {
@@ -199,18 +272,22 @@ class AudioDirectorEngine {
     this.isEnabled = true;
     const now = ctx.currentTime;
     this.masterGain.gain.cancelScheduledValues(now);
-    this.masterGain.gain.setTargetAtTime(this.volume * 0.45, now, 0.35);
+    this.masterGain.gain.setTargetAtTime(this.volume * 0.48, now, 0.35);
 
     if (!this.activeGroup) {
       const next = this.buildVoiceGroup(ctx, this.currentPreset);
       next.gainNode.gain.setTargetAtTime(1.0, now, 0.55);
       this.activeGroup = next;
     }
+    this.notify();
   }
 
   public disable() {
     this.isEnabled = false;
-    if (!this.ctx || !this.masterGain) return;
+    if (!this.ctx || !this.masterGain) {
+      this.notify();
+      return;
+    }
     const now = this.ctx.currentTime;
     this.masterGain.gain.cancelScheduledValues(now);
     this.masterGain.gain.setTargetAtTime(0.0001, now, 0.25);
@@ -220,30 +297,36 @@ class AudioDirectorEngine {
       this.activeGroup = null;
       this.teardownGroup(prev, 900);
     }
+    this.notify();
   }
 
   public setVolume(nextVolume: number) {
     this.volume = Math.max(0, Math.min(1, nextVolume));
     if (this.isEnabled && this.ctx && this.masterGain) {
       this.masterGain.gain.setTargetAtTime(
-        this.volume * 0.45,
+        this.volume * 0.48,
         this.ctx.currentTime,
         0.15,
       );
     }
+    this.notify();
   }
 
   public crossfadeTo(preset: EnvironmentPresetId, transitionDurationMs = 1800) {
     this.currentPreset = preset;
-    if (!this.isEnabled) return;
+    if (!this.isEnabled) {
+      this.notify();
+      return;
+    }
     const ctx = this.ensureContext();
     if (!ctx) return;
 
     if (this.activeGroup && this.activeGroup.preset === preset) return;
 
     const now = ctx.currentTime;
-    const fadeSeconds = Math.max(0.4, transitionDurationMs / 1000);
+    const fadeSeconds = Math.max(0.45, transitionDurationMs / 1000);
 
+    // Ensure no lingering simultaneous instances accumulate during rapid scrolling
     if (this.activeGroup) {
       const outgoing = this.activeGroup;
       outgoing.gainNode.gain.cancelScheduledValues(now);
@@ -259,13 +342,14 @@ class AudioDirectorEngine {
     incoming.gainNode.gain.setValueAtTime(0.0001, now);
     incoming.gainNode.gain.linearRampToValueAtTime(1.0, now + fadeSeconds);
     this.activeGroup = incoming;
+    this.notify();
   }
 
   public playPortalCue(type: 'hover' | 'enter') {
     if (!this.isEnabled || !this.ctx || !this.masterGain) return;
     const ctx = this.ctx;
     const now = ctx.currentTime;
-    const recipe = SOUNDSCAPES[this.currentPreset];
+    const recipe = SOUNDSCAPES[this.currentPreset] ?? SOUNDSCAPES['cosmic-blue'];
 
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -296,6 +380,18 @@ class AudioDirectorEngine {
 
   public getCurrentLabel(): string {
     return SOUNDSCAPES[this.currentPreset]?.label ?? 'Cosmic Ambience';
+  }
+
+  public getCurrentPreset(): EnvironmentPresetId {
+    return this.currentPreset;
+  }
+
+  public getAllSoundscapes(): { id: EnvironmentPresetId; label: string; environmentTitle: string }[] {
+    return (Object.keys(SOUNDSCAPES) as EnvironmentPresetId[]).map((id) => ({
+      id,
+      label: SOUNDSCAPES[id].label,
+      environmentTitle: SOUNDSCAPES[id].environmentTitle,
+    }));
   }
 }
 
