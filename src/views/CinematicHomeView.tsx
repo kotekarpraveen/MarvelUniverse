@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, ChevronDown, ChevronUp, FastForward, Sparkles } from 'lucide-react';
-import { CHARACTERS, MOVIES, UNIVERSE_BY_ID } from '../data';
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  FastForward,
+  Sparkles,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import { CHARACTERS, MOVIES, UNIVERSE_BY_ID, UNIVERSES } from '../data';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Character } from '../types/multiverse';
 
@@ -10,10 +19,13 @@ interface CinematicHomeViewProps {
   hoveredPortal: HoveredPortalInfo | null;
   reducedMotion: boolean;
   introCompleted: boolean;
+  audioEnabled: boolean;
   onCompleteIntro: () => void;
   onSelectFeaturedCharacter: (character: Character) => void;
   onEnterMultiverse: () => void;
+  onStartGuidedJourney: () => void;
   onInspectCharacter: (characterId: string) => void;
+  onToggleAudio: () => void;
 }
 
 const FEATURED_GATEWAY_IDS = [
@@ -33,10 +45,13 @@ export function CinematicHomeView({
   hoveredPortal,
   reducedMotion,
   introCompleted,
+  audioEnabled,
   onCompleteIntro,
   onSelectFeaturedCharacter,
   onEnterMultiverse,
+  onStartGuidedJourney,
   onInspectCharacter,
+  onToggleAudio,
 }: CinematicHomeViewProps) {
   const [phase, setPhase] = useState<number>(introCompleted || reducedMotion ? 3 : 0);
   const [dockOpen, setDockOpen] = useState(true);
@@ -93,12 +108,15 @@ export function CinematicHomeView({
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-2"
         >
-          <p className="text-xs sm:text-sm tracking-[0.26em] uppercase text-[#A8B3C7]">
-            Interactive Multiverse Observatory · {MOVIES.length} Films · Phases 1–6 · {CHARACTERS.length} Characters
+          <p className="text-xs sm:text-sm tracking-[0.24em] uppercase text-[#A8B3C7]">
+            Interactive 3D Observatory · {UNIVERSES.length} Film Realities · {MOVIES.length} Theatrical Films · {CHARACTERS.length} Heroes
           </p>
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[0.14em] text-white text-balance-safe drop-shadow-[0_4px_24px_rgba(4,6,11,0.9)]">
             MARVELVERSE
           </h1>
+          <p className="text-xs sm:text-sm text-[#B8C4D8] max-w-xl mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            New to Marvel or charting multiverse branches? Step through living dimensional portals to discover how every film universe connects.
+          </p>
         </motion.div>
       </div>
 
@@ -110,7 +128,7 @@ export function CinematicHomeView({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.18 }}
-            className="hidden sm:block fixed left-1/2 -translate-x-1/2 top-[24%] z-20 pointer-events-none px-4 py-2 rounded-lg bg-[#070C18]/90 border border-[#38BDF8]/35 text-center"
+            className="hidden sm:block fixed left-1/2 -translate-x-1/2 top-[27%] z-20 pointer-events-none px-4 py-2 rounded-lg bg-[#070C18]/90 border border-[#38BDF8]/35 text-center"
           >
             <p className="font-display text-sm tracking-wider text-white">
               {hoveredPortal.label}
@@ -134,7 +152,7 @@ export function CinematicHomeView({
             Every Reality Has a Story.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onEnterMultiverse}
@@ -149,10 +167,42 @@ export function CinematicHomeView({
 
             <button
               type="button"
+              onClick={onStartGuidedJourney}
+              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#38BDF8]/70 hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Compass className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+              <span>Guided Tour</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => onInspectCharacter(featuredCharacter.id)}
-              className="h-11 px-5 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#E2B76E]/70 hover:text-[#E2B76E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#E2B76E]/70 hover:text-[#E2B76E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Inspect {featuredCharacter.name}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleAudio}
+              className={`h-11 px-4 inline-flex items-center gap-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                audioEnabled
+                  ? 'bg-[#38BDF8]/15 border-[#38BDF8]/45 text-[#7DD3FC]'
+                  : 'bg-[#080E1C]/90 border-white/14 text-[#A8B3C7] hover:text-white hover:border-white/30'
+              }`}
+              aria-pressed={audioEnabled}
+            >
+              {audioEnabled ? (
+                <>
+                  <Volume2 className="w-4 h-4" aria-hidden="true" />
+                  <span>Ambient Score On</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX className="w-4 h-4" aria-hidden="true" />
+                  <span>Enable Ambient Score</span>
+                </>
+              )}
             </button>
           </div>
         </motion.div>

@@ -757,9 +757,11 @@ export class MultiverseSceneManager {
       p.membraneMaterial.uniforms.uHover.value = p.hoverAmount;
       p.membraneMaterial.uniforms.uOpen.value = p.openProgress;
 
-      // Subtle architectural mechanical rotation + hover boost
+      // Subtle architectural mechanical rotation + hover boost across all layers
       p.gyroRing.rotation.z -= dt * (0.14 + p.hoverAmount * 0.48);
+      p.innerArcRing.rotation.z += dt * (0.11 + p.hoverAmount * 0.34);
       p.orbitMonoliths.rotation.z += dt * (0.08 + p.hoverAmount * 0.24);
+      p.rimSparks.rotation.z -= dt * (0.22 + p.hoverAmount * 0.62);
       p.group.position.y =
         p.config.position[1] + Math.sin(elapsed * 0.7 + i * 1.3) * 0.12;
 

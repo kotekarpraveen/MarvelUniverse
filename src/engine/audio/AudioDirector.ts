@@ -94,6 +94,7 @@ class AudioDirectorEngine {
   private currentPreset: EnvironmentPresetId = 'cosmic-blue';
   private noiseBuffer: AudioBuffer | null = null;
   private listeners = new Set<() => void>();
+  private crossfadeDebounceTimer: number | null = null;
 
   public subscribe(listener: () => void): () => void {
     this.listeners.add(listener);
@@ -284,6 +285,10 @@ class AudioDirectorEngine {
 
   public disable() {
     this.isEnabled = false;
+    if (this.crossfadeDebounceTimer !== null) {
+      window.clearTimeout(this.crossfadeDebounceTimer);
+      this.crossfadeDebounceTimer = null;
+    }
     if (!this.ctx || !this.masterGain) {
       this.notify();
       return;
@@ -312,12 +317,8 @@ class AudioDirectorEngine {
     this.notify();
   }
 
-  public crossfadeTo(preset: EnvironmentPresetId, transitionDurationMs = 1800) {
-    this.currentPreset = preset;
-    if (!this.isEnabled) {
-      this.notify();
-      return;
-    }
+  private performCrossfade(preset: EnvironmentPresetId, transitionDurationMs: number) {
+    if (!this.isEnabled) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 
@@ -326,7 +327,20 @@ class AudioDirectorEngine {
     const now = ctx.currentTime;
     const fadeSeconds = Math.max(0.45, transitionDurationMs / 1000);
 
-    // Ensure no lingering simultaneous instances accumulate during rapid scrolling
+    // Fast-attenuate any still-fading outgoing voice groups so rapid scrolling never stacks layers
+    this.outgoingGroups.forEach((group) => {
+      try {
+        group.gainNode.gain.cancelScheduledValues(now);
+        group.gainNode.gain.setValueAtTime(
+          Math.max(0.0005, group.gainNode.gain.value),
+          now,
+        );
+        group.gainNode.gain.linearRampToValueAtTime(0.0001, now + 0.15);
+      } catch {
+        // ignore audio node cleanup race
+      }
+    });
+
     if (this.activeGroup) {
       const outgoing = this.activeGroup;
       outgoing.gainNode.gain.cancelScheduledValues(now);
@@ -343,6 +357,24 @@ class AudioDirectorEngine {
     incoming.gainNode.gain.linearRampToValueAtTime(1.0, now + fadeSeconds);
     this.activeGroup = incoming;
     this.notify();
+  }
+
+  public crossfadeTo(preset: EnvironmentPresetId, transitionDurationMs = 1800) {
+    this.currentPreset = preset;
+    if (!this.isEnabled) {
+      this.notify();
+      return;
+    }
+
+    if (this.crossfadeDebounceTimer !== null) {
+      window.clearTimeout(this.crossfadeDebounceTimer);
+      this.crossfadeDebounceTimer = null;
+    }
+
+    this.crossfadeDebounceTimer = window.setTimeout(() => {
+      this.crossfadeDebounceTimer = null;
+      this.performCrossfade(preset, transitionDurationMs);
+    }, 140);
   }
 
   public playPortalCue(type: 'hover' | 'enter') {

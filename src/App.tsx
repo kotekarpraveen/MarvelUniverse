@@ -14,9 +14,13 @@ import type {
   MultiverseSceneManager,
   SceneDirectorConfig,
 } from './engine/three/MultiverseSceneManager';
-import type { PortalInstanceConfig } from './engine/three/PortalArchitecture';
+import {
+  resolvePortalStyleVariant,
+  type PortalInstanceConfig,
+} from './engine/three/PortalArchitecture';
 import { useUserProgress } from './hooks/useUserProgress';
 import { SharedSceneCanvas } from './components/cinematic/SharedSceneCanvas';
+import { JourneyCompass } from './components/cinematic/JourneyCompass';
 import { TopNavigation } from './components/navigation/TopNavigation';
 import { SearchModal } from './components/search/SearchModal';
 import { CinematicHomeView } from './views/CinematicHomeView';
@@ -59,6 +63,7 @@ export default function App() {
   const [hoveredPortal, setHoveredPortal] = useState<HoveredPortalInfo | null>(null);
   const [homeCharacter, setHomeCharacter] = useState<Character>(CHARACTERS[0]);
   const [galleryCharacter, setGalleryCharacter] = useState<Character>(CHARACTERS[0]);
+  const [compassOpenSignal, setCompassOpenSignal] = useState(0);
 
   const sceneManagerRef = useRef<MultiverseSceneManager | null>(null);
 
@@ -152,6 +157,7 @@ export default function App() {
             secondaryHex: activeChar.secondaryHex,
             radius: 2.26,
             position: [0, 0.35, 0],
+            styleVariant: resolvePortalStyleVariant(activeChar.universeId),
             entityType: 'character',
             entityId: activeChar.id,
           },
@@ -180,6 +186,7 @@ export default function App() {
             radius: u.id === 'mcu-earth-199999' ? 2.15 : 1.72,
             position: [px, py, pz],
             rotationY: px < -1 ? 0.28 : px > 1 ? -0.28 : 0,
+            styleVariant: resolvePortalStyleVariant(u.id),
             entityType: 'universe',
             entityId: u.id,
           };
@@ -208,6 +215,7 @@ export default function App() {
             radius: 2.35,
             position: [3.2, 0.35, -1.8],
             rotationY: -0.25,
+            styleVariant: resolvePortalStyleVariant(u.id),
             entityType: 'character',
             entityId: hero.id,
           },
@@ -235,6 +243,7 @@ export default function App() {
             secondaryHex: activeGallery.secondaryHex,
             radius: 2.32,
             position: [0, 0.45, 0],
+            styleVariant: resolvePortalStyleVariant(activeGallery.universeId),
             entityType: 'character',
             entityId: activeGallery.id,
           },
@@ -276,6 +285,7 @@ export default function App() {
             radius: 2.22,
             position: [3.6, 0.35, -2.2],
             rotationY: -0.28,
+            styleVariant: resolvePortalStyleVariant(activeMov.universeId),
             entityType: 'movie',
             entityId: activeMov.id,
           },
@@ -304,6 +314,7 @@ export default function App() {
             radius: 2.15,
             position: [3.6, 0.4, -2.8],
             rotationY: -0.28,
+            styleVariant: resolvePortalStyleVariant(m.universeId),
             entityType: 'movie',
             entityId: m.id,
           },
@@ -566,10 +577,16 @@ export default function App() {
           hoveredPortal={hoveredPortal}
           reducedMotion={progress.reducedMotion}
           introCompleted={introCompleted}
+          audioEnabled={progress.audioEnabled}
           onCompleteIntro={() => setIntroCompleted(true)}
           onSelectFeaturedCharacter={handleFocusHomeCharacter}
           onEnterMultiverse={handleEnterMultiverseFromHome}
+          onStartGuidedJourney={() => {
+            setIntroCompleted(true);
+            setCompassOpenSignal((n) => n + 1);
+          }}
           onInspectCharacter={(id) => navigate({ name: 'character-detail', id })}
+          onToggleAudio={handleToggleAudio}
         />
       )}
 
@@ -581,6 +598,7 @@ export default function App() {
             sceneManagerRef.current?.focusPortalById(portalId)
           }
           onEnterUniverse={handleEnterUniverseWithTransition}
+          onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}
         />
       )}
 
@@ -704,6 +722,19 @@ export default function App() {
       )}
 
       {route.name === 'about' && <AboutView onNavigate={navigate} />}
+
+      {/* Collapsible 7-Stage First-Time User Journey & Multiverse Orientation Compass */}
+      <JourneyCompass
+        currentRoute={route}
+        introCompleted={introCompleted}
+        homeCharacter={homeCharacter}
+        galleryCharacter={galleryCharacter}
+        watchedCount={progress.watched.length}
+        watchlistCount={progress.watchlist.length}
+        openSignal={compassOpenSignal}
+        onNavigate={navigate}
+        onEnterMultiverse={handleEnterMultiverseFromHome}
+      />
     </div>
   );
 }
