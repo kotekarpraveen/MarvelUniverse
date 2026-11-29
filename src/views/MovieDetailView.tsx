@@ -23,6 +23,7 @@ import {
 import {
   getLicenseStatusLabel,
   REALM_VISUAL_PROFILES,
+  resolveMovieBackdropSrc,
 } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
@@ -86,7 +87,7 @@ export function MovieDetailView({
         <section className="relative rounded-2xl overflow-hidden border border-white/14">
           <div className="absolute inset-0">
             <ResilientPortrait
-              src={movie.backdropUrl}
+              src={resolveMovieBackdropSrc(movie)}
               alt={`${movie.title} widescreen backdrop`}
               accentHex={movie.visualExperience.primaryHex}
               fallbackTitle={movie.title}

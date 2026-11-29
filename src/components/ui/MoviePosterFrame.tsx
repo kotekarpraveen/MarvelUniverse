@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   REALM_VISUAL_PROFILES,
   resolveMoviePosterSrc,
+  resolveMoviePosterSrcSet,
 } from '../../data/visualAssetRegistry';
 import type { Movie, MovieEnvironmentRealm } from '../../types/multiverse';
 
@@ -35,10 +36,15 @@ function computeDeterministicOffset(id: string): { x: number; y: number; angle: 
   for (let i = 0; i < id.length; i++) {
     hash = (hash * 31 + id.charCodeAt(i)) % 10000;
   }
-  const x = 34 + (hash % 33); // 34%..66%
-  const y = 24 + ((Math.floor(hash / 13)) % 30); // 24%..53%
+  const x = 28 + (hash % 44);
+  const y = 20 + (Math.floor(hash / 13) % 36);
   const angle = (hash % 36) * 10;
   return { x, y, angle };
+}
+
+function isUpcomingRelease(releaseDate: string): boolean {
+  const parsed = Date.parse(releaseDate);
+  return !Number.isNaN(parsed) && parsed > Date.now();
 }
 
 function RealmGeometricMotif({
@@ -56,7 +62,7 @@ function RealmGeometricMotif({
     <svg
       viewBox="0 0 160 160"
       aria-hidden="true"
-      className="w-[74%] h-auto opacity-40 pointer-events-none"
+      className="w-[74%] h-auto opacity-45 pointer-events-none"
       style={{ filter: `drop-shadow(0 0 14px ${primary}55)` }}
     >
       {realm === 'wakanda-vibranium' && (
@@ -128,11 +134,10 @@ function RealmGeometricMotif({
 
 /**
  * MoviePosterFrame — 2:3 Portrait Theatrical Movie Poster System.
- * - Renders authorized commercial studio key art directly when `posterUrl` or `posterPath`
- *   is populated and `artworkLicenseStatus === 'authorized-licensed'`.
- * - Otherwise renders a bespoke, movie-specific 2:3 theatrical concept poster built from
- *   the movie's realm backdrop, deterministic focal crop, movie-unique primary/accent grade,
- *   realm-specific geometric crest motif, theatrical title stack, and honest concept disclosure.
+ * - Constructs documented provider CDN URLs & responsive srcSets from verified `posterPath` / `posterUrl`.
+ * - Preserves complete portrait poster composition without stretching (`aspect-[2/3]` + `object-contain`).
+ * - Shows a loading skeleton while fetching and gracefully falls back on load error without a broken icon.
+ * - Never substitutes a shared cosmic backdrop photo or unrelated movie artwork as a movie poster.
  */
 export function MoviePosterFrame({
   movie,
@@ -141,13 +146,9 @@ export function MoviePosterFrame({
   showLicenseFooter = true,
   priority = false,
 }: MoviePosterFrameProps) {
-  const authorizedSrc = resolveMoviePosterSrc(movie);
+  const authorizedSrc = resolveMoviePosterSrc(movie, size);
+  const authorizedSrcSet = resolveMoviePosterSrcSet(movie);
   const hasAuthorizedPoster = Boolean(authorizedSrc);
-
-  const imageSrc =
-    authorizedSrc ??
-    movie.backdropUrl ??
-    REALM_VISUAL_PROFILES[movie.visualExperience.realm]?.backdropUrl;
 
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -155,13 +156,22 @@ export function MoviePosterFrame({
   useEffect(() => {
     setLoaded(false);
     setFailed(false);
-  }, [imageSrc]);
+  }, [authorizedSrc]);
+
+  const showVerifiedImage = hasAuthorizedPoster && !failed && Boolean(authorizedSrc);
 
   const primary = movie.visualExperience.primaryHex || '#38BDF8';
   const accent = movie.visualExperience.accentHex || '#E2B76E';
   const realmLabel =
     REALM_VISUAL_PROFILES[movie.visualExperience.realm]?.label ?? 'Multiverse Realm';
   const focal = computeDeterministicOffset(movie.id);
+  const upcoming = isUpcomingRelease(movie.releaseDate);
+
+  const fallbackLabel = failed
+    ? 'Poster Unavailable · Fallback View'
+    : upcoming
+      ? 'Upcoming · Official Poster Pending'
+      : 'Official Poster Pending Sync';
 
   const titleClasses =
     size === 'xs'
@@ -188,63 +198,60 @@ export function MoviePosterFrame({
         boxShadow: `0 18px 45px -16px ${primary}40`,
       }}
     >
-      {/* Loading skeleton */}
-      {!loaded && !failed && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#0E1930] via-[#070C18] to-[#050811] animate-pulse"
-        />
-      )}
+      {showVerifiedImage && authorizedSrc ? (
+        <>
+          {/* Shimmer loading skeleton while remote poster downloads */}
+          {!loaded && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-[#0E1930] via-[#091224] to-[#050811] animate-pulse"
+            />
+          )}
 
-      {/* Visual artwork layer */}
-      {!failed && imageSrc ? (
-        <img
-          src={imageSrc}
-          alt={movie.imageAlt || `${movie.title} (${movie.releaseYear}) poster artwork`}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          sizes={
-            size === 'lg'
-              ? '(max-width: 640px) 220px, 260px'
-              : size === 'md'
-                ? '(max-width: 640px) 150px, 190px'
-                : '96px'
-          }
-          referrerPolicy="no-referrer"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
-          style={
-            hasAuthorizedPoster
-              ? undefined
-              : { objectPosition: `${focal.x}% ${focal.y}%` }
-          }
-          className={`w-full h-full object-cover transition-opacity duration-500 ${
-            hasAuthorizedPoster ? 'object-center' : 'scale-105'
-          } ${loaded ? 'opacity-100' : 'opacity-0'}`}
-        />
-      ) : (
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage: `radial-gradient(circle at ${focal.x}% ${focal.y}%, ${primary}66, #070C18 72%)`,
-          }}
-        />
-      )}
+          {/* Preserves complete portrait poster without stretching or distortion */}
+          <img
+            src={authorizedSrc}
+            srcSet={authorizedSrcSet}
+            alt={movie.imageAlt || `${movie.title} (${movie.releaseYear}) theatrical movie poster`}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            sizes={
+              size === 'lg'
+                ? '(max-width: 640px) 220px, 280px'
+                : size === 'md'
+                  ? '(max-width: 640px) 150px, 200px'
+                  : size === 'sm'
+                    ? '120px'
+                    : '80px'
+            }
+            referrerPolicy="no-referrer"
+            onLoad={() => setLoaded(true)}
+            onError={() => setFailed(true)}
+            className={`w-full h-full object-contain object-center bg-[#050811] transition-opacity duration-500 ${
+              loaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
 
-      {/* Authorized licensed poster mode shows pure poster with crisp frame edge */}
-      {hasAuthorizedPoster ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/15"
-        />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/15"
+          />
+        </>
       ) : (
         <>
-          {/* Bespoke movie-specific theatrical color grading & atmospheric vignette */}
+          {/* Pure bespoke CSS architectural gradient — never substitutes a generic cosmic backdrop photo */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
-              background: `linear-gradient(180deg, rgba(4,6,11,0.74) 0%, ${primary}30 34%, rgba(4,6,11,0.22) 52%, rgba(4,6,11,0.93) 84%, #04060B 100%)`,
+              background: `radial-gradient(circle at ${focal.x}% ${focal.y}%, ${primary}42 0%, ${accent}18 36%, #070C18 76%, #04060B 100%)`,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: `linear-gradient(180deg, rgba(4,6,11,0.55) 0%, transparent 40%, rgba(4,6,11,0.92) 86%, #04060B 100%)`,
             }}
           />
 
@@ -261,7 +268,7 @@ export function MoviePosterFrame({
             />
           </div>
 
-          {/* Theatrical 2:3 Poster Typography Stack */}
+          {/* Theatrical 2:3 Poster Fallback Typography Stack */}
           <div
             className={`relative z-10 h-full flex flex-col justify-between ${paddingClasses}`}
           >
@@ -325,7 +332,7 @@ export function MoviePosterFrame({
                     size === 'sm' ? 'text-[7px]' : 'text-[8px]'
                   }`}
                 >
-                  Concept Key Art · Official poster pending license
+                  {fallbackLabel}
                 </p>
               )}
             </div>

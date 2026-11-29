@@ -20,7 +20,10 @@ import {
   getMoviesByReleaseDate,
   UNIVERSE_BY_ID,
 } from '../data';
-import { REALM_VISUAL_PROFILES } from '../data/visualAssetRegistry';
+import {
+  REALM_VISUAL_PROFILES,
+  resolveMovieBackdropSrc,
+} from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { TrailerModal } from '../components/ui/TrailerModal';
@@ -464,7 +467,7 @@ export function MovieExplorerView({
                   {/* Full-Bleed Widescreen 16:9 Atmospheric Backdrop */}
                   <div className="absolute inset-0">
                     <ResilientPortrait
-                      src={movie.backdropUrl}
+                      src={resolveMovieBackdropSrc(movie)}
                       alt={`${movie.title} cinematic environment`}
                       accentHex={movie.visualExperience.primaryHex}
                       fallbackTitle={movie.title}
@@ -720,7 +723,7 @@ export function MovieExplorerView({
                               className="relative h-44 w-full cursor-pointer overflow-hidden"
                             >
                               <ResilientPortrait
-                                src={movie.backdropUrl}
+                                src={resolveMovieBackdropSrc(movie, 'w780')}
                                 alt={movie.title}
                                 accentHex={movie.visualExperience.primaryHex}
                                 fallbackTitle={movie.title}

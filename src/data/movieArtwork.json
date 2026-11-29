@@ -1,0 +1,668 @@
+[
+  {
+    "movieId": "iron-man-2008",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "the-incredible-hulk-2008",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "iron-man-2-2010",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "thor-2011",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "captain-america-the-first-avenger-2011",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "the-avengers-2012",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "iron-man-3-2013",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "thor-the-dark-world-2013",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "captain-america-the-winter-soldier-2014",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "guardians-of-the-galaxy-2014",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "avengers-age-of-ultron-2015",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "ant-man-2015",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "captain-america-civil-war-2016",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "doctor-strange-2016",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "guardians-of-the-galaxy-vol-2-2017",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "spider-man-homecoming-2017",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "thor-ragnarok-2017",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "black-panther-2018",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "avengers-infinity-war-2018",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "ant-man-and-the-wasp-2018",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "captain-marvel-2019",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "avengers-endgame-2019",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "spider-man-far-from-home-2019",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "black-widow-2021",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "shang-chi-2021",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "eternals-2021",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "spider-man-no-way-home-2021",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "doctor-strange-multiverse-of-madness-2022",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "thor-love-and-thunder-2022",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "black-panther-wakanda-forever-2022",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "ant-man-quantumania-2023",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "guardians-of-the-galaxy-vol-3-2023",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "the-marvels-2023",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "deadpool-and-wolverine-2024",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "captain-america-brave-new-world-2025",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "thunderbolts-2025",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "fantastic-four-first-steps-2025",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "x-men-2000",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "x2-2003",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "x-men-the-last-stand-2006",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "x-men-first-class-2011",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "x-men-days-of-future-past-2014",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "deadpool-2016",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "logan-2017",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "deadpool-2-2018",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "spider-man-2002",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "spider-man-2-2004",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "spider-man-3-2007",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "the-amazing-spider-man-2012",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "the-amazing-spider-man-2-2014",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "spider-man-into-the-spider-verse-2018",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "spider-man-across-the-spider-verse-2023",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "blade-1998",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "blade-2-2002",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "fantastic-four-2005",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "venom-2018",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "venom-let-there-be-carnage-2021",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "morbius-2022",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "madame-web-2024",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "venom-the-last-dance-2024",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "kraven-the-hunter-2024",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "x-men-origins-wolverine-2009",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "the-wolverine-2013",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "x-men-apocalypse-2016",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "dark-phoenix-2019",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "the-new-mutants-2020",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "fantastic-four-rise-of-the-silver-surfer-2007",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "fantastic-four-2015",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "blade-trinity-2004",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "daredevil-2003",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "hulk-2003",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "the-punisher-2004",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "ghost-rider-2007",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  },
+  {
+    "movieId": "big-hero-6-2014",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Authorized artwork credentials missing: set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY in your environment (never hardcoded or VITE_-prefixed) and confirm TMDB API licence compliance before running `npm run sync:artwork`."
+  }
+]

@@ -192,14 +192,26 @@ export interface Movie {
   trailerChannelName?: string;
   posterUrl: string | null;
   posterPath: string | null;
+  backdropPath?: string | null;
   backdropUrl: string;
   thumbnailUrl: string;
   featuredPortraitUrl: string;
   artworkSource: string;
+  artworkSourceMovieId?: string | null;
   artworkLicenseStatus: ArtworkLicenseStatus;
   imageAlt: string;
   visualExperience: MovieVisualExperience;
   audio: MovieAudioConfig;
+}
+
+export interface MovieArtworkManifestEntry {
+  movieId: string;
+  posterPath: string | null;
+  backdropPath: string | null;
+  source: string | null;
+  sourceMovieId: string | null;
+  licenseStatus: ArtworkLicenseStatus;
+  missingReason?: string | null;
 }
 
 export interface SeriesItem {

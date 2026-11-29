@@ -24,7 +24,10 @@ import {
   UNIVERSE_BY_ID,
   UNIVERSES,
 } from '../data';
-import { getLicenseStatusLabel } from '../data/visualAssetRegistry';
+import {
+  getLicenseStatusLabel,
+  resolveMovieBackdropSrc,
+} from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import type {
@@ -798,7 +801,7 @@ export function TimelineExplorerView({
                     </div>
                     <div className="flex-1 aspect-[16/10] rounded-xl overflow-hidden border border-white/12">
                       <ResilientPortrait
-                        src={currentChronoEntry.movie.backdropUrl}
+                        src={resolveMovieBackdropSrc(currentChronoEntry.movie, 'w780')}
                         alt={currentChronoEntry.movie.imageAlt || currentChronoEntry.movie.title}
                         accentHex={currentChronoEntry.movie.visualExperience.primaryHex}
                         fallbackTitle={currentChronoEntry.movie.title}

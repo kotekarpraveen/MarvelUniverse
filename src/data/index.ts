@@ -1,24 +1,100 @@
 import universesRaw from './universes.json';
 import charactersRaw from './characters.json';
 import moviesRaw from './movies.json';
+import movieArtworkRaw from './movieArtwork.json';
 import seriesRaw from './series.json';
 import sagasRaw from './sagas.json';
 import timelinesRaw from './timelines.json';
 import connectionsRaw from './connections.json';
+import {
+  buildTmdbBackdropUrl,
+  buildTmdbPosterUrl,
+  isValidHttpsUrl,
+  isValidTmdbImagePath,
+  resolveMoviePosterSrc,
+} from './visualAssetRegistry';
 import type {
   Character,
   ConnectionLink,
   ContinuityCategory,
   Movie,
+  MovieArtworkManifestEntry,
   Saga,
   SeriesItem,
   TimelineEventItem,
   Universe,
 } from '../types/multiverse';
 
+export const MOVIE_ARTWORK_MANIFEST: MovieArtworkManifestEntry[] =
+  movieArtworkRaw as MovieArtworkManifestEntry[];
+
+export const MOVIE_ARTWORK_BY_ID: Record<string, MovieArtworkManifestEntry> =
+  Object.fromEntries(MOVIE_ARTWORK_MANIFEST.map((entry) => [entry.movieId, entry]));
+
+function mergeMovieWithArtworkManifest(movie: Movie): Movie {
+  const entry = MOVIE_ARTWORK_BY_ID[movie.id];
+  if (!entry) return movie;
+
+  const isLicensed = entry.licenseStatus === 'authorized-licensed';
+  const rawPosterPath = entry.posterPath?.trim() || null;
+  const rawBackdropPath = entry.backdropPath?.trim() || null;
+
+  const validPosterPath =
+    isLicensed && rawPosterPath && (isValidTmdbImagePath(rawPosterPath) || isValidHttpsUrl(rawPosterPath))
+      ? rawPosterPath
+      : null;
+  const validBackdropPath =
+    isLicensed && rawBackdropPath && (isValidTmdbImagePath(rawBackdropPath) || isValidHttpsUrl(rawBackdropPath))
+      ? rawBackdropPath
+      : null;
+
+  if (!validPosterPath && !validBackdropPath) {
+    return {
+      ...movie,
+      artworkSourceMovieId: entry.sourceMovieId ?? movie.artworkSourceMovieId ?? null,
+    };
+  }
+
+  const resolvedPosterUrl = validPosterPath
+    ? isValidTmdbImagePath(validPosterPath)
+      ? buildTmdbPosterUrl(validPosterPath, 'w500')
+      : validPosterPath
+    : movie.posterUrl;
+
+  const resolvedThumbnailUrl = validPosterPath
+    ? isValidTmdbImagePath(validPosterPath)
+      ? buildTmdbPosterUrl(validPosterPath, 'w342')
+      : validPosterPath
+    : movie.thumbnailUrl;
+
+  const resolvedBackdropUrl = validBackdropPath
+    ? isValidTmdbImagePath(validBackdropPath)
+      ? buildTmdbBackdropUrl(validBackdropPath, 'w1280')
+      : validBackdropPath
+    : movie.backdropUrl;
+
+  return {
+    ...movie,
+    posterPath: validPosterPath ?? movie.posterPath,
+    posterUrl: resolvedPosterUrl,
+    backdropPath: validBackdropPath ?? movie.backdropPath ?? null,
+    backdropUrl: resolvedBackdropUrl,
+    thumbnailUrl: resolvedThumbnailUrl,
+    artworkSource:
+      entry.source === 'tmdb'
+        ? 'TMDB Authorized Artwork API'
+        : entry.source || movie.artworkSource,
+    artworkSourceMovieId: entry.sourceMovieId ?? movie.artworkSourceMovieId ?? null,
+    artworkLicenseStatus: validPosterPath ? entry.licenseStatus : movie.artworkLicenseStatus,
+    imageAlt: validPosterPath
+      ? `${movie.title} (${movie.releaseYear}) theatrical movie poster`
+      : movie.imageAlt,
+  };
+}
+
 export const UNIVERSES: Universe[] = universesRaw as Universe[];
 export const CHARACTERS: Character[] = charactersRaw as Character[];
-export const MOVIES: Movie[] = moviesRaw as Movie[];
+export const MOVIES: Movie[] = (moviesRaw as Movie[]).map(mergeMovieWithArtworkManifest);
 export const SERIES: SeriesItem[] = seriesRaw as SeriesItem[];
 export const SAGAS: Saga[] = sagasRaw as Saga[];
 export const TIMELINE_EVENTS: TimelineEventItem[] = timelinesRaw as TimelineEventItem[];
@@ -218,8 +294,8 @@ export function getContentCoverageReport(): ContentCoverageReport {
   const verifiedTrailersCount = MOVIES.filter(
     (m) => m.trailerVerificationStatus === 'verified-official' && Boolean(m.officialTrailerUrl),
   ).length;
-  const authorizedMoviePostersCount = MOVIES.filter(
-    (m) => m.artworkLicenseStatus === 'authorized-licensed' && Boolean(m.posterUrl),
+  const authorizedMoviePostersCount = MOVIES.filter((m) =>
+    Boolean(resolveMoviePosterSrc(m)),
   ).length;
 
   return {

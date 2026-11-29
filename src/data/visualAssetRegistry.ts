@@ -184,15 +184,117 @@ export const VERIFIED_OFFICIAL_TRAILERS: Record<string, VerifiedTrailerEntry> = 
   },
 };
 
-export function resolveMoviePosterSrc(movie: {
-  posterUrl?: string | null;
+export const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
+
+export type TmdbPosterSize = 'w185' | 'w342' | 'w500' | 'w780' | 'original';
+export type TmdbBackdropSize = 'w780' | 'w1280' | 'original';
+
+const TMDB_RELATIVE_PATH_REGEX = /^\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i;
+
+export function isValidTmdbImagePath(value: string | null | undefined): boolean {
+  return typeof value === 'string' && TMDB_RELATIVE_PATH_REGEX.test(value.trim());
+}
+
+export function isValidHttpsUrl(value: string | null | undefined): boolean {
+  if (typeof value !== 'string') return false;
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export function buildTmdbPosterUrl(
+  posterPath: string,
+  size: TmdbPosterSize = 'w500',
+): string {
+  return `${TMDB_IMAGE_BASE_URL}/${size}${posterPath.trim()}`;
+}
+
+export function buildTmdbPosterSrcSet(posterPath: string): string {
+  const clean = posterPath.trim();
+  return [
+    `${TMDB_IMAGE_BASE_URL}/w185${clean} 185w`,
+    `${TMDB_IMAGE_BASE_URL}/w342${clean} 342w`,
+    `${TMDB_IMAGE_BASE_URL}/w500${clean} 500w`,
+    `${TMDB_IMAGE_BASE_URL}/w780${clean} 780w`,
+  ].join(', ');
+}
+
+export function buildTmdbBackdropUrl(
+  backdropPath: string,
+  size: TmdbBackdropSize = 'w1280',
+): string {
+  return `${TMDB_IMAGE_BASE_URL}/${size}${backdropPath.trim()}`;
+}
+
+const POSTER_FRAME_SIZE_TO_TMDB: Record<'xs' | 'sm' | 'md' | 'lg', TmdbPosterSize> = {
+  xs: 'w185',
+  sm: 'w342',
+  md: 'w500',
+  lg: 'w780',
+};
+
+export function resolveMoviePosterSrc(
+  movie: {
+    posterUrl?: string | null;
+    posterPath?: string | null;
+    artworkLicenseStatus: ArtworkLicenseStatus;
+  },
+  frameSize: 'xs' | 'sm' | 'md' | 'lg' = 'md',
+): string | null {
+  if (movie.artworkLicenseStatus !== 'authorized-licensed') return null;
+
+  const tmdbSize = POSTER_FRAME_SIZE_TO_TMDB[frameSize];
+  const posterPath = movie.posterPath?.trim() || null;
+  const posterUrl = movie.posterUrl?.trim() || null;
+
+  if (posterPath && isValidTmdbImagePath(posterPath)) {
+    return buildTmdbPosterUrl(posterPath, tmdbSize);
+  }
+  if (posterPath && isValidHttpsUrl(posterPath)) {
+    return posterPath;
+  }
+  if (posterUrl && isValidTmdbImagePath(posterUrl)) {
+    return buildTmdbPosterUrl(posterUrl, tmdbSize);
+  }
+  if (posterUrl && isValidHttpsUrl(posterUrl)) {
+    return posterUrl;
+  }
+  return null;
+}
+
+export function resolveMoviePosterSrcSet(movie: {
   posterPath?: string | null;
   artworkLicenseStatus: ArtworkLicenseStatus;
-}): string | null {
-  if (movie.artworkLicenseStatus !== 'authorized-licensed') return null;
-  if (movie.posterUrl) return movie.posterUrl;
-  if (movie.posterPath) return movie.posterPath;
-  return null;
+}): string | undefined {
+  if (movie.artworkLicenseStatus !== 'authorized-licensed') return undefined;
+  const posterPath = movie.posterPath?.trim() || null;
+  if (posterPath && isValidTmdbImagePath(posterPath)) {
+    return buildTmdbPosterSrcSet(posterPath);
+  }
+  return undefined;
+}
+
+export function resolveMovieBackdropSrc(
+  movie: {
+    backdropPath?: string | null;
+    backdropUrl: string;
+    artworkLicenseStatus: ArtworkLicenseStatus;
+  },
+  size: TmdbBackdropSize = 'w1280',
+): string {
+  if (movie.artworkLicenseStatus === 'authorized-licensed') {
+    const backdropPath = movie.backdropPath?.trim() || null;
+    if (backdropPath && isValidTmdbImagePath(backdropPath)) {
+      return buildTmdbBackdropUrl(backdropPath, size);
+    }
+    if (backdropPath && isValidHttpsUrl(backdropPath)) {
+      return backdropPath;
+    }
+  }
+  return movie.backdropUrl;
 }
 
 export function extractYouTubeVideoId(url: string | null | undefined): string | null {

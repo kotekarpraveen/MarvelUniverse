@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "sync:artwork": "node scripts/sync-movie-artwork.mjs",
+    "validate:artwork": "node scripts/validate-movie-artwork.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
