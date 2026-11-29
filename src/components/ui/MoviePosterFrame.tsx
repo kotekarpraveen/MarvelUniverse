@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   REALM_VISUAL_PROFILES,
-  resolveMoviePosterSrc,
-  resolveMoviePosterSrcSet,
-  toTmdbProxyUrl,
+  resolveMoviePosterSources,
 } from '../../data/visualAssetRegistry';
 import type { Movie, MovieEnvironmentRealm } from '../../types/multiverse';
 
@@ -13,6 +11,13 @@ interface MoviePosterFrameProps {
   className?: string;
   showLicenseFooter?: boolean;
   priority?: boolean;
+}
+
+interface PosterAttemptCandidate {
+  src: string;
+  srcSet?: string;
+  mode: 'proxy' | 'direct';
+  retryIndex: number;
 }
 
 function getContinuityShortTag(category: Movie['continuityCategory']): string {
@@ -135,11 +140,11 @@ function RealmGeometricMotif({
 
 /**
  * MoviePosterFrame — 2:3 Portrait Theatrical Movie Poster System.
- * - Constructs documented provider CDN URLs & responsive srcSets from verified `posterPath` / `posterUrl`.
- * - Automatically retries via same-origin `/api/tmdb-image` edge proxy if direct `image.tmdb.org` is blocked by an ISP.
+ * - Routes verified TMDB posters through same-origin `/api/tmdb-image` primary (with responsive proxy srcSet)
+ *   so regional ISP throttling/blocking of `image.tmdb.org` never causes missing posters or hangs.
+ * - Automatically retries transient failures with short backoff before falling back to direct TMDB CDN.
  * - Preserves complete portrait poster composition without stretching (`aspect-[2/3]` + `object-contain`).
- * - Shows a loading skeleton while fetching and gracefully falls back on load error without a broken icon.
- * - Never substitutes a shared cosmic backdrop photo or unrelated movie artwork as a movie poster.
+ * - Shows a loading skeleton while fetching and only renders fallback artwork if all attempts fail.
  */
 export function MoviePosterFrame({
   movie,
@@ -148,42 +153,160 @@ export function MoviePosterFrame({
   showLicenseFooter = true,
   priority = false,
 }: MoviePosterFrameProps) {
-  const directSrc = resolveMoviePosterSrc(movie, size);
-  const directSrcSet = resolveMoviePosterSrcSet(movie);
-  const proxySrc = toTmdbProxyUrl(directSrc);
+  const sources = useMemo(
+    () => resolveMoviePosterSources(movie, size),
+    [movie.posterPath, movie.posterUrl, movie.artworkLicenseStatus, size],
+  );
 
-  const [useProxy, setUseProxy] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const imgRef = useRef<HTMLImageElement | null>(null);
-
-  const activeSrc = useProxy ? proxySrc : directSrc;
-  const activeSrcSet = useProxy ? undefined : directSrcSet;
-
-  useEffect(() => {
-    setUseProxy(false);
-    setFailed(false);
-    setLoaded(false);
-  }, [directSrc]);
-
-  // Handle cached images that finish loading synchronously before onLoad fires
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
+  const candidates = useMemo<PosterAttemptCandidate[]>(() => {
+    const list: PosterAttemptCandidate[] = [];
+    if (sources.primarySrc) {
+      const isProxy = sources.primarySrc.startsWith('/api/tmdb-image');
+      list.push({
+        src: sources.primarySrc,
+        srcSet: sources.primarySrcSet,
+        mode: isProxy ? 'proxy' : 'direct',
+        retryIndex: 0,
+      });
+      // Automatic retry on transient proxy/network failure without srcSet ambiguity
+      list.push({
+        src: sources.primarySrc,
+        srcSet: undefined,
+        mode: isProxy ? 'proxy' : 'direct',
+        retryIndex: 1,
+      });
     }
-  }, [activeSrc]);
+    if (sources.fallbackSrc && sources.fallbackSrc !== sources.primarySrc) {
+      list.push({
+        src: sources.fallbackSrc,
+        srcSet: sources.fallbackSrcSet,
+        mode: 'direct',
+        retryIndex: 2,
+      });
+    }
+    return list;
+  }, [sources]);
 
-  const handleImageError = () => {
-    if (!useProxy && proxySrc) {
-      setUseProxy(true);
-      setLoaded(false);
+  const sourceSignature = `${movie.id}|${sources.primarySrc ?? ''}|${sources.fallbackSrc ?? ''}`;
+  const [attemptState, setAttemptState] = useState<{
+    signature: string;
+    attemptIndex: number;
+    loaded: boolean;
+    failed: boolean;
+  }>({
+    signature: sourceSignature,
+    attemptIndex: 0,
+    loaded: false,
+    failed: false,
+  });
+
+  const retryTimerRef = useRef<number | null>(null);
+
+  // Synchronously reset state when movie or poster source changes (prevents stale image / opacity-0 race)
+  const effectiveState =
+    attemptState.signature === sourceSignature
+      ? attemptState
+      : {
+          signature: sourceSignature,
+          attemptIndex: 0,
+          loaded: false,
+          failed: false,
+        };
+
+  useEffect(() => {
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+    if (attemptState.signature !== sourceSignature) {
+      setAttemptState({
+        signature: sourceSignature,
+        attemptIndex: 0,
+        loaded: false,
+        failed: false,
+      });
+    }
+    return () => {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
+    };
+  }, [sourceSignature, attemptState.signature]);
+
+  const activeCandidate = candidates[effectiveState.attemptIndex] ?? null;
+
+  const setImgRef = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (img && img.complete && img.naturalWidth > 0) {
+        setAttemptState((prev) =>
+          prev.signature === sourceSignature && prev.loaded
+            ? prev
+            : {
+                signature: sourceSignature,
+                attemptIndex: effectiveState.attemptIndex,
+                loaded: true,
+                failed: false,
+              },
+        );
+      }
+    },
+    [sourceSignature, effectiveState.attemptIndex],
+  );
+
+  const handleImageLoad = useCallback(() => {
+    setAttemptState({
+      signature: sourceSignature,
+      attemptIndex: effectiveState.attemptIndex,
+      loaded: true,
+      failed: false,
+    });
+  }, [sourceSignature, effectiveState.attemptIndex]);
+
+  const handleImageError = useCallback(() => {
+    const nextIndex = effectiveState.attemptIndex + 1;
+    if (nextIndex < candidates.length) {
+      const delayMs = nextIndex === 1 ? 350 : 200;
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+      }
+      retryTimerRef.current = window.setTimeout(() => {
+        retryTimerRef.current = null;
+        setAttemptState({
+          signature: sourceSignature,
+          attemptIndex: nextIndex,
+          loaded: false,
+          failed: false,
+        });
+      }, delayMs);
       return;
     }
-    setFailed(true);
-  };
 
-  const showVerifiedImage = Boolean(activeSrc) && !failed;
+    console.warn('[MoviePosterFrame] Failed to load verified movie poster after retries', {
+      movieId: movie.id,
+      title: movie.title,
+      releaseYear: movie.releaseYear,
+      posterPath: movie.posterPath,
+      attemptedUrl: activeCandidate?.src ?? null,
+    });
+    setAttemptState({
+      signature: sourceSignature,
+      attemptIndex: effectiveState.attemptIndex,
+      loaded: false,
+      failed: true,
+    });
+  }, [
+    effectiveState.attemptIndex,
+    candidates.length,
+    sourceSignature,
+    movie.id,
+    movie.title,
+    movie.releaseYear,
+    movie.posterPath,
+    activeCandidate?.src,
+  ]);
+
+  const showVerifiedImage = Boolean(activeCandidate) && !effectiveState.failed;
 
   const primary = movie.visualExperience.primaryHex || '#38BDF8';
   const accent = movie.visualExperience.accentHex || '#E2B76E';
@@ -192,7 +315,7 @@ export function MoviePosterFrame({
   const focal = computeDeterministicOffset(movie.id);
   const upcoming = isUpcomingRelease(movie.releaseDate);
 
-  const fallbackLabel = failed
+  const fallbackLabel = effectiveState.failed
     ? 'Poster Unavailable · Fallback View'
     : upcoming
       ? 'Upcoming · Official Poster Pending'
@@ -223,10 +346,10 @@ export function MoviePosterFrame({
         boxShadow: `0 18px 45px -16px ${primary}40`,
       }}
     >
-      {showVerifiedImage && activeSrc ? (
+      {showVerifiedImage && activeCandidate ? (
         <>
           {/* Shimmer loading skeleton while remote poster downloads */}
-          {!loaded && (
+          {!effectiveState.loaded && (
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-b from-[#0E1930] via-[#091224] to-[#050811] animate-pulse"
@@ -235,9 +358,10 @@ export function MoviePosterFrame({
 
           {/* Preserves complete portrait poster without stretching or distortion */}
           <img
-            ref={imgRef}
-            src={activeSrc}
-            srcSet={activeSrcSet}
+            key={`${sourceSignature}|${effectiveState.attemptIndex}`}
+            ref={setImgRef}
+            src={activeCandidate.src}
+            srcSet={activeCandidate.srcSet}
             alt={movie.imageAlt || `${movie.title} (${movie.releaseYear}) theatrical movie poster`}
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
@@ -251,10 +375,10 @@ export function MoviePosterFrame({
                     : '80px'
             }
             referrerPolicy="no-referrer"
-            onLoad={() => setLoaded(true)}
+            onLoad={handleImageLoad}
             onError={handleImageError}
-            className={`w-full h-full object-contain object-center bg-[#050811] transition-opacity duration-500 ${
-              loaded ? 'opacity-100' : 'opacity-0'
+            className={`w-full h-full object-contain object-center bg-[#050811] transition-opacity duration-300 ${
+              effectiveState.loaded ? 'opacity-100' : 'opacity-0'
             }`}
           />
 

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { toTmdbProxyUrl } from '../../data/visualAssetRegistry';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { toDirectTmdbUrl, toTmdbProxyUrl } from '../../data/visualAssetRegistry';
 
 interface ResilientPortraitProps {
   src: string;
@@ -23,35 +23,127 @@ export function ResilientPortrait({
   caption,
   priority = false,
 }: ResilientPortraitProps) {
-  const proxySrc = toTmdbProxyUrl(src);
-  const [useProxy, setUseProxy] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const imgRef = useRef<HTMLImageElement | null>(null);
+  const candidates = useMemo<string[]>(() => {
+    const trimmed = src.trim();
+    if (!trimmed) return [];
+    const proxyUrl = toTmdbProxyUrl(trimmed);
+    const directUrl = toDirectTmdbUrl(trimmed);
+    const list: string[] = [];
 
-  const activeSrc = useProxy && proxySrc ? proxySrc : src;
+    if (proxyUrl) {
+      // Proxy primary + 1 automatic retry before direct TMDB CDN fallback
+      list.push(proxyUrl);
+      list.push(proxyUrl);
+      if (directUrl && directUrl !== proxyUrl) {
+        list.push(directUrl);
+      }
+      return list;
+    }
 
-  useEffect(() => {
-    setUseProxy(false);
-    setFailed(false);
-    setLoaded(false);
+    list.push(trimmed);
+    return list;
   }, [src]);
 
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-    }
-  }, [activeSrc]);
+  const sourceSignature = src.trim();
+  const [state, setState] = useState<{
+    signature: string;
+    attemptIndex: number;
+    loaded: boolean;
+    failed: boolean;
+  }>({
+    signature: sourceSignature,
+    attemptIndex: 0,
+    loaded: false,
+    failed: false,
+  });
 
-  const handleError = () => {
-    if (!useProxy && proxySrc) {
-      setUseProxy(true);
-      setLoaded(false);
+  const retryTimerRef = useRef<number | null>(null);
+
+  const effectiveState =
+    state.signature === sourceSignature
+      ? state
+      : {
+          signature: sourceSignature,
+          attemptIndex: 0,
+          loaded: false,
+          failed: false,
+        };
+
+  useEffect(() => {
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+    if (state.signature !== sourceSignature) {
+      setState({
+        signature: sourceSignature,
+        attemptIndex: 0,
+        loaded: false,
+        failed: false,
+      });
+    }
+    return () => {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
+    };
+  }, [sourceSignature, state.signature]);
+
+  const activeSrc = candidates[effectiveState.attemptIndex] ?? null;
+
+  const setImgRef = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (img && img.complete && img.naturalWidth > 0) {
+        setState((prev) =>
+          prev.signature === sourceSignature && prev.loaded
+            ? prev
+            : {
+                signature: sourceSignature,
+                attemptIndex: effectiveState.attemptIndex,
+                loaded: true,
+                failed: false,
+              },
+        );
+      }
+    },
+    [sourceSignature, effectiveState.attemptIndex],
+  );
+
+  const handleLoad = useCallback(() => {
+    setState({
+      signature: sourceSignature,
+      attemptIndex: effectiveState.attemptIndex,
+      loaded: true,
+      failed: false,
+    });
+  }, [sourceSignature, effectiveState.attemptIndex]);
+
+  const handleError = useCallback(() => {
+    const nextIndex = effectiveState.attemptIndex + 1;
+    if (nextIndex < candidates.length) {
+      const delayMs = nextIndex === 1 ? 350 : 200;
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+      }
+      retryTimerRef.current = window.setTimeout(() => {
+        retryTimerRef.current = null;
+        setState({
+          signature: sourceSignature,
+          attemptIndex: nextIndex,
+          loaded: false,
+          failed: false,
+        });
+      }, delayMs);
       return;
     }
-    setFailed(true);
-  };
+    setState({
+      signature: sourceSignature,
+      attemptIndex: effectiveState.attemptIndex,
+      loaded: false,
+      failed: true,
+    });
+  }, [effectiveState.attemptIndex, candidates.length, sourceSignature]);
 
   return (
     <div
@@ -61,25 +153,26 @@ export function ResilientPortrait({
       }}
     >
       {/* Loading skeleton shimmer */}
-      {!loaded && !failed && (
+      {!effectiveState.loaded && !effectiveState.failed && activeSrc && (
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-br from-[#0F1B33] via-[#091122] to-[#0B1529] animate-pulse"
         />
       )}
 
-      {!failed ? (
+      {!effectiveState.failed && activeSrc ? (
         <img
-          ref={imgRef}
+          key={`${sourceSignature}|${effectiveState.attemptIndex}`}
+          ref={setImgRef}
           src={activeSrc}
           alt={alt}
           referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          onLoad={() => setLoaded(true)}
+          onLoad={handleLoad}
           onError={handleError}
-          className={`${imgClassName} transition-opacity duration-500 ${
-            loaded ? 'opacity-100' : 'opacity-0'
+          className={`${imgClassName} transition-opacity duration-300 ${
+            effectiveState.loaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
       ) : (
@@ -99,7 +192,7 @@ export function ResilientPortrait({
         </div>
       )}
 
-      {caption && !failed && (
+      {caption && !effectiveState.failed && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04060B]/92 via-[#04060B]/50 to-transparent px-3 pt-6 pb-2">
           <p className="text-[10px] tracking-[0.14em] uppercase text-[#94A3B8] truncate">
             {caption}
@@ -109,3 +202,4 @@ export function ResilientPortrait({
     </div>
   );
 }
+

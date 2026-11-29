@@ -234,7 +234,25 @@ export function buildTmdbProxyImageUrl(
   size: TmdbPosterSize | TmdbBackdropSize = 'w500',
 ): string {
   const safeSize = size === 'original' ? 'w780' : size;
-  return `/api/tmdb-image?size=${encodeURIComponent(safeSize)}&path=${encodeURIComponent(imagePath.trim())}`;
+  let clean = imagePath.trim();
+  if (clean.startsWith('%2F') || clean.startsWith('%2f')) {
+    try {
+      clean = decodeURIComponent(clean).trim();
+    } catch {
+      // keep clean as-is; regex guards downstream
+    }
+  }
+  return `/api/tmdb-image?size=${encodeURIComponent(safeSize)}&path=${encodeURIComponent(clean)}`;
+}
+
+export function buildTmdbProxyPosterSrcSet(posterPath: string): string {
+  const clean = posterPath.trim();
+  return [
+    `${buildTmdbProxyImageUrl(clean, 'w185')} 185w`,
+    `${buildTmdbProxyImageUrl(clean, 'w342')} 342w`,
+    `${buildTmdbProxyImageUrl(clean, 'w500')} 500w`,
+    `${buildTmdbProxyImageUrl(clean, 'w780')} 780w`,
+  ].join(', ');
 }
 
 const TMDB_FULL_URL_REGEX =
@@ -242,11 +260,30 @@ const TMDB_FULL_URL_REGEX =
 
 export function toTmdbProxyUrl(url: string | null | undefined): string | null {
   if (!url) return null;
-  const match = url.trim().match(TMDB_FULL_URL_REGEX);
+  const trimmed = url.trim();
+  if (trimmed.startsWith('/api/tmdb-image?')) return trimmed;
+  const match = trimmed.match(TMDB_FULL_URL_REGEX);
   if (!match) return null;
   const [, size, imagePath] = match;
   const safeSize = size === 'original' ? 'w780' : size;
   return `/api/tmdb-image?size=${encodeURIComponent(safeSize)}&path=${encodeURIComponent(imagePath)}`;
+}
+
+export function toDirectTmdbUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (TMDB_FULL_URL_REGEX.test(trimmed)) return trimmed;
+  if (!trimmed.startsWith('/api/tmdb-image?')) return null;
+  try {
+    const parsed = new URL(trimmed, 'https://marvelverse.local');
+    const size = (parsed.searchParams.get('size') || 'w500').trim();
+    const imagePath = (parsed.searchParams.get('path') || '').trim();
+    if (!isValidTmdbImagePath(imagePath)) return null;
+    if (!['w185', 'w342', 'w500', 'w780', 'w1280'].includes(size)) return null;
+    return `${TMDB_IMAGE_BASE_URL}/${size}${imagePath}`;
+  } catch {
+    return null;
+  }
 }
 
 const POSTER_FRAME_SIZE_TO_TMDB: Record<'xs' | 'sm' | 'md' | 'lg', TmdbPosterSize> = {
@@ -256,6 +293,68 @@ const POSTER_FRAME_SIZE_TO_TMDB: Record<'xs' | 'sm' | 'md' | 'lg', TmdbPosterSiz
   lg: 'w780',
 };
 
+export interface ResolvedPosterSources {
+  primarySrc: string | null;
+  primarySrcSet?: string;
+  fallbackSrc: string | null;
+  fallbackSrcSet?: string;
+}
+
+export function resolveMoviePosterSources(
+  movie: {
+    posterUrl?: string | null;
+    posterPath?: string | null;
+    artworkLicenseStatus: ArtworkLicenseStatus;
+  },
+  frameSize: 'xs' | 'sm' | 'md' | 'lg' = 'md',
+): ResolvedPosterSources {
+  if (movie.artworkLicenseStatus !== 'authorized-licensed') {
+    return { primarySrc: null, fallbackSrc: null };
+  }
+
+  const tmdbSize = POSTER_FRAME_SIZE_TO_TMDB[frameSize];
+  const posterPath = movie.posterPath?.trim() || null;
+  const posterUrl = movie.posterUrl?.trim() || null;
+
+  if (posterPath && isValidTmdbImagePath(posterPath)) {
+    return {
+      primarySrc: buildTmdbProxyImageUrl(posterPath, tmdbSize),
+      primarySrcSet: buildTmdbProxyPosterSrcSet(posterPath),
+      fallbackSrc: buildTmdbPosterUrl(posterPath, tmdbSize),
+      fallbackSrcSet: buildTmdbPosterSrcSet(posterPath),
+    };
+  }
+
+  if (posterUrl && isValidTmdbImagePath(posterUrl)) {
+    return {
+      primarySrc: buildTmdbProxyImageUrl(posterUrl, tmdbSize),
+      primarySrcSet: buildTmdbProxyPosterSrcSet(posterUrl),
+      fallbackSrc: buildTmdbPosterUrl(posterUrl, tmdbSize),
+      fallbackSrcSet: buildTmdbPosterSrcSet(posterUrl),
+    };
+  }
+
+  const externalCandidate =
+    (posterPath && isValidHttpsUrl(posterPath) ? posterPath : null) ||
+    (posterUrl && isValidHttpsUrl(posterUrl) ? posterUrl : null);
+
+  if (externalCandidate) {
+    const proxied = toTmdbProxyUrl(externalCandidate);
+    if (proxied) {
+      return {
+        primarySrc: proxied,
+        fallbackSrc: externalCandidate,
+      };
+    }
+    return {
+      primarySrc: externalCandidate,
+      fallbackSrc: null,
+    };
+  }
+
+  return { primarySrc: null, fallbackSrc: null };
+}
+
 export function resolveMoviePosterSrc(
   movie: {
     posterUrl?: string | null;
@@ -264,25 +363,7 @@ export function resolveMoviePosterSrc(
   },
   frameSize: 'xs' | 'sm' | 'md' | 'lg' = 'md',
 ): string | null {
-  if (movie.artworkLicenseStatus !== 'authorized-licensed') return null;
-
-  const tmdbSize = POSTER_FRAME_SIZE_TO_TMDB[frameSize];
-  const posterPath = movie.posterPath?.trim() || null;
-  const posterUrl = movie.posterUrl?.trim() || null;
-
-  if (posterPath && isValidTmdbImagePath(posterPath)) {
-    return buildTmdbPosterUrl(posterPath, tmdbSize);
-  }
-  if (posterPath && isValidHttpsUrl(posterPath)) {
-    return posterPath;
-  }
-  if (posterUrl && isValidTmdbImagePath(posterUrl)) {
-    return buildTmdbPosterUrl(posterUrl, tmdbSize);
-  }
-  if (posterUrl && isValidHttpsUrl(posterUrl)) {
-    return posterUrl;
-  }
-  return null;
+  return resolveMoviePosterSources(movie, frameSize).primarySrc;
 }
 
 export function resolveMoviePosterSrcSet(movie: {
@@ -292,7 +373,7 @@ export function resolveMoviePosterSrcSet(movie: {
   if (movie.artworkLicenseStatus !== 'authorized-licensed') return undefined;
   const posterPath = movie.posterPath?.trim() || null;
   if (posterPath && isValidTmdbImagePath(posterPath)) {
-    return buildTmdbPosterSrcSet(posterPath);
+    return buildTmdbProxyPosterSrcSet(posterPath);
   }
   return undefined;
 }
@@ -308,13 +389,13 @@ export function resolveMovieBackdropSrc(
   if (movie.artworkLicenseStatus === 'authorized-licensed') {
     const backdropPath = movie.backdropPath?.trim() || null;
     if (backdropPath && isValidTmdbImagePath(backdropPath)) {
-      return buildTmdbBackdropUrl(backdropPath, size);
+      return buildTmdbProxyImageUrl(backdropPath, size);
     }
     if (backdropPath && isValidHttpsUrl(backdropPath)) {
-      return backdropPath;
+      return toTmdbProxyUrl(backdropPath) ?? backdropPath;
     }
   }
-  return movie.backdropUrl;
+  return toTmdbProxyUrl(movie.backdropUrl) ?? movie.backdropUrl;
 }
 
 export function extractYouTubeVideoId(url: string | null | undefined): string | null {
