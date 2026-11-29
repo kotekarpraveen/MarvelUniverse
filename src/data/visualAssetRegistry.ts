@@ -172,7 +172,28 @@ export const VERIFIED_OFFICIAL_TRAILERS: Record<string, VerifiedTrailerEntry> = 
     youtubeId: 'tg52up16eq0',
     channelName: 'Sony Pictures Entertainment',
   },
+  'shang-chi-2021': {
+    url: 'https://www.youtube.com/watch?v=8YjFbMbfXaQ',
+    youtubeId: '8YjFbMbfXaQ',
+    channelName: 'Marvel Entertainment',
+  },
+  'spider-man-across-the-spider-verse-2023': {
+    url: 'https://www.youtube.com/watch?v=UUqUZ7uumqE',
+    youtubeId: 'UUqUZ7uumqE',
+    channelName: 'Sony Pictures Animation',
+  },
 };
+
+export function resolveMoviePosterSrc(movie: {
+  posterUrl?: string | null;
+  posterPath?: string | null;
+  artworkLicenseStatus: ArtworkLicenseStatus;
+}): string | null {
+  if (movie.artworkLicenseStatus !== 'authorized-licensed') return null;
+  if (movie.posterUrl) return movie.posterUrl;
+  if (movie.posterPath) return movie.posterPath;
+  return null;
+}
 
 export function extractYouTubeVideoId(url: string | null | undefined): string | null {
   if (!url) return null;

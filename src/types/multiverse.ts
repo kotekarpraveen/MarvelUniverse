@@ -191,6 +191,7 @@ export interface Movie {
   trailerVerificationStatus: TrailerVerificationStatus;
   trailerChannelName?: string;
   posterUrl: string | null;
+  posterPath: string | null;
   backdropUrl: string;
   thumbnailUrl: string;
   featuredPortraitUrl: string;

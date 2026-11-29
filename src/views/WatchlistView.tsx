@@ -18,6 +18,7 @@ import {
 } from '../data';
 import { AudioDirector } from '../engine/audio/AudioDirector';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import type {
   EnvironmentPresetId,
   UserProgressState,
@@ -171,13 +172,22 @@ export function WatchlistView({
                         <button
                           type="button"
                           onClick={() => onOpenMovie(m.id)}
-                          className="text-left min-w-0 cursor-pointer"
+                          className="flex items-center gap-3.5 text-left min-w-0 cursor-pointer"
                         >
-                          <div className="font-display text-base text-white hover:text-[#38BDF8] transition-colors">
-                            {m.title}
+                          <div className="w-11 shrink-0">
+                            <MoviePosterFrame
+                              movie={m}
+                              size="xs"
+                              showLicenseFooter={false}
+                            />
                           </div>
-                          <div className="text-xs text-[#8B98B0] font-mono-tabular">
-                            {m.releaseYear} · {m.continuityCategory}
+                          <div className="min-w-0">
+                            <div className="font-display text-base text-white hover:text-[#38BDF8] transition-colors truncate">
+                              {m.title}
+                            </div>
+                            <div className="text-xs text-[#8B98B0] font-mono-tabular truncate">
+                              {m.releaseYear} · {m.continuityCategory}
+                            </div>
                           </div>
                         </button>
                         <div className="flex items-center gap-2 shrink-0">
@@ -219,18 +229,29 @@ export function WatchlistView({
                   No films marked watched yet. Mark films as watched to track Saga completion.
                 </p>
               ) : (
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {watchedMovies.map((m) => (
                     <button
                       key={m.id}
                       type="button"
                       onClick={() => onOpenMovie(m.id)}
-                      className="px-3.5 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs text-white cursor-pointer"
+                      className="p-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left flex items-center gap-3 cursor-pointer transition-colors"
                     >
-                      {m.title}{' '}
-                      <span className="font-mono-tabular text-[#8B98B0]">
-                        ({m.releaseYear})
-                      </span>
+                      <div className="w-9 shrink-0">
+                        <MoviePosterFrame
+                          movie={m}
+                          size="xs"
+                          showLicenseFooter={false}
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-white truncate">
+                          {m.title}
+                        </div>
+                        <div className="font-mono-tabular text-[11px] text-[#8B98B0]">
+                          {m.releaseYear} · {m.phaseLabel}
+                        </div>
+                      </div>
                     </button>
                   ))}
                 </div>
@@ -349,7 +370,7 @@ export function WatchlistView({
                 {onPreviewSoundscape && (
                   <div className="pt-2 space-y-2">
                     <div className="text-xs text-[#8B98B0]">
-                      Original Procedural Soundscapes (6 Profiles)
+                      Original Procedural Soundscapes (10 Profiles)
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
                       {AudioDirector.getAllSoundscapes().map((track) => {

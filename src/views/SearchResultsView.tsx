@@ -1,11 +1,15 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import {
+  CHARACTER_BY_ID,
+  MOVIE_BY_ID,
   SEARCH_SUGGESTIONS,
   searchMultiverse,
   type SearchCategory,
   type SearchResultItem,
 } from '../data';
+import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
+import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import type { RouteState } from '../types/multiverse';
 
 interface SearchResultsViewProps {
@@ -123,27 +127,57 @@ export function SearchResultsView({
               {results.length} matching records across local multiverse datasets
             </p>
             <div className="divide-y divide-white/8 rounded-2xl bg-[#070C18]/92 border border-white/10 overflow-hidden">
-              {results.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => openItem(item)}
-                  className="w-full p-5 text-left hover:bg-white/[0.04] flex items-center justify-between gap-4 transition-colors cursor-pointer"
-                >
-                  <div className="space-y-1 min-w-0">
-                    <div className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#38BDF8]">
-                      {item.category}
+              {results.map((item) => {
+                const movieHit =
+                  item.category === 'movies' && item.targetId
+                    ? MOVIE_BY_ID[item.targetId]
+                    : undefined;
+                const charHit =
+                  item.category === 'characters' && item.targetId
+                    ? CHARACTER_BY_ID[item.targetId]
+                    : undefined;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => openItem(item)}
+                    className="w-full p-4 sm:p-5 text-left hover:bg-white/[0.04] flex items-center justify-between gap-4 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-4 min-w-0">
+                      {movieHit && (
+                        <div className="w-11 shrink-0">
+                          <MoviePosterFrame
+                            movie={movieHit}
+                            size="xs"
+                            showLicenseFooter={false}
+                          />
+                        </div>
+                      )}
+                      {charHit && (
+                        <ResilientPortrait
+                          src={charHit.portraitUrl}
+                          alt={charHit.imageAlt || charHit.name}
+                          accentHex={charHit.accentHex}
+                          fallbackTitle={charHit.name}
+                          className="w-11 h-14 rounded-lg shrink-0"
+                        />
+                      )}
+                      <div className="space-y-1 min-w-0">
+                        <div className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#38BDF8]">
+                          {item.category}
+                        </div>
+                        <h2 className="font-display text-lg font-semibold text-white truncate">
+                          {item.title}
+                        </h2>
+                        <p className="text-xs text-[#A8B3C7] truncate">
+                          {item.subtitle} · {item.meta}
+                        </p>
+                      </div>
                     </div>
-                    <h2 className="font-display text-lg font-semibold text-white">
-                      {item.title}
-                    </h2>
-                    <p className="text-xs text-[#A8B3C7]">
-                      {item.subtitle} · {item.meta}
-                    </p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#8B98B0] shrink-0" />
-                </button>
-              ))}
+                    <ArrowRight className="w-4 h-4 text-[#8B98B0] shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           </section>
         )}

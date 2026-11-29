@@ -50,7 +50,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Iron Man (2008) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "the-incredible-hulk-2008",
@@ -101,7 +102,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The Incredible Hulk (2008) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "iron-man-2-2010",
@@ -153,7 +155,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Iron Man 2 (2010) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "thor-2011",
@@ -206,7 +209,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Thor (2011) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "captain-america-the-first-avenger-2011",
@@ -257,7 +261,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Captain America: The First Avenger (2011) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "the-avengers-2012",
@@ -320,7 +325,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The Avengers (2012) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Marvel Entertainment"
+    "trailerChannelName": "Marvel Entertainment",
+    "posterPath": null
   },
   {
     "id": "iron-man-3-2013",
@@ -371,7 +377,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Iron Man 3 (2013) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "thor-the-dark-world-2013",
@@ -422,7 +429,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Thor: The Dark World (2013) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "captain-america-the-winter-soldier-2014",
@@ -474,7 +482,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Captain America: The Winter Soldier (2014) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "guardians-of-the-galaxy-2014",
@@ -527,7 +536,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Guardians of the Galaxy (2014) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "avengers-age-of-ultron-2015",
@@ -585,7 +595,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Avengers: Age of Ultron (2015) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "ant-man-2015",
@@ -635,7 +646,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Ant-Man (2015) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "captain-america-civil-war-2016",
@@ -695,7 +707,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Captain America: Civil War (2016) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Marvel Entertainment"
+    "trailerChannelName": "Marvel Entertainment",
+    "posterPath": null
   },
   {
     "id": "doctor-strange-2016",
@@ -746,7 +759,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Doctor Strange (2016) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "guardians-of-the-galaxy-vol-2-2017",
@@ -796,7 +810,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Guardians of the Galaxy Vol. 2 (2017) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "spider-man-homecoming-2017",
@@ -848,7 +863,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Spider-Man: Homecoming (2017) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "thor-ragnarok-2017",
@@ -901,7 +917,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Thor: Ragnarok (2017) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "black-panther-2018",
@@ -954,7 +971,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Black Panther (2018) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Marvel Entertainment"
+    "trailerChannelName": "Marvel Entertainment",
+    "posterPath": null
   },
   {
     "id": "avengers-infinity-war-2018",
@@ -1019,7 +1037,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Avengers: Infinity War (2018) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Marvel Entertainment"
+    "trailerChannelName": "Marvel Entertainment",
+    "posterPath": null
   },
   {
     "id": "ant-man-and-the-wasp-2018",
@@ -1069,7 +1088,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Ant-Man and the Wasp (2018) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "captain-marvel-2019",
@@ -1120,7 +1140,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Captain Marvel (2019) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "avengers-endgame-2019",
@@ -1188,7 +1209,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Avengers: Endgame (2019) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Marvel Entertainment"
+    "trailerChannelName": "Marvel Entertainment",
+    "posterPath": null
   },
   {
     "id": "spider-man-far-from-home-2019",
@@ -1238,7 +1260,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Spider-Man: Far From Home (2019) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "black-widow-2021",
@@ -1288,7 +1311,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Black Widow (2021) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "shang-chi-2021",
@@ -1316,7 +1340,7 @@
     "chronologyEra": "Spring 2024 · Realm of Ta Lo",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set around Qingming Festival in early 2024; post-credits links the Ten Rings beacon directly to Bruce Banner, Carol Danvers, and Wong.",
-    "officialTrailerUrl": null,
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=8YjFbMbfXaQ",
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
       "environment": "mystic-sanctum",
@@ -1340,7 +1364,9 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Shang-Chi and the Legend of the Ten Rings (2021) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "verified-official",
+    "posterPath": null,
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "eternals-2021",
@@ -1389,7 +1415,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Eternals (2021) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "spider-man-no-way-home-2021",
@@ -1446,7 +1473,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Spider-Man: No Way Home (2021) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Sony Pictures Entertainment"
+    "trailerChannelName": "Sony Pictures Entertainment",
+    "posterPath": null
   },
   {
     "id": "doctor-strange-multiverse-of-madness-2022",
@@ -1500,7 +1528,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Doctor Strange in the Multiverse of Madness (2022) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Marvel Entertainment"
+    "trailerChannelName": "Marvel Entertainment",
+    "posterPath": null
   },
   {
     "id": "thor-love-and-thunder-2022",
@@ -1551,7 +1580,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Thor: Love and Thunder (2022) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "black-panther-wakanda-forever-2022",
@@ -1602,7 +1632,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Black Panther: Wakanda Forever (2022) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Marvel Entertainment"
+    "trailerChannelName": "Marvel Entertainment",
+    "posterPath": null
   },
   {
     "id": "ant-man-quantumania-2023",
@@ -1653,7 +1684,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Ant-Man and the Wasp: Quantumania (2023) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "guardians-of-the-galaxy-vol-3-2023",
@@ -1703,7 +1735,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Guardians of the Galaxy Vol. 3 (2023) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "the-marvels-2023",
@@ -1753,7 +1786,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The Marvels (2023) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "deadpool-and-wolverine-2024",
@@ -1809,7 +1843,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Deadpool & Wolverine (2024) — Marvel Cinematic Universe original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Marvel Entertainment"
+    "trailerChannelName": "Marvel Entertainment",
+    "posterPath": null
   },
   {
     "id": "captain-america-brave-new-world-2025",
@@ -1860,7 +1895,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Captain America: Brave New World (2025) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "thunderbolts-2025",
@@ -1911,7 +1947,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Thunderbolts* (2025) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "fantastic-four-first-steps-2025",
@@ -1962,7 +1999,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The Fantastic Four: First Steps (2025) — Marvel Cinematic Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "x-men-2000",
@@ -2015,7 +2053,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "X-Men (2000) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "x2-2003",
@@ -2066,7 +2105,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "X2 (2003) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "x-men-the-last-stand-2006",
@@ -2116,7 +2156,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "X-Men: The Last Stand (2006) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "x-men-first-class-2011",
@@ -2166,7 +2207,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "X-Men: First Class (2011) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "x-men-days-of-future-past-2014",
@@ -2219,7 +2261,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "X-Men: Days of Future Past (2014) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "deadpool-2016",
@@ -2271,7 +2314,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Deadpool (2016) — X-Men Film Continuity original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "20th Century Studios"
+    "trailerChannelName": "20th Century Studios",
+    "posterPath": null
   },
   {
     "id": "logan-2017",
@@ -2325,7 +2369,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Logan (2017) — X-Men Film Continuity original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "20th Century Studios"
+    "trailerChannelName": "20th Century Studios",
+    "posterPath": null
   },
   {
     "id": "deadpool-2-2018",
@@ -2374,7 +2419,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Deadpool 2 (2018) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "spider-man-2002",
@@ -2426,7 +2472,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Spider-Man (2002) — Spider-Man Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "spider-man-2-2004",
@@ -2476,7 +2523,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Spider-Man 2 (2004) — Spider-Man Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "spider-man-3-2007",
@@ -2525,7 +2573,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Spider-Man 3 (2007) — Spider-Man Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "the-amazing-spider-man-2012",
@@ -2574,7 +2623,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The Amazing Spider-Man (2012) — Spider-Man Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "the-amazing-spider-man-2-2014",
@@ -2623,7 +2673,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The Amazing Spider-Man 2 (2014) — Spider-Man Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "spider-man-into-the-spider-verse-2018",
@@ -2675,7 +2726,8 @@
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Spider-Man: Into the Spider-Verse (2018) — Spider-Man Film Continuities original concept key art and environmental backdrop",
     "trailerVerificationStatus": "verified-official",
-    "trailerChannelName": "Sony Pictures Entertainment"
+    "trailerChannelName": "Sony Pictures Entertainment",
+    "posterPath": null
   },
   {
     "id": "spider-man-across-the-spider-verse-2023",
@@ -2700,7 +2752,7 @@
     "chronologyEra": "2019 – 2020 (Relative) · Spider-Society Web",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Explicitly references live-action Spider-Man timelines and Earth-199999 while remaining an animated Sony multiverse saga.",
-    "officialTrailerUrl": null,
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=UUqUZ7uumqE",
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
       "environment": "violet-multiverse",
@@ -2724,7 +2776,9 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Spider-Man: Across the Spider-Verse (2023) — Spider-Man Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "verified-official",
+    "posterPath": null,
+    "trailerChannelName": "Sony Pictures Animation"
   },
   {
     "id": "blade-1998",
@@ -2775,7 +2829,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Blade (1998) — Other Marvel Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "blade-2-2002",
@@ -2824,7 +2879,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Blade II (2002) — Other Marvel Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "fantastic-four-2005",
@@ -2874,7 +2930,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Fantastic Four (2005) — Alternate Realities & Crossovers original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "venom-2018",
@@ -2925,7 +2982,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Venom (2018) — Sony Spider-Man Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "venom-let-there-be-carnage-2021",
@@ -2975,7 +3033,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Venom: Let There Be Carnage (2021) — Sony Spider-Man Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "morbius-2022",
@@ -3024,7 +3083,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Morbius (2022) — Sony Spider-Man Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "madame-web-2024",
@@ -3073,7 +3133,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Madame Web (2024) — Sony Spider-Man Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "venom-the-last-dance-2024",
@@ -3123,7 +3184,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Venom: The Last Dance (2024) — Sony Spider-Man Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "kraven-the-hunter-2024",
@@ -3172,7 +3234,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Kraven the Hunter (2024) — Sony Spider-Man Universe original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "x-men-origins-wolverine-2009",
@@ -3225,7 +3288,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "X-Men Origins: Wolverine (2009) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "the-wolverine-2013",
@@ -3276,7 +3340,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The Wolverine (2013) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "x-men-apocalypse-2016",
@@ -3326,7 +3391,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "X-Men: Apocalypse (2016) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "dark-phoenix-2019",
@@ -3375,7 +3441,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Dark Phoenix (2019) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "the-new-mutants-2020",
@@ -3424,7 +3491,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The New Mutants (2020) — X-Men Film Continuity original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "fantastic-four-rise-of-the-silver-surfer-2007",
@@ -3473,7 +3541,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Fantastic Four: Rise of the Silver Surfer (2007) — Alternate Realities & Crossovers original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "fantastic-four-2015",
@@ -3522,7 +3591,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Fantastic Four (2015) (2015) — Alternate Realities & Crossovers original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "blade-trinity-2004",
@@ -3572,7 +3642,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Blade: Trinity (2004) — Other Marvel Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "daredevil-2003",
@@ -3621,7 +3692,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Daredevil (2003) — Other Marvel Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "hulk-2003",
@@ -3669,7 +3741,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Hulk (2003) (2003) — Other Marvel Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "the-punisher-2004",
@@ -3718,7 +3791,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "The Punisher (2004) — Other Marvel Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "ghost-rider-2007",
@@ -3767,7 +3841,8 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Ghost Rider (2007) — Other Marvel Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   },
   {
     "id": "big-hero-6-2014",
@@ -3817,6 +3892,7 @@
     "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
     "artworkLicenseStatus": "awaiting-licensed-key-art",
     "imageAlt": "Big Hero 6 (2014) — Other Marvel Film Continuities original concept key art and environmental backdrop",
-    "trailerVerificationStatus": "unavailable"
+    "trailerVerificationStatus": "unavailable",
+    "posterPath": null
   }
 ]

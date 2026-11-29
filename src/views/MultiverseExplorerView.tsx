@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ChevronDown, ChevronUp, Compass, Film, GitBranch } from 'lucide-react';
 import { CHARACTER_BY_ID, CONNECTIONS, MOVIE_BY_ID, UNIVERSES } from '../data';
+import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Universe } from '../types/multiverse';
 
@@ -288,9 +289,16 @@ export function MultiverseExplorerView({
                   <button
                     type="button"
                     onClick={() => onOpenMovie(startingMovie.id)}
-                    className="h-11 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-white/[0.06] border border-white/12 text-xs font-medium text-[#D5DDEB] hover:border-[#E2B76E]/60 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                    className="h-12 pl-2 pr-4 inline-flex items-center justify-center gap-2.5 rounded-lg bg-white/[0.06] border border-white/12 text-xs font-medium text-[#D5DDEB] hover:border-[#E2B76E]/60 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
                   >
-                    <Film className="w-3.5 h-3.5 text-[#E2B76E]" aria-hidden="true" />
+                    <div className="w-6 shrink-0">
+                      <MoviePosterFrame
+                        movie={startingMovie}
+                        size="xs"
+                        showLicenseFooter={false}
+                      />
+                    </div>
+                    <Film className="w-3.5 h-3.5 text-[#E2B76E] shrink-0" aria-hidden="true" />
                     <span>
                       Start with {startingMovie.title} ({startingMovie.releaseYear})
                     </span>
