@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   REALM_VISUAL_PROFILES,
   resolveMoviePosterSrc,
   resolveMoviePosterSrcSet,
+  toTmdbProxyUrl,
 } from '../../data/visualAssetRegistry';
 import type { Movie, MovieEnvironmentRealm } from '../../types/multiverse';
 
@@ -135,6 +136,7 @@ function RealmGeometricMotif({
 /**
  * MoviePosterFrame — 2:3 Portrait Theatrical Movie Poster System.
  * - Constructs documented provider CDN URLs & responsive srcSets from verified `posterPath` / `posterUrl`.
+ * - Automatically retries via same-origin `/api/tmdb-image` edge proxy if direct `image.tmdb.org` is blocked by an ISP.
  * - Preserves complete portrait poster composition without stretching (`aspect-[2/3]` + `object-contain`).
  * - Shows a loading skeleton while fetching and gracefully falls back on load error without a broken icon.
  * - Never substitutes a shared cosmic backdrop photo or unrelated movie artwork as a movie poster.
@@ -146,19 +148,42 @@ export function MoviePosterFrame({
   showLicenseFooter = true,
   priority = false,
 }: MoviePosterFrameProps) {
-  const authorizedSrc = resolveMoviePosterSrc(movie, size);
-  const authorizedSrcSet = resolveMoviePosterSrcSet(movie);
-  const hasAuthorizedPoster = Boolean(authorizedSrc);
+  const directSrc = resolveMoviePosterSrc(movie, size);
+  const directSrcSet = resolveMoviePosterSrcSet(movie);
+  const proxySrc = toTmdbProxyUrl(directSrc);
 
+  const [useProxy, setUseProxy] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  const activeSrc = useProxy ? proxySrc : directSrc;
+  const activeSrcSet = useProxy ? undefined : directSrcSet;
 
   useEffect(() => {
-    setLoaded(false);
+    setUseProxy(false);
     setFailed(false);
-  }, [authorizedSrc]);
+    setLoaded(false);
+  }, [directSrc]);
 
-  const showVerifiedImage = hasAuthorizedPoster && !failed && Boolean(authorizedSrc);
+  // Handle cached images that finish loading synchronously before onLoad fires
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [activeSrc]);
+
+  const handleImageError = () => {
+    if (!useProxy && proxySrc) {
+      setUseProxy(true);
+      setLoaded(false);
+      return;
+    }
+    setFailed(true);
+  };
+
+  const showVerifiedImage = Boolean(activeSrc) && !failed;
 
   const primary = movie.visualExperience.primaryHex || '#38BDF8';
   const accent = movie.visualExperience.accentHex || '#E2B76E';
@@ -198,7 +223,7 @@ export function MoviePosterFrame({
         boxShadow: `0 18px 45px -16px ${primary}40`,
       }}
     >
-      {showVerifiedImage && authorizedSrc ? (
+      {showVerifiedImage && activeSrc ? (
         <>
           {/* Shimmer loading skeleton while remote poster downloads */}
           {!loaded && (
@@ -210,8 +235,9 @@ export function MoviePosterFrame({
 
           {/* Preserves complete portrait poster without stretching or distortion */}
           <img
-            src={authorizedSrc}
-            srcSet={authorizedSrcSet}
+            ref={imgRef}
+            src={activeSrc}
+            srcSet={activeSrcSet}
             alt={movie.imageAlt || `${movie.title} (${movie.releaseYear}) theatrical movie poster`}
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
@@ -226,7 +252,7 @@ export function MoviePosterFrame({
             }
             referrerPolicy="no-referrer"
             onLoad={() => setLoaded(true)}
-            onError={() => setFailed(true)}
+            onError={handleImageError}
             className={`w-full h-full object-contain object-center bg-[#050811] transition-opacity duration-500 ${
               loaded ? 'opacity-100' : 'opacity-0'
             }`}

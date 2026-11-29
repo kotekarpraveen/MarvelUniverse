@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { toTmdbProxyUrl } from '../../data/visualAssetRegistry';
 
 interface ResilientPortraitProps {
   src: string;
@@ -22,13 +23,35 @@ export function ResilientPortrait({
   caption,
   priority = false,
 }: ResilientPortraitProps) {
+  const proxySrc = toTmdbProxyUrl(src);
+  const [useProxy, setUseProxy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  const activeSrc = useProxy && proxySrc ? proxySrc : src;
 
   useEffect(() => {
+    setUseProxy(false);
     setFailed(false);
     setLoaded(false);
   }, [src]);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [activeSrc]);
+
+  const handleError = () => {
+    if (!useProxy && proxySrc) {
+      setUseProxy(true);
+      setLoaded(false);
+      return;
+    }
+    setFailed(true);
+  };
 
   return (
     <div
@@ -47,13 +70,14 @@ export function ResilientPortrait({
 
       {!failed ? (
         <img
-          src={src}
+          ref={imgRef}
+          src={activeSrc}
           alt={alt}
           referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
+          onError={handleError}
           className={`${imgClassName} transition-opacity duration-500 ${
             loaded ? 'opacity-100' : 'opacity-0'
           }`}

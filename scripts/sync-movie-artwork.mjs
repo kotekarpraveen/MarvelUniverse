@@ -40,6 +40,7 @@ const TMDB_PATH_REGEX = /^\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i;
 const ARGS = new Set(process.argv.slice(2));
 const DRY_RUN = ARGS.has('--dry-run');
 const MERGE_ONLY = ARGS.has('--merge-only');
+const MISSING_ONLY = ARGS.has('--missing-only');
 const SKIP_URL_CHECK = ARGS.has('--skip-url-check');
 
 /**
@@ -136,7 +137,7 @@ function computeTitleSimilarity(expectedTitle, candidateTitle) {
   return union > 0 ? overlap / union : 0;
 }
 
-async function tmdbFetch(endpoint, params = {}, auth) {
+async function tmdbFetch(endpoint, params = {}, auth, maxAttempts = 4) {
   const url = new URL(`${TMDB_API_BASE}${endpoint}`);
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== null && v !== '') {
@@ -150,21 +151,41 @@ async function tmdbFetch(endpoint, params = {}, auth) {
     url.searchParams.set('api_key', auth.apiKey);
   }
 
-  const res = await fetch(url, { headers });
-  if (!res.ok) {
-    throw new Error(`TMDB HTTP ${res.status} on ${endpoint}`);
+  let lastError = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) });
+      if (res.status === 429 || res.status >= 500) {
+        lastError = new Error(`TMDB HTTP ${res.status} on ${endpoint}`);
+      } else if (!res.ok) {
+        throw new Error(`TMDB HTTP ${res.status} on ${endpoint}`);
+      } else {
+        return res.json();
+      }
+    } catch (err) {
+      lastError = err;
+    }
+    if (attempt < maxAttempts) {
+      await new Promise((r) => setTimeout(r, 400 * attempt));
+    }
   }
-  return res.json();
+  throw lastError || new Error(`TMDB request failed on ${endpoint}`);
 }
 
 async function verifyRemoteImageUrl(url) {
   if (SKIP_URL_CHECK) return true;
-  try {
-    const res = await fetch(url, { method: 'HEAD' });
-    return res.ok;
-  } catch {
-    return false;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(8000) });
+      if (res.ok) return true;
+    } catch {
+      // retry transient network resets
+    }
+    if (attempt < 3) {
+      await new Promise((r) => setTimeout(r, 350 * attempt));
+    }
   }
+  return false;
 }
 
 function selectBestPortraitPoster(details) {
@@ -514,16 +535,36 @@ async function main() {
   }
 
   console.log(
-    `[sync-movie-artwork] Syncing ${movies.length} movies via TMDB API (licenseStatus=${licenseStatus})...`,
+    `[sync-movie-artwork] Syncing ${movies.length} movies via TMDB API ` +
+      `(licenseStatus=${licenseStatus}${MISSING_ONLY ? ', mode=missing-only' : ''})...`,
   );
+
+  const existingManifestById = new Map();
+  if (MISSING_ONLY && fs.existsSync(MANIFEST_PATH)) {
+    for (const item of JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'))) {
+      existingManifestById.set(item.movieId, item);
+    }
+  }
 
   const auth = { readAccessToken, apiKey };
   const usedSourceIds = new Set();
   const usedPosterPaths = new Set();
   const manifest = [];
 
+  for (const existing of existingManifestById.values()) {
+    if (existing?.posterPath && existing?.sourceMovieId) {
+      usedSourceIds.add(String(existing.sourceMovieId));
+      usedPosterPaths.add(existing.posterPath);
+    }
+  }
+
   for (let i = 0; i < movies.length; i++) {
     const movie = movies[i];
+    const existing = existingManifestById.get(movie.id);
+    if (MISSING_ONLY && existing && existing.posterPath) {
+      manifest.push(existing);
+      continue;
+    }
     try {
       const match = await resolveMovieOnTmdb(movie, auth);
       if (!match.ok) {

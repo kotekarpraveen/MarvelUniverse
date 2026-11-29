@@ -229,6 +229,26 @@ export function buildTmdbBackdropUrl(
   return `${TMDB_IMAGE_BASE_URL}/${size}${backdropPath.trim()}`;
 }
 
+export function buildTmdbProxyImageUrl(
+  imagePath: string,
+  size: TmdbPosterSize | TmdbBackdropSize = 'w500',
+): string {
+  const safeSize = size === 'original' ? 'w780' : size;
+  return `/api/tmdb-image?size=${encodeURIComponent(safeSize)}&path=${encodeURIComponent(imagePath.trim())}`;
+}
+
+const TMDB_FULL_URL_REGEX =
+  /^https:\/\/image\.tmdb\.org\/t\/p\/(w185|w342|w500|w780|w1280|original)(\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp))$/i;
+
+export function toTmdbProxyUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const match = url.trim().match(TMDB_FULL_URL_REGEX);
+  if (!match) return null;
+  const [, size, imagePath] = match;
+  const safeSize = size === 'original' ? 'w780' : size;
+  return `/api/tmdb-image?size=${encodeURIComponent(safeSize)}&path=${encodeURIComponent(imagePath)}`;
+}
+
 const POSTER_FRAME_SIZE_TO_TMDB: Record<'xs' | 'sm' | 'md' | 'lg', TmdbPosterSize> = {
   xs: 'w185',
   sm: 'w342',
