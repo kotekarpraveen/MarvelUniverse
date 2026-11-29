@@ -1,12 +1,11 @@
 [
   {
     "movieId": "iron-man-2008",
-    "posterPath": null,
-    "backdropPath": null,
-    "source": null,
-    "sourceMovieId": null,
-    "licenseStatus": "awaiting-licensed-key-art",
-    "missingReason": "TMDB request failed: fetch failed"
+    "posterPath": "/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+    "backdropPath": "/cKvDv2LpwVEqbdXWoQl4XgGN6le.jpg",
+    "source": "tmdb",
+    "sourceMovieId": "1726",
+    "licenseStatus": "authorized-licensed"
   },
   {
     "movieId": "the-incredible-hulk-2008",
