@@ -24,7 +24,9 @@ import {
   UNIVERSE_BY_ID,
   UNIVERSES,
 } from '../data';
+import { getLicenseStatusLabel } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import type {
   DecadeBucket,
   EnvironmentPresetId,
@@ -39,10 +41,39 @@ interface TimelineExplorerViewProps {
   watchedMovieIds: string[];
   onChangeMode: (mode: TimelineMode) => void;
   onShiftEnvironment: (preset: EnvironmentPresetId) => void;
+  onFocusTimelineBranch?: (branchIndex: number, preset: EnvironmentPresetId) => void;
   onOpenMovie: (movieId: string) => void;
   onOpenUniverse: (universeId: string) => void;
   onOpenCharacter: (characterId: string) => void;
 }
+
+const MODE_BEGINNER_GUIDES: Record<TimelineMode, { title: string; guide: string }> = {
+  release: {
+    title: 'How to Read Release Order',
+    guide:
+      'Lists every Marvel theatrical film in the exact calendar order audiences saw them in cinemas. Best for first-time viewers who want to watch surprises unfold as originally intended, while keeping separate studio continuities clearly labeled.',
+  },
+  chronology: {
+    title: 'How to Read In-Universe MCU Chronology',
+    guide:
+      'Orders only official Marvel Cinematic Universe (Earth-199999) stories by when events happen inside the story—starting in the 1940s with Captain America. Fox X-Men, Sony Spider-Man, and standalone films are intentionally kept separate so canon is never blurred.',
+  },
+  character: {
+    title: 'How to Read Character Journeys',
+    guide:
+      'Pick any hero, anti-hero, or cosmic figure to follow their screen evolution from first appearance through major turning points, plus any alternate-universe variants across other continuities.',
+  },
+  multiverse: {
+    title: 'How to Read Multiverse Branches',
+    guide:
+      'Visualizes Marvel cinema as six independent film realities—not one timeline—and highlights the specific crossover events (such as No Way Home or Deadpool & Wolverine) that briefly bridged separate studio worlds. Click any branch node to shift the 3D camera into that reality.',
+  },
+  saga: {
+    title: 'How to Read Sagas & Phases',
+    guide:
+      'Groups films into overarching multi-year story arcs—like the Infinity Saga and Multiverse Saga—alongside self-contained studio sagas so you can track your personal viewing progress phase by phase.',
+  },
+};
 
 const MODE_TABS: {
   id: TimelineMode;
@@ -95,6 +126,7 @@ export function TimelineExplorerView({
   watchedMovieIds,
   onChangeMode,
   onShiftEnvironment,
+  onFocusTimelineBranch,
   onOpenMovie,
   onOpenUniverse,
   onOpenCharacter,
@@ -275,6 +307,18 @@ export function TimelineExplorerView({
               );
             })}
           </div>
+
+          {/* Beginner-Friendly Explanation for Active Timeline Architecture */}
+          <div className="rounded-xl bg-[#070C18]/92 border border-white/10 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1 max-w-4xl">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B76E]">
+                Beginner Guide · {MODE_BEGINNER_GUIDES[mode].title}
+              </div>
+              <p className="text-xs sm:text-sm text-[#C1CCDF] leading-relaxed">
+                {MODE_BEGINNER_GUIDES[mode].guide}
+              </p>
+            </div>
+          </div>
         </header>
 
         {/* ================================================================
@@ -439,22 +483,33 @@ export function TimelineExplorerView({
                           </span>
                         </div>
 
-                        <div className="flex-1 rounded-xl bg-[#070C18]/92 border border-white/10 group-hover:border-[#38BDF8]/55 p-4 space-y-2 transition-colors">
-                          <div className="text-[11px] text-[#8B98B0] flex items-center justify-between gap-2">
-                            <span className="truncate">{movie.phaseLabel}</span>
-                            {movie.movieType === 'animated' && (
-                              <span className="text-[#E2B76E] shrink-0">Animated</span>
-                            )}
-                          </div>
-                          <h2 className="font-display text-base font-semibold text-white group-hover:text-[#38BDF8] transition-colors">
-                            {movie.title}
-                          </h2>
-                          {movie.isMilestone && movie.milestoneLabel && (
-                            <div className="text-[11px] text-[#E2B76E] flex items-center gap-1">
-                              <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
-                              <span className="truncate">{movie.milestoneLabel}</span>
+                        <div className="flex-1 rounded-xl bg-[#070C18]/92 border border-white/10 group-hover:border-[#38BDF8]/55 p-4 space-y-3 transition-colors">
+                          <div className="flex items-start gap-3">
+                            <div className="w-16 shrink-0">
+                              <MoviePosterFrame
+                                movie={movie}
+                                size="xs"
+                                showLicenseFooter={false}
+                              />
                             </div>
-                          )}
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <div className="text-[11px] text-[#8B98B0] flex items-center justify-between gap-2">
+                                <span className="truncate">{movie.phaseLabel}</span>
+                                {movie.movieType === 'animated' && (
+                                  <span className="text-[#E2B76E] shrink-0">Animated</span>
+                                )}
+                              </div>
+                              <h2 className="font-display text-base font-semibold text-white group-hover:text-[#38BDF8] transition-colors line-clamp-2">
+                                {movie.title}
+                              </h2>
+                              {movie.isMilestone && movie.milestoneLabel && (
+                                <div className="text-[11px] text-[#E2B76E] flex items-center gap-1">
+                                  <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                  <span className="truncate">{movie.milestoneLabel}</span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
                           <p className="text-xs text-[#A8B3C7] line-clamp-2">
                             {movie.storySummary}
                           </p>
@@ -517,40 +572,49 @@ export function TimelineExplorerView({
                               }}
                               aria-hidden="true"
                             />
-                            <div className="space-y-1.5 min-w-0">
-                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono-tabular text-[#8B98B0]">
-                                <span style={{ color: movie.visualExperience.primaryHex }}>
-                                  {movie.releaseDate}
-                                </span>
-                                <span>·</span>
-                                <span>{movie.continuityCategory}</span>
-                                <span>·</span>
-                                <span>{movie.phaseLabel}</span>
-                                {movie.movieType === 'animated' && (
-                                  <>
-                                    <span>·</span>
-                                    <span className="text-[#E2B76E]">Animated</span>
-                                  </>
-                                )}
-                                {seen && (
-                                  <>
-                                    <span>·</span>
-                                    <span className="text-[#E2B76E]">Watched</span>
-                                  </>
-                                )}
+                            <div className="flex items-start gap-4 min-w-0">
+                              <div className="w-16 shrink-0">
+                                <MoviePosterFrame
+                                  movie={movie}
+                                  size="xs"
+                                  showLicenseFooter={false}
+                                />
                               </div>
-                              <h2 className="font-display text-lg sm:text-xl text-white font-semibold">
-                                {movie.title}
-                              </h2>
-                              {movie.isMilestone && movie.milestoneLabel && (
-                                <div className="inline-flex items-center gap-1.5 text-xs text-[#E2B76E]">
-                                  <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                  <span>Milestone · {movie.milestoneLabel}</span>
+                              <div className="space-y-1.5 min-w-0">
+                                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono-tabular text-[#8B98B0]">
+                                  <span style={{ color: movie.visualExperience.primaryHex }}>
+                                    {movie.releaseDate}
+                                  </span>
+                                  <span>·</span>
+                                  <span>{movie.continuityCategory}</span>
+                                  <span>·</span>
+                                  <span>{movie.phaseLabel}</span>
+                                  {movie.movieType === 'animated' && (
+                                    <>
+                                      <span>·</span>
+                                      <span className="text-[#E2B76E]">Animated</span>
+                                    </>
+                                  )}
+                                  {seen && (
+                                    <>
+                                      <span>·</span>
+                                      <span className="text-[#E2B76E]">Watched</span>
+                                    </>
+                                  )}
                                 </div>
-                              )}
-                              <p className="text-xs text-[#A8B3C7] max-w-2xl line-clamp-2">
-                                {movie.storySummary}
-                              </p>
+                                <h2 className="font-display text-lg sm:text-xl text-white font-semibold">
+                                  {movie.title}
+                                </h2>
+                                {movie.isMilestone && movie.milestoneLabel && (
+                                  <div className="inline-flex items-center gap-1.5 text-xs text-[#E2B76E]">
+                                    <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                    <span>Milestone · {movie.milestoneLabel}</span>
+                                  </div>
+                                )}
+                                <p className="text-xs text-[#A8B3C7] max-w-2xl line-clamp-2">
+                                  {movie.storySummary}
+                                </p>
+                              </div>
                             </div>
                             <span className="text-xs font-medium text-[#38BDF8] whitespace-nowrap shrink-0">
                               Inspect Film →
@@ -728,11 +792,14 @@ export function TimelineExplorerView({
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5">
-                    <div className="aspect-[16/10] rounded-xl overflow-hidden border border-white/12">
+                  <div className="lg:col-span-5 flex items-end gap-4">
+                    <div className="w-32 sm:w-40 shrink-0">
+                      <MoviePosterFrame movie={currentChronoEntry.movie} size="sm" />
+                    </div>
+                    <div className="flex-1 aspect-[16/10] rounded-xl overflow-hidden border border-white/12">
                       <ResilientPortrait
                         src={currentChronoEntry.movie.backdropUrl}
-                        alt={currentChronoEntry.movie.title}
+                        alt={currentChronoEntry.movie.imageAlt || currentChronoEntry.movie.title}
                         accentHex={currentChronoEntry.movie.visualExperience.primaryHex}
                         fallbackTitle={currentChronoEntry.movie.title}
                         className="w-full h-full"
@@ -895,12 +962,13 @@ export function TimelineExplorerView({
                 <div className="h-64 relative">
                   <ResilientPortrait
                     src={activeCharacter.portraitUrl}
-                    alt={activeCharacter.name}
+                    alt={activeCharacter.imageAlt || activeCharacter.name}
                     accentHex={activeCharacter.accentHex}
                     fallbackTitle={activeCharacter.name}
+                    caption="Concept Artwork"
                     className="w-full h-full"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070C18] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070C18] via-transparent to-transparent pointer-events-none" />
                 </div>
                 <div className="p-5 space-y-3">
                   <div
@@ -917,6 +985,9 @@ export function TimelineExplorerView({
                   </p>
                   <p className="text-xs text-[#A8B3C7] leading-relaxed">
                     {activeCharacter.summary}
+                  </p>
+                  <p className="text-[10px] text-[#8B98B0]">
+                    {getLicenseStatusLabel(activeCharacter.artworkLicenseStatus)}
                   </p>
                   <button
                     type="button"
@@ -935,33 +1006,49 @@ export function TimelineExplorerView({
                   return (
                     <div
                       key={`${m.movieId}-${idx}`}
-                      className="rounded-xl bg-[#070C18]/92 border border-white/10 p-5 sm:p-6 space-y-2.5"
+                      className="rounded-xl bg-[#070C18]/92 border border-white/10 p-5 sm:p-6 flex items-start gap-4"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="text-xs font-mono-tabular text-[#A8B3C7]">
-                          <span style={{ color: activeCharacter.accentHex }}>
-                            Chapter 0{idx + 1} · {m.year}
-                          </span>
-                          {' · '}
-                          <span>{movie?.title ?? m.movieId}</span>
+                      {movie && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenMovie(movie.id)}
+                          className="w-16 shrink-0 cursor-pointer"
+                          aria-label={`Open ${movie.title}`}
+                        >
+                          <MoviePosterFrame
+                            movie={movie}
+                            size="xs"
+                            showLicenseFooter={false}
+                          />
+                        </button>
+                      )}
+                      <div className="flex-1 min-w-0 space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="text-xs font-mono-tabular text-[#A8B3C7]">
+                            <span style={{ color: activeCharacter.accentHex }}>
+                              Chapter 0{idx + 1} · {m.year}
+                            </span>
+                            {' · '}
+                            <span>{movie?.title ?? m.movieId}</span>
+                          </div>
+                          {movie && (
+                            <button
+                              type="button"
+                              onClick={() => onOpenMovie(movie.id)}
+                              className="text-xs text-[#38BDF8] hover:underline cursor-pointer"
+                            >
+                              Inspect Film →
+                            </button>
+                          )}
                         </div>
-                        {movie && (
-                          <button
-                            type="button"
-                            onClick={() => onOpenMovie(movie.id)}
-                            className="text-xs text-[#38BDF8] hover:underline cursor-pointer"
-                          >
-                            Inspect Film →
-                          </button>
-                        )}
+                        <h3 className="font-display text-xl font-semibold text-white">
+                          {m.title}
+                        </h3>
+                        <p className="text-sm text-[#D5DDEB]">{m.eventSummary}</p>
+                        <p className="text-xs text-[#9AA8C0]">
+                          <strong className="text-white">Pivot:</strong> {m.turningPoint}
+                        </p>
                       </div>
-                      <h3 className="font-display text-xl font-semibold text-white">
-                        {m.title}
-                      </h3>
-                      <p className="text-sm text-[#D5DDEB]">{m.eventSummary}</p>
-                      <p className="text-xs text-[#9AA8C0]">
-                        <strong className="text-white">Pivot:</strong> {m.turningPoint}
-                      </p>
                     </div>
                   );
                 })}
@@ -1194,7 +1281,7 @@ export function TimelineExplorerView({
                       label: 'Blade & Independent (8)',
                       color: '#34D399',
                     },
-                  ].map((node) => {
+                  ].map((node, branchIndex) => {
                     const active = node.id === selectedBranchId;
                     return (
                       <g
@@ -1204,7 +1291,13 @@ export function TimelineExplorerView({
                         onClick={() => {
                           setSelectedBranchId(node.id);
                           const u = UNIVERSE_BY_ID[node.id];
-                          if (u) onShiftEnvironment(u.visualTheme.environment);
+                          if (u) {
+                            if (onFocusTimelineBranch) {
+                              onFocusTimelineBranch(branchIndex, u.visualTheme.environment);
+                            } else {
+                              onShiftEnvironment(u.visualTheme.environment);
+                            }
+                          }
                         }}
                       >
                         <circle
@@ -1261,12 +1354,12 @@ export function TimelineExplorerView({
                   </button>
                 </div>
 
-                {/* Movie Sequence Inside Selected Branch */}
-                <div className="space-y-2.5">
+                {/* Movie Sequence Inside Selected Branch with 2:3 Poster Strip */}
+                <div className="space-y-3">
                   <div className="text-xs font-mono-tabular text-[#8B98B0]">
                     Film Sequence in {activeBranchUniverse.name} ({activeBranchUniverse.movieIds.length} Films)
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
                     {activeBranchUniverse.movieIds.map((mid) => {
                       const m = MOVIE_BY_ID[mid];
                       if (!m) return null;
@@ -1275,12 +1368,17 @@ export function TimelineExplorerView({
                           key={m.id}
                           type="button"
                           onClick={() => onOpenMovie(m.id)}
-                          className="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#38BDF8]/18 border border-white/10 text-xs text-[#E2E8F5] cursor-pointer transition-colors"
+                          className="group text-left space-y-1.5 cursor-pointer"
                         >
-                          {m.title}{' '}
-                          <span className="font-mono-tabular text-[#8B98B0]">
-                            ({m.releaseYear})
-                          </span>
+                          <MoviePosterFrame
+                            movie={m}
+                            size="xs"
+                            showLicenseFooter={false}
+                            className="transition-transform duration-300 group-hover:-translate-y-1"
+                          />
+                          <div className="text-[11px] text-[#E2E8F5] group-hover:text-[#38BDF8] truncate font-medium">
+                            {m.title}
+                          </div>
                         </button>
                       );
                     })}
@@ -1383,7 +1481,7 @@ export function TimelineExplorerView({
                                 {phase.focus}
                               </p>
                             </div>
-                            <div className="flex flex-wrap gap-2">
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                               {phase.movieIds.map((mid) => {
                                 const m = MOVIE_BY_ID[mid];
                                 if (!m) return null;
@@ -1393,18 +1491,29 @@ export function TimelineExplorerView({
                                     key={m.id}
                                     type="button"
                                     onClick={() => onOpenMovie(m.id)}
-                                    className="px-2.5 py-1 rounded-md bg-[#0B1222] hover:bg-[#38BDF8]/20 border border-white/10 text-xs text-[#E2E8F5] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                                    className="p-2 rounded-lg bg-[#0B1222] hover:bg-[#38BDF8]/15 border border-white/10 text-left flex items-center gap-2.5 cursor-pointer transition-colors"
                                   >
-                                    {seen && (
-                                      <CheckCircle2
-                                        className="w-3 h-3 text-[#E2B76E]"
-                                        aria-hidden="true"
+                                    <div className="w-10 shrink-0">
+                                      <MoviePosterFrame
+                                        movie={m}
+                                        size="xs"
+                                        showLicenseFooter={false}
                                       />
-                                    )}
-                                    <span>{m.title}</span>
-                                    <span className="font-mono-tabular text-[10px] text-[#8B98B0]">
-                                      {m.releaseYear}
-                                    </span>
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                      <div className="text-xs font-medium text-[#E2E8F5] truncate">
+                                        {m.title}
+                                      </div>
+                                      <div className="flex items-center gap-1 text-[10px] font-mono-tabular text-[#8B98B0] mt-0.5">
+                                        <span>{m.releaseYear}</span>
+                                        {seen && (
+                                          <CheckCircle2
+                                            className="w-3 h-3 text-[#E2B76E]"
+                                            aria-hidden="true"
+                                          />
+                                        )}
+                                      </div>
+                                    </div>
                                   </button>
                                 );
                               })}

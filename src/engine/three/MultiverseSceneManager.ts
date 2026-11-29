@@ -16,6 +16,7 @@ import {
 import { ENVIRONMENT_RECIPES, type EnvironmentRecipe } from './EnvironmentPresets';
 import {
   buildWorldArchitectures,
+  TIMELINE_BRANCH_CAMERA_TARGETS,
   type WorldArchitectureRig,
 } from './WorldArchitectures';
 import type {
@@ -462,6 +463,7 @@ export class MultiverseSceneManager {
   public playDimensionalTravel(
     targetPosition: [number, number, number] | null,
     onMidpoint: () => void,
+    portalId?: string,
   ) {
     if (this.isTransitioning) {
       onMidpoint();
@@ -475,19 +477,43 @@ export class MultiverseSceneManager {
     this.isTransitioning = true;
     const dest = targetPosition ?? [0, 0.2, 0];
 
+    // Portal energy expansion on selection: surge matching (or closest) portal scale + glow
+    const selectedPortal =
+      (portalId ? this.portals.find((p) => p.id === portalId) : undefined) ??
+      this.portals[0];
+
     const tl = gsap.timeline({
       onComplete: () => {
         this.isTransitioning = false;
       },
     });
 
-    tl.to(this.cameraBasePos, {
-      x: dest[0],
-      y: dest[1],
-      z: dest[2] + 0.55,
-      duration: 0.72,
-      ease: 'power3.in',
-    });
+    if (selectedPortal) {
+      selectedPortal.targetHover = 1.6;
+      tl.to(
+        selectedPortal.group.scale,
+        {
+          x: 1.24,
+          y: 1.24,
+          z: 1.24,
+          duration: 0.56,
+          ease: 'power2.out',
+        },
+        0,
+      );
+    }
+
+    tl.to(
+      this.cameraBasePos,
+      {
+        x: dest[0],
+        y: dest[1],
+        z: dest[2] + 0.55,
+        duration: 0.72,
+        ease: 'power3.in',
+      },
+      0.06,
+    );
     tl.to(
       this.cameraLookTarget,
       {
@@ -518,6 +544,56 @@ export class MultiverseSceneManager {
       ease: 'power3.out',
       onUpdate: () => this.camera.updateProjectionMatrix(),
     });
+  }
+
+  public playReverseTransition(onMidpoint: () => void) {
+    if (this.isTransitioning || this.reducedMotion) {
+      onMidpoint();
+      return;
+    }
+
+    this.isTransitioning = true;
+    const tl = gsap.timeline({
+      onComplete: () => {
+        this.isTransitioning = false;
+      },
+    });
+
+    tl.to(this.cameraBasePos, {
+      z: this.cameraBasePos.z + 2.6,
+      duration: 0.42,
+      ease: 'power2.in',
+    });
+    tl.to(
+      this.camera,
+      {
+        fov: 41,
+        duration: 0.4,
+        ease: 'power2.in',
+        onUpdate: () => this.camera.updateProjectionMatrix(),
+      },
+      '<',
+    );
+    tl.add(() => {
+      onMidpoint();
+    });
+    tl.to(this.camera, {
+      fov: 46,
+      duration: 0.65,
+      ease: 'power3.out',
+      onUpdate: () => this.camera.updateProjectionMatrix(),
+    });
+  }
+
+  public focusTimelineBranch(branchIndex: number, preset?: EnvironmentPresetId) {
+    const target =
+      TIMELINE_BRANCH_CAMERA_TARGETS[
+        Math.max(0, Math.min(TIMELINE_BRANCH_CAMERA_TARGETS.length - 1, branchIndex))
+      ];
+    if (preset) {
+      this.setEnvironmentPreset(preset, 'timeline');
+    }
+    this.moveCameraTo(target.cameraPos, target.cameraLookAt, 1.15);
   }
 
   private clearPortals() {
@@ -737,6 +813,15 @@ export class MultiverseSceneManager {
         this.worldRig.darkShards.setMatrixAt(i, _dummy.matrix);
       }
       this.worldRig.darkShards.instanceMatrix.needsUpdate = true;
+    }
+    if (this.worldRig.groups['wakanda-citadel'].visible) {
+      this.worldRig.wakandaSonicRing.rotation.z = elapsed * 0.14;
+      this.worldRig.wakandaSonicRing.rotation.y = Math.sin(elapsed * 0.35) * 0.18;
+    }
+    if (this.worldRig.groups['mystic-mandala'].visible) {
+      this.worldRig.mysticMandalaGroup.children.forEach((child, idx) => {
+        child.rotation.z = elapsed * (idx % 2 === 0 ? 0.18 : -0.14) * (1 + idx * 0.2);
+      });
     }
 
     // 3. Animate 3D Portals

@@ -27,7 +27,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
             MARVELVERSE
           </h1>
           <p className="text-base text-[#D5DDEB] leading-relaxed max-w-3xl">
-            Every Reality Has a Story. MARVELVERSE is an independent, fan-made interactive 3D multiverse discovery platform crafted to showcase Marvel-based theatrical cinema across its separate film continuities—paired with five interactive timeline engines, layered character dossiers, and six original procedural ambient soundscapes.
+            Every Reality Has a Story. MARVELVERSE is an independent, fan-made interactive 3D multiverse discovery platform crafted to showcase Marvel-based theatrical cinema across its separate film continuities—paired with five interactive timeline engines, eight distinct 3D film environments, layered character dossiers, and ten original procedural ambient soundscapes.
           </p>
         </header>
 
@@ -84,12 +84,12 @@ export function AboutView({ onNavigate }: AboutViewProps) {
             </div>
 
             <div className="rounded-xl bg-[#0B1222] border border-white/8 p-4">
-              <div className="text-xs text-[#8B98B0]">Metadata Honesty</div>
+              <div className="text-xs text-[#8B98B0]">Verified Studio Trailers</div>
               <div className="font-mono-tabular text-2xl font-semibold text-[#E2B76E] mt-1">
-                {report.unverifiedRuntimeMovies.length}
+                {report.verifiedTrailersCount}
               </div>
               <div className="text-[11px] text-[#A8B3C7] mt-0.5">
-                Unverified runtimes flagged explicitly
+                {report.unavailableTrailersCount} marked unavailable · 0 search URLs
               </div>
             </div>
           </div>
@@ -215,10 +215,10 @@ export function AboutView({ onNavigate }: AboutViewProps) {
               MARVELVERSE is an independent fan-created discovery platform. It is <strong className="text-white">not</strong> affiliated with, endorsed by, sponsored by, or connected to Marvel Entertainment, Marvel Studios, Sony Pictures, 20th Century Studios, or The Walt Disney Company.
             </p>
             <p>
-              All character portraits and widescreen 16:9 environmental backdrops are <strong className="text-white">original concept artworks</strong> crafted specifically for this platform without infringing upon copyrighted film stills or official posters. All six ambient soundscapes are synthesized procedurally in real time via the Web Audio API with zero copyrighted film score audio.
+              All 24 character portraits, 9 widescreen 16:9 environmental backdrops, and {report.conceptMoviePostersCount} concept theatrical 2:3 poster frames are <strong className="text-white">original MARVELVERSE concept artworks</strong> clearly labeled as editorial concept art pending commercial studio key-art licensing ({report.authorizedMoviePostersCount} currently authorized studio posters). All ten ambient soundscapes are synthesized procedurally in real time via the Web Audio API with zero copyrighted film score audio.
             </p>
             <p>
-              Official trailers link directly out to public trailer searches rather than rehosting video footage, and no unverified streaming or OTT claims are fabricated.
+              Official trailers ({report.verifiedTrailersCount} verified studio YouTube watch URLs from Marvel Entertainment, Sony Pictures Entertainment, and 20th Century Studios) open via privacy-enhanced official YouTube embeds (`youtube-nocookie.com`). All {report.unavailableTrailersCount} unverified films cleanly report &ldquo;Trailer unavailable&rdquo; with zero YouTube search-result fallbacks and no fabricated streaming availability.
             </p>
           </div>
         </section>

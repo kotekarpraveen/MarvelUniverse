@@ -4,7 +4,9 @@ import {
   MOVIE_BY_ID,
   UNIVERSE_BY_ID,
 } from '../data';
+import { getLicenseStatusLabel } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import type { Character } from '../types/multiverse';
 
 interface CharacterDetailViewProps {
@@ -76,29 +78,47 @@ export function CharacterDetailView({
           </div>
         </div>
 
-        {/* Hero 2-Column Editorial Split */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/12 bg-[#070C18]/90 flex flex-col">
-            <div className="relative flex-1 min-h-[380px] sm:min-h-[460px]">
-              <ResilientPortrait
-                src={character.portraitUrl}
-                alt={character.name}
-                accentHex={character.accentHex}
-                fallbackTitle={character.name}
-                className="w-full h-full"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050811] via-[#050811]/60 to-transparent" />
-              <div className="absolute bottom-4 inset-x-5">
-                <p className="text-[11px] text-[#A8B3C7]">
-                  {character.artworkType === 'original-placeholder'
-                    ? 'Original placeholder concept portrait · Not official studio artwork'
-                    : 'Licensed artwork'}
-                </p>
-              </div>
-            </div>
+        {/* Hero 2-Column Cinematic Character World Stage */}
+        <section className="relative rounded-2xl overflow-hidden border border-white/12 p-5 sm:p-8">
+          {/* Atmospheric 16:9 Character Environment Backdrop */}
+          <div className="absolute inset-0 pointer-events-none">
+            <ResilientPortrait
+              src={character.heroBackdropUrl}
+              alt={`${character.name} cinematic world environment`}
+              accentHex={character.accentHex}
+              fallbackTitle={character.name}
+              className="w-full h-full object-cover opacity-55"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(105deg, rgba(4,6,11,0.94) 0%, rgba(7,12,24,0.88) 55%, rgba(7,12,24,0.78) 100%)',
+              }}
+            />
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl bg-[#070C18]/90 border border-white/12 p-6 sm:p-9 flex flex-col justify-between gap-6">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/14 bg-[#070C18]/92 flex flex-col">
+              <div className="relative flex-1 min-h-[380px] sm:min-h-[460px]">
+                <ResilientPortrait
+                  src={character.portraitUrl}
+                  alt={character.imageAlt || character.name}
+                  accentHex={character.accentHex}
+                  fallbackTitle={character.name}
+                  priority
+                  className="w-full h-full"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050811] via-[#050811]/65 to-transparent" />
+                <div className="absolute bottom-4 inset-x-5">
+                  <p className="text-[11px] text-[#A8B3C7]">
+                    {getLicenseStatusLabel(character.artworkLicenseStatus)}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 rounded-2xl bg-[#070C18]/88 border border-white/12 p-6 sm:p-9 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#A8B3C7]">
                 <button
@@ -165,6 +185,7 @@ export function CharacterDetailView({
               </div>
             </div>
           </div>
+          </div>
         </section>
 
         {/* Character Visual Journey Timeline */}
@@ -205,32 +226,48 @@ export function CharacterDetailView({
                     aria-hidden="true"
                   />
 
-                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-                    <div className="space-y-2 max-w-2xl">
-                      <div className="flex items-center gap-2 text-xs text-[#A8B3C7] font-mono-tabular">
-                        <span style={{ color: character.accentHex }}>{m.year}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{movie?.title ?? m.movieId}</span>
+                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
+                    <div className="flex items-start gap-4 min-w-0">
+                      {movie && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenMovie(movie.id)}
+                          className="w-16 sm:w-20 shrink-0 cursor-pointer"
+                          aria-label={`Open ${movie.title}`}
+                        >
+                          <MoviePosterFrame
+                            movie={movie}
+                            size="xs"
+                            showLicenseFooter={false}
+                          />
+                        </button>
+                      )}
+                      <div className="space-y-2 max-w-2xl min-w-0">
+                        <div className="flex items-center gap-2 text-xs text-[#A8B3C7] font-mono-tabular">
+                          <span style={{ color: character.accentHex }}>{m.year}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{movie?.title ?? m.movieId}</span>
+                        </div>
+                        <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
+                          {m.title}
+                        </h3>
+                        <p className="text-sm text-[#C1CCDF] leading-relaxed">
+                          {m.eventSummary}
+                        </p>
+                        <p className="text-xs text-[#9AA8C0] pt-1">
+                          <strong className="text-white font-medium">Turning Point:</strong>{' '}
+                          {m.turningPoint}
+                        </p>
                       </div>
-                      <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
-                        {m.title}
-                      </h3>
-                      <p className="text-sm text-[#C1CCDF] leading-relaxed">
-                        {m.eventSummary}
-                      </p>
-                      <p className="text-xs text-[#9AA8C0] pt-1">
-                        <strong className="text-white font-medium">Turning Point:</strong>{' '}
-                        {m.turningPoint}
-                      </p>
                     </div>
 
                     {movie && (
                       <button
                         type="button"
                         onClick={() => onOpenMovie(movie.id)}
-                        className="h-9 px-4 rounded-lg bg-white/6 hover:bg-[#38BDF8] hover:text-[#04060B] text-white text-xs font-medium inline-flex items-center gap-1.5 self-start whitespace-nowrap cursor-pointer transition-colors"
+                        className="h-9 px-4 rounded-lg bg-white/6 hover:bg-[#38BDF8] hover:text-[#04060B] text-white text-xs font-medium inline-flex items-center gap-1.5 self-start whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                       >
-                        <span>Explore Film</span>
+                        <span>Travel to Film</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     )}
@@ -315,7 +352,7 @@ export function CharacterDetailView({
           </div>
         </section>
 
-        {/* Connected Filmography Strip */}
+        {/* Connected Filmography Strip with 2:3 Posters */}
         <section className="space-y-4">
           <h2 className="font-display text-xl text-white tracking-wide border-b border-white/10 pb-3">
             Connected Films ({connectedMovies.length})
@@ -326,15 +363,26 @@ export function CharacterDetailView({
                 key={m.id}
                 type="button"
                 onClick={() => onOpenMovie(m.id)}
-                className="p-4 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-white/30 text-left transition-colors cursor-pointer space-y-1.5"
+                className="p-3.5 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-[#38BDF8]/50 text-left transition-colors cursor-pointer flex items-center gap-4"
               >
-                <div className="text-xs font-mono-tabular text-[#8B98B0]">
-                  {m.releaseYear} · {m.continuityCategory}
+                <div className="w-16 shrink-0">
+                  <MoviePosterFrame
+                    movie={m}
+                    size="xs"
+                    showLicenseFooter={false}
+                  />
                 </div>
-                <div className="font-display text-base font-semibold text-white">
-                  {m.title}
+                <div className="min-w-0 space-y-1">
+                  <div className="text-xs font-mono-tabular text-[#8B98B0]">
+                    {m.releaseYear} · {m.continuityCategory}
+                  </div>
+                  <div className="font-display text-base font-semibold text-white truncate">
+                    {m.title}
+                  </div>
+                  <div className="text-xs text-[#A8B3C7] truncate">
+                    Dir. {m.director} · {m.phaseLabel}
+                  </div>
                 </div>
-                <div className="text-xs text-[#A8B3C7]">Dir. {m.director}</div>
               </button>
             ))}
           </div>

@@ -73,6 +73,46 @@ const SOUNDSCAPES: Record<EnvironmentPresetId, SoundscapeRecipe> = {
     motifIntervals: [1, 1.06, 1.414, 1.5],
     motifTempoMs: 3600,
   },
+  'wakanda-vibranium': {
+    label: 'Vibranium Highland Resonance',
+    environmentTitle: 'Wakanda Environment',
+    baseFreq: 58.27, // Bb1
+    chordRatios: [1, 1.333, 1.5, 2.0, 2.667],
+    filterFreq: 470,
+    shimmerFreq: 466.16,
+    motifIntervals: [1, 1.125, 1.333, 1.5, 2.0],
+    motifTempoMs: 2400,
+  },
+  'earth-metropolis': {
+    label: 'Skyline Vanguard Pulse',
+    environmentTitle: 'Earth Metropolis Environment',
+    baseFreq: 55.0, // A1
+    chordRatios: [1, 1.25, 1.5, 2.0, 2.25],
+    filterFreq: 510,
+    shimmerFreq: 440.0,
+    motifIntervals: [1, 1.25, 1.5, 1.875],
+    motifTempoMs: 2350,
+  },
+  'mystic-sanctum': {
+    label: 'Sanctum Mandala Chimes',
+    environmentTitle: 'Mystic & Supernatural Environment',
+    baseFreq: 69.3, // C#2
+    chordRatios: [1, 1.189, 1.498, 2.0, 2.378],
+    filterFreq: 540,
+    shimmerFreq: 554.37,
+    motifIntervals: [1, 1.189, 1.414, 1.782],
+    motifTempoMs: 2700,
+  },
+  'fantastic-four-frontier': {
+    label: 'Baxter Orbital Harmonics',
+    environmentTitle: 'Fantastic Four Frontier Environment',
+    baseFreq: 65.41, // C2
+    chordRatios: [1, 1.5, 2.0, 2.5, 3.0],
+    filterFreq: 580,
+    shimmerFreq: 523.25,
+    motifIntervals: [1, 1.25, 1.5, 2.0],
+    motifTempoMs: 2950,
+  },
 };
 
 interface ActiveVoiceGroup {

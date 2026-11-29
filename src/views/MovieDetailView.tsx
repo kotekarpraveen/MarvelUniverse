@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowLeft,
   Bookmark,
@@ -6,6 +7,8 @@ import {
   ExternalLink,
   Info,
   Music2,
+  Play,
+  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import {
@@ -17,7 +20,13 @@ import {
   SAGA_BY_ID,
   UNIVERSE_BY_ID,
 } from '../data';
+import {
+  getLicenseStatusLabel,
+  REALM_VISUAL_PROFILES,
+} from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
+import { TrailerModal } from '../components/ui/TrailerModal';
 import type { Movie } from '../types/multiverse';
 
 interface MovieDetailViewProps {
@@ -45,8 +54,12 @@ export function MovieDetailView({
   onOpenMovie,
   onOpenChronology,
 }: MovieDetailViewProps) {
+  const [trailerOpen, setTrailerOpen] = useState(false);
   const universe = UNIVERSE_BY_ID[movie.universeId];
   const saga = SAGA_BY_ID[movie.sagaId];
+  const realmProfile = REALM_VISUAL_PROFILES[movie.visualExperience.realm];
+  const hasVerifiedTrailer =
+    movie.trailerVerificationStatus === 'verified-official' && Boolean(movie.officialTrailerUrl);
   const characters = movie.mainCharacterIds
     .map((id) => CHARACTER_BY_ID[id])
     .filter(Boolean);
@@ -158,9 +171,13 @@ export function MovieDetailView({
                 <span>
                   Continuity Chronology #{chronoPos.position} of {chronoPos.totalInContinuity}
                 </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Realm: {realmProfile?.label ?? movie.visualExperience.environment}
+                </span>
               </div>
 
-              {/* Actions: Watchlist, Watched, Official Trailer Link */}
+              {/* Actions: Watchlist, Watched, Verified Official Trailer */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
@@ -192,33 +209,46 @@ export function MovieDetailView({
                   <span>{isWatched ? 'Marked as Watched' : 'Mark as Watched'}</span>
                 </button>
 
-                <a
-                  href={movie.officialTrailerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-11 px-5 rounded-lg border border-white/14 bg-[#091020] hover:border-[#38BDF8]/60 text-sm font-medium text-white inline-flex items-center gap-2 transition-colors"
-                >
-                  <span>Official Trailer</span>
-                  <ExternalLink className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
-                </a>
+                {hasVerifiedTrailer && movie.officialTrailerUrl ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setTrailerOpen(true)}
+                      className="h-11 px-5 rounded-lg border border-[#E2B76E]/60 bg-[#E2B76E]/15 hover:bg-[#E2B76E]/25 text-sm font-semibold text-[#FDE68A] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                      <span>Play Official Trailer</span>
+                    </button>
+                    <a
+                      href={movie.officialTrailerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-11 px-4 rounded-lg border border-white/14 bg-[#091020] hover:border-[#38BDF8]/60 text-xs sm:text-sm font-medium text-[#D5DDEB] hover:text-white inline-flex items-center gap-2 transition-colors"
+                    >
+                      <ShieldCheck className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+                      <span>{movie.trailerChannelName ?? 'Official Studio Channel'}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-[#94A3B8]" aria-hidden="true" />
+                    </a>
+                  </>
+                ) : (
+                  <span
+                    className="h-11 px-4 rounded-lg border border-white/10 bg-[#070C18]/75 text-xs sm:text-sm text-[#8B98B0] inline-flex items-center gap-2"
+                    title="Official studio trailer link has not been verified for this release yet"
+                  >
+                    <span>Trailer unavailable</span>
+                  </span>
+                )}
               </div>
+
+              <p className="text-[11px] text-[#8B98B0]">
+                Artwork status: {getLicenseStatusLabel(movie.artworkLicenseStatus)}
+              </p>
             </div>
 
-            {/* Layered Vertical Key-Art Poster */}
+            {/* True 2:3 Portrait Theatrical Movie Poster */}
             <div className="lg:col-span-4 flex lg:justify-end">
-              <div
-                className="w-44 sm:w-52 aspect-[3/4] rounded-xl overflow-hidden border border-white/20 shadow-2xl"
-                style={{
-                  boxShadow: `0 20px 48px -12px ${movie.visualExperience.primaryHex}45`,
-                }}
-              >
-                <ResilientPortrait
-                  src={movie.featuredPortraitUrl}
-                  alt={movie.title}
-                  accentHex={movie.visualExperience.primaryHex}
-                  fallbackTitle={movie.title}
-                  className="w-full h-full"
-                />
+              <div className="w-48 sm:w-56">
+                <MoviePosterFrame movie={movie} size="lg" priority />
               </div>
             </div>
           </div>
@@ -306,23 +336,37 @@ export function MovieDetailView({
                   key={cm.id}
                   type="button"
                   onClick={() => onOpenMovie(cm.id)}
-                  className="w-full p-4 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-white/30 text-left transition-colors cursor-pointer space-y-1"
+                  className="w-full p-3.5 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-white/30 text-left transition-colors cursor-pointer flex items-center gap-4"
                 >
-                  <div className="text-xs font-mono-tabular text-[#8B98B0]">
-                    {cm.releaseYear} · {cm.continuityCategory} · {cm.phaseLabel}
+                  <div className="w-14 shrink-0">
+                    <MoviePosterFrame
+                      movie={cm}
+                      size="xs"
+                      showLicenseFooter={false}
+                    />
                   </div>
-                  <div className="font-display text-base font-semibold text-white">
-                    {cm.title}
+                  <div className="min-w-0 space-y-1">
+                    <div className="text-xs font-mono-tabular text-[#8B98B0]">
+                      {cm.releaseYear} · {cm.continuityCategory} · {cm.phaseLabel}
+                    </div>
+                    <div className="font-display text-base font-semibold text-white">
+                      {cm.title}
+                    </div>
+                    <p className="text-xs text-[#A8B3C7] line-clamp-2">
+                      {cm.storySummary}
+                    </p>
                   </div>
-                  <p className="text-xs text-[#A8B3C7] line-clamp-2">
-                    {cm.storySummary}
-                  </p>
                 </button>
               ))}
             </div>
           </div>
         </section>
       </div>
+
+      <TrailerModal
+        movie={trailerOpen ? movie : null}
+        onClose={() => setTrailerOpen(false)}
+      />
     </main>
   );
 }

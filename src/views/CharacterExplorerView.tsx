@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ChevronDown, Heart, Search } from 'lucide-react';
 import { CHARACTERS, MOVIE_BY_ID, UNIVERSE_BY_ID } from '../data';
+import { getLicenseStatusLabel } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import type { Character, ContinuityCategory } from '../types/multiverse';
 
@@ -122,6 +123,9 @@ export function CharacterExplorerView({
               </h2>
               <p className="text-xs sm:text-sm text-[#C1CCDF] max-w-2xl line-clamp-2">
                 {focusedCharacter.summary}
+              </p>
+              <p className="text-[11px] text-[#8B98B0]">
+                {getLicenseStatusLabel(focusedCharacter.artworkLicenseStatus)}
               </p>
             </div>
 
@@ -262,17 +266,18 @@ export function CharacterExplorerView({
                   >
                     <ResilientPortrait
                       src={char.portraitUrl}
-                      alt={char.name}
+                      alt={char.imageAlt || char.name}
                       accentHex={char.accentHex}
                       fallbackTitle={char.name}
+                      caption="Concept Artwork"
                       className="w-full h-full"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070C18] via-[#070C18]/25 to-transparent" />
-                    <div className="absolute bottom-2.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono-tabular">
+                    <div className="absolute top-2.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono-tabular">
                       <span style={{ color: char.accentHex }}>
                         {char.connectedMovieIds.length} Films
                       </span>
-                      <span className="text-[#D5DDEB]">
+                      <span className="text-[#D5DDEB] truncate max-w-[65%]">
                         {firstMovie?.phaseLabel ?? char.continuityCategory}
                       </span>
                     </div>

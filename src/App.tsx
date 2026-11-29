@@ -266,11 +266,10 @@ export default function App() {
 
     if (route.name === 'movies') {
       const activeMov = activeShowcaseMovieRef.current ?? MOVIES[0];
-      const u = getUniverseById(activeMov.universeId);
       return {
         mode: 'movie-stage',
         environment: activeMov.visualExperience.environment,
-        archetype: u?.visualTheme.archetype ?? 'cosmic-gateway',
+        archetype: activeMov.visualExperience.archetype,
         cameraPos: [1.4, 0.4, 10.8],
         cameraLookAt: [0.5, 0.15, -2.2],
         portals: [
@@ -295,11 +294,10 @@ export default function App() {
 
     if (route.name === 'movie-detail') {
       const m = getMovieById(route.id) ?? MOVIES[0];
-      const u = getUniverseById(m.universeId);
       return {
         mode: 'movie-stage',
         environment: m.visualExperience.environment,
-        archetype: u?.visualTheme.archetype ?? 'cosmic-gateway',
+        archetype: m.visualExperience.archetype,
         cameraPos: [1.8, 0.4, 10.4],
         cameraLookAt: [0.4, 0.1, -2.5],
         portals: [
@@ -403,7 +401,7 @@ export default function App() {
       };
 
       if (manager) {
-        manager.playDimensionalTravel(portal.position, go);
+        manager.playDimensionalTravel(portal.position, go, portal.id);
       } else {
         go();
       }
@@ -430,15 +428,65 @@ export default function App() {
       AudioDirector.playPortalCue('enter');
       const manager = sceneManagerRef.current;
       if (manager) {
-        manager.playDimensionalTravel(universe.visualTheme.portalPosition, () => {
-          triggerWarpPulse();
-          navigate({ name: 'universe-detail', id: universe.id });
-        });
+        manager.playDimensionalTravel(
+          universe.visualTheme.portalPosition,
+          () => {
+            triggerWarpPulse();
+            navigate({ name: 'universe-detail', id: universe.id });
+          },
+          `univ-${universe.id}`,
+        );
       } else {
         navigate({ name: 'universe-detail', id: universe.id });
       }
     },
     [navigate, triggerWarpPulse],
+  );
+
+  const handleOpenCharacterWithTransition = useCallback(
+    (characterId: string) => {
+      AudioDirector.playPortalCue('enter');
+      const manager = sceneManagerRef.current;
+      const go = () => {
+        triggerWarpPulse();
+        navigate({ name: 'character-detail', id: characterId });
+      };
+      if (manager) {
+        manager.playDimensionalTravel([0, 0.35, 0], go, `gallery-${characterId}`);
+      } else {
+        go();
+      }
+    },
+    [navigate, triggerWarpPulse],
+  );
+
+  const handleOpenMovieWithTransition = useCallback(
+    (movieId: string) => {
+      AudioDirector.playPortalCue('enter');
+      const manager = sceneManagerRef.current;
+      const go = () => {
+        triggerWarpPulse();
+        navigate({ name: 'movie-detail', id: movieId });
+      };
+      if (manager) {
+        manager.playDimensionalTravel([1.8, 0.3, -1.5], go, `showcase-${movieId}`);
+      } else {
+        go();
+      }
+    },
+    [navigate, triggerWarpPulse],
+  );
+
+  const handleNavigateBack = useCallback(
+    (targetRoute: RouteState) => {
+      const manager = sceneManagerRef.current;
+      if (manager) {
+        manager.playReverseTransition(() => navigate(targetRoute));
+      } else {
+        navigate(targetRoute);
+      }
+    },
+    [navigate],
   );
 
   const handleHoverPortal = useCallback((info: HoveredPortalInfo | null) => {
@@ -452,10 +500,9 @@ export default function App() {
 
   const handleActiveMovieScroll = useCallback((movie: Movie) => {
     activeShowcaseMovieRef.current = movie;
-    const u = getUniverseById(movie.universeId);
     sceneManagerRef.current?.setEnvironmentPreset(
       movie.visualExperience.environment,
-      u?.visualTheme.archetype ?? 'cosmic-gateway',
+      movie.visualExperience.archetype,
       movie.visualExperience.particleIntensity,
     );
     sceneManagerRef.current?.updateHeroPortal(
@@ -472,7 +519,7 @@ export default function App() {
       },
     );
     AudioDirector.crossfadeTo(
-      movie.audio.trackId,
+      movie.visualExperience.environment,
       Math.round((movie.audio.transitionDuration || 1.5) * 1000),
     );
   }, []);
@@ -485,6 +532,14 @@ export default function App() {
     sceneManagerRef.current?.setEnvironmentPreset(preset);
     AudioDirector.crossfadeTo(preset, 1500);
   }, []);
+
+  const handleFocusTimelineBranch = useCallback(
+    (branchIndex: number, preset: EnvironmentPresetId) => {
+      sceneManagerRef.current?.focusTimelineBranch(branchIndex, preset);
+      AudioDirector.crossfadeTo(preset, 1500);
+    },
+    [],
+  );
 
   const handleFocusHomeCharacter = useCallback((char: Character) => {
     setHomeCharacter(char);
@@ -585,7 +640,7 @@ export default function App() {
             setIntroCompleted(true);
             setCompassOpenSignal((n) => n + 1);
           }}
-          onInspectCharacter={(id) => navigate({ name: 'character-detail', id })}
+          onInspectCharacter={handleOpenCharacterWithTransition}
           onToggleAudio={handleToggleAudio}
         />
       )}
@@ -598,7 +653,7 @@ export default function App() {
             sceneManagerRef.current?.focusPortalById(portalId)
           }
           onEnterUniverse={handleEnterUniverseWithTransition}
-          onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}
+          onOpenMovie={handleOpenMovieWithTransition}
         />
       )}
 
@@ -612,10 +667,10 @@ export default function App() {
           watched={progress.watched}
           onSetPreferred={setPreferredUniverse}
           onToggleWatchlist={toggleWatchlist}
-          onBackToMultiverse={() => navigate({ name: 'universes' })}
+          onBackToMultiverse={() => handleNavigateBack({ name: 'universes' })}
           onOpenUniverse={handleEnterUniverseWithTransition}
-          onOpenCharacter={(id) => navigate({ name: 'character-detail', id })}
-          onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}
+          onOpenCharacter={handleOpenCharacterWithTransition}
+          onOpenMovie={handleOpenMovieWithTransition}
         />
       )}
 
@@ -624,7 +679,7 @@ export default function App() {
           focusedCharacter={galleryCharacter}
           favoriteCharacters={progress.favoriteCharacters}
           onFocusCharacter={handleFocusGalleryCharacter}
-          onOpenCharacter={(id) => navigate({ name: 'character-detail', id })}
+          onOpenCharacter={handleOpenCharacterWithTransition}
           onToggleFavorite={toggleFavoriteCharacter}
         />
       )}
@@ -636,10 +691,10 @@ export default function App() {
             (getCharacterById(route.id) ?? CHARACTERS[0]).id,
           )}
           onToggleFavorite={toggleFavoriteCharacter}
-          onBack={() => navigate({ name: 'characters' })}
+          onBack={() => handleNavigateBack({ name: 'characters' })}
           onOpenUniverse={(id) => navigate({ name: 'universe-detail', id })}
-          onOpenCharacter={(id) => navigate({ name: 'character-detail', id })}
-          onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}
+          onOpenCharacter={handleOpenCharacterWithTransition}
+          onOpenMovie={handleOpenMovieWithTransition}
           onOpenCharacterTimeline={(cid) =>
             navigate({
               name: 'timelines',
@@ -657,8 +712,8 @@ export default function App() {
           audioEnabled={progress.audioEnabled}
           onActiveMovieChange={handleActiveMovieScroll}
           onScrollProgress={handleMovieScrollProgress}
-          onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}
-          onOpenCharacter={(id) => navigate({ name: 'character-detail', id })}
+          onOpenMovie={handleOpenMovieWithTransition}
+          onOpenCharacter={handleOpenCharacterWithTransition}
           onToggleWatchlist={toggleWatchlist}
           onToggleWatched={toggleWatched}
           onToggleAudio={handleToggleAudio}
@@ -674,10 +729,10 @@ export default function App() {
           isWatched={progress.watched.includes((getMovieById(route.id) ?? MOVIES[0]).id)}
           onToggleWatchlist={toggleWatchlist}
           onToggleWatched={toggleWatched}
-          onBack={() => navigate({ name: 'movies' })}
+          onBack={() => handleNavigateBack({ name: 'movies' })}
           onOpenUniverse={(id) => navigate({ name: 'universe-detail', id })}
-          onOpenCharacter={(id) => navigate({ name: 'character-detail', id })}
-          onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}
+          onOpenCharacter={handleOpenCharacterWithTransition}
+          onOpenMovie={handleOpenMovieWithTransition}
           onOpenChronology={() =>
             navigate({ name: 'timelines', timelineMode: 'chronology' })
           }
@@ -693,9 +748,10 @@ export default function App() {
             setRoute((prev) => ({ ...prev, name: 'timelines', timelineMode: m }))
           }
           onShiftEnvironment={handleTimelineEnvShift}
-          onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}
+          onFocusTimelineBranch={handleFocusTimelineBranch}
+          onOpenMovie={handleOpenMovieWithTransition}
           onOpenUniverse={(id) => navigate({ name: 'universe-detail', id })}
-          onOpenCharacter={(id) => navigate({ name: 'character-detail', id })}
+          onOpenCharacter={handleOpenCharacterWithTransition}
         />
       )}
 

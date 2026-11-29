@@ -146,6 +146,10 @@ export interface ContentCoverageReport {
   totalSeries: number;
   totalUniverses: number;
   totalSagas: number;
+  verifiedTrailersCount: number;
+  unavailableTrailersCount: number;
+  authorizedMoviePostersCount: number;
+  conceptMoviePostersCount: number;
   continuityBreakdown: {
     category: ContinuityCategory;
     count: number;
@@ -211,6 +215,13 @@ export function getContentCoverageReport(): ContentCoverageReport {
     ).length,
   }));
 
+  const verifiedTrailersCount = MOVIES.filter(
+    (m) => m.trailerVerificationStatus === 'verified-official' && Boolean(m.officialTrailerUrl),
+  ).length;
+  const authorizedMoviePostersCount = MOVIES.filter(
+    (m) => m.artworkLicenseStatus === 'authorized-licensed' && Boolean(m.posterUrl),
+  ).length;
+
   return {
     totalMovies: MOVIES.length,
     liveActionMovies: MOVIES.filter((m) => m.movieType === 'live-action').length,
@@ -219,6 +230,10 @@ export function getContentCoverageReport(): ContentCoverageReport {
     totalSeries: SERIES.length,
     totalUniverses: UNIVERSES.length,
     totalSagas: SAGAS.length,
+    verifiedTrailersCount,
+    unavailableTrailersCount: MOVIES.length - verifiedTrailersCount,
+    authorizedMoviePostersCount,
+    conceptMoviePostersCount: MOVIES.length - authorizedMoviePostersCount,
     continuityBreakdown,
     mcuPhaseBreakdown,
     unverifiedRuntimeMovies: MOVIES.filter((m) => m.runtimeMinutes === null),

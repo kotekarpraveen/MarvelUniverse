@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface ResilientPortraitProps {
   src: string;
@@ -7,6 +7,9 @@ interface ResilientPortraitProps {
   className?: string;
   imgClassName?: string;
   fallbackTitle?: string;
+  /** Optional subtle caption displayed at bottom-left for transparent artwork attribution */
+  caption?: string;
+  priority?: boolean;
 }
 
 export function ResilientPortrait({
@@ -16,8 +19,16 @@ export function ResilientPortrait({
   className = '',
   imgClassName = 'w-full h-full object-cover object-top',
   fallbackTitle,
+  caption,
+  priority = false,
 }: ResilientPortraitProps) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+    setLoaded(false);
+  }, [src]);
 
   return (
     <div
@@ -26,14 +37,26 @@ export function ResilientPortrait({
         backgroundImage: `radial-gradient(circle at 50% 25%, ${accentHex}2E, #091122 72%)`,
       }}
     >
+      {/* Loading skeleton shimmer */}
+      {!loaded && !failed && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-[#0F1B33] via-[#091122] to-[#0B1529] animate-pulse"
+        />
+      )}
+
       {!failed ? (
         <img
           src={src}
           alt={alt}
           referrerPolicy="no-referrer"
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className={imgClassName}
+          className={`${imgClassName} transition-opacity duration-500 ${
+            loaded ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
@@ -46,6 +69,17 @@ export function ResilientPortrait({
           <span className="font-display text-sm tracking-wide text-white/85">
             {fallbackTitle ?? alt}
           </span>
+          <span className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[#94A3B8]">
+            Artwork fallback
+          </span>
+        </div>
+      )}
+
+      {caption && !failed && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04060B]/92 via-[#04060B]/50 to-transparent px-3 pt-6 pb-2">
+          <p className="text-[10px] tracking-[0.14em] uppercase text-[#94A3B8] truncate">
+            {caption}
+          </p>
         </div>
       )}
     </div>

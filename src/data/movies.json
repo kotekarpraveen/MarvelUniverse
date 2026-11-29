@@ -24,14 +24,16 @@
     "chronologyEra": "2008 · MCU Genesis",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Officially placed in 2008 by Marvel Studios' timeline guide, though earlier dialogue created minor year offsets with Phase One sequels.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Iron+Man+2008+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "earth-metropolis",
       "lighting": "dramatic",
       "particleIntensity": 0.72,
       "primaryHex": "#E2B76E",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -42,7 +44,13 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Inaugurated the Marvel Cinematic Universe",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Iron Man (2008) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "the-incredible-hulk-2008",
@@ -69,14 +77,16 @@
     "chronologyEra": "2010 · Fury's Big Week",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Events unfold concurrently with Iron Man 2 and Thor during S.H.I.E.L.D.'s 'Fury's Big Week' sequence.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Incredible+Hulk+2008+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "earth-metropolis",
       "lighting": "nocturnal",
       "particleIntensity": 0.68,
       "primaryHex": "#34D399",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -85,7 +95,13 @@
     },
     "decade": "2000s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The Incredible Hulk (2008) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "iron-man-2-2010",
@@ -113,14 +129,16 @@
     "chronologyEra": "2010 · Fury's Big Week",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set six months after Iron Man; introduces Black Widow and links directly into Thor via Agent Coulson's departure to New Mexico.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Iron+Man+2+2010+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "earth-metropolis",
       "lighting": "kinetic",
       "particleIntensity": 0.74,
       "primaryHex": "#E2B76E",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -129,7 +147,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Iron Man 2 (2010) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "thor-2011",
@@ -158,14 +182,16 @@
     "chronologyEra": "2010 · Nine Realms Convergence",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Occurs alongside the climax of Iron Man 2 and introduces Asgardian cosmology and the Tesseract.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Thor+2011+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.84,
       "primaryHex": "#E2B76E",
-      "accentHex": "#60A5FA"
+      "accentHex": "#60A5FA",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -174,7 +200,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Thor (2011) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "captain-america-the-first-avenger-2011",
@@ -201,14 +233,16 @@
     "chronologyEra": "1942 – 1945 · World War II Foundation",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Earliest main-narrative MCU film chronologically, framing the origin of the Tesseract and S.H.I.E.L.D.'s founders.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Captain+America+The+First+Avenger+2011+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "earth-metropolis",
       "lighting": "dramatic",
       "particleIntensity": 0.7,
       "primaryHex": "#38BDF8",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -217,7 +251,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Captain America: The First Avenger (2011) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "the-avengers-2012",
@@ -253,14 +293,16 @@
     "chronologyEra": "May 2012 · Battle of New York",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Primary chronological anchor for the entire MCU; later revisited directly during Endgame's Time Heist.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Avengers+2012+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=eOrNdBpGMv8",
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "earth-metropolis",
       "lighting": "kinetic",
       "particleIntensity": 0.9,
       "primaryHex": "#38BDF8",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -271,7 +313,14 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "First shared-universe superhero ensemble",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The Avengers (2012) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "iron-man-3-2013",
@@ -298,14 +347,16 @@
     "chronologyEra": "December 2012 / 2013 · Post-Invasion Reckoning",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Set during the holiday season following the Battle of New York; opens Phase Two.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Iron+Man+3+2013+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "earth-metropolis",
       "lighting": "dramatic",
       "particleIntensity": 0.78,
       "primaryHex": "#E2B76E",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -314,7 +365,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Iron Man 3 (2013) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "thor-the-dark-world-2013",
@@ -341,14 +398,16 @@
     "chronologyEra": "2013 · The Nine Realms Convergence",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Introduces the Reality Stone (Aether) and Loki's covert takeover of Asgard's throne.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Thor+The+Dark+World+2013+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_trickster_sovereign_1795358291599.jpg",
     "visualExperience": {
-      "environment": "dark-dimension",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.82,
       "primaryHex": "#C81E3A",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "dark-dimension",
@@ -357,7 +416,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Thor: The Dark World (2013) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "captain-america-the-winter-soldier-2014",
@@ -385,14 +450,16 @@
     "chronologyEra": "2014 · Collapse of S.H.I.E.L.D.",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Dismantles S.H.I.E.L.D., introduces Sam Wilson, and sets up the Hydra remnants pursued in Age of Ultron.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Captain+America+The+Winter+Soldier+2014+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "earth-metropolis",
       "lighting": "nocturnal",
       "particleIntensity": 0.65,
       "primaryHex": "#38BDF8",
-      "accentHex": "#94A3B8"
+      "accentHex": "#94A3B8",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -401,7 +468,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Captain America: The Winter Soldier (2014) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "guardians-of-the-galaxy-2014",
@@ -428,14 +501,16 @@
     "chronologyEra": "2014 · Andromeda Cosmic Frontier",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Expands the MCU into deep space and reveals the full lore of the six Infinity Stones and Thanos.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Guardians+of+the+Galaxy+2014+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
       "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.92,
       "primaryHex": "#9333EA",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "celestial-cosmos",
@@ -446,7 +521,13 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Expanded the MCU into cosmic space opera",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Guardians of the Galaxy (2014) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "avengers-age-of-ultron-2015",
@@ -480,14 +561,16 @@
     "chronologyEra": "2015 · The Sokovia Crisis",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Introduces Scarlet Witch and Vision; Sokovia's destruction triggers the Sokovia Accords in Civil War.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Avengers+Age+of+Ultron+2015+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "earth-metropolis",
       "lighting": "dramatic",
       "particleIntensity": 0.88,
       "primaryHex": "#C81E3A",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -496,7 +579,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Avengers: Age of Ultron (2015) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "ant-man-2015",
@@ -522,14 +611,16 @@
     "chronologyEra": "2015 · Quantum Threshold",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Concludes Phase Two and introduces the Quantum Realm, which later unlocks Endgame's Time Heist.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Ant+Man+2015+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "earth-metropolis",
       "lighting": "kinetic",
       "particleIntensity": 0.82,
       "primaryHex": "#EF4444",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -538,7 +629,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Ant-Man (2015) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "captain-america-civil-war-2016",
@@ -573,14 +670,16 @@
     "chronologyEra": "2016 · The Avengers Schism",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Launches Phase Three and marks the MCU debuts of both Black Panther and Spider-Man.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Captain+America+Civil+War+2016+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=43NWzay3W4s",
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "earth-metropolis",
       "lighting": "dramatic",
       "particleIntensity": 0.84,
       "primaryHex": "#C81E3A",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -589,7 +688,14 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Captain America: Civil War (2016) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "doctor-strange-2016",
@@ -616,14 +722,16 @@
     "chronologyEra": "2016 – 2017 · Mystic Awakening",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Narrative spans several months of training between early 2016 and early 2017, concluding ahead of Thor: Ragnarok.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Doctor+Strange+2016+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_astral_sorcerer_1795349852564.jpg",
     "visualExperience": {
-      "environment": "violet-multiverse",
+      "environment": "mystic-sanctum",
       "lighting": "mystic",
       "particleIntensity": 0.92,
       "primaryHex": "#38BDF8",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "mystic-sanctum",
+      "archetype": "mystic-mandala"
     },
     "audio": {
       "trackId": "violet-multiverse",
@@ -632,7 +740,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Doctor Strange (2016) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "guardians-of-the-galaxy-vol-2-2017",
@@ -658,14 +772,16 @@
     "chronologyEra": "Late 2014 · Celestial Expansion",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Explicitly takes place only a few months after the first Guardians film in late 2014 despite its 2017 theatrical release.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Guardians+of+the+Galaxy+Vol+2+2017+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
       "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.9,
       "primaryHex": "#E2B76E",
-      "accentHex": "#9333EA"
+      "accentHex": "#9333EA",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "celestial-cosmos",
@@ -674,7 +790,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Guardians of the Galaxy Vol. 2 (2017) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "spider-man-homecoming-2017",
@@ -702,14 +824,16 @@
     "chronologyEra": "Autumn 2016 · Queens Vigil",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Takes place two months after Civil War in fall 2016; the film's '8 Years Later' title card was later acknowledged by Marvel Studios as a continuity error.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Spider+Man+Homecoming+2017+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
       "environment": "dramatic-crimson",
       "lighting": "kinetic",
       "particleIntensity": 0.8,
       "primaryHex": "#C81E3A",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -718,7 +842,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Spider-Man: Homecoming (2017) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "thor-ragnarok-2017",
@@ -747,14 +877,16 @@
     "chronologyEra": "Late 2017 · Fall of Asgard",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Post-credits encounter with Thanos's Sanctuary II leads directly into the opening scene of Avengers: Infinity War.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Thor+Ragnarok+2017+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
       "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.94,
       "primaryHex": "#E2B76E",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "celestial-cosmos",
@@ -763,7 +895,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Thor: Ragnarok (2017) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "black-panther-2018",
@@ -789,14 +927,16 @@
     "chronologyEra": "2016 · Wakanda's Reckoning",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Begins roughly one week after the events of Captain America: Civil War.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Black+Panther+2018+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=xjDjIWPwcPU",
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
-      "environment": "violet-multiverse",
+      "environment": "wakanda-vibranium",
       "lighting": "celestial",
       "particleIntensity": 0.88,
       "primaryHex": "#A855F7",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "wakanda-vibranium",
+      "archetype": "wakanda-citadel"
     },
     "audio": {
       "trackId": "violet-multiverse",
@@ -807,7 +947,14 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "First superhero film nominated for Best Picture",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_wakanda_vibranium_citadel_1795498974141.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_wakanda_vibranium_citadel_1795498974141.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Black Panther (2018) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "avengers-infinity-war-2018",
@@ -845,14 +992,16 @@
     "chronologyEra": "2018 · The Snap",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Establishes the Blip baseline that defines the MCU's five-year jump into 2023.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Avengers+Infinity+War+2018+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=6ZfuNTqbHE8",
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_titan_1795358289678.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "celestial-cosmos",
       "lighting": "dramatic",
       "particleIntensity": 0.96,
       "primaryHex": "#C81E3A",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -863,7 +1012,14 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Culmination of ten years of MCU storytelling",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Avengers: Infinity War (2018) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "ant-man-and-the-wasp-2018",
@@ -889,14 +1045,16 @@
     "chronologyEra": "2018 · Quantum Rescue",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Main plot occurs just before Infinity War; mid-credits scene occurs simultaneously with Thanos's Snap.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Ant+Man+and+the+Wasp+2018+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
-      "environment": "violet-multiverse",
+      "environment": "earth-metropolis",
       "lighting": "kinetic",
       "particleIntensity": 0.85,
       "primaryHex": "#EF4444",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "violet-multiverse",
@@ -905,7 +1063,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Ant-Man and the Wasp (2018) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "captain-marvel-2019",
@@ -932,14 +1096,16 @@
     "chronologyEra": "1995 · Cosmic Awakening",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Second earliest MCU film chronologically (1995), though its mid-credits scene leaps directly to post-Snap 2018.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Captain+Marvel+2019+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
       "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.9,
       "primaryHex": "#F59E0B",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "celestial-cosmos",
@@ -948,7 +1114,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Captain Marvel (2019) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "avengers-endgame-2019",
@@ -989,14 +1161,16 @@
     "chronologyEra": "2023 · The Time Heist & Return",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Establishes the MCU's branching-timeline physics and spawns the 2012 Loki variant branch.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Avengers+Endgame+2019+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=TcMBFSGVi1c",
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.98,
       "primaryHex": "#38BDF8",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -1007,7 +1181,14 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Climax of the 23-film Infinity Saga",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Avengers: Endgame (2019) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "spider-man-far-from-home-2019",
@@ -1033,14 +1214,16 @@
     "chronologyEra": "Summer 2024 · Epilogue to Infinity",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set eight months after Endgame, serving as the epilogue to the Infinity Saga and direct prelude to No Way Home.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Spider+Man+Far+From+Home+2019+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "dramatic-crimson",
       "lighting": "kinetic",
       "particleIntensity": 0.84,
       "primaryHex": "#C81E3A",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -1049,7 +1232,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Spider-Man: Far From Home (2019) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "black-widow-2021",
@@ -1075,14 +1264,16 @@
     "chronologyEra": "2016 · Between Civil War & Infinity War",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Released to launch Phase Four in 2021, but takes place chronologically in 2016 immediately after Captain America: Civil War.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Black+Widow+2021+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "earth-metropolis",
       "lighting": "nocturnal",
       "particleIntensity": 0.72,
       "primaryHex": "#C81E3A",
-      "accentHex": "#E2E8F0"
+      "accentHex": "#E2E8F0",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -1091,7 +1282,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Black Widow (2021) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "shang-chi-2021",
@@ -1119,14 +1316,16 @@
     "chronologyEra": "Spring 2024 · Realm of Ta Lo",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set around Qingming Festival in early 2024; post-credits links the Ten Rings beacon directly to Bruce Banner, Carol Danvers, and Wong.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Shang+Chi+2021+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "mystic-sanctum",
       "lighting": "mystic",
       "particleIntensity": 0.9,
       "primaryHex": "#E2B76E",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "mystic-sanctum",
+      "archetype": "mystic-mandala"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -1135,7 +1334,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Shang-Chi and the Legend of the Ten Rings (2021) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "eternals-2021",
@@ -1160,14 +1365,16 @@
     "chronologyEra": "5000 BCE – 2024 · Celestial Emergence",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Present-day story unfolds in 2024 after Endgame; Tiamut's frozen Celestial island later becomes the global geopolitics focal point in Brave New World.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Eternals+2021+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_titan_1795358289678.jpg",
     "visualExperience": {
       "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.88,
       "primaryHex": "#E2B76E",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "celestial-cosmos",
@@ -1176,7 +1383,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Eternals (2021) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "spider-man-no-way-home-2021",
@@ -1206,14 +1419,16 @@
     "chronologyEra": "Late 2024 · Multiversal Rift",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Bridges the Raimi and Webb Spider-Man continuities directly into MCU canon.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Spider+Man+No+Way+Home+2021+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=JfVOs4VSpmA",
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "violet-multiverse",
       "lighting": "kinetic",
       "particleIntensity": 0.96,
       "primaryHex": "#C81E3A",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "alternate-realities",
+      "archetype": "multiverse-nexus"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -1224,7 +1439,14 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Converged three live-action Spider-Man realities",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Spider-Man: No Way Home (2021) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Sony Pictures Entertainment"
   },
   {
     "id": "doctor-strange-multiverse-of-madness-2022",
@@ -1253,14 +1475,16 @@
     "chronologyEra": "Late 2024 · Earth-838 & Wundagore",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Unfolds across Earth-616, Earth-838, and an incursion-collapsed world shortly after No Way Home.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Doctor+Strange+in+the+Multiverse+of+Madness+2022+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=Wy1OvwA-1Gc",
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
-      "environment": "dark-dimension",
+      "environment": "mystic-sanctum",
       "lighting": "mystic",
       "particleIntensity": 0.98,
       "primaryHex": "#9333EA",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "mystic-sanctum",
+      "archetype": "mystic-mandala"
     },
     "audio": {
       "trackId": "dark-dimension",
@@ -1269,7 +1493,14 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Doctor Strange in the Multiverse of Madness (2022) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "thor-love-and-thunder-2022",
@@ -1296,14 +1527,16 @@
     "chronologyEra": "2025 · Shadow Realm & Eternity",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Takes place after Thor's brief travels with the Guardians following Endgame.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Thor+Love+and+Thunder+2022+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.9,
       "primaryHex": "#E2B76E",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -1312,7 +1545,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Thor: Love and Thunder (2022) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "black-panther-wakanda-forever-2022",
@@ -1338,14 +1577,16 @@
     "chronologyEra": "2025 · Legacy of the Panther",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Concludes Phase Four theatrical releases and passes the Black Panther mantle to Shuri.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Black+Panther+Wakanda+Forever+2022+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=_Z3QKkl1WyM",
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
-      "environment": "violet-multiverse",
+      "environment": "wakanda-vibranium",
       "lighting": "dramatic",
       "particleIntensity": 0.86,
       "primaryHex": "#A855F7",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "wakanda-vibranium",
+      "archetype": "wakanda-citadel"
     },
     "audio": {
       "trackId": "violet-multiverse",
@@ -1354,7 +1595,14 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_wakanda_vibranium_citadel_1795498974141.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_wakanda_vibranium_citadel_1795498974141.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Black Panther: Wakanda Forever (2022) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "ant-man-quantumania-2023",
@@ -1381,14 +1629,16 @@
     "chronologyEra": "2026 · Quantum Empire",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Opens Phase Five and introduces the Council of Kangs across multiversal branches.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Ant+Man+and+the+Wasp+Quantumania+2023+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
       "environment": "violet-multiverse",
       "lighting": "mystic",
       "particleIntensity": 0.94,
       "primaryHex": "#9333EA",
-      "accentHex": "#EF4444"
+      "accentHex": "#EF4444",
+      "realm": "alternate-realities",
+      "archetype": "multiverse-nexus"
     },
     "audio": {
       "trackId": "violet-multiverse",
@@ -1397,7 +1647,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Ant-Man and the Wasp: Quantumania (2023) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "guardians-of-the-galaxy-vol-3-2023",
@@ -1423,14 +1679,16 @@
     "chronologyEra": "2026 · Knowhere Farewell",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Concludes the original Guardians trilogy arc and returns Peter Quill to Earth.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Guardians+of+the+Galaxy+Vol+3+2023+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
       "environment": "celestial-cosmos",
       "lighting": "celestial",
       "particleIntensity": 0.92,
       "primaryHex": "#38BDF8",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "celestial-cosmos",
@@ -1439,7 +1697,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Guardians of the Galaxy Vol. 3 (2023) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "the-marvels-2023",
@@ -1465,14 +1729,16 @@
     "chronologyEra": "2026 · Jump-Point Tear",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Mid-credits scene strands Monica Rambeau in a parallel reality inhabited by X-Men characters.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Marvels+2023+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
       "environment": "celestial-cosmos",
       "lighting": "kinetic",
       "particleIntensity": 0.9,
       "primaryHex": "#F59E0B",
-      "accentHex": "#9333EA"
+      "accentHex": "#9333EA",
+      "realm": "cosmic-space",
+      "archetype": "cosmic-gateway"
     },
     "audio": {
       "trackId": "celestial-cosmos",
@@ -1481,7 +1747,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The Marvels (2023) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "deadpool-and-wolverine-2024",
@@ -1510,14 +1782,16 @@
     "chronologyEra": "2024 / The Void (Outside Time)",
     "chronologyConfidence": "disputed",
     "chronologyNote": "Takes place primarily across Earth-10005 and the timeless Void, bridging Fox's X-Men and Blade continuities directly into Phase Five of the MCU.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Deadpool+and+Wolverine+2024+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=gcEgHZJsvsI",
     "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "violet-multiverse",
       "lighting": "dramatic",
       "particleIntensity": 0.95,
       "primaryHex": "#C81E3A",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "alternate-realities",
+      "archetype": "multiverse-nexus"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -1528,7 +1802,14 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Bridged Fox Earth-10005 into the MCU multiverse",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Deadpool & Wolverine (2024) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Marvel Entertainment"
   },
   {
     "id": "captain-america-brave-new-world-2025",
@@ -1555,14 +1836,16 @@
     "chronologyEra": "2026 – 2027 · Adamantium Accord",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Directly resolves plot threads from The Incredible Hulk (2008) and Eternals (2021) within Phase Five.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Captain+America+Brave+New+World+2025+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "earth-metropolis",
       "lighting": "dramatic",
       "particleIntensity": 0.8,
       "primaryHex": "#38BDF8",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -1571,7 +1854,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Captain America: Brave New World (2025) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "thunderbolts-2025",
@@ -1598,14 +1887,16 @@
     "chronologyEra": "2027 · The New Assembly",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Concludes MCU Phase Five and bridges directly toward the arrival of Phase Six.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Thunderbolts+2025+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
-      "environment": "dark-dimension",
+      "environment": "earth-metropolis",
       "lighting": "nocturnal",
       "particleIntensity": 0.84,
       "primaryHex": "#94A3B8",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "dark-dimension",
@@ -1614,7 +1905,13 @@
     },
     "decade": "2020s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Thunderbolts* (2025) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "fantastic-four-first-steps-2025",
@@ -1639,14 +1936,16 @@
     "chronologyEra": "Retro-1960s Alternate Earth · Phase Six Launch",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Launches MCU Phase Six inside an alternate retro-futuristic reality prior to future multiversal convergence; theatrical runtime marked unverified until finalized.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Fantastic+Four+First+Steps+2025+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
     "visualExperience": {
-      "environment": "celestial-cosmos",
+      "environment": "fantastic-four-frontier",
       "lighting": "celestial",
       "particleIntensity": 0.94,
       "primaryHex": "#38BDF8",
-      "accentHex": "#E2E8F0"
+      "accentHex": "#E2E8F0",
+      "realm": "fantastic-four-frontier",
+      "archetype": "astral-frontier"
     },
     "audio": {
       "trackId": "celestial-cosmos",
@@ -1657,7 +1956,13 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Inaugurated MCU Phase Six in a retro-1960s world",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The Fantastic Four: First Steps (2025) — Marvel Cinematic Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "x-men-2000",
@@ -1684,14 +1989,16 @@
     "chronologyEra": "Early 2000s · Earth-10005 Original Branch",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Belongs to 20th Century Fox's X-Men continuity (Earth-10005), distinct from MCU Earth-616 canon.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X+Men+2000+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
       "environment": "golden-celestial",
       "lighting": "nocturnal",
       "particleIntensity": 0.68,
       "primaryHex": "#E2B76E",
-      "accentHex": "#60A5FA"
+      "accentHex": "#60A5FA",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -1702,7 +2009,13 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Launched the 24-year Fox mutant saga",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "X-Men (2000) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "x2-2003",
@@ -1729,14 +2042,16 @@
     "chronologyEra": "Early 2000s · Alkali Lake Confrontation",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Direct sequel within Earth-10005's original timeline branch.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X2+X+Men+United+2003+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "golden-celestial",
       "lighting": "dramatic",
       "particleIntensity": 0.74,
       "primaryHex": "#60A5FA",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -1745,7 +2060,13 @@
     },
     "decade": "2000s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "X2 (2003) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "x-men-the-last-stand-2006",
@@ -1771,14 +2092,16 @@
     "chronologyEra": "Mid-2000s · Phoenix Divergence",
     "chronologyConfidence": "disputed",
     "chronologyNote": "Events of the original trilogy's climax were later overwritten when Wolverine altered 1973 in Days of Future Past.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X+Men+The+Last+Stand+2006+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "golden-celestial",
       "lighting": "dramatic",
       "particleIntensity": 0.84,
       "primaryHex": "#C81E3A",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -1787,7 +2110,13 @@
     },
     "decade": "2000s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "X-Men: The Last Stand (2006) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "x-men-first-class-2011",
@@ -1813,14 +2142,16 @@
     "chronologyEra": "1962 · Earth-10005 Origin",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Earliest chronological entry in the X-Men film continuity prior to the 1973 temporal split.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X+Men+First+Class+2011+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_trickster_sovereign_1795358291599.jpg",
     "visualExperience": {
       "environment": "golden-celestial",
       "lighting": "dramatic",
       "particleIntensity": 0.78,
       "primaryHex": "#E2B76E",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -1829,7 +2160,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "X-Men: First Class (2011) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "x-men-days-of-future-past-2014",
@@ -1856,14 +2193,16 @@
     "chronologyEra": "1973 / 2023 · Temporal Reset",
     "chronologyConfidence": "disputed",
     "chronologyNote": "Intentionally branches Earth-10005 into a revised timeline that erases earlier trilogy casualties.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X+Men+Days+of+Future+Past+2014+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
       "environment": "golden-celestial",
       "lighting": "dramatic",
       "particleIntensity": 0.88,
       "primaryHex": "#E2B76E",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -1874,7 +2213,13 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Rewrote Earth-10005 mutant history",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "X-Men: Days of Future Past (2014) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "deadpool-2016",
@@ -1899,14 +2244,16 @@
     "chronologyEra": "2016 · Earth-10005 Revised Branch",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Takes place inside the revised Earth-10005 timeline alongside Colossus and Negasonic Teenage Warhead.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Deadpool+2016+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=9WLNjqAt8zE",
     "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "golden-celestial",
       "lighting": "kinetic",
       "particleIntensity": 0.86,
       "primaryHex": "#C81E3A",
-      "accentHex": "#F8FAFC"
+      "accentHex": "#F8FAFC",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -1917,7 +2264,14 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Redefined R-rated superhero satire",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Deadpool (2016) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "20th Century Studios"
   },
   {
     "id": "logan-2017",
@@ -1944,14 +2298,16 @@
     "chronologyEra": "2029 · The Frontier Twilight",
     "chronologyConfidence": "disputed",
     "chronologyNote": "Originally framed as a near-future standalone elegy (Earth-17315), later directly linked to Earth-10005's Anchor Being crisis in Deadpool & Wolverine.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Logan+2017+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=XaE_9pfybL4",
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
       "environment": "golden-celestial",
       "lighting": "nocturnal",
       "particleIntensity": 0.62,
       "primaryHex": "#E2B76E",
-      "accentHex": "#94A3B8"
+      "accentHex": "#94A3B8",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -1962,7 +2318,14 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Landmark elegiac frontier mutant drama",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Logan (2017) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "20th Century Studios"
   },
   {
     "id": "deadpool-2-2018",
@@ -1987,14 +2350,16 @@
     "chronologyEra": "2018 · Temporal Meddling",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Cable's repaired time-sliding device directly precipitates the TVA intervention seen in Deadpool & Wolverine.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Deadpool+2+2018+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "golden-celestial",
       "lighting": "kinetic",
       "particleIntensity": 0.88,
       "primaryHex": "#C81E3A",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -2003,7 +2368,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Deadpool 2 (2018) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "spider-man-2002",
@@ -2029,14 +2400,16 @@
     "chronologyEra": "2002 · Earth-96283 Origin",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Independent Sony/Columbia continuity (Earth-96283), not MCU canon; later bridged into the MCU in No Way Home.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Spider+Man+2002+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
       "environment": "dramatic-crimson",
       "lighting": "kinetic",
       "particleIntensity": 0.78,
       "primaryHex": "#C81E3A",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dramatic-crimson",
@@ -2047,7 +2420,13 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Shattered box-office records & defined superhero cinema",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Spider-Man (2002) — Spider-Man Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "spider-man-2-2004",
@@ -2073,14 +2452,16 @@
     "chronologyEra": "2004 · Earth-96283 Fusion Crisis",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Direct Earth-96283 sequel; Doc Ock is later pulled from this film's climax into MCU New York in No Way Home.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Spider+Man+2+2004+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
-      "environment": "golden-celestial",
+      "environment": "dramatic-crimson",
       "lighting": "dramatic",
       "particleIntensity": 0.84,
       "primaryHex": "#E2B76E",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "golden-celestial",
@@ -2089,7 +2470,13 @@
     },
     "decade": "2000s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Spider-Man 2 (2004) — Spider-Man Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "spider-man-3-2007",
@@ -2114,14 +2501,16 @@
     "chronologyEra": "2007 · Earth-96283 Symbiote Reckoning",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Concludes Sam Raimi's Earth-96283 trilogy.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Spider+Man+3+2007+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
-      "environment": "dark-dimension",
+      "environment": "dramatic-crimson",
       "lighting": "nocturnal",
       "particleIntensity": 0.82,
       "primaryHex": "#94A3B8",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
@@ -2130,7 +2519,13 @@
     },
     "decade": "2000s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Spider-Man 3 (2007) — Spider-Man Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "the-amazing-spider-man-2012",
@@ -2155,14 +2550,16 @@
     "chronologyEra": "2012 · Earth-120703 Origin",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Separate Sony continuity (Earth-120703), later crossed into MCU Earth-616 in No Way Home.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Amazing+Spider+Man+2012+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "dramatic-crimson",
       "lighting": "kinetic",
       "particleIntensity": 0.76,
       "primaryHex": "#38BDF8",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -2171,7 +2568,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The Amazing Spider-Man (2012) — Spider-Man Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "the-amazing-spider-man-2-2014",
@@ -2196,14 +2599,16 @@
     "chronologyEra": "2014 · Earth-120703 Clock Tower",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Second and final solo film in Marc Webb's Earth-120703 continuity.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Amazing+Spider+Man+2+2014+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "dramatic-crimson",
       "lighting": "dramatic",
       "particleIntensity": 0.88,
       "primaryHex": "#38BDF8",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -2212,7 +2617,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The Amazing Spider-Man 2 (2014) — Spider-Man Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "spider-man-into-the-spider-verse-2018",
@@ -2237,14 +2648,16 @@
     "chronologyEra": "2018 · Earth-1610B Collider Rift",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Independent Sony Pictures Animation multiverse continuity distinct from live-action MCU canon.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Spider+Man+Into+the+Spider+Verse+2018+official+trailer",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=tg52up16eq0",
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
       "environment": "violet-multiverse",
       "lighting": "kinetic",
       "particleIntensity": 0.96,
       "primaryHex": "#C81E3A",
-      "accentHex": "#9333EA"
+      "accentHex": "#9333EA",
+      "realm": "alternate-realities",
+      "archetype": "multiverse-nexus"
     },
     "audio": {
       "trackId": "violet-multiverse",
@@ -2255,7 +2668,14 @@
     "movieType": "animated",
     "isMilestone": true,
     "milestoneLabel": "Oscar-winning animated multiverse breakthrough",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Spider-Man: Into the Spider-Verse (2018) — Spider-Man Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Sony Pictures Entertainment"
   },
   {
     "id": "spider-man-across-the-spider-verse-2023",
@@ -2280,14 +2700,16 @@
     "chronologyEra": "2019 – 2020 (Relative) · Spider-Society Web",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Explicitly references live-action Spider-Man timelines and Earth-199999 while remaining an animated Sony multiverse saga.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Spider+Man+Across+the+Spider+Verse+2023+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
       "environment": "violet-multiverse",
       "lighting": "kinetic",
       "particleIntensity": 0.98,
       "primaryHex": "#9333EA",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "alternate-realities",
+      "archetype": "multiverse-nexus"
     },
     "audio": {
       "trackId": "violet-multiverse",
@@ -2296,7 +2718,13 @@
     },
     "decade": "2020s",
     "movieType": "animated",
-    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Spider-Man: Across the Spider-Verse (2023) — Spider-Man Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "blade-1998",
@@ -2321,14 +2749,16 @@
     "chronologyEra": "1998 · Pre-MCU Independent Dawn",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Standalone New Line continuity (Earth-26320), preserved distinctly from MCU canon; Wesley Snipes' Blade later resurfaces in the Void in Deadpool & Wolverine.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Blade+1998+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
       "environment": "dark-dimension",
       "lighting": "nocturnal",
       "particleIntensity": 0.72,
       "primaryHex": "#C81E3A",
-      "accentHex": "#818CF8"
+      "accentHex": "#818CF8",
+      "realm": "mystic-sanctum",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
@@ -2339,7 +2769,13 @@
     "movieType": "live-action",
     "isMilestone": true,
     "milestoneLabel": "Ignited modern theatrical Marvel cinema",
-    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Blade (1998) — Other Marvel Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "blade-2-2002",
@@ -2364,14 +2800,16 @@
     "chronologyEra": "2002 · Prague Underworld",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Second chapter in the standalone Earth-26320 Blade continuity.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Blade+II+2002+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
       "environment": "dark-dimension",
       "lighting": "nocturnal",
       "particleIntensity": 0.76,
       "primaryHex": "#C81E3A",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "mystic-sanctum",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
@@ -2380,7 +2818,13 @@
     },
     "decade": "2000s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Blade II (2002) — Other Marvel Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "fantastic-four-2005",
@@ -2406,14 +2850,16 @@
     "chronologyEra": "2005 · Earth-121698 Cosmic Storm",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Standalone Fox continuity distinct from both the MCU and Phase Six's First Steps; Chris Evans' Johnny Storm later appears in the Void.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Fantastic+Four+2005+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "fantastic-four-frontier",
       "lighting": "celestial",
       "particleIntensity": 0.8,
       "primaryHex": "#38BDF8",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "fantastic-four-frontier",
+      "archetype": "astral-frontier"
     },
     "audio": {
       "trackId": "cosmic-blue",
@@ -2422,7 +2868,13 @@
     },
     "decade": "2000s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Fantastic Four (2005) — Alternate Realities & Crossovers original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "venom-2018",
@@ -2449,14 +2901,16 @@
     "chronologyEra": "2018 · Sony Spider-Man Universe (Earth-688)",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Operates in Sony's separate Earth-688 continuity, briefly brushed by the No Way Home multiversal spell.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Venom+2018+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
       "environment": "dark-dimension",
       "lighting": "nocturnal",
       "particleIntensity": 0.82,
       "primaryHex": "#818CF8",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
@@ -2465,7 +2919,13 @@
     },
     "decade": "2010s",
     "movieType": "live-action",
-    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg"
+    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Venom (2018) — Sony Spider-Man Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "venom-let-there-be-carnage-2021",
@@ -2493,7 +2953,7 @@
     "chronologyEra": "2021 · Sony Spider-Man Universe (Earth-688)",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Direct sequel to Venom (2018) on Earth-688; its post-credits scene momentarily pulls Eddie Brock into the MCU via Doctor Strange's No Way Home spell.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Venom+Let+There+Be+Carnage+2021+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
     "visualExperience": {
@@ -2501,13 +2961,21 @@
       "lighting": "nocturnal",
       "particleIntensity": 0.85,
       "primaryHex": "#C81E3A",
-      "accentHex": "#818CF8"
+      "accentHex": "#818CF8",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
       "trackLabel": "Crimson Symbiote",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Venom: Let There Be Carnage (2021) — Sony Spider-Man Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "morbius-2022",
@@ -2534,7 +3002,7 @@
     "chronologyEra": "2022 · Sony Spider-Man Universe (Earth-688)",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Standalone SSU entry on Earth-688 featuring a disputed multiverse incursion cameo by Adrian Toomes.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Morbius+2022+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
     "visualExperience": {
@@ -2542,13 +3010,21 @@
       "lighting": "nocturnal",
       "particleIntensity": 0.78,
       "primaryHex": "#818CF8",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
       "trackLabel": "Nocturnal Echolocation",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Morbius (2022) — Sony Spider-Man Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "madame-web-2024",
@@ -2575,21 +3051,29 @@
     "chronologyEra": "2003 · Standalone Sony Timeline",
     "chronologyConfidence": "disputed",
     "chronologyNote": "Set in 2003 within Sony's broader Spider-Man film catalog; its exact continuity link to Venom's Earth-688 remains intentionally unconfirmed.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Madame+Web+2024+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
     "visualExperience": {
-      "environment": "violet-multiverse",
+      "environment": "dramatic-crimson",
       "lighting": "mystic",
       "particleIntensity": 0.76,
       "primaryHex": "#9333EA",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "violet-multiverse",
       "trackLabel": "Threads of Foresight",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Madame Web (2024) — Sony Spider-Man Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "venom-the-last-dance-2024",
@@ -2617,7 +3101,7 @@
     "chronologyEra": "2024 · Sony Spider-Man Universe (Earth-688)",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Directly follows Eddie and Venom's return to Earth-688 after their brief No Way Home displacement.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Venom+The+Last+Dance+2024+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
     "visualExperience": {
@@ -2625,13 +3109,21 @@
       "lighting": "dramatic",
       "particleIntensity": 0.88,
       "primaryHex": "#818CF8",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
       "trackLabel": "The Codex Reckoning",
       "transitionDuration": 1.6
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Venom: The Last Dance (2024) — Sony Spider-Man Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "kraven-the-hunter-2024",
@@ -2658,21 +3150,29 @@
     "chronologyEra": "2024 · Sony Spider-Man Universe (Earth-688)",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Standalone R-rated chapter within Sony's Spider-Man Universe, independent of MCU canon.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Kraven+the+Hunter+2024+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
-    "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
     "visualExperience": {
-      "environment": "dark-dimension",
+      "environment": "dramatic-crimson",
       "lighting": "dramatic",
       "particleIntensity": 0.74,
       "primaryHex": "#E2B76E",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "spider-man-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
       "trackLabel": "Apex Predator",
       "transitionDuration": 1.6
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Kraven the Hunter (2024) — Sony Spider-Man Universe original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "x-men-origins-wolverine-2009",
@@ -2703,7 +3203,7 @@
     "chronologyEra": "1845 – 1979 · Original Earth-10005 Past",
     "chronologyConfidence": "disputed",
     "chronologyNote": "Several character ages and events conflict with X-Men: First Class and Deadpool, later playfully erased in Deadpool 2.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X-Men+Origins+Wolverine+2009+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
     "visualExperience": {
@@ -2711,13 +3211,21 @@
       "lighting": "dramatic",
       "particleIntensity": 0.76,
       "primaryHex": "#E2B76E",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "golden-celestial",
       "trackLabel": "Alkali Adamantium",
       "transitionDuration": 1.6
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "X-Men Origins: Wolverine (2009) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "the-wolverine-2013",
@@ -2746,7 +3254,7 @@
     "chronologyEra": "2013 · Original Earth-10005 Post-Last Stand",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Follows X-Men: The Last Stand and transitions via its airport epilogue directly into the 2023 Sentinel future of Days of Future Past.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Wolverine+2013+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
     "visualExperience": {
@@ -2754,13 +3262,21 @@
       "lighting": "nocturnal",
       "particleIntensity": 0.72,
       "primaryHex": "#E2B76E",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "golden-celestial",
       "trackLabel": "Ronin of Steel",
       "transitionDuration": 1.6
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The Wolverine (2013) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "x-men-apocalypse-2016",
@@ -2788,7 +3304,7 @@
     "chronologyEra": "1983 · Revised Earth-10005 Timeline",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Unfolds ten years after the 1973 temporal rewrite of Days of Future Past.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=X-Men+Apocalypse+2016+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_trickster_sovereign_1795358291599.jpg",
     "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
     "visualExperience": {
@@ -2796,13 +3312,21 @@
       "lighting": "dramatic",
       "particleIntensity": 0.86,
       "primaryHex": "#E2B76E",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "golden-celestial",
       "trackLabel": "Four Horsemen Rising",
       "transitionDuration": 1.6
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "X-Men: Apocalypse (2016) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "dark-phoenix-2019",
@@ -2829,21 +3353,29 @@
     "chronologyEra": "1992 · Revised Earth-10005 Timeline",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Final mainline ensemble film of 20th Century Fox's X-Men continuity, set nine years after Apocalypse.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Dark+Phoenix+2019+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "backdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "golden-celestial",
       "lighting": "celestial",
       "particleIntensity": 0.88,
       "primaryHex": "#C81E3A",
-      "accentHex": "#E2B76E"
+      "accentHex": "#E2B76E",
+      "realm": "xmen-sanctuary",
+      "archetype": "celestial-realm"
     },
     "audio": {
       "trackId": "dramatic-crimson",
       "trackLabel": "Solar Phoenix",
       "transitionDuration": 1.6
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Dark Phoenix (2019) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "the-new-mutants-2020",
@@ -2870,7 +3402,7 @@
     "chronologyEra": "2020s · Adjacent Earth-10005 Spin-Off",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Final Fox-era mutant film, linked indirectly to Essex Corp and the Transigen imagery seen in Logan.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+New+Mutants+2020+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
     "visualExperience": {
@@ -2878,13 +3410,21 @@
       "lighting": "nocturnal",
       "particleIntensity": 0.72,
       "primaryHex": "#9333EA",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "xmen-sanctuary",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
       "trackLabel": "Demon Bear Echo",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The New Mutants (2020) — X-Men Film Continuity original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "fantastic-four-rise-of-the-silver-surfer-2007",
@@ -2911,21 +3451,29 @@
     "chronologyEra": "2007 · Earth-121698 Continuity",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Direct sequel to 2005's Fantastic Four within Fox's standalone Earth-121698 continuity, distinct from the MCU.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Fantastic+Four+Rise+of+the+Silver+Surfer+2007+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
     "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
     "visualExperience": {
-      "environment": "celestial-cosmos",
+      "environment": "fantastic-four-frontier",
       "lighting": "celestial",
       "particleIntensity": 0.84,
       "primaryHex": "#38BDF8",
-      "accentHex": "#E2E8F0"
+      "accentHex": "#E2E8F0",
+      "realm": "fantastic-four-frontier",
+      "archetype": "astral-frontier"
     },
     "audio": {
       "trackId": "celestial-cosmos",
       "trackLabel": "Silver Herald",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Fantastic Four: Rise of the Silver Surfer (2007) — Alternate Realities & Crossovers original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "fantastic-four-2015",
@@ -2952,21 +3500,29 @@
     "chronologyEra": "2015 · Standalone Reboot (Earth-15866)",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Standalone 20th Century Fox reboot unrelated to either the 2005 duology or Marvel Studios' MCU Phase Six film.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Fantastic+Four+2015+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
     "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
     "visualExperience": {
-      "environment": "dark-dimension",
+      "environment": "fantastic-four-frontier",
       "lighting": "nocturnal",
       "particleIntensity": 0.78,
       "primaryHex": "#38BDF8",
-      "accentHex": "#818CF8"
+      "accentHex": "#818CF8",
+      "realm": "fantastic-four-frontier",
+      "archetype": "astral-frontier"
     },
     "audio": {
       "trackId": "dark-dimension",
       "trackLabel": "Planet Zero Rift",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Fantastic Four (2015) (2015) — Alternate Realities & Crossovers original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "blade-trinity-2004",
@@ -2994,7 +3550,7 @@
     "chronologyEra": "2004 · Earth-26320 Finale",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Concludes the original Wesley Snipes Blade trilogy inside its standalone Earth-26320 continuity.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Blade+Trinity+2004+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
     "visualExperience": {
@@ -3002,13 +3558,21 @@
       "lighting": "nocturnal",
       "particleIntensity": 0.76,
       "primaryHex": "#C81E3A",
-      "accentHex": "#818CF8"
+      "accentHex": "#818CF8",
+      "realm": "mystic-sanctum",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
       "trackLabel": "Daywalker's Eclipse",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Blade: Trinity (2004) — Other Marvel Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "daredevil-2003",
@@ -3035,21 +3599,29 @@
     "chronologyEra": "2003 · Standalone Earth-701306",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Standalone 20th Century Fox continuity (Earth-701306), distinct from Charlie Cox's MCU Matt Murdock; echoed via Elektra in Deadpool & Wolverine.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Daredevil+2003+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
     "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "dark-dimension",
       "lighting": "nocturnal",
       "particleIntensity": 0.74,
       "primaryHex": "#C81E3A",
-      "accentHex": "#94A3B8"
+      "accentHex": "#94A3B8",
+      "realm": "earth-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dramatic-crimson",
       "trackLabel": "Rain Over Hell's Kitchen",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Daredevil (2003) — Other Marvel Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "hulk-2003",
@@ -3075,21 +3647,29 @@
     "chronologyEra": "2003 · Standalone Earth-400083",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Independent Universal Pictures adaptation directed by Ang Lee; completely separate from 2008's MCU The Incredible Hulk.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Hulk+2003+Ang+Lee+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
-    "backdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
     "visualExperience": {
-      "environment": "cosmic-blue",
+      "environment": "earth-metropolis",
       "lighting": "dramatic",
       "particleIntensity": 0.78,
       "primaryHex": "#34D399",
-      "accentHex": "#38BDF8"
+      "accentHex": "#38BDF8",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "cosmic-blue",
       "trackLabel": "Desert Gamma Fracture",
       "transitionDuration": 1.6
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Hulk (2003) (2003) — Other Marvel Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "the-punisher-2004",
@@ -3116,7 +3696,7 @@
     "chronologyEra": "2004 · Standalone Earth-58732",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Standalone Lionsgate/Artisan theatrical adaptation separate from MCU canon and later series iterations.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=The+Punisher+2004+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
     "visualExperience": {
@@ -3124,13 +3704,21 @@
       "lighting": "nocturnal",
       "particleIntensity": 0.65,
       "primaryHex": "#94A3B8",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "earth-metropolis",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dark-dimension",
       "trackLabel": "Nocturne of Vengeance",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "The Punisher (2004) — Other Marvel Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "ghost-rider-2007",
@@ -3157,21 +3745,29 @@
     "chronologyEra": "2007 · Standalone Earth-121347",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Standalone Columbia Pictures supernatural Marvel adaptation outside MCU canon.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Ghost+Rider+2007+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
     "backdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
     "visualExperience": {
-      "environment": "dramatic-crimson",
+      "environment": "dark-dimension",
       "lighting": "nocturnal",
       "particleIntensity": 0.85,
       "primaryHex": "#F97316",
-      "accentHex": "#C81E3A"
+      "accentHex": "#C81E3A",
+      "realm": "mystic-sanctum",
+      "archetype": "dark-dimension"
     },
     "audio": {
       "trackId": "dramatic-crimson",
       "trackLabel": "Hellfire Highway",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Ghost Rider (2007) — Other Marvel Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   },
   {
     "id": "big-hero-6-2014",
@@ -3199,20 +3795,28 @@
     "chronologyEra": "2014 · Animated Marvel Continuity (Earth-14123)",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Walt Disney Animation Studios feature loosely adapted from Marvel Comics' Big Hero 6; strictly separate from MCU canon.",
-    "officialTrailerUrl": "https://www.youtube.com/results?search_query=Big+Hero+6+2014+official+trailer",
+    "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
-    "backdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
+    "backdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
     "visualExperience": {
-      "environment": "celestial-cosmos",
+      "environment": "earth-metropolis",
       "lighting": "kinetic",
       "particleIntensity": 0.82,
       "primaryHex": "#38BDF8",
-      "accentHex": "#EF4444"
+      "accentHex": "#EF4444",
+      "realm": "earth-metropolis",
+      "archetype": "earth-skyline"
     },
     "audio": {
       "trackId": "celestial-cosmos",
       "trackLabel": "San Fransokyo Horizon",
       "transitionDuration": 1.5
-    }
+    },
+    "posterUrl": null,
+    "thumbnailUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkSource": "MARVELVERSE Original Concept Key Art & Environment Registry",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Big Hero 6 (2014) — Other Marvel Film Continuities original concept key art and environmental backdrop",
+    "trailerVerificationStatus": "unavailable"
   }
 ]

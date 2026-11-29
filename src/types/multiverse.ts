@@ -6,20 +6,44 @@ export type ContinuityCategory =
   | 'Alternate Realities & Crossovers'
   | 'Other Marvel Film Continuities';
 
+export type ArtworkLicenseStatus =
+  | 'authorized-licensed'
+  | 'original-editorial-concept'
+  | 'awaiting-licensed-key-art';
+
+export type TrailerVerificationStatus = 'verified-official' | 'unavailable';
+
+export type MovieEnvironmentRealm =
+  | 'cosmic-space'
+  | 'earth-metropolis'
+  | 'mystic-sanctum'
+  | 'wakanda-vibranium'
+  | 'alternate-realities'
+  | 'xmen-sanctuary'
+  | 'fantastic-four-frontier'
+  | 'spider-man-metropolis';
+
 export type EnvironmentPresetId =
   | 'cosmic-blue'
   | 'golden-celestial'
   | 'violet-multiverse'
   | 'dramatic-crimson'
   | 'celestial-cosmos'
-  | 'dark-dimension';
+  | 'dark-dimension'
+  | 'wakanda-vibranium'
+  | 'earth-metropolis'
+  | 'mystic-sanctum'
+  | 'fantastic-four-frontier';
 
 export type EnvironmentArchetype =
   | 'cosmic-gateway'
   | 'celestial-realm'
   | 'multiverse-nexus'
   | 'dark-dimension'
-  | 'astral-frontier';
+  | 'astral-frontier'
+  | 'wakanda-citadel'
+  | 'earth-skyline'
+  | 'mystic-mandala';
 
 export type RouteName =
   | 'home'
@@ -110,8 +134,12 @@ export interface Character {
   role: string;
   summary: string;
   portraitUrl: string;
+  heroBackdropUrl: string;
   artworkType: 'original-placeholder' | 'licensed';
+  artworkSource: string;
+  artworkLicenseStatus: ArtworkLicenseStatus;
   artworkCreditNote: string;
+  imageAlt: string;
   accentHex: string;
   secondaryHex: string;
   environmentPreset: EnvironmentPresetId;
@@ -123,6 +151,8 @@ export interface Character {
 
 export interface MovieVisualExperience {
   environment: EnvironmentPresetId;
+  realm: MovieEnvironmentRealm;
+  archetype: EnvironmentArchetype;
   lighting: 'dramatic' | 'celestial' | 'mystic' | 'kinetic' | 'nocturnal';
   particleIntensity: number;
   primaryHex: string;
@@ -157,9 +187,16 @@ export interface Movie {
   chronologyEra: string;
   chronologyConfidence: 'confirmed' | 'approximate' | 'disputed';
   chronologyNote: string;
-  officialTrailerUrl: string;
-  featuredPortraitUrl: string;
+  officialTrailerUrl: string | null;
+  trailerVerificationStatus: TrailerVerificationStatus;
+  trailerChannelName?: string;
+  posterUrl: string | null;
   backdropUrl: string;
+  thumbnailUrl: string;
+  featuredPortraitUrl: string;
+  artworkSource: string;
+  artworkLicenseStatus: ArtworkLicenseStatus;
+  imageAlt: string;
   visualExperience: MovieVisualExperience;
   audio: MovieAudioConfig;
 }

@@ -5,6 +5,7 @@ import {
   UNIVERSE_BY_ID,
 } from '../data';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import type { Universe } from '../types/multiverse';
 
 interface UniverseDetailViewProps {
@@ -123,9 +124,10 @@ export function UniverseDetailView({
               >
                 <ResilientPortrait
                   src={char.portraitUrl}
-                  alt={char.name}
+                  alt={char.imageAlt || char.name}
                   accentHex={char.accentHex}
                   fallbackTitle={char.name}
+                  caption="Concept Art"
                   className="w-24 h-32 rounded-lg shrink-0"
                 />
                 <div className="flex flex-col justify-between py-1 min-w-0">
@@ -169,34 +171,48 @@ export function UniverseDetailView({
                   key={movie.id}
                   className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#8B98B0] font-mono-tabular">
-                      <span>{movie.releaseYear}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{movie.phaseLabel}</span>
-                      {movie.runtimeMinutes && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span>{movie.runtimeMinutes} min</span>
-                        </>
-                      )}
-                      {isSeen && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-[#E2B76E]">Watched</span>
-                        </>
-                      )}
-                    </div>
+                  <div className="flex items-start gap-4 min-w-0">
                     <button
                       type="button"
                       onClick={() => onOpenMovie(movie.id)}
-                      className="font-display text-lg text-white hover:text-[#38BDF8] transition-colors text-left cursor-pointer"
+                      className="w-14 sm:w-16 shrink-0 cursor-pointer"
+                      aria-label={`Open ${movie.title}`}
                     >
-                      {movie.title}
+                      <MoviePosterFrame
+                        movie={movie}
+                        size="xs"
+                        showLicenseFooter={false}
+                      />
                     </button>
-                    <p className="text-xs sm:text-sm text-[#A8B3C7] max-w-2xl line-clamp-2">
-                      {movie.storySummary}
-                    </p>
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#8B98B0] font-mono-tabular">
+                        <span>{movie.releaseYear}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{movie.phaseLabel}</span>
+                        {movie.runtimeMinutes && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>{movie.runtimeMinutes} min</span>
+                          </>
+                        )}
+                        {isSeen && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-[#E2B76E]">Watched</span>
+                          </>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenMovie(movie.id)}
+                        className="font-display text-lg text-white hover:text-[#38BDF8] transition-colors text-left cursor-pointer"
+                      >
+                        {movie.title}
+                      </button>
+                      <p className="text-xs sm:text-sm text-[#A8B3C7] max-w-2xl line-clamp-2">
+                        {movie.storySummary}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">

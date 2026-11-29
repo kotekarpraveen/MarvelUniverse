@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   Bookmark,
@@ -8,6 +10,7 @@ import {
   Film,
   Layers,
   Music2,
+  Play,
   Search,
   Sparkles,
   Volume2,
@@ -17,8 +20,13 @@ import {
   getMoviesByReleaseDate,
   UNIVERSE_BY_ID,
 } from '../data';
+import { REALM_VISUAL_PROFILES } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
+import { TrailerModal } from '../components/ui/TrailerModal';
 import type { DecadeBucket, Movie, MovieType } from '../types/multiverse';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface MovieExplorerViewProps {
   watchlist: string[];
@@ -190,6 +198,8 @@ export function MovieExplorerView({
   const [activeMovieId, setActiveMovieId] = useState<string>(
     filteredMovies[0]?.id ?? allMovies[0].id,
   );
+  const [trailerMovie, setTrailerMovie] = useState<Movie | null>(null);
+  const showcaseRootRef = useRef<HTMLDivElement | null>(null);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
   useEffect(() => {
@@ -198,59 +208,46 @@ export function MovieExplorerView({
     }
   }, [filteredMovies, activeMovieId]);
 
-  // Smoothly coordinate scroll progress with the live 3D WebGL camera & particle velocity
+  // GSAP ScrollTrigger-driven smooth 3D camera dolly & movie-to-movie environment transitions (no forced scroll snapping)
   useEffect(() => {
-    if (!onScrollProgress) return;
-    let rafId = 0;
-    const handleScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        const maxScroll = Math.max(
-          1,
-          document.documentElement.scrollHeight - window.innerHeight,
-        );
-        onScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
-      });
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const rootEl = showcaseRootRef.current;
+    if (!rootEl) return;
+
+    const ctx = gsap.context(() => {
+      if (onScrollProgress) {
+        ScrollTrigger.create({
+          trigger: rootEl,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.65,
+          onUpdate: (self) => {
+            onScrollProgress(self.progress);
+          },
+        });
+      }
+
+      if (viewMode === 'cinematic') {
+        filteredMovies.forEach((m) => {
+          const el = sectionRefs.current[m.id];
+          if (!el) return;
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 56%',
+            end: 'bottom 44%',
+            onEnter: () => setActiveMovieId(m.id),
+            onEnterBack: () => setActiveMovieId(m.id),
+          });
+        });
+      }
+    }, rootEl);
+
+    ScrollTrigger.refresh();
+
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-      onScrollProgress(0);
+      ctx.revert();
+      onScrollProgress?.(0);
     };
-  }, [onScrollProgress]);
-
-  // Observe active cinematic film chapter while scrolling naturally (no forced scroll snap)
-  useEffect(() => {
-    if (viewMode !== 'cinematic') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let bestEntry: IntersectionObserverEntry | null = null;
-        for (const entry of entries) {
-          if (
-            entry.isIntersecting &&
-            (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio)
-          ) {
-            bestEntry = entry;
-          }
-        }
-        if (bestEntry) {
-          const id = bestEntry.target.getAttribute('data-movie-id');
-          if (id) setActiveMovieId(id);
-        }
-      },
-      { threshold: [0.3, 0.55, 0.75] },
-    );
-
-    filteredMovies.forEach((m) => {
-      const el = sectionRefs.current[m.id];
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [filteredMovies, viewMode]);
+  }, [filteredMovies, viewMode, onScrollProgress]);
 
   const activeMovie =
     filteredMovies.find((m) => m.id === activeMovieId) ?? filteredMovies[0];
@@ -271,7 +268,7 @@ export function MovieExplorerView({
 
   return (
     <main className="relative z-10 min-h-screen pt-20 pb-28 px-4 sm:px-8">
-      <div className="mx-auto max-w-[1380px]">
+      <div ref={showcaseRootRef} className="mx-auto max-w-[1380px]">
         {/* Editorial Intro & Multi-Axis Discovery Controls */}
         <header className="pt-4 pb-8 space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -546,9 +543,14 @@ export function MovieExplorerView({
                         {movie.storySummary}
                       </p>
 
-                      <div className="text-xs text-[#9AA8C0] font-mono-tabular">
-                        {universe?.designation ?? movie.continuityCategory} · Chronology:{' '}
-                        {movie.chronologyEra}
+                      <div className="text-xs text-[#9AA8C0] font-mono-tabular flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span>{universe?.designation ?? movie.continuityCategory}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          Realm: {REALM_VISUAL_PROFILES[movie.visualExperience.realm]?.label ?? movie.visualExperience.environment}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>Chronology: {movie.chronologyEra}</span>
                       </div>
 
                       <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -560,6 +562,22 @@ export function MovieExplorerView({
                           <span>Enter Film Realm</span>
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </button>
+
+                        {movie.trailerVerificationStatus === 'verified-official' &&
+                        movie.officialTrailerUrl ? (
+                          <button
+                            type="button"
+                            onClick={() => setTrailerMovie(movie)}
+                            className="h-11 px-4 rounded-lg border border-[#E2B76E]/55 bg-[#E2B76E]/12 hover:bg-[#E2B76E]/22 text-[#F8E7C2] text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+                          >
+                            <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                            <span>Official Trailer</span>
+                          </button>
+                        ) : (
+                          <span className="h-11 px-3.5 rounded-lg border border-white/10 bg-[#070C18]/75 text-xs text-[#8B98B0] inline-flex items-center">
+                            Trailer unavailable
+                          </span>
+                        )}
 
                         <button
                           type="button"
@@ -593,29 +611,21 @@ export function MovieExplorerView({
                       </div>
                     </motion.div>
 
-                    {/* Right 5 Cols: Layered Poster Key-Art + Interactive Character Portraits */}
+                    {/* Right 5 Cols: Authentic 2:3 Theatrical Poster Frame + Interactive Character Portraits */}
                     <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-end gap-4">
-                      <div className="w-full max-w-[380px] flex items-end gap-3.5">
-                        {/* Primary Vertical Film Artwork Frame */}
+                      <div className="w-full max-w-[400px] flex items-end gap-3.5">
+                        {/* True 2:3 Portrait Movie Poster */}
                         <button
                           type="button"
                           onClick={() => onOpenMovie(movie.id)}
-                          className="group relative w-36 sm:w-44 aspect-[3/4] rounded-xl overflow-hidden border border-white/18 shrink-0 cursor-pointer text-left shadow-2xl"
-                          style={{
-                            boxShadow: `0 18px 44px -12px ${movie.visualExperience.primaryHex}45`,
-                          }}
+                          className="group w-36 sm:w-44 shrink-0 cursor-pointer text-left transition-transform duration-300 hover:-translate-y-1"
+                          aria-label={`Open ${movie.title} (${movie.releaseYear})`}
                         >
-                          <ResilientPortrait
-                            src={movie.featuredPortraitUrl}
-                            alt={movie.title}
-                            accentHex={movie.visualExperience.primaryHex}
-                            fallbackTitle={movie.title}
-                            className="w-full h-full transition-transform duration-500 group-hover:scale-105"
+                          <MoviePosterFrame
+                            movie={movie}
+                            size="md"
+                            priority={idx < 2}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#04060B]/92 via-transparent to-transparent" />
-                          <div className="absolute bottom-2.5 inset-x-3 text-[11px] font-mono-tabular text-white">
-                            {movie.releaseYear} · {movie.visualExperience.environment}
-                          </div>
                         </button>
 
                         {/* Layered Character Portrait Stack */}
@@ -729,20 +739,33 @@ export function MovieExplorerView({
                               </div>
                             </div>
 
-                            <div className="p-4 sm:p-5 space-y-2.5">
+                            <div className="p-4 sm:p-5 flex gap-3.5 items-start">
                               <button
                                 type="button"
                                 onClick={() => onOpenMovie(movie.id)}
-                                className="text-left block w-full cursor-pointer"
+                                className="w-20 shrink-0 -mt-12 relative z-10 cursor-pointer"
+                                aria-label={`Inspect ${movie.title} poster`}
                               >
-                                <h3 className="font-display text-lg font-semibold text-white group-hover:text-[#38BDF8] transition-colors">
-                                  {movie.title}
-                                </h3>
+                                <MoviePosterFrame
+                                  movie={movie}
+                                  size="xs"
+                                  showLicenseFooter={false}
+                                />
                               </button>
+                              <div className="min-w-0 flex-1 space-y-2">
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenMovie(movie.id)}
+                                  className="text-left block w-full cursor-pointer"
+                                >
+                                  <h3 className="font-display text-lg font-semibold text-white group-hover:text-[#38BDF8] transition-colors">
+                                    {movie.title}
+                                  </h3>
+                                </button>
 
-                              <div className="text-xs text-[#9AA8C0]">
-                                Dir. {movie.director} · {movie.chronologyEra}
-                              </div>
+                                <div className="text-xs text-[#9AA8C0]">
+                                  Dir. {movie.director} · {movie.chronologyEra}
+                                </div>
 
                               <p className="text-xs text-[#C1CCDF] leading-relaxed line-clamp-2">
                                 {movie.storySummary}
@@ -757,6 +780,7 @@ export function MovieExplorerView({
                                     : ''}
                                 </div>
                               )}
+                              </div>
                             </div>
                           </div>
 
@@ -846,6 +870,8 @@ export function MovieExplorerView({
           </div>
         </div>
       )}
+      {/* Verified Official YouTube Trailer Modal */}
+      <TrailerModal movie={trailerMovie} onClose={() => setTrailerMovie(null)} />
     </main>
   );
 }

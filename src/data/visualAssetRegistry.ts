@@ -1,0 +1,261 @@
+import type {
+  ArtworkLicenseStatus,
+  EnvironmentArchetype,
+  EnvironmentPresetId,
+  MovieEnvironmentRealm,
+} from '../types/multiverse';
+
+export interface RealmVisualProfile {
+  id: MovieEnvironmentRealm;
+  label: string;
+  backdropUrl: string;
+  environmentPreset: EnvironmentPresetId;
+  archetype: EnvironmentArchetype;
+  defaultPrimaryHex: string;
+  defaultAccentHex: string;
+  atmosphereNote: string;
+}
+
+// Central registry of all verified local 16:9 original environment backdrops
+export const REALM_VISUAL_PROFILES: Record<MovieEnvironmentRealm, RealmVisualProfile> = {
+  'cosmic-space': {
+    id: 'cosmic-space',
+    label: 'Cosmic & Deep Space',
+    backdropUrl: '/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg',
+    environmentPreset: 'celestial-cosmos',
+    archetype: 'cosmic-gateway',
+    defaultPrimaryHex: '#38BDF8',
+    defaultAccentHex: '#FBBF24',
+    atmosphereNote: 'Deep-space orbital horizon with golden starfield parallax and volumetric god rays.',
+  },
+  'earth-metropolis': {
+    id: 'earth-metropolis',
+    label: 'Earth Metropolis',
+    backdropUrl: '/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg',
+    environmentPreset: 'earth-metropolis',
+    archetype: 'earth-skyline',
+    defaultPrimaryHex: '#38BDF8',
+    defaultAccentHex: '#E2B76E',
+    atmosphereNote: 'Blue-hour metropolitan skyline spires with storm-piercing volumetric sun shafts.',
+  },
+  'mystic-sanctum': {
+    id: 'mystic-sanctum',
+    label: 'Mystic & Supernatural',
+    backdropUrl: '/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg',
+    environmentPreset: 'mystic-sanctum',
+    archetype: 'mystic-mandala',
+    defaultPrimaryHex: '#F59E0B',
+    defaultAccentHex: '#A855F7',
+    atmosphereNote: 'Folded mirror-dimension archways and rotating golden sacred-geometry mandalas.',
+  },
+  'wakanda-vibranium': {
+    id: 'wakanda-vibranium',
+    label: 'Wakanda',
+    backdropUrl: '/src/assets/images/backdrop_wakanda_vibranium_citadel_1795498974141.jpg',
+    environmentPreset: 'wakanda-vibranium',
+    archetype: 'wakanda-citadel',
+    defaultPrimaryHex: '#A855F7',
+    defaultAccentHex: '#E2B76E',
+    atmosphereNote: 'Highland obsidian-and-gold citadel threaded with luminous violet vibranium conduits.',
+  },
+  'alternate-realities': {
+    id: 'alternate-realities',
+    label: 'Alternate Realities',
+    backdropUrl: '/src/assets/images/backdrop_alternate_realities_prism_1795498962698.jpg',
+    environmentPreset: 'violet-multiverse',
+    archetype: 'multiverse-nexus',
+    defaultPrimaryHex: '#A78BFA',
+    defaultAccentHex: '#38BDF8',
+    atmosphereNote: 'Prismatic incursion nexus linking divergent timelines across iridescent space.',
+  },
+  'xmen-sanctuary': {
+    id: 'xmen-sanctuary',
+    label: 'X-Men Continuity',
+    backdropUrl: '/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg',
+    environmentPreset: 'golden-celestial',
+    archetype: 'celestial-realm',
+    defaultPrimaryHex: '#E2B76E',
+    defaultAccentHex: '#60A5FA',
+    atmosphereNote: 'Amber monumental sanctuary amphitheater honoring the Earth-10005 mutant timeline.',
+  },
+  'fantastic-four-frontier': {
+    id: 'fantastic-four-frontier',
+    label: 'Fantastic Four Continuity',
+    backdropUrl: '/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg',
+    environmentPreset: 'fantastic-four-frontier',
+    archetype: 'astral-frontier',
+    defaultPrimaryHex: '#38BDF8',
+    defaultAccentHex: '#E2E8F0',
+    atmosphereNote: 'Retro-futuristic orbital astrolabe rings bathed in cool cerulean cosmic radiance.',
+  },
+  'spider-man-metropolis': {
+    id: 'spider-man-metropolis',
+    label: 'Spider-Man Universes',
+    backdropUrl: '/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg',
+    environmentPreset: 'dramatic-crimson',
+    archetype: 'dark-dimension',
+    defaultPrimaryHex: '#E11D48',
+    defaultAccentHex: '#38BDF8',
+    atmosphereNote: 'High-contrast crimson-and-cobalt skyline fractured by kinetic dimensional rifts.',
+  },
+};
+
+export const GOTHIC_DARK_BACKDROP =
+  '/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg';
+
+export interface VerifiedTrailerEntry {
+  url: string;
+  youtubeId: string;
+  channelName: string;
+}
+
+// Strictly studio-verified official YouTube watch URLs — zero search-result URLs, zero invented IDs.
+// Films not listed here intentionally report trailerVerificationStatus: 'unavailable'.
+export const VERIFIED_OFFICIAL_TRAILERS: Record<string, VerifiedTrailerEntry> = {
+  'the-avengers-2012': {
+    url: 'https://www.youtube.com/watch?v=eOrNdBpGMv8',
+    youtubeId: 'eOrNdBpGMv8',
+    channelName: 'Marvel Entertainment',
+  },
+  'captain-america-civil-war-2016': {
+    url: 'https://www.youtube.com/watch?v=43NWzay3W4s',
+    youtubeId: '43NWzay3W4s',
+    channelName: 'Marvel Entertainment',
+  },
+  'black-panther-2018': {
+    url: 'https://www.youtube.com/watch?v=xjDjIWPwcPU',
+    youtubeId: 'xjDjIWPwcPU',
+    channelName: 'Marvel Entertainment',
+  },
+  'avengers-infinity-war-2018': {
+    url: 'https://www.youtube.com/watch?v=6ZfuNTqbHE8',
+    youtubeId: '6ZfuNTqbHE8',
+    channelName: 'Marvel Entertainment',
+  },
+  'avengers-endgame-2019': {
+    url: 'https://www.youtube.com/watch?v=TcMBFSGVi1c',
+    youtubeId: 'TcMBFSGVi1c',
+    channelName: 'Marvel Entertainment',
+  },
+  'spider-man-no-way-home-2021': {
+    url: 'https://www.youtube.com/watch?v=JfVOs4VSpmA',
+    youtubeId: 'JfVOs4VSpmA',
+    channelName: 'Sony Pictures Entertainment',
+  },
+  'doctor-strange-multiverse-of-madness-2022': {
+    url: 'https://www.youtube.com/watch?v=Wy1OvwA-1Gc',
+    youtubeId: 'Wy1OvwA-1Gc',
+    channelName: 'Marvel Entertainment',
+  },
+  'black-panther-wakanda-forever-2022': {
+    url: 'https://www.youtube.com/watch?v=_Z3QKkl1WyM',
+    youtubeId: '_Z3QKkl1WyM',
+    channelName: 'Marvel Entertainment',
+  },
+  'deadpool-and-wolverine-2024': {
+    url: 'https://www.youtube.com/watch?v=gcEgHZJsvsI',
+    youtubeId: 'gcEgHZJsvsI',
+    channelName: 'Marvel Entertainment',
+  },
+  'deadpool-2016': {
+    url: 'https://www.youtube.com/watch?v=9WLNjqAt8zE',
+    youtubeId: '9WLNjqAt8zE',
+    channelName: '20th Century Studios',
+  },
+  'logan-2017': {
+    url: 'https://www.youtube.com/watch?v=XaE_9pfybL4',
+    youtubeId: 'XaE_9pfybL4',
+    channelName: '20th Century Studios',
+  },
+  'spider-man-into-the-spider-verse-2018': {
+    url: 'https://www.youtube.com/watch?v=tg52up16eq0',
+    youtubeId: 'tg52up16eq0',
+    channelName: 'Sony Pictures Entertainment',
+  },
+};
+
+export function extractYouTubeVideoId(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes('youtube.com') && parsed.pathname === '/watch') {
+      const id = parsed.searchParams.get('v');
+      return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    }
+    if (parsed.hostname === 'youtu.be') {
+      const id = parsed.pathname.slice(1);
+      return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export function getOfficialYouTubeEmbedUrl(url: string | null | undefined): string | null {
+  const id = extractYouTubeVideoId(url);
+  if (!id) return null;
+  return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`;
+}
+
+export function getLicenseStatusLabel(status: ArtworkLicenseStatus): string {
+  switch (status) {
+    case 'authorized-licensed':
+      return 'Authorized studio key art';
+    case 'original-editorial-concept':
+      return 'Original MARVELVERSE concept artwork · Not official studio photography';
+    case 'awaiting-licensed-key-art':
+    default:
+      return 'Editorial concept poster · Official studio key art pending commercial license';
+  }
+}
+
+export function getCharacterBackdropForUniverse(
+  universeId: string,
+  characterId: string,
+): string {
+  if (characterId === 'black-panther' || characterId === 'shuri') {
+    return REALM_VISUAL_PROFILES['wakanda-vibranium'].backdropUrl;
+  }
+  if (characterId === 'doctor-strange' || characterId === 'scarlet-witch' || characterId === 'loki') {
+    return REALM_VISUAL_PROFILES['mystic-sanctum'].backdropUrl;
+  }
+  if (characterId === 'blade' || characterId === 'daredevil' || characterId === 'venom') {
+    return GOTHIC_DARK_BACKDROP;
+  }
+  if (
+    characterId === 'iron-man' ||
+    characterId === 'captain-america' ||
+    characterId === 'black-widow' ||
+    characterId === 'hulk' ||
+    characterId === 'nick-fury' ||
+    characterId === 'ant-man'
+  ) {
+    return REALM_VISUAL_PROFILES['earth-metropolis'].backdropUrl;
+  }
+  if (
+    characterId === 'spider-man' ||
+    characterId === 'miles-morales'
+  ) {
+    return REALM_VISUAL_PROFILES['spider-man-metropolis'].backdropUrl;
+  }
+  if (
+    characterId === 'mister-fantastic' ||
+    characterId === 'silver-surfer'
+  ) {
+    return REALM_VISUAL_PROFILES['fantastic-four-frontier'].backdropUrl;
+  }
+  switch (universeId) {
+    case 'xmen-earth-10005':
+      return REALM_VISUAL_PROFILES['xmen-sanctuary'].backdropUrl;
+    case 'spider-continuities':
+    case 'ssu-earth-688':
+      return REALM_VISUAL_PROFILES['spider-man-metropolis'].backdropUrl;
+    case 'alternate-realities-nexus':
+      return REALM_VISUAL_PROFILES['alternate-realities'].backdropUrl;
+    case 'other-marvel-continuities':
+      return GOTHIC_DARK_BACKDROP;
+    default:
+      return REALM_VISUAL_PROFILES['cosmic-space'].backdropUrl;
+  }
+}
