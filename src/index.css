@@ -66,6 +66,368 @@
   background: rgba(56, 189, 248, 0.45);
 }
 
+/* ==========================================================================
+   PORTAL REALM ANIMATION ENGINE — Dimensional Rim, Aperture Glow & Lift
+   ========================================================================== */
+
+@property --portal-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes portal-ring-orbit {
+  0% {
+    --portal-angle: 0deg;
+  }
+  100% {
+    --portal-angle: 360deg;
+  }
+}
+
+@keyframes portal-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes portal-sheen-sweep {
+  0% {
+    transform: translateX(-135%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(165%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes portal-vortex-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.92);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) scale(1.06);
+  }
+}
+
+/* Primary Portal Realm Card (clipped interior sheen + orbiting portal rim) */
+.portal-realm-card,
+.portal-realm-card-open {
+  --portal-primary: #38bdf8;
+  --portal-secondary: #e2b76e;
+  position: relative;
+  isolation: isolate;
+  animation: portal-card-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+  will-change: transform;
+}
+
+.portal-realm-card {
+  overflow: hidden;
+}
+
+.portal-realm-card-open {
+  overflow: visible;
+}
+
+/* Orbiting dimensional sling-ring border energy */
+.portal-realm-card::before,
+.portal-realm-card-open::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--portal-angle),
+    transparent 0deg,
+    color-mix(in srgb, var(--portal-primary) 92%, #ffffff) 38deg,
+    var(--portal-secondary) 76deg,
+    transparent 128deg,
+    transparent 185deg,
+    color-mix(in srgb, var(--portal-secondary) 90%, #ffffff) 224deg,
+    var(--portal-primary) 268deg,
+    transparent 318deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Soft portal realm aura veil inside the card */
+.portal-realm-card::after,
+.portal-realm-card-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  background:
+    radial-gradient(
+      120% 75% at 50% 0%,
+      color-mix(in srgb, var(--portal-primary) 16%, transparent) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      90% 65% at 88% 100%,
+      color-mix(in srgb, var(--portal-secondary) 13%, transparent) 0%,
+      transparent 66%
+    );
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portal-realm-card:hover,
+.portal-realm-card:focus-visible,
+.portal-realm-card-open:hover,
+.portal-realm-card-open:focus-visible {
+  transform: translateY(-4px) scale(1.012);
+  border-color: color-mix(in srgb, var(--portal-primary) 48%, transparent);
+  box-shadow:
+    0 20px 44px -18px color-mix(in srgb, var(--portal-primary) 46%, transparent),
+    0 0 28px -8px color-mix(in srgb, var(--portal-secondary) 32%, transparent);
+}
+
+.portal-realm-card:active,
+.portal-realm-card-open:active {
+  transform: translateY(-1px) scale(0.996);
+}
+
+.portal-realm-card:hover::before,
+.portal-realm-card:focus-visible::before,
+.portal-realm-card-open:hover::before,
+.portal-realm-card-open:focus-visible::before {
+  opacity: 1;
+  animation: portal-ring-orbit 3.6s linear infinite;
+}
+
+.portal-realm-card:hover::after,
+.portal-realm-card:focus-visible::after,
+.portal-realm-card-open:hover::after,
+.portal-realm-card-open:focus-visible::after {
+  opacity: 1;
+}
+
+/* Portal Realm Row — for list rows inside divide-y panels */
+.portal-realm-row {
+  --portal-primary: #38bdf8;
+  --portal-secondary: #e2b76e;
+  position: relative;
+  transition:
+    background-color 0.32s ease,
+    box-shadow 0.35s ease;
+}
+
+.portal-realm-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    var(--portal-primary),
+    var(--portal-secondary)
+  );
+  opacity: 0;
+  transform: scaleY(0.45);
+  transition:
+    opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.portal-realm-row:hover,
+.portal-realm-row:focus-within {
+  background-color: color-mix(in srgb, var(--portal-primary) 7%, rgba(255, 255, 255, 0.02));
+  box-shadow: inset 18px 0 32px -24px color-mix(in srgb, var(--portal-primary) 55%, transparent);
+}
+
+.portal-realm-row:hover::before,
+.portal-realm-row:focus-within::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Subtle portrait zoom inside hovered portal cards */
+.portal-portrait-img {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portal-realm-card:hover .portal-portrait-img,
+.portal-realm-card:focus-visible .portal-portrait-img,
+.portal-realm-row:hover .portal-portrait-img,
+.group:hover .portal-portrait-img {
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   MOVIE POSTER FRAME — Dedicated Portal Realm Aperture Effect
+   ========================================================================== */
+
+.portal-poster-frame {
+  --portal-primary: #38bdf8;
+  --portal-secondary: #e2b76e;
+  transition:
+    transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+
+.portal-poster-frame:hover,
+.group:hover .portal-poster-frame,
+.portal-realm-card:hover .portal-poster-frame,
+.portal-realm-card-open:hover .portal-poster-frame,
+.portal-realm-row:hover .portal-poster-frame {
+  transform: translateY(-2px) scale(1.028);
+  border-color: color-mix(in srgb, var(--portal-primary) 70%, #ffffff 15%);
+  box-shadow:
+    0 22px 46px -14px color-mix(in srgb, var(--portal-primary) 58%, transparent),
+    0 0 26px -4px color-mix(in srgb, var(--portal-secondary) 42%, transparent) !important;
+}
+
+.portal-poster-img {
+  transition:
+    transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    filter 0.45s ease;
+}
+
+.portal-poster-frame:hover .portal-poster-img,
+.group:hover .portal-poster-img,
+.portal-realm-card:hover .portal-poster-img,
+.portal-realm-card-open:hover .portal-poster-img,
+.portal-realm-row:hover .portal-poster-img {
+  transform: scale(1.045);
+  filter: saturate(1.08) contrast(1.03);
+}
+
+/* Spinning mystic portal border around poster edge */
+.portal-poster-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  background: conic-gradient(
+    from var(--portal-angle),
+    transparent 0deg,
+    color-mix(in srgb, var(--portal-primary) 95%, #ffffff) 44deg,
+    var(--portal-secondary) 86deg,
+    transparent 136deg,
+    transparent 182deg,
+    color-mix(in srgb, var(--portal-secondary) 92%, #ffffff) 226deg,
+    var(--portal-primary) 272deg,
+    transparent 326deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portal-poster-frame:hover .portal-poster-ring,
+.group:hover .portal-poster-ring,
+.portal-realm-card:hover .portal-poster-ring,
+.portal-realm-card-open:hover .portal-poster-ring,
+.portal-realm-row:hover .portal-poster-ring {
+  opacity: 1;
+  animation: portal-ring-orbit 3s linear infinite;
+}
+
+/* Concentric portal aperture arc glow inside the poster frame */
+.portal-poster-vortex {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.84);
+  background: radial-gradient(
+    circle,
+    transparent 52%,
+    color-mix(in srgb, var(--portal-primary) 28%, transparent) 66%,
+    color-mix(in srgb, var(--portal-secondary) 24%, transparent) 72%,
+    transparent 82%
+  );
+  transition:
+    opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portal-poster-frame:hover .portal-poster-vortex,
+.group:hover .portal-poster-vortex,
+.portal-realm-card:hover .portal-poster-vortex,
+.portal-realm-card-open:hover .portal-poster-vortex {
+  opacity: 0.85;
+  animation: portal-vortex-spin 7.5s linear infinite;
+}
+
+/* Prismatic diagonal rift light sweep across the poster glass */
+.portal-poster-sheen {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 18;
+  opacity: 0;
+  transform: translateX(-135%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--portal-primary) 26%, transparent) 38%,
+    rgba(255, 255, 255, 0.24) 50%,
+    color-mix(in srgb, var(--portal-secondary) 22%, transparent) 62%,
+    transparent 100%
+  );
+}
+
+.portal-poster-frame:hover .portal-poster-sheen,
+.group:hover .portal-poster-sheen,
+.portal-realm-card:hover .portal-poster-sheen,
+.portal-realm-card-open:hover .portal-poster-sheen,
+.portal-realm-row:hover .portal-poster-sheen {
+  animation: portal-sheen-sweep 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -76,5 +438,23 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .portal-realm-card:hover,
+  .portal-realm-card:focus-visible,
+  .portal-realm-card-open:hover,
+  .portal-realm-card-open:focus-visible,
+  .portal-poster-frame:hover,
+  .group:hover .portal-poster-frame,
+  .portal-realm-card:hover .portal-poster-frame,
+  .portal-realm-card-open:hover .portal-poster-frame,
+  .portal-realm-row:hover .portal-poster-frame,
+  .portal-poster-frame:hover .portal-poster-img,
+  .group:hover .portal-poster-img,
+  .portal-realm-card:hover .portal-poster-img,
+  .portal-realm-card-open:hover .portal-poster-img,
+  .portal-realm-row:hover .portal-poster-img,
+  .portal-realm-card:hover .portal-portrait-img,
+  .group:hover .portal-portrait-img {
+    transform: none !important;
   }
 }

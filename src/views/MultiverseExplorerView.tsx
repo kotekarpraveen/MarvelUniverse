@@ -5,6 +5,7 @@ import { CHARACTER_BY_ID, MOVIE_BY_ID, UNIVERSES } from '../data';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { VisualMultiverseMap } from '../components/multiverse/VisualMultiverseMap';
 import { MultiverseConceptsGuide } from '../components/multiverse/MultiverseConceptsGuide';
+import { portalVars } from '../utils/portalStyle';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Universe } from '../types/multiverse';
 
@@ -185,7 +186,11 @@ export function MultiverseExplorerView({
                   <button
                     type="button"
                     onClick={() => onOpenMovie(startingMovie.id)}
-                    className="h-12 pl-2 pr-4 inline-flex items-center justify-center gap-2.5 rounded-lg bg-white/[0.06] border border-white/12 text-xs font-medium text-[#D5DDEB] hover:border-[#E2B76E]/60 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                    style={portalVars(
+                      startingMovie.visualExperience.primaryHex,
+                      startingMovie.visualExperience.accentHex,
+                    )}
+                    className="portal-realm-card group h-12 pl-2 pr-4 inline-flex items-center justify-center gap-2.5 rounded-lg bg-white/[0.06] border border-white/12 text-xs font-medium text-[#D5DDEB] hover:text-white whitespace-nowrap cursor-pointer"
                   >
                     <div className="w-6 shrink-0">
                       <MoviePosterFrame
@@ -229,7 +234,11 @@ export function MultiverseExplorerView({
                       onFocusUniversePortal(`univ-${u.id}`);
                     }}
                     onDoubleClick={() => onEnterUniverse(u)}
-                    className={`px-3 py-2.5 rounded-lg text-left transition-colors border cursor-pointer ${
+                    style={portalVars(
+                      u.visualTheme.primaryHex,
+                      u.visualTheme.secondaryHex,
+                    )}
+                    className={`portal-realm-card px-3 py-2.5 rounded-lg text-left border cursor-pointer ${
                       selected
                         ? 'bg-white/10 border-white/30 text-white'
                         : 'bg-white/[0.03] border-white/8 text-[#B8C4D8] hover:bg-white/[0.07] hover:text-white'

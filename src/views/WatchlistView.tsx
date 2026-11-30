@@ -20,6 +20,7 @@ import { resolveCharacterPortraitSrc } from '../data/visualAssetRegistry';
 import { AudioDirector } from '../engine/audio/AudioDirector';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
+import { portalVars } from '../utils/portalStyle';
 import type {
   EnvironmentPresetId,
   UserProgressState,
@@ -168,7 +169,11 @@ export function WatchlistView({
                     return (
                       <div
                         key={m.id}
-                        className="py-3.5 flex items-center justify-between gap-4"
+                        style={portalVars(
+                          m.visualExperience.primaryHex,
+                          m.visualExperience.accentHex,
+                        )}
+                        className="portal-realm-row py-3.5 px-2 -mx-2 rounded-lg flex items-center justify-between gap-4"
                       >
                         <button
                           type="button"
@@ -236,7 +241,11 @@ export function WatchlistView({
                       key={m.id}
                       type="button"
                       onClick={() => onOpenMovie(m.id)}
-                      className="p-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left flex items-center gap-3 cursor-pointer transition-colors"
+                      style={portalVars(
+                        m.visualExperience.primaryHex,
+                        m.visualExperience.accentHex,
+                      )}
+                      className="portal-realm-card group p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-left flex items-center gap-3 cursor-pointer"
                     >
                       <div className="w-9 shrink-0">
                         <MoviePosterFrame
@@ -274,7 +283,8 @@ export function WatchlistView({
                   {favoriteChars.map((c) => (
                     <div
                       key={c.id}
-                      className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3"
+                      style={portalVars(c.accentHex, c.secondaryHex)}
+                      className="portal-realm-card group p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3"
                     >
                       <button
                         type="button"
@@ -286,7 +296,7 @@ export function WatchlistView({
                           alt={c.imageAlt || c.name}
                           accentHex={c.accentHex}
                           fallbackTitle={c.name}
-                          imgClassName="w-full h-full object-cover object-[50%_18%]"
+                          imgClassName="portal-portrait-img w-full h-full object-cover object-[50%_18%]"
                           className="w-12 h-12 rounded-full shrink-0"
                         />
                         <div className="min-w-0">

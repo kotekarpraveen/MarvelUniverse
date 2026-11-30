@@ -11,6 +11,7 @@ import {
 import { resolveCharacterPortraitSrc } from '../../data/visualAssetRegistry';
 import { MoviePosterFrame } from '../ui/MoviePosterFrame';
 import { ResilientPortrait } from '../ui/ResilientPortrait';
+import { portalVars } from '../../utils/portalStyle';
 import type { RouteState } from '../../types/multiverse';
 
 interface SearchModalProps {
@@ -189,16 +190,25 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                   item.category === 'movies' && item.targetId
                     ? MOVIE_BY_ID[item.targetId]
                     : undefined;
+                const primaryHex =
+                  movieHit?.visualExperience.primaryHex ??
+                  charHit?.accentHex ??
+                  '#38BDF8';
+                const secondaryHex =
+                  movieHit?.visualExperience.accentHex ??
+                  charHit?.secondaryHex ??
+                  '#E2B76E';
                 return (
                   <li key={item.id}>
                     <button
                       type="button"
                       onClick={() => activateResult(item)}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`w-full flex items-center justify-between gap-4 px-4 py-2.5 rounded-lg text-left transition-colors cursor-pointer ${
+                      style={portalVars(primaryHex, secondaryHex)}
+                      className={`portal-realm-row group w-full flex items-center justify-between gap-4 px-4 py-2.5 rounded-lg text-left cursor-pointer ${
                         idx === selectedIndex
                           ? 'bg-[#38BDF8]/14 border border-[#38BDF8]/35'
-                          : 'hover:bg-white/5 border border-transparent'
+                          : 'border border-transparent'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -208,7 +218,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                             alt={charHit.imageAlt || charHit.name}
                             accentHex={charHit.accentHex}
                             fallbackTitle={charHit.name}
-                            imgClassName="w-full h-full object-cover object-[50%_18%]"
+                            imgClassName="portal-portrait-img w-full h-full object-cover object-[50%_18%]"
                             className="w-9 h-9 rounded-full shrink-0 border border-white/15"
                           />
                         )}

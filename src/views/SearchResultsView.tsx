@@ -11,6 +11,7 @@ import {
 import { resolveCharacterPortraitSrc } from '../data/visualAssetRegistry';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import { portalVars } from '../utils/portalStyle';
 import type { RouteState } from '../types/multiverse';
 
 interface SearchResultsViewProps {
@@ -137,12 +138,21 @@ export function SearchResultsView({
                   item.category === 'characters' && item.targetId
                     ? CHARACTER_BY_ID[item.targetId]
                     : undefined;
+                const primaryHex =
+                  movieHit?.visualExperience.primaryHex ??
+                  charHit?.accentHex ??
+                  '#38BDF8';
+                const secondaryHex =
+                  movieHit?.visualExperience.accentHex ??
+                  charHit?.secondaryHex ??
+                  '#E2B76E';
                 return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => openItem(item)}
-                    className="w-full p-4 sm:p-5 text-left hover:bg-white/[0.04] flex items-center justify-between gap-4 transition-colors cursor-pointer"
+                    style={portalVars(primaryHex, secondaryHex)}
+                    className="portal-realm-row group w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer"
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       {movieHit && (
@@ -160,7 +170,7 @@ export function SearchResultsView({
                           alt={charHit.imageAlt || charHit.name}
                           accentHex={charHit.accentHex}
                           fallbackTitle={charHit.name}
-                          imgClassName="w-full h-full object-cover object-[50%_18%]"
+                          imgClassName="portal-portrait-img w-full h-full object-cover object-[50%_18%]"
                           className="w-11 h-14 rounded-lg shrink-0"
                         />
                       )}

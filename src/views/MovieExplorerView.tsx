@@ -28,6 +28,7 @@ import {
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { TrailerModal } from '../components/ui/TrailerModal';
+import { portalVars } from '../utils/portalStyle';
 import type { DecadeBucket, Movie, MovieType } from '../types/multiverse';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -672,14 +673,15 @@ export function MovieExplorerView({
                                   key={char.id}
                                   type="button"
                                   onClick={() => onOpenCharacter(char.id)}
-                                  className="w-full p-1.5 pr-3 rounded-lg bg-[#060B16]/88 hover:bg-[#0B1528] border border-white/12 hover:border-[#38BDF8]/55 flex items-center gap-2.5 text-left transition-colors cursor-pointer"
+                                  style={portalVars(char.accentHex, char.secondaryHex)}
+                                  className="portal-realm-card group w-full p-1.5 pr-3 rounded-lg bg-[#060B16]/88 hover:bg-[#0B1528] border border-white/12 flex items-center gap-2.5 text-left cursor-pointer"
                                 >
                                   <ResilientPortrait
                                     src={resolveCharacterPortraitSrc(char, 'w185')}
                                     alt={char.imageAlt || char.name}
                                     accentHex={char.accentHex}
                                     fallbackTitle={char.name}
-                                    imgClassName="w-full h-full object-cover object-[50%_18%]"
+                                    imgClassName="portal-portrait-img w-full h-full object-cover object-[50%_18%]"
                                     className="w-9 h-9 rounded-md shrink-0"
                                   />
                                   <div className="min-w-0">
@@ -745,7 +747,11 @@ export function MovieExplorerView({
                         <article
                           key={movie.id}
                           onMouseEnter={() => setActiveMovieId(movie.id)}
-                          className="group rounded-xl bg-[#070C18]/92 border border-white/10 hover:border-[#38BDF8]/55 overflow-hidden flex flex-col justify-between transition-colors"
+                          style={portalVars(
+                            movie.visualExperience.primaryHex,
+                            movie.visualExperience.accentHex,
+                          )}
+                          className="portal-realm-card group rounded-xl bg-[#070C18]/92 border border-white/10 flex flex-col justify-between"
                         >
                           <div>
                             <div

@@ -36,6 +36,7 @@ import {
 } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
+import { portalVars } from '../utils/portalStyle';
 import type {
   DecadeBucket,
   EnvironmentPresetId,
@@ -569,7 +570,13 @@ export function TimelineExplorerView({
                           </span>
                         </div>
 
-                        <div className="flex-1 rounded-xl bg-[#070C18]/92 border border-white/10 group-hover:border-[#38BDF8]/55 p-4 space-y-3 transition-colors">
+                        <div
+                          style={portalVars(
+                            movie.visualExperience.primaryHex,
+                            movie.visualExperience.accentHex,
+                          )}
+                          className="portal-realm-card flex-1 rounded-xl bg-[#070C18]/92 border border-white/10 p-4 space-y-3"
+                        >
                           <div className="flex items-start gap-3">
                             <div className="w-16 shrink-0">
                               <MoviePosterFrame
@@ -643,10 +650,14 @@ export function TimelineExplorerView({
                             onMouseEnter={() =>
                               onShiftEnvironment(movie.visualExperience.environment)
                             }
-                            className={`relative w-full text-left rounded-xl bg-[#070C18]/92 border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors cursor-pointer ${
+                            style={portalVars(
+                              movie.visualExperience.primaryHex,
+                              movie.visualExperience.accentHex,
+                            )}
+                            className={`portal-realm-card-open group relative w-full text-left rounded-xl bg-[#070C18]/92 border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer ${
                               movie.isMilestone
-                                ? 'border-[#E2B76E]/45 hover:border-[#E2B76E]'
-                                : 'border-white/10 hover:border-[#38BDF8]/55'
+                                ? 'border-[#E2B76E]/45'
+                                : 'border-white/10'
                             }`}
                           >
                             <span
@@ -1092,7 +1103,11 @@ export function TimelineExplorerView({
                   return (
                     <div
                       key={`${m.movieId}-${idx}`}
-                      className="rounded-xl bg-[#070C18]/92 border border-white/10 p-5 sm:p-6 flex items-start gap-4"
+                      style={portalVars(
+                        movie?.visualExperience.primaryHex ?? activeCharacter.accentHex,
+                        movie?.visualExperience.accentHex ?? activeCharacter.secondaryHex,
+                      )}
+                      className="portal-realm-card group rounded-xl bg-[#070C18]/92 border border-white/10 p-5 sm:p-6 flex items-start gap-4"
                     >
                       {movie && (
                         <button
@@ -1150,7 +1165,8 @@ export function TimelineExplorerView({
                           key={v.name}
                           type="button"
                           onClick={() => onOpenUniverse(v.universeId)}
-                          className="p-3.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/8 text-left cursor-pointer transition-colors"
+                          style={portalVars(activeCharacter.accentHex, '#E2B76E')}
+                          className="portal-realm-card p-3.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/8 text-left cursor-pointer"
                         >
                           <div className="text-xs font-semibold text-white">{v.name}</div>
                           <div className="text-[11px] font-mono-tabular text-[#38BDF8] mt-0.5">
@@ -1245,7 +1261,8 @@ export function TimelineExplorerView({
                 return (
                   <article
                     key={saga.id}
-                    className="rounded-2xl bg-[#070C18]/92 border border-white/12 p-6 sm:p-7 space-y-5 flex flex-col justify-between"
+                    style={portalVars(saga.accentHex, '#38BDF8')}
+                    className="portal-realm-card rounded-2xl bg-[#070C18]/92 border border-white/12 p-6 sm:p-7 space-y-5 flex flex-col justify-between"
                   >
                     <div className="space-y-4">
                       <div className="flex items-start justify-between gap-4">
@@ -1308,7 +1325,11 @@ export function TimelineExplorerView({
                                     key={m.id}
                                     type="button"
                                     onClick={() => onOpenMovie(m.id)}
-                                    className="p-2 rounded-lg bg-[#0B1222] hover:bg-[#38BDF8]/15 border border-white/10 text-left flex items-center gap-2.5 cursor-pointer transition-colors"
+                                    style={portalVars(
+                                      m.visualExperience.primaryHex,
+                                      m.visualExperience.accentHex,
+                                    )}
+                                    className="portal-realm-card group p-2 rounded-lg bg-[#0B1222] border border-white/10 text-left flex items-center gap-2.5 cursor-pointer"
                                   >
                                     <div className="w-10 shrink-0">
                                       <MoviePosterFrame

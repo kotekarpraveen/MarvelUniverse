@@ -3,6 +3,7 @@ import {
   REALM_VISUAL_PROFILES,
   resolveMoviePosterSources,
 } from '../../data/visualAssetRegistry';
+import { portalVars } from '../../utils/portalStyle';
 import type { Movie, MovieEnvironmentRealm } from '../../types/multiverse';
 
 interface MoviePosterFrameProps {
@@ -341,9 +342,10 @@ export function MoviePosterFrame({
 
   return (
     <div
-      className={`relative aspect-[2/3] overflow-hidden rounded-xl border border-white/15 bg-[#070C18] select-none ${className}`}
+      className={`portal-poster-frame relative aspect-[2/3] overflow-hidden rounded-xl border border-white/15 bg-[#070C18] select-none ${className}`}
       style={{
         boxShadow: `0 18px 45px -16px ${primary}40`,
+        ...portalVars(primary, accent),
       }}
     >
       {showVerifiedImage && activeCandidate ? (
@@ -377,7 +379,7 @@ export function MoviePosterFrame({
             referrerPolicy="no-referrer"
             onLoad={handleImageLoad}
             onError={handleImageError}
-            className={`w-full h-full object-contain object-center bg-[#050811] transition-opacity duration-300 ${
+            className={`portal-poster-img w-full h-full object-contain object-center bg-[#050811] ${
               effectiveState.loaded ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -386,9 +388,15 @@ export function MoviePosterFrame({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/15"
           />
+          <div aria-hidden="true" className="portal-poster-vortex" />
+          <div aria-hidden="true" className="portal-poster-sheen" />
+          <div aria-hidden="true" className="portal-poster-ring" />
         </>
       ) : (
         <>
+          <div aria-hidden="true" className="portal-poster-vortex" />
+          <div aria-hidden="true" className="portal-poster-sheen" />
+          <div aria-hidden="true" className="portal-poster-ring" />
           {/* Pure bespoke CSS architectural gradient — never substitutes a generic cosmic backdrop photo */}
           <div
             aria-hidden="true"

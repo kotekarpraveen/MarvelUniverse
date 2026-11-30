@@ -10,6 +10,7 @@ import {
 } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
+import { portalVars } from '../utils/portalStyle';
 import type { Universe } from '../types/multiverse';
 
 interface UniverseDetailViewProps {
@@ -124,14 +125,15 @@ export function UniverseDetailView({
                 key={char.id}
                 type="button"
                 onClick={() => onOpenCharacter(char.id)}
-                className="group text-left rounded-xl overflow-hidden bg-[#070C18]/90 border border-white/10 hover:border-white/30 transition-all cursor-pointer flex items-stretch gap-4 p-3.5"
+                style={portalVars(char.accentHex, char.secondaryHex)}
+                className="portal-realm-card group text-left rounded-xl bg-[#070C18]/90 border border-white/10 cursor-pointer flex items-stretch gap-4 p-3.5"
               >
                 <ResilientPortrait
                   src={resolveCharacterPortraitSrc(char, 'w342')}
                   alt={char.imageAlt || char.name}
                   accentHex={char.accentHex}
                   fallbackTitle={char.name}
-                  imgClassName="w-full h-full object-cover object-[50%_16%]"
+                  imgClassName="portal-portrait-img w-full h-full object-cover object-[50%_16%]"
                   className="w-24 h-32 rounded-lg shrink-0"
                 />
                 <div className="flex flex-col justify-between py-1 min-w-0">
@@ -178,7 +180,11 @@ export function UniverseDetailView({
               return (
                 <div
                   key={movie.id}
-                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors"
+                  style={portalVars(
+                    movie.visualExperience.primaryHex,
+                    movie.visualExperience.accentHex,
+                  )}
+                  className="portal-realm-row p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-4 min-w-0">
                     <button
@@ -268,7 +274,11 @@ export function UniverseDetailView({
                   key={rel.id}
                   type="button"
                   onClick={() => onOpenUniverse(rel)}
-                  className="p-5 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-[#38BDF8]/55 text-left transition-colors cursor-pointer space-y-2"
+                  style={portalVars(
+                    rel.visualTheme.primaryHex,
+                    rel.visualTheme.secondaryHex,
+                  )}
+                  className="portal-realm-card p-5 rounded-xl bg-[#070C18]/90 border border-white/10 text-left cursor-pointer space-y-2"
                 >
                   <div
                     className="text-xs font-mono-tabular"

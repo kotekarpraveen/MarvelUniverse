@@ -22,6 +22,7 @@ import {
 } from '../../data/watchGuides';
 import { MoviePosterFrame } from '../ui/MoviePosterFrame';
 import { MultiverseConceptsGuide } from './MultiverseConceptsGuide';
+import { portalVars } from '../../utils/portalStyle';
 import type { Movie, TimelineMode } from '../../types/multiverse';
 
 interface WatchGuideHubProps {
@@ -128,10 +129,11 @@ export function WatchGuideHub({
                   onClick={() =>
                     setDoomsdayTierFilter((prev) => (prev === tier.id ? 'all' : tier.id))
                   }
-                  className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
+                  style={portalVars(tier.accentHex, '#38BDF8')}
+                  className={`portal-realm-card p-4 rounded-xl border text-left cursor-pointer ${
                     active
                       ? 'bg-[#0D172B] border-[#38BDF8]/70'
-                      : 'bg-white/[0.03] border-white/10 hover:border-white/25'
+                      : 'bg-white/[0.03] border-white/10'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs font-mono-tabular">
@@ -225,10 +227,14 @@ export function WatchGuideHub({
                     return (
                       <article
                         key={entry.movieId}
-                        className={`rounded-xl bg-[#070C18]/94 border p-4 flex gap-4 transition-colors ${
+                        style={portalVars(
+                          movie.visualExperience.primaryHex,
+                          tier.accentHex,
+                        )}
+                        className={`portal-realm-card group rounded-xl bg-[#070C18]/94 border p-4 flex gap-4 ${
                           watched
                             ? 'border-[#E2B76E]/45'
-                            : 'border-white/10 hover:border-white/25'
+                            : 'border-white/10'
                         }`}
                       >
                         <button
@@ -341,7 +347,8 @@ export function WatchGuideHub({
               {optionalSeries.map((s) => (
                 <div
                   key={s.id}
-                  className="rounded-lg bg-white/[0.03] border border-white/8 p-3.5 space-y-1"
+                  style={portalVars('#A855F7', '#38BDF8')}
+                  className="portal-realm-card rounded-lg bg-white/[0.03] border border-white/8 p-3.5 space-y-1"
                 >
                   <div className="text-xs font-semibold text-white">
                     {s.title} ({s.releaseYear}) · {s.seasons}
@@ -385,7 +392,10 @@ export function WatchGuideHub({
 
         {/* 3 Golden Rules for First-Time Viewers */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-xl bg-[#0B1222]/90 border border-white/10 p-4 space-y-1.5">
+          <div
+            style={portalVars('#38BDF8', '#7DD3FC')}
+            className="portal-realm-card rounded-xl bg-[#0B1222]/90 border border-white/10 p-4 space-y-1.5"
+          >
             <div className="text-xs font-mono-tabular text-[#38BDF8]">01 · Best Starting Point</div>
             <h3 className="font-display text-base font-semibold text-white">
               Begin with MCU Release Order
@@ -395,7 +405,10 @@ export function WatchGuideHub({
             </p>
           </div>
 
-          <div className="rounded-xl bg-[#0B1222]/90 border border-white/10 p-4 space-y-1.5">
+          <div
+            style={portalVars('#E2B76E', '#FB7185')}
+            className="portal-realm-card rounded-xl bg-[#0B1222]/90 border border-white/10 p-4 space-y-1.5"
+          >
             <div className="text-xs font-mono-tabular text-[#E2B76E]">02 · Separate Continuities</div>
             <h3 className="font-display text-base font-semibold text-white">
               Legacy Films Are Different Worlds
@@ -405,7 +418,10 @@ export function WatchGuideHub({
             </p>
           </div>
 
-          <div className="rounded-xl bg-[#0B1222]/90 border border-white/10 p-4 space-y-1.5">
+          <div
+            style={portalVars('#A855F7', '#38BDF8')}
+            className="portal-realm-card rounded-xl bg-[#0B1222]/90 border border-white/10 p-4 space-y-1.5"
+          >
             <div className="text-xs font-mono-tabular text-[#A855F7]">03 · Canon vs. Curated Paths</div>
             <h3 className="font-display text-base font-semibold text-white">
               Clear Fact vs. Recommendation Labels
@@ -421,7 +437,8 @@ export function WatchGuideHub({
           <button
             type="button"
             onClick={() => onChangeMode('release')}
-            className="group p-5 rounded-xl bg-[#0D172B] border border-[#38BDF8]/50 hover:border-[#38BDF8] text-left transition-colors cursor-pointer flex flex-col justify-between gap-4"
+            style={portalVars('#38BDF8', '#7DD3FC')}
+            className="portal-realm-card group p-5 rounded-xl bg-[#0D172B] border border-[#38BDF8]/50 text-left cursor-pointer flex flex-col justify-between gap-4"
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-mono-tabular text-[#38BDF8]">
@@ -444,7 +461,8 @@ export function WatchGuideHub({
           <button
             type="button"
             onClick={() => onChangeMode('chronology')}
-            className="group p-5 rounded-xl bg-[#0B1222]/90 border border-white/12 hover:border-[#38BDF8]/60 text-left transition-colors cursor-pointer flex flex-col justify-between gap-4"
+            style={portalVars('#7DD3FC', '#A855F7')}
+            className="portal-realm-card group p-5 rounded-xl bg-[#0B1222]/90 border border-white/12 text-left cursor-pointer flex flex-col justify-between gap-4"
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-mono-tabular text-[#7DD3FC]">
@@ -467,7 +485,8 @@ export function WatchGuideHub({
           <button
             type="button"
             onClick={() => onChangeMode('doomsday')}
-            className="group p-5 rounded-xl bg-[#0B1222]/90 border border-[#E2B76E]/45 hover:border-[#E2B76E] text-left transition-colors cursor-pointer flex flex-col justify-between gap-4"
+            style={portalVars('#E2B76E', '#C81E3A')}
+            className="portal-realm-card group p-5 rounded-xl bg-[#0B1222]/90 border border-[#E2B76E]/45 text-left cursor-pointer flex flex-col justify-between gap-4"
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-mono-tabular text-[#E2B76E]">
@@ -568,7 +587,11 @@ export function WatchGuideHub({
                 key={entry.movieId}
                 type="button"
                 onClick={() => onOpenMovie(movie.id)}
-                className="group rounded-xl bg-[#0B1222]/90 border border-white/10 hover:border-[#38BDF8]/65 p-3 text-left transition-colors cursor-pointer flex flex-col justify-between gap-2.5"
+                style={portalVars(
+                  movie.visualExperience.primaryHex,
+                  movie.visualExperience.accentHex,
+                )}
+                className="portal-realm-card group rounded-xl bg-[#0B1222]/90 border border-white/10 p-3 text-left cursor-pointer flex flex-col justify-between gap-2.5"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-[11px] font-mono-tabular">
@@ -627,7 +650,8 @@ export function WatchGuideHub({
             return (
               <div
                 key={branch.id}
-                className="rounded-xl bg-[#0B1222]/90 border border-white/10 p-4 flex flex-col justify-between gap-3"
+                style={portalVars(branch.accentHex, '#38BDF8')}
+                className="portal-realm-card rounded-xl bg-[#0B1222]/90 border border-white/10 p-4 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular">

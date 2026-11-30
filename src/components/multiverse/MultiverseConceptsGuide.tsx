@@ -1,6 +1,16 @@
 import { BookOpen, ArrowUpRight } from 'lucide-react';
 import { MOVIE_BY_ID } from '../../data';
 import { MULTIVERSE_CONCEPTS } from '../../data/watchGuides';
+import { portalVars } from '../../utils/portalStyle';
+
+const CONCEPT_PORTAL_ACCENTS: [string, string][] = [
+  ['#38BDF8', '#7DD3FC'],
+  ['#A855F7', '#38BDF8'],
+  ['#E2B76E', '#F97316'],
+  ['#818CF8', '#38BDF8'],
+  ['#C81E3A', '#E2B76E'],
+  ['#FB7185', '#A855F7'],
+];
 
 interface MultiverseConceptsGuideProps {
   onOpenMovie: (movieId: string) => void;
@@ -32,10 +42,13 @@ export function MultiverseConceptsGuide({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {MULTIVERSE_CONCEPTS.map((concept, idx) => (
+        {MULTIVERSE_CONCEPTS.map((concept, idx) => {
+          const [p1, p2] = CONCEPT_PORTAL_ACCENTS[idx % CONCEPT_PORTAL_ACCENTS.length];
+          return (
           <article
             key={concept.id}
-            className="rounded-xl bg-[#0B1222]/90 border border-white/10 p-5 flex flex-col justify-between gap-4"
+            style={portalVars(p1, p2)}
+            className="portal-realm-card rounded-xl bg-[#0B1222]/90 border border-white/10 p-5 flex flex-col justify-between gap-4"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-[#8B98B0]">
@@ -77,7 +90,8 @@ export function MultiverseConceptsGuide({
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

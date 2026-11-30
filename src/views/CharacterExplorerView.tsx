@@ -7,6 +7,7 @@ import {
   resolveCharacterPortraitSrc,
 } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
+import { portalVars } from '../utils/portalStyle';
 import type { Character, ContinuityCategory } from '../types/multiverse';
 
 interface CharacterExplorerViewProps {
@@ -256,15 +257,16 @@ export function CharacterExplorerView({
             return (
               <article
                 key={char.id}
-                className={`rounded-xl bg-[#070C18]/94 border overflow-hidden flex flex-col justify-between transition-colors ${
+                style={portalVars(char.accentHex, char.secondaryHex)}
+                className={`portal-realm-card group rounded-xl bg-[#070C18]/94 border flex flex-col justify-between ${
                   active
                     ? 'border-[#38BDF8]'
-                    : 'border-white/10 hover:border-white/25'
+                    : 'border-white/10'
                 }`}
               >
                 <div>
                   <div
-                    className="relative aspect-[6/7] w-full cursor-pointer"
+                    className="relative aspect-[6/7] w-full cursor-pointer overflow-hidden"
                     onClick={() => {
                       onFocusCharacter(char);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -276,7 +278,7 @@ export function CharacterExplorerView({
                       accentHex={char.accentHex}
                       fallbackTitle={char.name}
                       caption={getCharacterPortraitCaption(char)}
-                      imgClassName="w-full h-full object-cover object-[50%_16%]"
+                      imgClassName="portal-portrait-img w-full h-full object-cover object-[50%_16%]"
                       className="w-full h-full"
                     />
                     <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#070C18]/80 via-[#070C18]/30 to-transparent" />

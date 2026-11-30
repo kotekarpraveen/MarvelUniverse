@@ -9,6 +9,7 @@ import {
   type ContinuityBranchId,
 } from '../../data/watchGuides';
 import { MoviePosterFrame } from '../ui/MoviePosterFrame';
+import { portalVars } from '../../utils/portalStyle';
 import type { EnvironmentPresetId, Movie } from '../../types/multiverse';
 
 interface VisualMultiverseMapProps {
@@ -113,30 +114,30 @@ const SVG_BRIDGES: {
   },
   {
     bridgeId: 'bridge-multiverse-of-madness',
-    x: 785,
+    x: 755,
     y1: 186,
     y2: 250,
     label: 'Multiverse of Madness (2022)',
     labelY: 214,
     color: '#C084FC',
-    branchNote: 'Earth-838 (Separate Reality)',
+    branchNote: 'Earth-838 (Alt. Reality)',
   },
   {
     bridgeId: 'bridge-the-marvels',
-    x: 865,
+    x: 860,
     y1: 66,
     y2: 250,
     label: 'The Marvels (2023)',
-    labelY: 112,
+    labelY: 108,
     color: '#7DD3FC',
   },
   {
     bridgeId: 'bridge-deadpool-wolverine',
-    x: 940,
+    x: 960,
     y1: 66,
     y2: 250,
     label: 'Deadpool & Wolverine (2024)',
-    labelY: 170,
+    labelY: 162,
     color: '#E2B76E',
   },
 ];
@@ -491,10 +492,11 @@ export function VisualMultiverseMap({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectBranch(branch.id, idx)}
-                  className={`p-4 rounded-xl text-left border transition-colors cursor-pointer ${
+                  style={portalVars(branch.accentHex, '#38BDF8')}
+                  className={`portal-realm-card p-4 rounded-xl text-left border cursor-pointer ${
                     active
                       ? 'bg-[#0C1528]/95 border-[#38BDF8]/65 text-white'
-                      : 'bg-[#070C18]/90 border-white/10 text-[#C1CCDF] hover:border-white/25 hover:text-white'
+                      : 'bg-[#070C18]/90 border-white/10 text-[#C1CCDF] hover:text-white'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular">
@@ -565,7 +567,11 @@ export function VisualMultiverseMap({
                 key={movie.id}
                 type="button"
                 onClick={() => onOpenMovie(movie.id)}
-                className="group rounded-xl bg-[#0B1222]/90 border border-white/10 hover:border-[#38BDF8]/60 p-2.5 text-left transition-colors cursor-pointer flex flex-col gap-2"
+                style={portalVars(
+                  movie.visualExperience.primaryHex,
+                  movie.visualExperience.accentHex,
+                )}
+                className="portal-realm-card group rounded-xl bg-[#0B1222]/90 border border-white/10 p-2.5 text-left cursor-pointer flex flex-col gap-2"
               >
                 <MoviePosterFrame movie={movie} size="xs" showLicenseFooter={false} />
                 <div className="min-w-0">
@@ -607,10 +613,11 @@ export function VisualMultiverseMap({
                 key={bridge.id}
                 type="button"
                 onClick={() => setSelectedBridgeId(bridge.id)}
-                className={`p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                style={portalVars('#E2B76E', '#38BDF8')}
+                className={`portal-realm-card p-3.5 rounded-xl border text-left cursor-pointer ${
                   active
                     ? 'bg-[#0D172B] border-[#E2B76E]/70 text-white'
-                    : 'bg-white/[0.03] border-white/10 text-[#C1CCDF] hover:border-white/25'
+                    : 'bg-white/[0.03] border-white/10 text-[#C1CCDF]'
                 }`}
               >
                 <div className="text-[11px] font-mono-tabular text-[#E2B76E]">

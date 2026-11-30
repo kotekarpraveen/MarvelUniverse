@@ -10,6 +10,7 @@ import {
 } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
+import { portalVars } from '../utils/portalStyle';
 import type { Character } from '../types/multiverse';
 
 interface CharacterDetailViewProps {
@@ -227,7 +228,11 @@ export function CharacterDetailView({
               return (
                 <article
                   key={`${m.movieId}-${idx}`}
-                  className="relative rounded-xl bg-[#070C18]/92 border border-white/10 hover:border-white/25 transition-colors p-5 sm:p-6"
+                  style={portalVars(
+                    movie?.visualExperience.primaryHex ?? character.accentHex,
+                    movie?.visualExperience.accentHex ?? character.secondaryHex,
+                  )}
+                  className="portal-realm-card-open group relative rounded-xl bg-[#070C18]/92 border border-white/10 p-5 sm:p-6"
                 >
                   <span
                     className="absolute -left-[22px] sm:-left-[34px] top-6 w-3 h-3 rounded-full border-2 border-[#04060B]"
@@ -298,7 +303,8 @@ export function CharacterDetailView({
               {character.alternateVersions.map((variant) => (
                 <div
                   key={variant.name}
-                  className="p-4 rounded-xl bg-[#070C18]/90 border border-white/10 space-y-1.5"
+                  style={portalVars(character.accentHex, character.secondaryHex)}
+                  className="portal-realm-card p-4 rounded-xl bg-[#070C18]/90 border border-white/10 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-sm font-semibold text-white">
@@ -336,14 +342,15 @@ export function CharacterDetailView({
                     key={target.id}
                     type="button"
                     onClick={() => onOpenCharacter(target.id)}
-                    className="w-full text-left p-4 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-[#38BDF8]/50 transition-colors flex items-center gap-4 cursor-pointer"
+                    style={portalVars(target.accentHex, target.secondaryHex)}
+                    className="portal-realm-card group w-full text-left p-4 rounded-xl bg-[#070C18]/90 border border-white/10 flex items-center gap-4 cursor-pointer"
                   >
                     <ResilientPortrait
                       src={resolveCharacterPortraitSrc(target, 'w185')}
                       alt={target.imageAlt || target.name}
                       accentHex={target.accentHex}
                       fallbackTitle={target.name}
-                      imgClassName="w-full h-full object-cover object-[50%_18%]"
+                      imgClassName="portal-portrait-img w-full h-full object-cover object-[50%_18%]"
                       className="w-14 h-14 rounded-full shrink-0 border border-white/15"
                     />
                     <div className="min-w-0 space-y-1">
@@ -373,7 +380,11 @@ export function CharacterDetailView({
                 key={m.id}
                 type="button"
                 onClick={() => onOpenMovie(m.id)}
-                className="p-3.5 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-[#38BDF8]/50 text-left transition-colors cursor-pointer flex items-center gap-4"
+                style={portalVars(
+                  m.visualExperience.primaryHex,
+                  m.visualExperience.accentHex,
+                )}
+                className="portal-realm-card group p-3.5 rounded-xl bg-[#070C18]/90 border border-white/10 text-left cursor-pointer flex items-center gap-4"
               >
                 <div className="w-16 shrink-0">
                   <MoviePosterFrame

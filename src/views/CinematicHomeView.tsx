@@ -84,7 +84,7 @@ export function CinematicHomeView({
   ).filter((c): c is Character => Boolean(c));
 
   return (
-    <main className="relative z-10 min-h-screen flex flex-col justify-between pointer-events-none pt-20 pb-5 px-4 sm:px-8">
+    <main className="relative z-10 min-h-screen flex flex-col justify-between pointer-events-none pt-20 pb-16 lg:pb-5 px-4 sm:px-8">
       {/* Top Editorial Framing — Keeps Center 3D Portal 100% Unobstructed */}
       <div className="mx-auto w-full max-w-[1440px] flex flex-col items-center text-center mt-2 sm:mt-4">
         <AnimatePresence>
@@ -145,7 +145,7 @@ export function CinematicHomeView({
       </AnimatePresence>
 
       {/* Bottom Cinematic Action & Collapsible Gateway Selector Dock */}
-      <div className="mx-auto w-full max-w-[1040px] flex flex-col items-center gap-3">
+      <div className="mx-auto w-full max-w-[900px] flex flex-col items-center gap-3">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 16 }}
