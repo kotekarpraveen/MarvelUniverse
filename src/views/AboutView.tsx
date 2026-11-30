@@ -27,7 +27,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
             MARVELVERSE
           </h1>
           <p className="text-base text-[#D5DDEB] leading-relaxed max-w-3xl">
-            Every Reality Has a Story. MARVELVERSE is an independent, fan-made interactive 3D multiverse discovery platform crafted to showcase Marvel-based theatrical cinema across its separate film continuities—paired with five interactive timeline engines, eight distinct 3D film environments, layered character dossiers, and ten original procedural ambient soundscapes.
+            Every Reality Has a Story. MARVELVERSE is an independent, fan-made interactive 3D multiverse discovery platform crafted to explain Marvel theatrical cinema across its separate film continuities—paired with a beginner Watch Guide, an Avengers: Doomsday preparation roadmap, separated MCU release vs. chronology timelines, a Visual Multiverse Branch Map, layered character dossiers, and ten original procedural ambient soundscapes.
           </p>
         </header>
 
@@ -215,7 +215,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
               MARVELVERSE is an independent fan-created discovery platform. It is <strong className="text-white">not</strong> affiliated with, endorsed by, sponsored by, or connected to Marvel Entertainment, Marvel Studios, Sony Pictures, 20th Century Studios, or The Walt Disney Company.
             </p>
             <p>
-              All 24 character portraits, 9 widescreen 16:9 environmental backdrops, and {report.conceptMoviePostersCount} concept theatrical 2:3 poster frames are <strong className="text-white">original MARVELVERSE concept artworks</strong> clearly labeled as editorial concept art pending commercial studio key-art licensing ({report.authorizedMoviePostersCount} currently authorized studio posters). All ten ambient soundscapes are synthesized procedurally in real time via the Web Audio API with zero copyrighted film score audio.
+              Character dossiers display {report.verifiedCharacterPortraitsCount} verified TMDB actor portraits (transparently labeled as actor likenesses rather than official studio character key art{report.conceptCharacterPortraitsCount > 0 ? `, with ${report.conceptCharacterPortraitsCount} original concept fallback portraits` : ''}), theatrical film cards display {report.authorizedMoviePostersCount} verified TMDB movie posters{report.conceptMoviePostersCount > 0 ? ` and ${report.conceptMoviePostersCount} editorial concept posters` : ''}, and the 9 widescreen 16:9 environmental backdrops are original MARVELVERSE concept artworks. All ten ambient soundscapes are synthesized procedurally in real time via the Web Audio API with zero copyrighted film score audio.
             </p>
             <p>
               Official trailers ({report.verifiedTrailersCount} verified studio YouTube watch URLs from Marvel Entertainment, Sony Pictures Entertainment, and 20th Century Studios) open via privacy-enhanced official YouTube embeds (`youtube-nocookie.com`). All {report.unavailableTrailersCount} unverified films cleanly report &ldquo;Trailer unavailable&rdquo; with zero YouTube search-result fallbacks and no fabricated streaming availability.
@@ -226,23 +226,23 @@ export function AboutView({ onNavigate }: AboutViewProps) {
         {/* Footer Return CTA */}
         <section className="rounded-xl border border-white/10 bg-[#060A14]/75 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="text-xs text-[#9AA8C0]">
-            Explore all {report.totalMovies} theatrical films in the Cinematic Showcase or inspect the 5-mode Timeline Explorer.
+            New to Marvel? Start with our Watch Guide or inspect all {report.totalMovies} theatrical films separated cleanly by continuity.
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"
-              onClick={() => onNavigate({ name: 'movies' })}
+              onClick={() => onNavigate({ name: 'timelines', timelineMode: 'guide' })}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8] hover:text-white whitespace-nowrap cursor-pointer"
             >
-              <span>Open Movie Showcase</span>
+              <span>Start Here Watch Guide</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
-              onClick={() => onNavigate({ name: 'timelines', timelineMode: 'chronology' })}
+              onClick={() => onNavigate({ name: 'timelines', timelineMode: 'doomsday' })}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E2B76E] hover:text-white whitespace-nowrap cursor-pointer"
             >
-              <span>Open MCU Chronology</span>
+              <span>Avengers: Doomsday Path</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

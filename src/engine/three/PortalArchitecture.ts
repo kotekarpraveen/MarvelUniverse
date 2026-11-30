@@ -4,6 +4,7 @@ import {
   createPortalEnergyRingMaterial,
   createPortraitPortalMaterial,
 } from '../shaders/portalShaders';
+import { toDirectTmdbUrl } from '../../data/visualAssetRegistry';
 
 export type PortalStyleVariant =
   | 'arcane-citadel'
@@ -496,7 +497,10 @@ export function createDimensionalPortal(
   portraitMesh.renderOrder = 1;
   group.add(portraitMesh);
 
+  let isDisposed = false;
+
   const applyTexture = (tex: THREE.Texture) => {
+    if (isDisposed) return;
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = maxAnisotropy;
     tex.needsUpdate = true;
@@ -507,17 +511,26 @@ export function createDimensionalPortal(
   if (cachedTex) {
     applyTexture(cachedTex);
   } else if (config.portraitUrl) {
-    textureLoader.load(
-      config.portraitUrl,
-      (loaded) => {
-        textureCache.set(config.portraitUrl, loaded);
-        applyTexture(loaded);
-      },
-      undefined,
-      () => {
-        // Fallback stays clean procedural gradient inside shader
-      },
-    );
+    const loadInitialTexture = (url: string, allowFallback: boolean) => {
+      textureLoader.load(
+        url,
+        (loaded) => {
+          textureCache.set(config.portraitUrl, loaded);
+          if (!isDisposed) {
+            applyTexture(loaded);
+          }
+        },
+        undefined,
+        () => {
+          if (!allowFallback || isDisposed) return;
+          const direct = toDirectTmdbUrl(url);
+          if (direct && direct !== url) {
+            loadInitialTexture(direct, false);
+          }
+        },
+      );
+    };
+    loadInitialTexture(config.portraitUrl, true);
   }
 
   // 10. Curved refractive dimensional distortion glass membrane in front of portrait
@@ -592,6 +605,7 @@ export function createDimensionalPortal(
     setPortraitTexture: applyTexture,
     setColors,
     dispose: () => {
+      isDisposed = true;
       disposableGeos.forEach((g) => g.dispose());
       disposableMats.forEach((m) => m.dispose());
     },

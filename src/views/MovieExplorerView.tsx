@@ -22,6 +22,7 @@ import {
 } from '../data';
 import {
   REALM_VISUAL_PROFILES,
+  resolveCharacterPortraitSrc,
   resolveMovieBackdropSrc,
 } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
@@ -42,6 +43,7 @@ interface MovieExplorerViewProps {
   onToggleWatchlist: (movieId: string) => void;
   onToggleWatched: (movieId: string) => void;
   onToggleAudio: () => void;
+  onOpenWatchGuide?: () => void;
 }
 
 type PhaseFilterId =
@@ -54,9 +56,11 @@ type PhaseFilterId =
   | 'Phase Five'
   | 'Phase Six'
   | 'xmen'
-  | 'spider'
+  | 'raimi'
+  | 'webb'
+  | 'spiderverse'
   | 'ssu'
-  | 'fantastic-four'
+  | 'fox-ff'
   | 'independent';
 
 const PHASE_FILTERS: { id: PhaseFilterId; label: string }[] = [
@@ -68,10 +72,12 @@ const PHASE_FILTERS: { id: PhaseFilterId; label: string }[] = [
   { id: 'Phase Four', label: 'Phase Four' },
   { id: 'Phase Five', label: 'Phase Five' },
   { id: 'Phase Six', label: 'Phase Six' },
-  { id: 'xmen', label: 'Fox X-Men & Wolverine' },
-  { id: 'spider', label: 'Spider-Man & Spider-Verse' },
-  { id: 'ssu', label: 'Sony SSU (Earth-688)' },
-  { id: 'fantastic-four', label: 'Fantastic Four' },
+  { id: 'xmen', label: 'Fox X-Men' },
+  { id: 'raimi', label: 'Raimi Spider-Man' },
+  { id: 'webb', label: 'Amazing Spider-Man' },
+  { id: 'fox-ff', label: 'Fox Fantastic Four' },
+  { id: 'ssu', label: 'Sony Venom / SSU' },
+  { id: 'spiderverse', label: 'Spider-Verse (Animated)' },
   { id: 'independent', label: 'Blade & Independent' },
 ];
 
@@ -121,17 +127,27 @@ function matchesPhaseFilter(movie: Movie, filter: PhaseFilterId): boolean {
   if (filter === 'xmen') {
     return movie.continuityCategory === 'X-Men Film Continuity';
   }
-  if (filter === 'spider') {
-    return movie.continuityCategory === 'Spider-Man Film Continuities';
+  if (filter === 'raimi') {
+    return ['spider-man-2002', 'spider-man-2-2004', 'spider-man-3-2007'].includes(movie.id);
+  }
+  if (filter === 'webb') {
+    return ['the-amazing-spider-man-2012', 'the-amazing-spider-man-2-2014'].includes(movie.id);
+  }
+  if (filter === 'spiderverse') {
+    return [
+      'spider-man-into-the-spider-verse-2018',
+      'spider-man-across-the-spider-verse-2023',
+    ].includes(movie.id);
   }
   if (filter === 'ssu') {
     return movie.continuityCategory === 'Sony Spider-Man Universe';
   }
-  if (filter === 'fantastic-four') {
-    return (
-      movie.continuityCategory === 'Alternate Realities & Crossovers' ||
-      movie.id === 'fantastic-four-first-steps-2025'
-    );
+  if (filter === 'fox-ff') {
+    return [
+      'fantastic-four-2005',
+      'fantastic-four-rise-of-the-silver-surfer-2007',
+      'fantastic-four-2015',
+    ].includes(movie.id);
   }
   if (filter === 'independent') {
     return movie.continuityCategory === 'Other Marvel Film Continuities';
@@ -150,6 +166,7 @@ export function MovieExplorerView({
   onToggleWatchlist,
   onToggleWatched,
   onToggleAudio,
+  onOpenWatchGuide,
 }: MovieExplorerViewProps) {
   const [filter, setFilter] = useState<PhaseFilterId>('all');
   const [decadeFilter, setDecadeFilter] = useState<'all' | DecadeBucket>('all');
@@ -283,7 +300,19 @@ export function MovieExplorerView({
                 Cinematic Movie Showcase
               </h1>
               <p className="text-sm text-[#A8B3C7] max-w-2xl">
-                Scroll through full-width cinematic chapters covering MCU Phases 1–6 alongside Fox X-Men, Raimi & Webb Spider-Man, Spider-Verse, Sony SSU, Fantastic Four, Blade, and independent Marvel realities. The live 3D dimensional gateway and ambient score morph dynamically with every film.
+                Browse all 74 theatrical releases grouped strictly by studio continuity—never merging MCU canon with Fox X-Men, Raimi Spider-Man, Amazing Spider-Man, Fox Fantastic Four, or Sony Venom.
+                {onOpenWatchGuide && (
+                  <>
+                    {' '}
+                    <button
+                      type="button"
+                      onClick={onOpenWatchGuide}
+                      className="text-[#38BDF8] hover:text-[#7DD3FC] font-medium underline underline-offset-2 cursor-pointer"
+                    >
+                      New to Marvel? Open the Start Here Watch Guide →
+                    </button>
+                  </>
+                )}
               </p>
             </div>
 
@@ -646,10 +675,11 @@ export function MovieExplorerView({
                                   className="w-full p-1.5 pr-3 rounded-lg bg-[#060B16]/88 hover:bg-[#0B1528] border border-white/12 hover:border-[#38BDF8]/55 flex items-center gap-2.5 text-left transition-colors cursor-pointer"
                                 >
                                   <ResilientPortrait
-                                    src={char.portraitUrl}
-                                    alt={char.name}
+                                    src={resolveCharacterPortraitSrc(char, 'w185')}
+                                    alt={char.imageAlt || char.name}
                                     accentHex={char.accentHex}
                                     fallbackTitle={char.name}
+                                    imgClassName="w-full h-full object-cover object-[50%_18%]"
                                     className="w-9 h-9 rounded-md shrink-0"
                                   />
                                   <div className="min-w-0">

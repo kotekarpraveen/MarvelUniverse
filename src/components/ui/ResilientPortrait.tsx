@@ -193,8 +193,8 @@ export function ResilientPortrait({
       )}
 
       {caption && !effectiveState.failed && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04060B]/92 via-[#04060B]/50 to-transparent px-3 pt-6 pb-2">
-          <p className="text-[10px] tracking-[0.14em] uppercase text-[#94A3B8] truncate">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#04060B]/95 via-[#04060B]/65 to-transparent px-3 pt-7 pb-2">
+          <p className="text-[10px] tracking-[0.12em] uppercase text-[#CBD5E1] truncate">
             {caption}
           </p>
         </div>

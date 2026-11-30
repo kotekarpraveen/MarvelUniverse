@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ChevronDown, Heart, Search } from 'lucide-react';
 import { CHARACTERS, MOVIE_BY_ID, UNIVERSE_BY_ID } from '../data';
-import { getLicenseStatusLabel } from '../data/visualAssetRegistry';
+import {
+  getCharacterPortraitAttribution,
+  getCharacterPortraitCaption,
+  resolveCharacterPortraitSrc,
+} from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import type { Character, ContinuityCategory } from '../types/multiverse';
 
@@ -41,6 +45,7 @@ export function CharacterExplorerView({
       return (
         c.name.toLowerCase().includes(q) ||
         c.alias.toLowerCase().includes(q) ||
+        (c.portrayedBy ?? '').toLowerCase().includes(q) ||
         c.role.toLowerCase().includes(q) ||
         c.continuityCategory.toLowerCase().includes(q)
       );
@@ -124,8 +129,8 @@ export function CharacterExplorerView({
               <p className="text-xs sm:text-sm text-[#C1CCDF] max-w-2xl line-clamp-2">
                 {focusedCharacter.summary}
               </p>
-              <p className="text-[11px] text-[#8B98B0]">
-                {getLicenseStatusLabel(focusedCharacter.artworkLicenseStatus)}
+              <p className="text-[11px] text-[#9AA8C0]">
+                {getCharacterPortraitAttribution(focusedCharacter)}
               </p>
             </div>
 
@@ -176,10 +181,11 @@ export function CharacterExplorerView({
                 >
                   <div className="relative h-20 w-full">
                     <ResilientPortrait
-                      src={char.portraitUrl}
-                      alt={char.name}
+                      src={resolveCharacterPortraitSrc(char, 'w185')}
+                      alt={char.imageAlt || char.name}
                       accentHex={char.accentHex}
                       fallbackTitle={char.name}
+                      imgClassName="w-full h-full object-cover object-[50%_18%]"
                       className="w-full h-full"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/35 to-transparent" />
@@ -258,26 +264,30 @@ export function CharacterExplorerView({
               >
                 <div>
                   <div
-                    className="relative h-44 w-full cursor-pointer"
+                    className="relative aspect-[6/7] w-full cursor-pointer"
                     onClick={() => {
                       onFocusCharacter(char);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                   >
                     <ResilientPortrait
-                      src={char.portraitUrl}
+                      src={resolveCharacterPortraitSrc(char, 'w342')}
                       alt={char.imageAlt || char.name}
                       accentHex={char.accentHex}
                       fallbackTitle={char.name}
-                      caption="Concept Artwork"
+                      caption={getCharacterPortraitCaption(char)}
+                      imgClassName="w-full h-full object-cover object-[50%_16%]"
                       className="w-full h-full"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070C18] via-[#070C18]/25 to-transparent" />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#070C18]/80 via-[#070C18]/30 to-transparent" />
                     <div className="absolute top-2.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono-tabular">
-                      <span style={{ color: char.accentHex }}>
+                      <span
+                        className="px-1.5 py-0.5 rounded bg-[#070C18]/75"
+                        style={{ color: char.accentHex }}
+                      >
                         {char.connectedMovieIds.length} Films
                       </span>
-                      <span className="text-[#D5DDEB] truncate max-w-[65%]">
+                      <span className="px-1.5 py-0.5 rounded bg-[#070C18]/75 text-[#D5DDEB] truncate max-w-[65%]">
                         {firstMovie?.phaseLabel ?? char.continuityCategory}
                       </span>
                     </div>

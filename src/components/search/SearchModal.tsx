@@ -1,11 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import {
+  CHARACTER_BY_ID,
+  MOVIE_BY_ID,
   SEARCH_SUGGESTIONS,
   searchMultiverse,
   type SearchCategory,
   type SearchResultItem,
 } from '../../data';
+import { resolveCharacterPortraitSrc } from '../../data/visualAssetRegistry';
+import { MoviePosterFrame } from '../ui/MoviePosterFrame';
+import { ResilientPortrait } from '../ui/ResilientPortrait';
 import type { RouteState } from '../../types/multiverse';
 
 interface SearchModalProps {
@@ -175,32 +180,63 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
             </div>
           ) : (
             <ul role="listbox" className="space-y-1">
-              {results.slice(0, 8).map((item, idx) => (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => activateResult(item)}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`w-full flex items-center justify-between gap-4 px-4 py-3 rounded-lg text-left transition-colors cursor-pointer ${
-                      idx === selectedIndex
-                        ? 'bg-[#38BDF8]/14 border border-[#38BDF8]/35'
-                        : 'hover:bg-white/5 border border-transparent'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-white truncate">
-                        <span>{item.title}</span>
+              {results.slice(0, 8).map((item, idx) => {
+                const charHit =
+                  item.category === 'characters' && item.targetId
+                    ? CHARACTER_BY_ID[item.targetId]
+                    : undefined;
+                const movieHit =
+                  item.category === 'movies' && item.targetId
+                    ? MOVIE_BY_ID[item.targetId]
+                    : undefined;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => activateResult(item)}
+                      onMouseEnter={() => setSelectedIndex(idx)}
+                      className={`w-full flex items-center justify-between gap-4 px-4 py-2.5 rounded-lg text-left transition-colors cursor-pointer ${
+                        idx === selectedIndex
+                          ? 'bg-[#38BDF8]/14 border border-[#38BDF8]/35'
+                          : 'hover:bg-white/5 border border-transparent'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        {charHit && (
+                          <ResilientPortrait
+                            src={resolveCharacterPortraitSrc(charHit, 'w185')}
+                            alt={charHit.imageAlt || charHit.name}
+                            accentHex={charHit.accentHex}
+                            fallbackTitle={charHit.name}
+                            imgClassName="w-full h-full object-cover object-[50%_18%]"
+                            className="w-9 h-9 rounded-full shrink-0 border border-white/15"
+                          />
+                        )}
+                        {movieHit && (
+                          <div className="w-7 shrink-0">
+                            <MoviePosterFrame
+                              movie={movieHit}
+                              size="xs"
+                              showLicenseFooter={false}
+                            />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 text-sm font-semibold text-white truncate">
+                            <span>{item.title}</span>
+                          </div>
+                          <p className="text-xs text-[#A8B3C7] truncate mt-0.5">
+                            {item.subtitle} · {item.meta}
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-xs text-[#A8B3C7] truncate mt-0.5">
-                        {item.subtitle} · {item.meta}
-                      </p>
-                    </div>
-                    <span className="text-[11px] font-mono-tabular text-[#8B98B0] capitalize shrink-0">
-                      {item.category}
-                    </span>
-                  </button>
-                </li>
-              ))}
+                      <span className="text-[11px] font-mono-tabular text-[#8B98B0] capitalize shrink-0">
+                        {item.category}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>

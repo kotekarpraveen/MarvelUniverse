@@ -8,6 +8,10 @@ import {
   MOVIES,
   UNIVERSES,
 } from './data';
+import {
+  resolveCharacterPortraitSrc,
+  resolveMoviePosterSrc,
+} from './data/visualAssetRegistry';
 import { AudioDirector } from './engine/audio/AudioDirector';
 import type {
   HoveredPortalInfo,
@@ -152,7 +156,7 @@ export default function App() {
             label: activeChar.name,
             sublabel: homeUniverse?.name ?? activeChar.continuityCategory,
             meta: `${activeChar.connectedMovieIds.length} connected films`,
-            portraitUrl: activeChar.portraitUrl,
+            portraitUrl: resolveCharacterPortraitSrc(activeChar, 'w500'),
             primaryHex: activeChar.accentHex,
             secondaryHex: activeChar.secondaryHex,
             radius: 2.26,
@@ -180,7 +184,7 @@ export default function App() {
             label: u.name,
             sublabel: u.designation,
             meta: `${u.movieIds.length} connected films`,
-            portraitUrl: hero.portraitUrl,
+            portraitUrl: resolveCharacterPortraitSrc(hero, 'w500'),
             primaryHex: u.visualTheme.primaryHex,
             secondaryHex: u.visualTheme.secondaryHex,
             radius: u.id === 'mcu-earth-199999' ? 2.15 : 1.72,
@@ -209,7 +213,7 @@ export default function App() {
             label: hero.name,
             sublabel: u.name,
             meta: `${u.movieIds.length} films`,
-            portraitUrl: hero.portraitUrl,
+            portraitUrl: resolveCharacterPortraitSrc(hero, 'w500'),
             primaryHex: u.visualTheme.primaryHex,
             secondaryHex: u.visualTheme.secondaryHex,
             radius: 2.35,
@@ -238,7 +242,7 @@ export default function App() {
             label: activeGallery.name,
             sublabel: u?.designation ?? activeGallery.continuityCategory,
             meta: `${activeGallery.connectedMovieIds.length} films`,
-            portraitUrl: activeGallery.portraitUrl,
+            portraitUrl: resolveCharacterPortraitSrc(activeGallery, 'w500'),
             primaryHex: activeGallery.accentHex,
             secondaryHex: activeGallery.secondaryHex,
             radius: 2.32,
@@ -278,7 +282,7 @@ export default function App() {
             label: activeMov.title,
             sublabel: `${activeMov.releaseYear} · ${activeMov.continuityCategory}`,
             meta: activeMov.phaseLabel,
-            portraitUrl: activeMov.featuredPortraitUrl,
+            portraitUrl: resolveMoviePosterSrc(activeMov, 'md') ?? activeMov.featuredPortraitUrl,
             primaryHex: activeMov.visualExperience.primaryHex,
             secondaryHex: activeMov.visualExperience.accentHex,
             radius: 2.22,
@@ -306,7 +310,7 @@ export default function App() {
             label: m.title,
             sublabel: `${m.releaseYear} · ${m.continuityCategory}`,
             meta: m.phaseLabel,
-            portraitUrl: m.featuredPortraitUrl,
+            portraitUrl: resolveMoviePosterSrc(m, 'md') ?? m.featuredPortraitUrl,
             primaryHex: m.visualExperience.primaryHex,
             secondaryHex: m.visualExperience.accentHex,
             radius: 2.15,
@@ -326,9 +330,11 @@ export default function App() {
         environment:
           route.timelineMode === 'multiverse'
             ? 'violet-multiverse'
-            : route.timelineMode === 'saga'
-              ? 'golden-celestial'
-              : 'cosmic-blue',
+            : route.timelineMode === 'doomsday'
+              ? 'dramatic-crimson'
+              : route.timelineMode === 'saga'
+                ? 'golden-celestial'
+                : 'cosmic-blue',
         archetype: 'timeline',
         cameraPos: [0, 0.8, 11.4],
         cameraLookAt: [0, 0, -3.5],
@@ -506,7 +512,7 @@ export default function App() {
       movie.visualExperience.particleIntensity,
     );
     sceneManagerRef.current?.updateHeroPortal(
-      movie.featuredPortraitUrl,
+      resolveMoviePosterSrc(movie, 'md') ?? movie.featuredPortraitUrl,
       movie.visualExperience.primaryHex,
       movie.visualExperience.accentHex,
       {
@@ -546,7 +552,7 @@ export default function App() {
     const u = getUniverseById(char.universeId);
     sceneManagerRef.current?.setEnvironmentPreset(char.environmentPreset);
     sceneManagerRef.current?.updateHeroPortal(
-      char.portraitUrl,
+      resolveCharacterPortraitSrc(char, 'w500'),
       char.accentHex,
       char.secondaryHex,
       {
@@ -569,7 +575,7 @@ export default function App() {
       u?.visualTheme.archetype ?? 'cosmic-gateway',
     );
     sceneManagerRef.current?.updateHeroPortal(
-      char.portraitUrl,
+      resolveCharacterPortraitSrc(char, 'w500'),
       char.accentHex,
       char.secondaryHex,
       {
@@ -636,6 +642,14 @@ export default function App() {
           onCompleteIntro={() => setIntroCompleted(true)}
           onSelectFeaturedCharacter={handleFocusHomeCharacter}
           onEnterMultiverse={handleEnterMultiverseFromHome}
+          onOpenWatchGuide={() => {
+            setIntroCompleted(true);
+            navigate({ name: 'timelines', timelineMode: 'guide' });
+          }}
+          onOpenDoomsdayPath={() => {
+            setIntroCompleted(true);
+            navigate({ name: 'timelines', timelineMode: 'doomsday' });
+          }}
           onStartGuidedJourney={() => {
             setIntroCompleted(true);
             setCompassOpenSignal((n) => n + 1);
@@ -653,7 +667,9 @@ export default function App() {
             sceneManagerRef.current?.focusPortalById(portalId)
           }
           onEnterUniverse={handleEnterUniverseWithTransition}
+          onOpenUniverseById={(id) => navigate({ name: 'universe-detail', id })}
           onOpenMovie={handleOpenMovieWithTransition}
+          onOpenWatchGuide={() => navigate({ name: 'timelines', timelineMode: 'guide' })}
         />
       )}
 
@@ -717,6 +733,7 @@ export default function App() {
           onToggleWatchlist={toggleWatchlist}
           onToggleWatched={toggleWatched}
           onToggleAudio={handleToggleAudio}
+          onOpenWatchGuide={() => navigate({ name: 'timelines', timelineMode: 'guide' })}
         />
       )}
 
@@ -733,17 +750,18 @@ export default function App() {
           onOpenUniverse={(id) => navigate({ name: 'universe-detail', id })}
           onOpenCharacter={handleOpenCharacterWithTransition}
           onOpenMovie={handleOpenMovieWithTransition}
-          onOpenChronology={() =>
-            navigate({ name: 'timelines', timelineMode: 'chronology' })
+          onOpenChronology={(targetMode) =>
+            navigate({ name: 'timelines', timelineMode: targetMode ?? 'chronology' })
           }
         />
       )}
 
       {route.name === 'timelines' && (
         <TimelineExplorerView
-          mode={route.timelineMode ?? 'release'}
+          mode={route.timelineMode ?? 'guide'}
           initialCharacterId={route.timelineCharacterId}
           watchedMovieIds={progress.watched}
+          onToggleWatched={toggleWatched}
           onChangeMode={(m: TimelineMode) =>
             setRoute((prev) => ({ ...prev, name: 'timelines', timelineMode: m }))
           }

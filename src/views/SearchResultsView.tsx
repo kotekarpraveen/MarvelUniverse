@@ -8,6 +8,7 @@ import {
   type SearchCategory,
   type SearchResultItem,
 } from '../data';
+import { resolveCharacterPortraitSrc } from '../data/visualAssetRegistry';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import type { RouteState } from '../types/multiverse';
@@ -155,10 +156,11 @@ export function SearchResultsView({
                       )}
                       {charHit && (
                         <ResilientPortrait
-                          src={charHit.portraitUrl}
+                          src={resolveCharacterPortraitSrc(charHit, 'w185')}
                           alt={charHit.imageAlt || charHit.name}
                           accentHex={charHit.accentHex}
                           fallbackTitle={charHit.name}
+                          imgClassName="w-full h-full object-cover object-[50%_18%]"
                           className="w-11 h-14 rounded-lg shrink-0"
                         />
                       )}

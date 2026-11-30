@@ -23,6 +23,8 @@ interface CinematicHomeViewProps {
   onCompleteIntro: () => void;
   onSelectFeaturedCharacter: (character: Character) => void;
   onEnterMultiverse: () => void;
+  onOpenWatchGuide: () => void;
+  onOpenDoomsdayPath: () => void;
   onStartGuidedJourney: () => void;
   onInspectCharacter: (characterId: string) => void;
   onToggleAudio: () => void;
@@ -49,6 +51,8 @@ export function CinematicHomeView({
   onCompleteIntro,
   onSelectFeaturedCharacter,
   onEnterMultiverse,
+  onOpenWatchGuide,
+  onOpenDoomsdayPath,
   onStartGuidedJourney,
   onInspectCharacter,
   onToggleAudio,
@@ -114,8 +118,8 @@ export function CinematicHomeView({
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[0.14em] text-white text-balance-safe drop-shadow-[0_4px_24px_rgba(4,6,11,0.9)]">
             MARVELVERSE
           </h1>
-          <p className="text-xs sm:text-sm text-[#B8C4D8] max-w-xl mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-            New to Marvel or charting multiverse branches? Step through living dimensional portals to discover how every film universe connects.
+          <p className="text-xs sm:text-sm text-[#B8C4D8] max-w-2xl mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            Start with the MCU watch guide, prepare for Avengers: Doomsday, or explore how separate Marvel film universes connect across the multiverse.
           </p>
         </motion.div>
       </div>
@@ -155,10 +159,11 @@ export function CinematicHomeView({
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <button
               type="button"
-              onClick={onEnterMultiverse}
+              onClick={onOpenWatchGuide}
               className="group h-11 px-6 inline-flex items-center gap-2.5 rounded-lg bg-[#38BDF8] text-[#04060B] font-semibold text-sm tracking-wide hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_28px_rgba(56,189,248,0.28)]"
             >
-              <span>Enter the Multiverse</span>
+              <Compass className="w-4 h-4" aria-hidden="true" />
+              <span>Start Here: Watch Guide</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -167,40 +172,49 @@ export function CinematicHomeView({
 
             <button
               type="button"
-              onClick={onStartGuidedJourney}
-              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#38BDF8]/70 hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={onOpenDoomsdayPath}
+              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#E2B76E]/55 text-sm font-medium text-[#FDE68A] hover:border-[#E2B76E] hover:bg-[#E2B76E]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Compass className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
-              <span>Guided Tour</span>
+              <Sparkles className="w-4 h-4 text-[#E2B76E]" aria-hidden="true" />
+              <span>Avengers: Doomsday Path</span>
             </button>
 
             <button
               type="button"
-              onClick={() => onInspectCharacter(featuredCharacter.id)}
-              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#E2B76E]/70 hover:text-[#E2B76E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={onEnterMultiverse}
+              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#38BDF8]/70 hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Inspect {featuredCharacter.name}</span>
+              <span>Enter 3D Multiverse</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onStartGuidedJourney}
+              className="h-11 px-3.5 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-xs font-medium text-[#C8D3E6] hover:border-white/30 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>7-Stage Tour</span>
             </button>
 
             <button
               type="button"
               onClick={onToggleAudio}
-              className={`h-11 px-4 inline-flex items-center gap-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-11 px-3.5 inline-flex items-center gap-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 audioEnabled
                   ? 'bg-[#38BDF8]/15 border-[#38BDF8]/45 text-[#7DD3FC]'
                   : 'bg-[#080E1C]/90 border-white/14 text-[#A8B3C7] hover:text-white hover:border-white/30'
               }`}
               aria-pressed={audioEnabled}
+              aria-label={audioEnabled ? 'Mute ambient score' : 'Enable ambient score'}
             >
               {audioEnabled ? (
                 <>
                   <Volume2 className="w-4 h-4" aria-hidden="true" />
-                  <span>Ambient Score On</span>
+                  <span className="hidden sm:inline">Score On</span>
                 </>
               ) : (
                 <>
                   <VolumeX className="w-4 h-4" aria-hidden="true" />
-                  <span>Enable Ambient Score</span>
+                  <span className="hidden sm:inline">Ambient Score</span>
                 </>
               )}
             </button>
@@ -238,9 +252,13 @@ export function CinematicHomeView({
               <div className="min-w-0 text-left">
                 <div className="flex items-center gap-2 text-xs text-[#A8B3C7]">
                   <Sparkles className="w-3.5 h-3.5 text-[#E2B76E] shrink-0" aria-hidden="true" />
-                  <span className="font-semibold text-white truncate">
+                  <button
+                    type="button"
+                    onClick={() => onInspectCharacter(featuredCharacter.id)}
+                    className="font-semibold text-white hover:text-[#38BDF8] transition-colors truncate cursor-pointer"
+                  >
                     {featuredCharacter.name}
-                  </span>
+                  </button>
                   <span aria-hidden="true">·</span>
                   <span className="truncate">{universe?.designation ?? featuredCharacter.continuityCategory}</span>
                   <span aria-hidden="true">·</span>

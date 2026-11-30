@@ -18,11 +18,11 @@ interface TopNavigationProps {
   onToggleAudio: () => void;
 }
 
-const NAV_ITEMS: { label: string; route: RouteName }[] = [
+const NAV_ITEMS: { label: string; route: RouteName; defaultTimelineMode?: 'guide' }[] = [
+  { label: 'Watch Guide', route: 'timelines', defaultTimelineMode: 'guide' },
   { label: 'Universes', route: 'universes' },
-  { label: 'Characters', route: 'characters' },
   { label: 'Movies', route: 'movies' },
-  { label: 'Timelines', route: 'timelines' },
+  { label: 'Characters', route: 'characters' },
   { label: 'About', route: 'about' },
 ];
 
@@ -55,7 +55,7 @@ export function TopNavigation({
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 h-16 flex items-center justify-between gap-8 bg-gradient-to-b from-[#04060B]/92 via-[#04060B]/70 to-transparent">
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6 lg:gap-8 bg-gradient-to-b from-[#04060B]/92 via-[#04060B]/70 to-transparent">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
@@ -63,7 +63,7 @@ export function TopNavigation({
             setMobileOpen(false);
             onNavigate({ name: 'home' });
           }}
-          className="font-display text-lg sm:text-xl font-semibold tracking-[0.22em] text-white hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="font-display text-base sm:text-xl font-semibold tracking-[0.14em] sm:tracking-[0.22em] text-white hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           aria-label="MARVELVERSE Home"
         >
           MARVELVERSE
@@ -80,7 +80,13 @@ export function TopNavigation({
               <button
                 key={item.route}
                 type="button"
-                onClick={() => onNavigate({ name: item.route })}
+                onClick={() =>
+                  onNavigate(
+                    item.defaultTimelineMode
+                      ? { name: item.route, timelineMode: item.defaultTimelineMode }
+                      : { name: item.route },
+                  )
+                }
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
                     ? 'text-white'
@@ -100,11 +106,11 @@ export function TopNavigation({
         </nav>
 
         {/* Zone 3: Compact functional controls (Search, Watchlist, Audio, Mobile Drawer) */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenSearch}
-            className="h-10 px-3 flex items-center gap-2 rounded-md text-xs font-medium text-[#D5DDEB] bg-[#0B1120]/85 border border-white/10 hover:border-[#38BDF8]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="w-9 h-9 sm:w-auto sm:h-10 sm:px-3 flex items-center justify-center sm:justify-start gap-2 rounded-md text-xs font-medium text-[#D5DDEB] bg-[#0B1120]/85 border border-white/10 hover:border-[#38BDF8]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             aria-label="Search multiverse"
             title="Search (⌘K)"
           >
@@ -115,7 +121,7 @@ export function TopNavigation({
           <button
             type="button"
             onClick={() => onNavigate({ name: 'watchlist' })}
-            className={`h-10 px-3 flex items-center gap-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`h-9 px-2 sm:h-10 sm:px-3 flex items-center justify-center gap-1 sm:gap-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               currentRoute.name === 'watchlist'
                 ? 'bg-[#38BDF8]/18 border-[#38BDF8]/70 text-white'
                 : 'bg-[#0B1120]/85 border-white/10 text-[#D5DDEB] hover:border-white/25 hover:text-white'
@@ -134,7 +140,7 @@ export function TopNavigation({
           <button
             type="button"
             onClick={onToggleAudio}
-            className={`w-10 h-10 flex items-center justify-center rounded-md border transition-colors shrink-0 cursor-pointer ${
+            className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md border transition-colors shrink-0 cursor-pointer ${
               audioEnabled
                 ? 'bg-[#E2B76E]/18 border-[#E2B76E]/65 text-[#E2B76E]'
                 : 'bg-[#0B1120]/85 border-white/10 text-[#A8B3C7] hover:text-white hover:border-white/25'
@@ -152,7 +158,7 @@ export function TopNavigation({
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden w-10 h-10 flex items-center justify-center rounded-md bg-[#0B1120]/90 border border-white/10 text-white cursor-pointer"
+            className="md:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md bg-[#0B1120]/90 border border-white/10 text-white shrink-0 cursor-pointer"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -180,7 +186,11 @@ export function TopNavigation({
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                onNavigate({ name: item.route });
+                onNavigate(
+                  item.defaultTimelineMode
+                    ? { name: item.route, timelineMode: item.defaultTimelineMode }
+                    : { name: item.route },
+                );
               }}
               className={`w-full text-left py-3 text-base font-medium border-b border-white/5 ${
                 isActive(item.route) ? 'text-[#38BDF8]' : 'text-[#D5DDEB]'

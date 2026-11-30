@@ -9,9 +9,9 @@
     "firstAppearanceLabel": "Doctor Strange (2016)",
     "role": "Master of the Mystic Arts & Multiversal Sentinel",
     "summary": "Once an elite neurosurgeon driven by ego, Stephen Strange unlocked astral geometry and temporal sorcery at Kamar-Taj—becoming Earth's foremost guardian against dimensional collapse and multiversal incursions.",
-    "portraitUrl": "/src/assets/images/portrait_astral_sorcerer_1795349852564.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse dimensional concept artwork (licensed character stills not bundled).",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/wz3MRiMmoz6b5X3oSzMRC9nLxY1.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Benedict Cumberbatch (TMDB Person #71580) — verified cast likeness for Doctor Strange, not official studio character key art.",
     "accentHex": "#38BDF8",
     "secondaryHex": "#E2B76E",
     "environmentPreset": "violet-multiverse",
@@ -80,9 +80,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Doctor Strange (Dr. Stephen Vincent Strange) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Benedict Cumberbatch as Doctor Strange (Dr. Stephen Vincent Strange) — verified TMDB actor portrait",
+    "portraitPath": "/wz3MRiMmoz6b5X3oSzMRC9nLxY1.jpg",
+    "portrayedBy": "Benedict Cumberbatch",
+    "artworkSourcePersonId": "71580"
   },
   {
     "id": "iron-man",
@@ -94,9 +97,9 @@
     "firstAppearanceLabel": "Iron Man (2008)",
     "role": "Founding Avenger & Futurist Architect",
     "summary": "Visionary engineer and philanthropist who sparked the modern heroic era of the MCU, evolving from weapons manufacturer to the architect of the Time Heist whose ultimate sacrifice saved the universe.",
-    "portraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse armored vanguard concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/5qHNjhtjMD4YWH3UP0rm4tKwxCL.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Robert Downey Jr. (TMDB Person #3223) — verified cast likeness for Iron Man, not official studio character key art.",
     "accentHex": "#E2B76E",
     "secondaryHex": "#38BDF8",
     "environmentPreset": "golden-celestial",
@@ -157,9 +160,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Iron Man (Anthony Edward 'Tony' Stark) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Robert Downey Jr. as Iron Man (Anthony Edward 'Tony' Stark) — verified TMDB actor portrait",
+    "portraitPath": "/5qHNjhtjMD4YWH3UP0rm4tKwxCL.jpg",
+    "portrayedBy": "Robert Downey Jr.",
+    "artworkSourcePersonId": "3223"
   },
   {
     "id": "captain-america",
@@ -171,9 +177,9 @@
     "firstAppearanceLabel": "Captain America: The First Avenger (2011)",
     "role": "Tactical Leader & Moral Compass of the Avengers",
     "summary": "Enhanced during World War II not for his strength but for his incorruptible heart, Steve Rogers awakened seventy years later to lead the Avengers, challenge institutional corruption, and pass the shield to Sam Wilson.",
-    "portraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse vanguard concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/3bOGNsHlrswhyW79uvIHH1V43JI.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Chris Evans (TMDB Person #16828) — verified cast likeness for Captain America, not official studio character key art.",
     "accentHex": "#38BDF8",
     "secondaryHex": "#C81E3A",
     "environmentPreset": "cosmic-blue",
@@ -234,9 +240,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Captain America (Steve Rogers (Legacy carried by Sam Wilson)) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Chris Evans as Captain America (Steve Rogers (Legacy carried by Sam Wilson)) — verified TMDB actor portrait",
+    "portraitPath": "/3bOGNsHlrswhyW79uvIHH1V43JI.jpg",
+    "portrayedBy": "Chris Evans",
+    "artworkSourcePersonId": "16828"
   },
   {
     "id": "thor",
@@ -248,9 +257,9 @@
     "firstAppearanceLabel": "Thor (2011)",
     "role": "Asgardian Avenger & Cosmic Protector",
     "summary": "From reckless prince of Asgard to humbled survivor who lost his home, family, and hammer, Thor evolved across four phases into a cosmic warrior defined by resilience and chosen family.",
-    "portraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse celestial thunderer concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/piQGdoIQOF3C1EI5cbYZLAW1gfj.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Chris Hemsworth (TMDB Person #74568) — verified cast likeness for Thor, not official studio character key art.",
     "accentHex": "#E2B76E",
     "secondaryHex": "#60A5FA",
     "environmentPreset": "golden-celestial",
@@ -303,9 +312,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Thor (Thor Odinson, God of Thunder) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Chris Hemsworth as Thor (Thor Odinson, God of Thunder) — verified TMDB actor portrait",
+    "portraitPath": "/piQGdoIQOF3C1EI5cbYZLAW1gfj.jpg",
+    "portrayedBy": "Chris Hemsworth",
+    "artworkSourcePersonId": "74568"
   },
   {
     "id": "hulk",
@@ -317,9 +329,9 @@
     "firstAppearanceLabel": "The Incredible Hulk (2008)",
     "role": "Gamma Physicist & Founding Avenger",
     "summary": "Brilliant nuclear physicist forever transformed by gamma radiation, Bruce Banner spent over a decade battling his monstrous alter ego before reconciling mind and muscle to snap half the universe back to life.",
-    "portraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse kinetic colossus concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/5GilHMOt5PAQh6rlUKZzGmaKEI7.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Mark Ruffalo (TMDB Person #103) — verified cast likeness for Hulk, not official studio character key art.",
     "accentHex": "#34D399",
     "secondaryHex": "#38BDF8",
     "environmentPreset": "cosmic-blue",
@@ -366,9 +378,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Hulk (Dr. Bruce Banner) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Mark Ruffalo as Hulk (Dr. Bruce Banner) — verified TMDB actor portrait",
+    "portraitPath": "/5GilHMOt5PAQh6rlUKZzGmaKEI7.jpg",
+    "portrayedBy": "Mark Ruffalo",
+    "artworkSourcePersonId": "103"
   },
   {
     "id": "black-widow",
@@ -380,9 +395,9 @@
     "firstAppearanceLabel": "Iron Man 2 (2010)",
     "role": "Master Strategist & Founding Avenger",
     "summary": "Forged inside the Soviet Red Room and recruited by Clint Barton into S.H.I.E.L.D., Natasha Romanoff became the glue holding the Avengers together across their darkest years—giving her life on Vormir so her chosen family could live.",
-    "portraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse crimson operative concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/2I2xAQmL87k5YswCnc4vHjpXxE0.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Scarlett Johansson (TMDB Person #1245) — verified cast likeness for Black Widow, not official studio character key art.",
     "accentHex": "#C81E3A",
     "secondaryHex": "#E2E8F0",
     "environmentPreset": "dramatic-crimson",
@@ -428,9 +443,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Black Widow (Natasha Romanoff) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Scarlett Johansson as Black Widow (Natasha Romanoff) — verified TMDB actor portrait",
+    "portraitPath": "/2I2xAQmL87k5YswCnc4vHjpXxE0.jpg",
+    "portrayedBy": "Scarlett Johansson",
+    "artworkSourcePersonId": "1245"
   },
   {
     "id": "hawkeye",
@@ -442,9 +460,9 @@
     "firstAppearanceLabel": "Thor (2011)",
     "role": "Master Marksman & Founding Avenger",
     "summary": "Without super-serum or cosmic armor, Clint Barton stood shoulder to shoulder with gods and geniuses—recruiting Natasha Romanoff, anchoring Wanda Maximoff in Sokovia, and surviving unimaginable loss during the Blip.",
-    "portraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse tactical archer concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/yB84D1neTYXfWBaV0QOE9RF2VCu.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Jeremy Renner (TMDB Person #17604) — verified cast likeness for Hawkeye, not official studio character key art.",
     "accentHex": "#A855F7",
     "secondaryHex": "#E2B76E",
     "environmentPreset": "violet-multiverse",
@@ -478,9 +496,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Hawkeye (Clinton Francis 'Clint' Barton) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Jeremy Renner as Hawkeye (Clinton Francis 'Clint' Barton) — verified TMDB actor portrait",
+    "portraitPath": "/yB84D1neTYXfWBaV0QOE9RF2VCu.jpg",
+    "portrayedBy": "Jeremy Renner",
+    "artworkSourcePersonId": "17604"
   },
   {
     "id": "loki",
@@ -492,9 +513,9 @@
     "firstAppearanceLabel": "Thor (2011)",
     "role": "Trickster Prince & Multiversal Nexus Variant",
     "summary": "Born of Jotunheim and raised in Asgard's golden shadow, Loki sparked the formation of the Avengers in 2012, redeemed himself beside Thor in Ragnarok, and through his 2012 Endgame variant reshaped the architecture of the entire multiverse.",
-    "portraitUrl": "/src/assets/images/portrait_trickster_sovereign_1795358291599.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse emerald sovereign concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/mclHxMm8aPlCPKptP67257F5GPo.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Tom Hiddleston (TMDB Person #91606) — verified cast likeness for Loki, not official studio character key art.",
     "accentHex": "#10B981",
     "secondaryHex": "#E2B76E",
     "environmentPreset": "dark-dimension",
@@ -544,9 +565,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Loki (Loki Laufeyson, God of Mischief) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Tom Hiddleston as Loki (Loki Laufeyson, God of Mischief) — verified TMDB actor portrait",
+    "portraitPath": "/mclHxMm8aPlCPKptP67257F5GPo.jpg",
+    "portrayedBy": "Tom Hiddleston",
+    "artworkSourcePersonId": "91606"
   },
   {
     "id": "nick-fury",
@@ -558,9 +582,9 @@
     "firstAppearanceLabel": "Iron Man (2008)",
     "role": "Architect of the Avengers Initiative & S.A.B.E.R. Director",
     "summary": "Inspired by Carol Danvers in 1995 to prepare Earth for threats beyond the stars, S.H.I.E.L.D. Director Nick Fury assembled the original Avengers, survived Hydra's coup, and expanded humanity's orbital defense grid.",
-    "portraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse covert commander concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/AiAYAqwpM5xmiFrAIeQvUXDCVvo.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Samuel L. Jackson (TMDB Person #2231) — verified cast likeness for Nick Fury, not official studio character key art.",
     "accentHex": "#94A3B8",
     "secondaryHex": "#38BDF8",
     "environmentPreset": "cosmic-blue",
@@ -608,9 +632,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Nick Fury (Nicholas Joseph Fury) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Samuel L. Jackson as Nick Fury (Nicholas Joseph Fury) — verified TMDB actor portrait",
+    "portraitPath": "/AiAYAqwpM5xmiFrAIeQvUXDCVvo.jpg",
+    "portrayedBy": "Samuel L. Jackson",
+    "artworkSourcePersonId": "2231"
   },
   {
     "id": "star-lord",
@@ -622,9 +649,9 @@
     "firstAppearanceLabel": "Guardians of the Galaxy (2014)",
     "role": "Captain of the Guardians of the Galaxy",
     "summary": "Abducted from Missouri as a boy by Yondu's Ravagers, half-Celestial outlaw Peter Quill forged a band of cosmic misfits into the Guardians of the Galaxy—defending Xandar, clashing with Thanos on Titan, and risking everything to save Rocket.",
-    "portraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse cosmic outlaw concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/cRH6HPAQ98PlOwwEvhYO4CM9lwu.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Chris Pratt (TMDB Person #73457) — verified cast likeness for Star-Lord, not official studio character key art.",
     "accentHex": "#F59E0B",
     "secondaryHex": "#9333EA",
     "environmentPreset": "violet-multiverse",
@@ -666,9 +693,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Star-Lord (Peter Jason Quill) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Chris Pratt as Star-Lord (Peter Jason Quill) — verified TMDB actor portrait",
+    "portraitPath": "/cRH6HPAQ98PlOwwEvhYO4CM9lwu.jpg",
+    "portrayedBy": "Chris Pratt",
+    "artworkSourcePersonId": "73457"
   },
   {
     "id": "scarlet-witch",
@@ -680,9 +710,9 @@
     "firstAppearanceLabel": "Avengers: Age of Ultron (2015)",
     "role": "Chaos Magic Nexus Being",
     "summary": "Forged by grief in Sokovia and amplified by the Mind Stone, Wanda Maximoff transformed from reluctant Avenger into the mythic Scarlet Witch—capable of reshaping reality itself and shaking the foundations of the multiverse.",
-    "portraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse scarlet nexus concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/kV1PPpUtxRE7lXYvur7DW41LEDn.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Elizabeth Olsen (TMDB Person #550843) — verified cast likeness for Scarlet Witch, not official studio character key art.",
     "accentHex": "#C81E3A",
     "secondaryHex": "#9333EA",
     "environmentPreset": "dark-dimension",
@@ -730,9 +760,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mystic_sanctum_mirrors_1795498968457.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Scarlet Witch (Wanda Maximoff) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Elizabeth Olsen as Scarlet Witch (Wanda Maximoff) — verified TMDB actor portrait",
+    "portraitPath": "/kV1PPpUtxRE7lXYvur7DW41LEDn.jpg",
+    "portrayedBy": "Elizabeth Olsen",
+    "artworkSourcePersonId": "550843"
   },
   {
     "id": "ant-man",
@@ -744,9 +777,9 @@
     "firstAppearanceLabel": "Ant-Man (2015)",
     "role": "Quantum Specialist & Avenger",
     "summary": "A resourceful electrical engineer and devoted father recruited by Hank Pym, Scott Lang went from San Francisco heist specialist to the improbable catalyst of Endgame's Time Heist and frontline challenger to Kang in the Quantum Realm.",
-    "portraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse quantum suit concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/6jtwNOLKy0LdsRAKwZqgYMAfd5n.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Paul Rudd (TMDB Person #22226) — verified cast likeness for Ant-Man, not official studio character key art.",
     "accentHex": "#EF4444",
     "secondaryHex": "#38BDF8",
     "environmentPreset": "violet-multiverse",
@@ -787,9 +820,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Ant-Man (Scott Edward Harris Lang) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Paul Rudd as Ant-Man (Scott Edward Harris Lang) — verified TMDB actor portrait",
+    "portraitPath": "/6jtwNOLKy0LdsRAKwZqgYMAfd5n.jpg",
+    "portrayedBy": "Paul Rudd",
+    "artworkSourcePersonId": "22226"
   },
   {
     "id": "spider-man",
@@ -801,9 +837,9 @@
     "firstAppearanceLabel": "Captain America: Civil War (2016) · Solo film lineage from 2002",
     "role": "Cross-Continuity Multiverse Web Anchor",
     "summary": "From Queens prodigy mentored by Tony Stark to his cinematic counterparts on Earth-96283, Earth-120703, and animated Earth-1610B, Spider-Man embodies power bound to relentless personal responsibility across every reality.",
-    "portraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse kinetic acrobat concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/xKBAaPIa1c7tzZD3Y0MhBLv4hPE.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Tom Holland (TMDB Person #1136406) — verified cast likeness for Spider-Man, not official studio character key art.",
     "accentHex": "#C81E3A",
     "secondaryHex": "#38BDF8",
     "environmentPreset": "dramatic-crimson",
@@ -874,9 +910,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Spider-Man (Peter Benjamin Parker) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Tom Holland as Spider-Man (Peter Benjamin Parker) — verified TMDB actor portrait",
+    "portraitPath": "/xKBAaPIa1c7tzZD3Y0MhBLv4hPE.jpg",
+    "portrayedBy": "Tom Holland",
+    "artworkSourcePersonId": "1136406"
   },
   {
     "id": "black-panther",
@@ -888,9 +927,9 @@
     "firstAppearanceLabel": "Captain America: Civil War (2016)",
     "role": "Sovereign Protector of Wakanda",
     "summary": "Warrior-king of Wakanda and heir to Bast's vibranium mantle, T'Challa rejected cycles of vengeance to open his hidden nation's brilliance to the world—establishing a noble legacy carried onward by his sister Shuri.",
-    "portraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse Wakandan sovereign concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/nL16SKfyP1b7Hk6LsuWiqMfbdb8.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Chadwick Boseman (TMDB Person #172069) — verified cast likeness for Black Panther, not official studio character key art.",
     "accentHex": "#A855F7",
     "secondaryHex": "#E2B76E",
     "environmentPreset": "violet-multiverse",
@@ -932,9 +971,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_wakanda_vibranium_citadel_1795498974141.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Black Panther (King T'Challa (Mantle inherited by Shuri)) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Chadwick Boseman as Black Panther (King T'Challa (Mantle inherited by Shuri)) — verified TMDB actor portrait",
+    "portraitPath": "/nL16SKfyP1b7Hk6LsuWiqMfbdb8.jpg",
+    "portrayedBy": "Chadwick Boseman",
+    "artworkSourcePersonId": "172069"
   },
   {
     "id": "thanos",
@@ -946,9 +988,9 @@
     "firstAppearanceLabel": "The Avengers (2012)",
     "role": "Architect of the Infinity Reckoning",
     "summary": "Sole survivor of a ruined Titan convinced that halving all life was the only salvation for an overpopulated cosmos, Thanos loomed across eleven years of MCU history before his Snap reshaped reality itself.",
-    "portraitUrl": "/src/assets/images/portrait_cosmic_titan_1795358289678.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse cosmic warlord concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/7QpneI3HoZCCDVPyWx3p3t7yeo7.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Josh Brolin (TMDB Person #16851) — verified cast likeness for Thanos, not official studio character key art.",
     "accentHex": "#9333EA",
     "secondaryHex": "#E2B76E",
     "environmentPreset": "dramatic-crimson",
@@ -1002,9 +1044,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Thanos (The Mad Titan) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Josh Brolin as Thanos (The Mad Titan) — verified TMDB actor portrait",
+    "portraitPath": "/7QpneI3HoZCCDVPyWx3p3t7yeo7.jpg",
+    "portrayedBy": "Josh Brolin",
+    "artworkSourcePersonId": "16851"
   },
   {
     "id": "captain-marvel",
@@ -1016,9 +1061,9 @@
     "firstAppearanceLabel": "Captain Marvel (2019)",
     "role": "Cosmic Binary Protector",
     "summary": "Empowered by the Tesseract's light-speed engine in 1989 and forged across interstellar battlefields, Carol Danvers shattered Kree conditioning to become one of the cosmos's mightiest defenders and the namesake of the Avengers.",
-    "portraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse binary starlight concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/xSGvMwNNJcEQvVcjiIUTyxyMfkZ.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Brie Larson (TMDB Person #60073) — verified cast likeness for Captain Marvel, not official studio character key art.",
     "accentHex": "#F59E0B",
     "secondaryHex": "#38BDF8",
     "environmentPreset": "golden-celestial",
@@ -1065,9 +1110,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Captain Marvel (Carol Danvers) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Brie Larson as Captain Marvel (Carol Danvers) — verified TMDB actor portrait",
+    "portraitPath": "/xSGvMwNNJcEQvVcjiIUTyxyMfkZ.jpg",
+    "portrayedBy": "Brie Larson",
+    "artworkSourcePersonId": "60073"
   },
   {
     "id": "shang-chi",
@@ -1079,9 +1127,9 @@
     "firstAppearanceLabel": "Shang-Chi and the Legend of the Ten Rings (2021)",
     "role": "Wielder of the Ten Rings & Martial Arts Master",
     "summary": "Trained from childhood by his immortal father Wenwu before forging an ordinary life in San Francisco, Shang-Chi unified his father's Ten Rings with his mother's mystical Ta Lo discipline—emerging as a cornerstone hero of the Multiverse Saga.",
-    "portraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse mystic martial artist concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/cCx2OghLj9KN73oyRZe92i2p3Ih.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Simu Liu (TMDB Person #1489211) — verified cast likeness for Shang-Chi, not official studio character key art.",
     "accentHex": "#E2B76E",
     "secondaryHex": "#C81E3A",
     "environmentPreset": "golden-celestial",
@@ -1104,9 +1152,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_mcu_cosmic_horizon_1795411803787.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Shang-Chi (Xu Shang-Chi) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Simu Liu as Shang-Chi (Xu Shang-Chi) — verified TMDB actor portrait",
+    "portraitPath": "/cCx2OghLj9KN73oyRZe92i2p3Ih.jpg",
+    "portrayedBy": "Simu Liu",
+    "artworkSourcePersonId": "1489211"
   },
   {
     "id": "wolverine",
@@ -1118,9 +1169,9 @@
     "firstAppearanceLabel": "X-Men (2000)",
     "role": "Mutant Survivor & Earth-10005 Anchor",
     "summary": "An adamantium-bonded mutant warrior shaped by centuries of war, memory loss, and relentless endurance—serving as the emotional spine of the X-Men film continuity across original, reset, and multiversal timelines.",
-    "portraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse frontier wanderer concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/4Xujtewxqt6aU0Y81tsS9gkjizk.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Hugh Jackman (TMDB Person #6968) — verified cast likeness for Wolverine, not official studio character key art.",
     "accentHex": "#E2B76E",
     "secondaryHex": "#60A5FA",
     "environmentPreset": "golden-celestial",
@@ -1188,9 +1239,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Wolverine (Logan / James Howlett) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Hugh Jackman as Wolverine (Logan / James Howlett) — verified TMDB actor portrait",
+    "portraitPath": "/4Xujtewxqt6aU0Y81tsS9gkjizk.jpg",
+    "portrayedBy": "Hugh Jackman",
+    "artworkSourcePersonId": "6968"
   },
   {
     "id": "deadpool",
@@ -1202,9 +1256,9 @@
     "firstAppearanceLabel": "Deadpool (2016)",
     "role": "Irreverent Anti-Hero & Multiverse Disruptor",
     "summary": "Armed with an accelerated healing factor, katana blades, and relentless self-awareness, Wade Wilson stumbled from personal vendetta into TVA custody—ultimately fighting beside Wolverine to preserve the home and friends he loves.",
-    "portraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse crimson mercenary concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/trzgptffGvAlAT6MEu01fz47cLW.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Ryan Reynolds (TMDB Person #10859) — verified cast likeness for Deadpool, not official studio character key art.",
     "accentHex": "#C81E3A",
     "secondaryHex": "#E2B76E",
     "environmentPreset": "dramatic-crimson",
@@ -1252,9 +1306,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Deadpool (Wade Winston Wilson) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Ryan Reynolds as Deadpool (Wade Winston Wilson) — verified TMDB actor portrait",
+    "portraitPath": "/trzgptffGvAlAT6MEu01fz47cLW.jpg",
+    "portrayedBy": "Ryan Reynolds",
+    "artworkSourcePersonId": "10859"
   },
   {
     "id": "blade",
@@ -1266,9 +1323,9 @@
     "firstAppearanceLabel": "Blade (1998)",
     "role": "Gothic Pioneer & Vampire Hunter",
     "summary": "Born with all of a vampire's strengths and none of their weaknesses save the thirst, Eric Brooks forged modern superhero cinema in 1998's standalone gothic reality before reappearing in the Void alongside exiled legends.",
-    "portraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse nocturnal hunter concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/oOjRfYKQOBS6XsRyXaZktmSQBph.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Wesley Snipes (TMDB Person #10814) — verified cast likeness for Blade, not official studio character key art.",
     "accentHex": "#C81E3A",
     "secondaryHex": "#818CF8",
     "environmentPreset": "dark-dimension",
@@ -1310,9 +1367,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Blade (Eric Brooks, The Daywalker) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Wesley Snipes as Blade (Eric Brooks, The Daywalker) — verified TMDB actor portrait",
+    "portraitPath": "/oOjRfYKQOBS6XsRyXaZktmSQBph.jpg",
+    "portrayedBy": "Wesley Snipes",
+    "artworkSourcePersonId": "10814"
   },
   {
     "id": "mister-fantastic",
@@ -1324,9 +1384,9 @@
     "firstAppearanceLabel": "Fantastic Four (2005) · MCU Phase Six in First Steps (2025)",
     "role": "Cosmic Polymath & Leader of Marvel's First Family",
     "summary": "Peerless physicist, explorer, and patriarch of the Fantastic Four across three distinct film continuities—from 2005's cosmic storm and Earth-838's Illuminati to MCU Phase Six's retro-1960s world.",
-    "portraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse retro-cosmic explorer concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/oKcMbVn0NJTNzQt0ClKKvVXkm60.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Pedro Pascal (TMDB Person #1253360) — verified cast likeness for Mister Fantastic, not official studio character key art.",
     "accentHex": "#38BDF8",
     "secondaryHex": "#E2E8F0",
     "environmentPreset": "celestial-cosmos",
@@ -1387,9 +1447,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_retro_cosmic_frontier_1795411804895.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Mister Fantastic (Dr. Reed Richards) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Pedro Pascal as Mister Fantastic (Dr. Reed Richards) — verified TMDB actor portrait",
+    "portraitPath": "/oKcMbVn0NJTNzQt0ClKKvVXkm60.jpg",
+    "portrayedBy": "Pedro Pascal",
+    "artworkSourcePersonId": "1253360"
   },
   {
     "id": "venom",
@@ -1401,9 +1464,9 @@
     "firstAppearanceLabel": "Venom (2018) · Earlier variant in Spider-Man 3 (2007)",
     "role": "Lethal Protector of Earth-688",
     "summary": "Bonded with investigative journalist Eddie Brock on Sony's Earth-688, the extraterrestrial Klyntar symbiote evolved from alien invader into San Francisco's chaotic Lethal Protector across three standalone films.",
-    "portraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse obsidian symbiote concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Tom Hardy (TMDB Person #2524) — verified cast likeness for Venom, not official studio character key art.",
     "accentHex": "#818CF8",
     "secondaryHex": "#C81E3A",
     "environmentPreset": "dark-dimension",
@@ -1454,9 +1517,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Venom (Eddie Brock & The Klyntar Symbiote) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Tom Hardy as Venom (Eddie Brock & The Klyntar Symbiote) — verified TMDB actor portrait",
+    "portraitPath": "/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg",
+    "portrayedBy": "Tom Hardy",
+    "artworkSourcePersonId": "2524"
   },
   {
     "id": "professor-x",
@@ -1468,9 +1534,9 @@
     "firstAppearanceLabel": "X-Men (2000)",
     "role": "Telepathic Visionary & Founder of the X-Men",
     "summary": "The world's most powerful telepath and founder of Xavier's School for Gifted Youngsters, Charles Xavier anchored 24 years of Fox mutant cinema with an unwavering belief in human-mutant coexistence.",
-    "portraitUrl": "/src/assets/images/portrait_trickster_sovereign_1795358291599.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse telepathic sovereign concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/3yExCGqCMfSOVVHdEYTJhXaTtFZ.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Patrick Stewart (TMDB Person #2387) — verified cast likeness for Professor X, not official studio character key art.",
     "accentHex": "#E2B76E",
     "secondaryHex": "#38BDF8",
     "environmentPreset": "golden-celestial",
@@ -1525,9 +1591,12 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_xmen_amber_sanctuary_1795411804462.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Professor X (Charles Francis Xavier) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Patrick Stewart as Professor X (Charles Francis Xavier) — verified TMDB actor portrait",
+    "portraitPath": "/3yExCGqCMfSOVVHdEYTJhXaTtFZ.jpg",
+    "portrayedBy": "Patrick Stewart",
+    "artworkSourcePersonId": "2387"
   },
   {
     "id": "daredevil",
@@ -1539,9 +1608,9 @@
     "firstAppearanceLabel": "Daredevil (2003) · MCU film cameo in No Way Home (2021)",
     "role": "The Man Without Fear · Hell's Kitchen Guardian",
     "summary": "Defense attorney by day and radar-sensed vigilante by night, Matt Murdock spans both 2003's standalone theatrical adaptation (Earth-701306) and the MCU's street-level legal and heroic frontier.",
-    "portraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "Original Marvelverse crimson vigilante concept artwork.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/91fFBazOvuNjwjcES2b199Ukspn.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Charlie Cox (TMDB Person #23458) — verified cast likeness for Daredevil, not official studio character key art.",
     "accentHex": "#C81E3A",
     "secondaryHex": "#94A3B8",
     "environmentPreset": "dramatic-crimson",
@@ -1586,8 +1655,11 @@
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
-    "artworkSource": "MARVELVERSE Original Editorial Concept Artwork",
-    "artworkLicenseStatus": "original-editorial-concept",
-    "imageAlt": "Daredevil (Matthew Michael 'Matt' Murdock) — original editorial concept silhouette artwork, not official studio photography"
+    "artworkSource": "TMDB Person Profile API",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "imageAlt": "Charlie Cox as Daredevil (Matthew Michael 'Matt' Murdock) — verified TMDB actor portrait",
+    "portraitPath": "/91fFBazOvuNjwjcES2b199Ukspn.jpg",
+    "portrayedBy": "Charlie Cox",
+    "artworkSourcePersonId": "23458"
   }
 ]

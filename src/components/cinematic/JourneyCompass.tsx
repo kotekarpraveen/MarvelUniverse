@@ -51,9 +51,9 @@ const JOURNEY_STAGES: JourneyStage[] = [
   {
     step: 5,
     id: 'timeline',
-    label: 'Timeline Travel',
-    shortLabel: 'Timelines',
-    targetRoute: { name: 'timelines', timelineMode: 'release' },
+    label: 'Watch Guide & Timelines',
+    shortLabel: 'Watch Guide',
+    targetRoute: { name: 'timelines', timelineMode: 'guide' },
   },
   {
     step: 6,
@@ -242,25 +242,37 @@ export function JourneyCompass({
     }
 
     if (currentRoute.name === 'timelines') {
-      const mode = currentRoute.timelineMode ?? 'release';
+      const mode = currentRoute.timelineMode ?? 'guide';
       const isBranching = mode === 'multiverse' || mode === 'saga';
+      const modeTitle =
+        mode === 'guide'
+          ? 'Start Here Watch Guide'
+          : mode === 'doomsday'
+            ? 'Prepare for Avengers: Doomsday'
+            : mode === 'chronology'
+              ? 'MCU Story Chronology'
+              : mode === 'character'
+                ? 'Character Journey'
+                : 'MCU Release Order';
       return {
         where: isBranching
-          ? 'Multiverse & Saga Observatory'
-          : `Timeline Explorer · ${mode === 'chronology' ? 'MCU Chronology' : mode === 'character' ? 'Character Journey' : 'Release Order'}`,
+          ? 'Visual Multiverse Map & Sagas'
+          : `Watch Guide · ${modeTitle}`,
         universe:
           mode === 'chronology'
-            ? 'MCU Earth-199999 (Optional Disney+ Series Toggle)'
-            : 'All 6 Separate Marvel Film Realities',
+            ? 'MCU Earth-616 / Earth-199999 (Optional Disney+ Series)'
+            : mode === 'doomsday'
+              ? 'Fan-Curated 3-Tier Preparation Path'
+              : 'MCU + Separate Marvel Studio Continuities',
         seeing: isBranching
-          ? 'How separate Marvel realities branch from the central dimensional nexus and where canon crossovers occur.'
-          : 'Switch across 5 distinct timeline lenses—Release Order, In-Universe Chronology, Character Journey, Multiverse Branches, and Sagas.',
+          ? 'How separate Marvel realities branch on parallel tracks and where verified on-screen crossovers bridge them.'
+          : 'Switch cleanly between Start Here, Avengers: Doomsday Prep, MCU Release Order, MCU Story Chronology, and the Visual Multiverse Map.',
         why: isBranching
-          ? 'Crossovers like No Way Home and Deadpool & Wolverine bridge distinct realities without erasing their separate origins.'
-          : 'New viewers typically enjoy Release Order first; returning fans use Chronology and Character modes for rewatches.',
+          ? 'Crossovers like No Way Home and Deadpool & Wolverine bridge distinct studio realities without merging them into one MCU timeline.'
+          : 'Official canon boundaries are clearly separated from fan-curated watch recommendations so first-time viewers never get lost.',
         nextLabel: isBranching
           ? 'Step 7: Save Your Personal Journey'
-          : 'Step 6: Explore Multiverse Branches',
+          : 'Step 6: Open Visual Multiverse Map',
       };
     }
 

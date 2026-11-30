@@ -4,7 +4,10 @@ import {
   MOVIE_BY_ID,
   UNIVERSE_BY_ID,
 } from '../data';
-import { getLicenseStatusLabel } from '../data/visualAssetRegistry';
+import {
+  getCharacterPortraitAttribution,
+  resolveCharacterPortraitSrc,
+} from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import type { Character } from '../types/multiverse';
@@ -102,17 +105,18 @@ export function CharacterDetailView({
             <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-white/14 bg-[#070C18]/92 flex flex-col">
               <div className="relative flex-1 min-h-[380px] sm:min-h-[460px]">
                 <ResilientPortrait
-                  src={character.portraitUrl}
+                  src={resolveCharacterPortraitSrc(character, 'w500')}
                   alt={character.imageAlt || character.name}
                   accentHex={character.accentHex}
                   fallbackTitle={character.name}
+                  imgClassName="w-full h-full object-cover object-top"
                   priority
                   className="w-full h-full"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050811] via-[#050811]/65 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050811] via-[#050811]/75 to-transparent" />
                 <div className="absolute bottom-4 inset-x-5">
-                  <p className="text-[11px] text-[#A8B3C7]">
-                    {getLicenseStatusLabel(character.artworkLicenseStatus)}
+                  <p className="text-[11px] text-[#CBD5E1]">
+                    {getCharacterPortraitAttribution(character)}
                   </p>
                 </div>
               </div>
@@ -136,7 +140,12 @@ export function CharacterDetailView({
               <h1 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide">
                 {character.name}
               </h1>
-              <p className="text-sm font-medium text-[#A8B3C7]">{character.alias}</p>
+              <p className="text-sm font-medium text-[#A8B3C7]">
+                {character.alias}
+                {character.portrayedBy ? (
+                  <span className="text-[#CBD5E1]"> · Portrayed by {character.portrayedBy}</span>
+                ) : null}
+              </p>
               <p className="text-sm sm:text-base text-[#D5DDEB] leading-relaxed">
                 {character.summary}
               </p>
@@ -330,10 +339,11 @@ export function CharacterDetailView({
                     className="w-full text-left p-4 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-[#38BDF8]/50 transition-colors flex items-center gap-4 cursor-pointer"
                   >
                     <ResilientPortrait
-                      src={target.portraitUrl}
-                      alt={target.name}
+                      src={resolveCharacterPortraitSrc(target, 'w185')}
+                      alt={target.imageAlt || target.name}
                       accentHex={target.accentHex}
                       fallbackTitle={target.name}
+                      imgClassName="w-full h-full object-cover object-[50%_18%]"
                       className="w-14 h-14 rounded-full shrink-0 border border-white/15"
                     />
                     <div className="min-w-0 space-y-1">

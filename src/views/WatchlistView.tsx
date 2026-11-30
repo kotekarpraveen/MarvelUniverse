@@ -16,6 +16,7 @@ import {
   UNIVERSE_BY_ID,
   UNIVERSES,
 } from '../data';
+import { resolveCharacterPortraitSrc } from '../data/visualAssetRegistry';
 import { AudioDirector } from '../engine/audio/AudioDirector';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
@@ -281,10 +282,11 @@ export function WatchlistView({
                         className="flex items-center gap-3 text-left min-w-0 cursor-pointer"
                       >
                         <ResilientPortrait
-                          src={c.portraitUrl}
-                          alt={c.name}
+                          src={resolveCharacterPortraitSrc(c, 'w185')}
+                          alt={c.imageAlt || c.name}
                           accentHex={c.accentHex}
                           fallbackTitle={c.name}
+                          imgClassName="w-full h-full object-cover object-[50%_18%]"
                           className="w-12 h-12 rounded-full shrink-0"
                         />
                         <div className="min-w-0">

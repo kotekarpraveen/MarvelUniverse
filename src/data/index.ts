@@ -1,5 +1,6 @@
 import universesRaw from './universes.json';
 import charactersRaw from './characters.json';
+import characterArtworkRaw from './characterArtwork.json';
 import moviesRaw from './movies.json';
 import movieArtworkRaw from './movieArtwork.json';
 import seriesRaw from './series.json';
@@ -15,6 +16,7 @@ import {
 } from './visualAssetRegistry';
 import type {
   Character,
+  CharacterArtworkManifestEntry,
   ConnectionLink,
   ContinuityCategory,
   Movie,
@@ -92,8 +94,69 @@ function mergeMovieWithArtworkManifest(movie: Movie): Movie {
   };
 }
 
+export const CHARACTER_ARTWORK_MANIFEST: CharacterArtworkManifestEntry[] =
+  characterArtworkRaw as CharacterArtworkManifestEntry[];
+
+export const CHARACTER_ARTWORK_BY_ID: Record<string, CharacterArtworkManifestEntry> =
+  Object.fromEntries(CHARACTER_ARTWORK_MANIFEST.map((entry) => [entry.characterId, entry]));
+
+function mergeCharacterWithArtworkManifest(character: Character): Character {
+  const entry = CHARACTER_ARTWORK_BY_ID[character.id];
+  if (!entry) return character;
+
+  const isAuthorizedPortrait =
+    entry.licenseStatus === 'authorized-actor-portrait' ||
+    entry.licenseStatus === 'authorized-licensed';
+  const rawPortraitPath = entry.portraitPath?.trim() || null;
+  const validPortraitPath =
+    isAuthorizedPortrait &&
+    rawPortraitPath &&
+    (isValidTmdbImagePath(rawPortraitPath) || isValidHttpsUrl(rawPortraitPath))
+      ? rawPortraitPath
+      : null;
+
+  if (!validPortraitPath) {
+    return {
+      ...character,
+      artworkSourcePersonId: entry.sourcePersonId ?? character.artworkSourcePersonId ?? null,
+    };
+  }
+
+  const resolvedPortraitUrl = isValidTmdbImagePath(validPortraitPath)
+    ? buildTmdbPosterUrl(validPortraitPath, 'w500')
+    : validPortraitPath;
+
+  const actorName = entry.portrayedBy?.trim() || character.portrayedBy || null;
+
+  return {
+    ...character,
+    portraitPath: validPortraitPath,
+    portraitUrl: resolvedPortraitUrl,
+    portrayedBy: actorName,
+    artworkType:
+      entry.licenseStatus === 'authorized-actor-portrait'
+        ? 'authorized-actor-portrait'
+        : 'licensed',
+    artworkSource:
+      entry.source === 'tmdb'
+        ? 'TMDB Person Profile API'
+        : entry.source || character.artworkSource,
+    artworkSourcePersonId: entry.sourcePersonId ?? character.artworkSourcePersonId ?? null,
+    artworkLicenseStatus: entry.licenseStatus,
+    artworkCreditNote:
+      entry.licenseStatus === 'authorized-actor-portrait' && actorName
+        ? `Actor portrait: ${actorName}${entry.sourcePersonId ? ` (TMDB Person #${entry.sourcePersonId})` : ''} — verified cast likeness for ${character.name}, not official studio character key art.`
+        : character.artworkCreditNote,
+    imageAlt: actorName
+      ? `${actorName} as ${character.name} (${character.alias}) — verified TMDB actor portrait`
+      : `${character.name} (${character.alias}) verified portrait`,
+  };
+}
+
 export const UNIVERSES: Universe[] = universesRaw as Universe[];
-export const CHARACTERS: Character[] = charactersRaw as Character[];
+export const CHARACTERS: Character[] = (charactersRaw as Character[]).map(
+  mergeCharacterWithArtworkManifest,
+);
 export const MOVIES: Movie[] = (moviesRaw as Movie[]).map(mergeMovieWithArtworkManifest);
 export const SERIES: SeriesItem[] = seriesRaw as SeriesItem[];
 export const SAGAS: Saga[] = sagasRaw as Saga[];
@@ -226,6 +289,8 @@ export interface ContentCoverageReport {
   unavailableTrailersCount: number;
   authorizedMoviePostersCount: number;
   conceptMoviePostersCount: number;
+  verifiedCharacterPortraitsCount: number;
+  conceptCharacterPortraitsCount: number;
   continuityBreakdown: {
     category: ContinuityCategory;
     count: number;
@@ -298,6 +363,13 @@ export function getContentCoverageReport(): ContentCoverageReport {
     Boolean(resolveMoviePosterSrc(m)),
   ).length;
 
+  const verifiedCharacterPortraitsCount = CHARACTERS.filter(
+    (c) =>
+      (c.artworkLicenseStatus === 'authorized-actor-portrait' ||
+        c.artworkLicenseStatus === 'authorized-licensed') &&
+      Boolean(c.portraitPath),
+  ).length;
+
   return {
     totalMovies: MOVIES.length,
     liveActionMovies: MOVIES.filter((m) => m.movieType === 'live-action').length,
@@ -310,6 +382,8 @@ export function getContentCoverageReport(): ContentCoverageReport {
     unavailableTrailersCount: MOVIES.length - verifiedTrailersCount,
     authorizedMoviePostersCount,
     conceptMoviePostersCount: MOVIES.length - authorizedMoviePostersCount,
+    verifiedCharacterPortraitsCount,
+    conceptCharacterPortraitsCount: CHARACTERS.length - verifiedCharacterPortraitsCount,
     continuityBreakdown,
     mcuPhaseBreakdown,
     unverifiedRuntimeMovies: MOVIES.filter((m) => m.runtimeMinutes === null),
@@ -429,7 +503,7 @@ export function searchMultiverse(
   if (category === 'all' || category === 'characters') {
     for (const c of CHARACTERS) {
       const score = matchScore(
-        `${c.name} ${c.alias}`,
+        `${c.name} ${c.alias} ${c.portrayedBy ?? ''}`,
         `${c.role} ${c.summary} ${c.continuityCategory} ${c.storyArcs.join(' ')}`,
       );
       if (score > 0) {

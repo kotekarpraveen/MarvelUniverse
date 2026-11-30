@@ -4,6 +4,10 @@ import {
   MOVIE_BY_ID,
   UNIVERSE_BY_ID,
 } from '../data';
+import {
+  getCharacterPortraitCaption,
+  resolveCharacterPortraitSrc,
+} from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import type { Universe } from '../types/multiverse';
@@ -123,11 +127,11 @@ export function UniverseDetailView({
                 className="group text-left rounded-xl overflow-hidden bg-[#070C18]/90 border border-white/10 hover:border-white/30 transition-all cursor-pointer flex items-stretch gap-4 p-3.5"
               >
                 <ResilientPortrait
-                  src={char.portraitUrl}
+                  src={resolveCharacterPortraitSrc(char, 'w342')}
                   alt={char.imageAlt || char.name}
                   accentHex={char.accentHex}
                   fallbackTitle={char.name}
-                  caption="Concept Art"
+                  imgClassName="w-full h-full object-cover object-[50%_16%]"
                   className="w-24 h-32 rounded-lg shrink-0"
                 />
                 <div className="flex flex-col justify-between py-1 min-w-0">
@@ -138,6 +142,11 @@ export function UniverseDetailView({
                     <p className="text-xs text-[#A8B3C7] mt-0.5 line-clamp-1">
                       {char.role}
                     </p>
+                    {char.portrayedBy && (
+                      <p className="text-[10px] uppercase tracking-[0.12em] text-[#8B98B0] mt-1 line-clamp-1">
+                        {getCharacterPortraitCaption(char)}
+                      </p>
+                    )}
                     <p className="text-xs text-[#8B98B0] mt-2 line-clamp-2">
                       {char.summary}
                     </p>

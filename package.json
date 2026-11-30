@@ -12,7 +12,10 @@
     "sync:artwork": "node scripts/sync-movie-artwork.mjs",
     "sync:artwork:missing": "node scripts/sync-movie-artwork.mjs --missing-only",
     "validate:artwork": "node scripts/validate-movie-artwork.mjs",
-    "validate:artwork:strict": "node scripts/validate-movie-artwork.mjs --check-urls --strict"
+    "validate:artwork:strict": "node scripts/validate-movie-artwork.mjs --check-urls --strict",
+    "sync:character-artwork": "node scripts/sync-character-artwork.mjs",
+    "validate:character-artwork": "node scripts/validate-character-artwork.mjs",
+    "validate:character-artwork:strict": "node scripts/validate-character-artwork.mjs --check-urls --strict"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

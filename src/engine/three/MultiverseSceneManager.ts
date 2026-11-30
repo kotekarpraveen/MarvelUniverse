@@ -19,6 +19,7 @@ import {
   TIMELINE_BRANCH_CAMERA_TARGETS,
   type WorldArchitectureRig,
 } from './WorldArchitectures';
+import { toDirectTmdbUrl } from '../../data/visualAssetRegistry';
 import type {
   EnvironmentArchetype,
   EnvironmentPresetId,
@@ -136,6 +137,7 @@ export class MultiverseSceneManager {
     this.callbacks = callbacks;
     this.quality = initialQuality;
     this.reducedMotion = reducedMotion;
+    this.textureLoader.setCrossOrigin('anonymous');
 
     const caps = detectWebGLCapabilities();
     this.isSoftwareGl = caps.isSoftwareGl;
@@ -401,10 +403,26 @@ export class MultiverseSceneManager {
     if (cached) {
       first.setPortraitTexture(cached);
     } else {
-      this.textureLoader.load(portraitUrl, (tex) => {
-        this.textureCache.set(portraitUrl, tex);
-        first.setPortraitTexture(tex);
-      });
+      const loadTextureWithFallback = (url: string, allowFallback: boolean) => {
+        this.textureLoader.load(
+          url,
+          (tex) => {
+            this.textureCache.set(portraitUrl, tex);
+            if (!this.disposed && first.config.portraitUrl === portraitUrl) {
+              first.setPortraitTexture(tex);
+            }
+          },
+          undefined,
+          () => {
+            if (!allowFallback) return;
+            const direct = toDirectTmdbUrl(url);
+            if (direct && direct !== url) {
+              loadTextureWithFallback(direct, false);
+            }
+          },
+        );
+      };
+      loadTextureWithFallback(portraitUrl, true);
     }
   }
 

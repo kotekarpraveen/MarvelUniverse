@@ -192,8 +192,8 @@ export function createPortraitPortalMaterial(
         float edgeZone = smoothstep(0.62, 0.98, dist);
         float ripple = (valueNoise(vUv * 8.0 + vec2(uTime * 0.45, -uTime * 0.35)) - 0.5) * 0.032 * edgeZone;
 
-        // Crop portrait nicely to frame upper bust inside circular aperture
-        vec2 sampleUv = vec2(vUv.x, vUv.y * 0.84 + 0.14) + vec2(ripple);
+        // Preserve 2:3 portrait aspect ratio framed on head & upper bust inside circular aperture
+        vec2 sampleUv = vec2(vUv.x, vUv.y * 0.68 + 0.28) + vec2(ripple);
         sampleUv = clamp(sampleUv, 0.005, 0.995);
 
         vec3 portraitCol = uHasMap > 0.5

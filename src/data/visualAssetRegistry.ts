@@ -422,10 +422,70 @@ export function getOfficialYouTubeEmbedUrl(url: string | null | undefined): stri
   return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`;
 }
 
+export function resolveCharacterPortraitSrc(
+  character: {
+    portraitPath?: string | null;
+    portraitUrl: string;
+    artworkLicenseStatus?: ArtworkLicenseStatus;
+  },
+  size: 'w185' | 'w342' | 'w500' = 'w500',
+): string {
+  const portraitPath = character.portraitPath?.trim() || null;
+  if (portraitPath && isValidTmdbImagePath(portraitPath)) {
+    return buildTmdbProxyImageUrl(portraitPath, size);
+  }
+  if (portraitPath && isValidHttpsUrl(portraitPath)) {
+    return toTmdbProxyUrl(portraitPath) ?? portraitPath;
+  }
+  const proxied = toTmdbProxyUrl(character.portraitUrl);
+  if (proxied) {
+    // Allow requesting an appropriately sized proxy variant when portraitUrl already points to TMDB
+    const parsed = toDirectTmdbUrl(proxied);
+    if (parsed) {
+      const pathMatch = parsed.match(TMDB_FULL_URL_REGEX);
+      if (pathMatch?.[2]) {
+        return buildTmdbProxyImageUrl(pathMatch[2], size);
+      }
+    }
+    return proxied;
+  }
+  return character.portraitUrl;
+}
+
+export function getCharacterPortraitCaption(character: {
+  portrayedBy?: string | null;
+  artworkLicenseStatus: ArtworkLicenseStatus;
+}): string {
+  if (character.artworkLicenseStatus === 'authorized-actor-portrait') {
+    return character.portrayedBy
+      ? `Portrayed by ${character.portrayedBy} · TMDB`
+      : 'TMDB Actor Portrait';
+  }
+  if (character.artworkLicenseStatus === 'authorized-licensed') {
+    return 'Authorized Character Artwork';
+  }
+  return 'Concept Artwork';
+}
+
+export function getCharacterPortraitAttribution(character: {
+  portrayedBy?: string | null;
+  artworkLicenseStatus: ArtworkLicenseStatus;
+  artworkCreditNote?: string;
+}): string {
+  if (character.artworkLicenseStatus === 'authorized-actor-portrait') {
+    return character.portrayedBy
+      ? `Actor portrait: ${character.portrayedBy} via TMDB · Not official studio character key art`
+      : 'Verified TMDB actor portrait · Not official studio character key art';
+  }
+  return getLicenseStatusLabel(character.artworkLicenseStatus);
+}
+
 export function getLicenseStatusLabel(status: ArtworkLicenseStatus): string {
   switch (status) {
     case 'authorized-licensed':
       return 'Authorized studio key art';
+    case 'authorized-actor-portrait':
+      return 'Verified TMDB actor portrait · Not official studio character key art';
     case 'original-editorial-concept':
       return 'Original MARVELVERSE concept artwork · Not official studio photography';
     case 'awaiting-licensed-key-art':

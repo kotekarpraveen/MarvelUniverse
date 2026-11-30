@@ -5,6 +5,8 @@ import {
   ArrowRight,
   CheckCircle2,
   Columns,
+  Compass,
+  Flame,
   GitBranch,
   History,
   Layers,
@@ -22,10 +24,14 @@ import {
   SAGAS,
   SERIES,
   UNIVERSE_BY_ID,
-  UNIVERSES,
 } from '../data';
+import { WatchGuideHub } from '../components/multiverse/WatchGuideHub';
+import { VisualMultiverseMap } from '../components/multiverse/VisualMultiverseMap';
+import { MultiverseConceptsGuide } from '../components/multiverse/MultiverseConceptsGuide';
 import {
-  getLicenseStatusLabel,
+  getCharacterPortraitAttribution,
+  getCharacterPortraitCaption,
+  resolveCharacterPortraitSrc,
   resolveMovieBackdropSrc,
 } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
@@ -42,6 +48,7 @@ interface TimelineExplorerViewProps {
   mode: TimelineMode;
   initialCharacterId?: string;
   watchedMovieIds: string[];
+  onToggleWatched?: (movieId: string) => void;
   onChangeMode: (mode: TimelineMode) => void;
   onShiftEnvironment: (preset: EnvironmentPresetId) => void;
   onFocusTimelineBranch?: (branchIndex: number, preset: EnvironmentPresetId) => void;
@@ -51,25 +58,35 @@ interface TimelineExplorerViewProps {
 }
 
 const MODE_BEGINNER_GUIDES: Record<TimelineMode, { title: string; guide: string }> = {
-  release: {
-    title: 'How to Read Release Order',
+  guide: {
+    title: 'New to Marvel? Start Here',
     guide:
-      'Lists every Marvel theatrical film in the exact calendar order audiences saw them in cinemas. Best for first-time viewers who want to watch surprises unfold as originally intended, while keeping separate studio continuities clearly labeled.',
+      'Start with the official Marvel Cinematic Universe (MCU) beginning with Iron Man (2008). Legacy Fox and Sony movies belong to separate continuities—not the MCU—until specific multiverse crossovers connect them.',
+  },
+  doomsday: {
+    title: 'Curated Avengers: Doomsday Preparation Path',
+    guide:
+      'A fan-curated watch roadmap separating Essential MCU films, Important Multiverse films, and Optional Legacy films from separate studio continuities—strictly grounded in officially released movies.',
+  },
+  release: {
+    title: 'MCU Release Order vs. All Marvel Studio Releases',
+    guide:
+      'Defaults to the 37 official MCU films in theatrical release order (recommended for first-time viewers). Switch filters below if you want to inspect Fox X-Men, Raimi Spider-Man, Amazing Spider-Man, Fox Fantastic Four, or Sony Venom separately.',
   },
   chronology: {
-    title: 'How to Read In-Universe MCU Chronology',
+    title: 'In-Universe MCU Story Chronology',
     guide:
-      'Orders only official Marvel Cinematic Universe (Earth-199999) stories by when events happen inside the story—starting in the 1940s with Captain America. Fox X-Men, Sony Spider-Man, and standalone films are intentionally kept separate so canon is never blurred.',
+      'Orders only official Marvel Cinematic Universe (Earth-616 / Earth-199999) stories by when events happen inside the story—starting in 1942 with Captain America: The First Avenger, then 1995 with Captain Marvel. Separate studio universes are never mixed in.',
+  },
+  multiverse: {
+    title: 'Visual Multiverse Branch Map & Concepts',
+    guide:
+      'Shows the MCU alongside five distinct non-MCU studio continuities (Fox X-Men, Raimi Spider-Man, Amazing Spider-Man, Fox Fantastic Four, and Sony Venom/SSU) with verified on-screen crossover bridges and plain-language multiverse definitions.',
   },
   character: {
     title: 'How to Read Character Journeys',
     guide:
       'Pick any hero, anti-hero, or cosmic figure to follow their screen evolution from first appearance through major turning points, plus any alternate-universe variants across other continuities.',
-  },
-  multiverse: {
-    title: 'How to Read Multiverse Branches',
-    guide:
-      'Visualizes Marvel cinema as six independent film realities—not one timeline—and highlights the specific crossover events (such as No Way Home or Deadpool & Wolverine) that briefly bridged separate studio worlds. Click any branch node to shift the 3D camera into that reality.',
   },
   saga: {
     title: 'How to Read Sagas & Phases',
@@ -85,32 +102,44 @@ const MODE_TABS: {
   icon: typeof History;
 }[] = [
   {
+    id: 'guide',
+    label: 'Start Here',
+    shortDesc: 'Beginner MCU watch guide, release vs. chronology explained, separate continuities, and multiverse glossary',
+    icon: Compass,
+  },
+  {
+    id: 'doomsday',
+    label: 'Doomsday Prep',
+    shortDesc: 'Fan-curated 3-tier watch path preparing for Avengers: Doomsday with short explanations for every film',
+    icon: Flame,
+  },
+  {
     id: 'release',
-    label: 'Release Timeline',
-    shortDesc: 'Complete Marvel theatrical history grouped by year with continuity, decade, and format filters',
+    label: 'MCU Release Order',
+    shortDesc: 'Official Marvel Studios theatrical release order (2008–2025) separated cleanly from legacy studio releases',
     icon: Sparkles,
   },
   {
     id: 'chronology',
     label: 'MCU Chronology',
-    shortDesc: 'Strict in-universe MCU story order across Phases 1–6 with optional Disney+ series toggle',
+    shortDesc: 'Strict in-universe MCU story order (1942–2027+) across Phases 1–6 with optional Disney+ series toggle',
     icon: History,
   },
   {
     id: 'multiverse',
-    label: 'Multiverse Timeline',
-    shortDesc: 'Six separate film continuities branching with explicit multiverse crossover bridges',
+    label: 'Multiverse Map',
+    shortDesc: 'Visual branch map of separate Marvel film continuities, verified on-screen crossovers, and key concepts',
     icon: GitBranch,
   },
   {
     id: 'character',
-    label: 'Character Timeline',
+    label: 'Characters',
     shortDesc: 'First appearances, major milestones, variants, and filmography across all 24 figures',
     icon: User,
   },
   {
     id: 'saga',
-    label: 'Saga Timeline',
+    label: 'Sagas & Phases',
     shortDesc: 'Seven interconnected sagas and film continuities with phase-by-phase viewing progress',
     icon: Layers,
   },
@@ -127,6 +156,7 @@ export function TimelineExplorerView({
   mode,
   initialCharacterId,
   watchedMovieIds,
+  onToggleWatched,
   onChangeMode,
   onShiftEnvironment,
   onFocusTimelineBranch,
@@ -136,36 +166,40 @@ export function TimelineExplorerView({
 }: TimelineExplorerViewProps) {
   const releaseMovies = useMemo(() => getMoviesByReleaseDate(), []);
 
-  // Mode A state: Complete Release Timeline filters & orientation
+  // Mode A state: Default to official MCU Release Order so newcomers never mix MCU with legacy studios
   const [releaseOrientation, setReleaseOrientation] = useState<'vertical' | 'horizontal'>(
     'vertical',
   );
-  const [releaseContinuityFilter, setReleaseContinuityFilter] = useState<string>('all');
+  const [releaseContinuityFilter, setReleaseContinuityFilter] = useState<string>('mcu');
   const [releaseDecadeFilter, setReleaseDecadeFilter] = useState<'all' | DecadeBucket>('all');
   const [releaseTypeFilter, setReleaseTypeFilter] = useState<'all' | MovieType>('all');
 
   const releaseContinuityOptions = useMemo(
     () => [
-      { id: 'all', label: `All Realms (${releaseMovies.length})` },
       {
         id: 'mcu',
-        label: `MCU Phases 1–6 (${releaseMovies.filter((m) => m.continuityCategory === 'Marvel Cinematic Universe').length})`,
+        label: `Official MCU Release Order (${releaseMovies.filter((m) => m.continuityCategory === 'Marvel Cinematic Universe').length})`,
       },
+      { id: 'all', label: `All Marvel Studio Releases (${releaseMovies.length})` },
       {
         id: 'xmen',
         label: `Fox X-Men & Wolverine (${releaseMovies.filter((m) => m.continuityCategory === 'X-Men Film Continuity').length})`,
       },
       {
-        id: 'spider',
-        label: `Spider-Man & Spider-Verse (${releaseMovies.filter((m) => m.continuityCategory === 'Spider-Man Film Continuities').length})`,
+        id: 'raimi',
+        label: `Raimi Spider-Man (3)`,
+      },
+      {
+        id: 'webb',
+        label: `Amazing Spider-Man (2)`,
       },
       {
         id: 'ssu',
-        label: `Sony SSU (${releaseMovies.filter((m) => m.continuityCategory === 'Sony Spider-Man Universe').length})`,
+        label: `Sony Venom / SSU (${releaseMovies.filter((m) => m.continuityCategory === 'Sony Spider-Man Universe').length})`,
       },
       {
         id: 'ff',
-        label: `Fantastic Four (${releaseMovies.filter((m) => m.continuityCategory === 'Alternate Realities & Crossovers' || m.id === 'fantastic-four-first-steps-2025').length})`,
+        label: `Fox Fantastic Four (3)`,
       },
       {
         id: 'independent',
@@ -184,8 +218,14 @@ export function TimelineExplorerView({
         return false;
       }
       if (
-        releaseContinuityFilter === 'spider' &&
-        m.continuityCategory !== 'Spider-Man Film Continuities'
+        releaseContinuityFilter === 'raimi' &&
+        !['spider-man-2002', 'spider-man-2-2004', 'spider-man-3-2007'].includes(m.id)
+      ) {
+        return false;
+      }
+      if (
+        releaseContinuityFilter === 'webb' &&
+        !['the-amazing-spider-man-2012', 'the-amazing-spider-man-2-2014'].includes(m.id)
       ) {
         return false;
       }
@@ -194,8 +234,11 @@ export function TimelineExplorerView({
       }
       if (
         releaseContinuityFilter === 'ff' &&
-        m.continuityCategory !== 'Alternate Realities & Crossovers' &&
-        m.id !== 'fantastic-four-first-steps-2025'
+        ![
+          'fantastic-four-2005',
+          'fantastic-four-rise-of-the-silver-surfer-2007',
+          'fantastic-four-2015',
+        ].includes(m.id)
       ) {
         return false;
       }
@@ -245,11 +288,6 @@ export function TimelineExplorerView({
   );
   const activeCharacter = CHARACTER_BY_ID[selectedCharId] ?? CHARACTERS[0];
 
-  // Mode D state: Multiverse branching selected branch (6 separate lanes)
-  const [selectedBranchId, setSelectedBranchId] = useState<string>(UNIVERSES[0].id);
-  const activeBranchUniverse =
-    UNIVERSE_BY_ID[selectedBranchId] ?? UNIVERSES[0];
-
   const handleChronoStep = (nextIndex: number) => {
     const clamped = Math.max(0, Math.min(mcuChronoEntries.length - 1, nextIndex));
     setChronoIndex(clamped);
@@ -266,14 +304,14 @@ export function TimelineExplorerView({
   return (
     <main className="relative z-10 min-h-screen pt-22 pb-20 px-4 sm:px-8">
       <div className="mx-auto max-w-[1380px] space-y-8">
-        {/* Header & Five Distinct Mode Selector */}
+        {/* Header & Watch Guide / Timeline Mode Selector */}
         <header className="space-y-5">
           <div>
             <p className="text-xs tracking-[0.22em] uppercase text-[#38BDF8]">
-              Five Interactive Temporal Architectures · {releaseMovies.length} Films & {SERIES.length} Optional MCU Series
+              MCU Watch Guide, Separate Continuities & Multiverse Map · {releaseMovies.length} Films & {SERIES.length} Optional MCU Series
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide mt-1">
-              Timeline Explorer
+              Watch Guide & Timelines
             </h1>
             <p className="text-sm text-[#A8B3C7] mt-1 max-w-3xl">
               {MODE_TABS.find((t) => t.id === mode)?.shortDesc}
@@ -281,9 +319,9 @@ export function TimelineExplorerView({
           </div>
 
           <div
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"
+            className="flex items-center gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-7 lg:overflow-visible"
             role="tablist"
-            aria-label="Choose timeline architecture"
+            aria-label="Choose watch guide or timeline view"
           >
             {MODE_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -295,7 +333,7 @@ export function TimelineExplorerView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onChangeMode(tab.id)}
-                  className={`px-3.5 py-3 rounded-xl text-left border transition-colors cursor-pointer flex items-center gap-2.5 ${
+                  className={`px-3.5 py-3 rounded-xl text-left border transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#38BDF8]/18 border-[#38BDF8]/70 text-white'
                       : 'bg-[#070C18]/88 border-white/10 text-[#B8C4D8] hover:border-white/25 hover:text-white'
@@ -311,18 +349,63 @@ export function TimelineExplorerView({
             })}
           </div>
 
-          {/* Beginner-Friendly Explanation for Active Timeline Architecture */}
-          <div className="rounded-xl bg-[#070C18]/92 border border-white/10 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1 max-w-4xl">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B76E]">
-                Beginner Guide · {MODE_BEGINNER_GUIDES[mode].title}
+          {/* Beginner-Friendly Explanation for Active Watch Guide / Timeline Mode */}
+          {mode !== 'guide' && mode !== 'doomsday' && (
+            <div className="rounded-xl bg-[#070C18]/92 border border-white/10 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-1 max-w-4xl">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B76E]">
+                  Guide · {MODE_BEGINNER_GUIDES[mode].title}
+                </div>
+                <p className="text-xs sm:text-sm text-[#C1CCDF] leading-relaxed">
+                  {MODE_BEGINNER_GUIDES[mode].guide}
+                </p>
               </div>
-              <p className="text-xs sm:text-sm text-[#C1CCDF] leading-relaxed">
-                {MODE_BEGINNER_GUIDES[mode].guide}
-              </p>
+              {mode === 'release' && (
+                <button
+                  type="button"
+                  onClick={() => onChangeMode('chronology')}
+                  className="h-9 px-3.5 rounded-lg bg-white/6 hover:bg-[#38BDF8] hover:text-[#04060B] border border-white/12 text-xs font-medium text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors self-start sm:self-center"
+                >
+                  Switch to Story Chronology →
+                </button>
+              )}
+              {mode === 'chronology' && (
+                <button
+                  type="button"
+                  onClick={() => onChangeMode('release')}
+                  className="h-9 px-3.5 rounded-lg bg-white/6 hover:bg-[#38BDF8] hover:text-[#04060B] border border-white/12 text-xs font-medium text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors self-start sm:self-center"
+                >
+                  Switch to MCU Release Order →
+                </button>
+              )}
             </div>
-          </div>
+          )}
         </header>
+
+        {/* ================================================================
+            0. START HERE WATCH GUIDE & PREPARE FOR AVENGERS: DOOMSDAY PATH
+           ================================================================ */}
+        {mode === 'guide' && (
+          <WatchGuideHub
+            variant="start-here"
+            watchedMovieIds={watchedMovieIds}
+            onToggleWatched={onToggleWatched}
+            onChangeMode={onChangeMode}
+            onOpenMovie={onOpenMovie}
+            onOpenUniverse={onOpenUniverse}
+          />
+        )}
+
+        {mode === 'doomsday' && (
+          <WatchGuideHub
+            variant="doomsday"
+            watchedMovieIds={watchedMovieIds}
+            onToggleWatched={onToggleWatched}
+            onChangeMode={onChangeMode}
+            onOpenMovie={onOpenMovie}
+            onOpenUniverse={onOpenUniverse}
+          />
+        )}
 
         {/* ================================================================
             A. COMPLETE MARVEL RELEASE TIMELINE — Grouped by Year + Filters
@@ -962,16 +1045,16 @@ export function TimelineExplorerView({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Character Anchor Summary */}
               <div className="lg:col-span-4 rounded-2xl bg-[#070C18]/92 border border-white/12 overflow-hidden">
-                <div className="h-64 relative">
+                <div className="aspect-[4/4.5] relative">
                   <ResilientPortrait
-                    src={activeCharacter.portraitUrl}
+                    src={resolveCharacterPortraitSrc(activeCharacter, 'w342')}
                     alt={activeCharacter.imageAlt || activeCharacter.name}
                     accentHex={activeCharacter.accentHex}
                     fallbackTitle={activeCharacter.name}
-                    caption="Concept Artwork"
+                    caption={getCharacterPortraitCaption(activeCharacter)}
+                    imgClassName="w-full h-full object-cover object-[50%_16%]"
                     className="w-full h-full"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070C18] via-transparent to-transparent pointer-events-none" />
                 </div>
                 <div className="p-5 space-y-3">
                   <div
@@ -989,8 +1072,8 @@ export function TimelineExplorerView({
                   <p className="text-xs text-[#A8B3C7] leading-relaxed">
                     {activeCharacter.summary}
                   </p>
-                  <p className="text-[10px] text-[#8B98B0]">
-                    {getLicenseStatusLabel(activeCharacter.artworkLicenseStatus)}
+                  <p className="text-[10px] text-[#9AA8C0]">
+                    {getCharacterPortraitAttribution(activeCharacter)}
                   </p>
                   <button
                     type="button"
@@ -1123,291 +1206,22 @@ export function TimelineExplorerView({
         )}
 
         {/* ================================================================
-            D. MULTIVERSE TIMELINE — 6-Lane Branching Dimensional Nexus
+            D. VISUAL MULTIVERSE BRANCH MAP & CONCEPTS GLOSSARY
            ================================================================ */}
         {mode === 'multiverse' && (
-          <section className="space-y-6" aria-label="Branching Multiverse Timeline">
-            <div className="rounded-2xl bg-[#070C18]/94 border border-white/12 p-5 sm:p-8 space-y-6">
-              <div>
-                <h2 className="font-display text-xl sm:text-2xl text-white">
-                  Six Separate Continuities & Crossover Convergence Bridges
-                </h2>
-                <p className="text-xs text-[#A8B3C7] mt-1">
-                  Select any reality lane below to inspect its complete film sequence, canon separation, and related characters.
-                </p>
-              </div>
-
-              {/* Interactive 6-Lane SVG Branching Nexus Diagram */}
-              <div className="w-full overflow-x-auto">
-                <svg
-                  viewBox="0 0 1000 410"
-                  className="w-full min-w-[740px] h-auto"
-                  role="img"
-                  aria-label="Six separate Marvel film continuities branching with multiverse crossover bridges"
-                >
-                  {/* 1. Central MCU Spine */}
-                  <path
-                    d="M 40 205 L 960 205"
-                    stroke="#38BDF8"
-                    strokeWidth={selectedBranchId === 'mcu-earth-199999' ? 4.5 : 3}
-                    fill="none"
-                  />
-                  {/* 2. Upper Branch: Fox X-Men Earth-10005 */}
-                  <path
-                    d="M 190 205 C 280 205, 320 65, 450 65 L 920 65"
-                    stroke="#E2B76E"
-                    strokeWidth={selectedBranchId === 'xmen-earth-10005' ? 4 : 2.2}
-                    fill="none"
-                  />
-                  {/* 3. Upper-Mid Branch: Alternate Realities & Fantastic Four */}
-                  <path
-                    d="M 420 205 C 485 205, 530 132, 640 132 L 940 132"
-                    stroke="#9333EA"
-                    strokeWidth={selectedBranchId === 'alternate-realities-nexus' ? 4 : 2.2}
-                    fill="none"
-                  />
-                  {/* 4. Lower-Mid Branch: Spider-Man & Spider-Verse */}
-                  <path
-                    d="M 240 205 C 330 205, 370 282, 490 282 L 920 282"
-                    stroke="#C81E3A"
-                    strokeWidth={selectedBranchId === 'spider-continuities' ? 4 : 2.2}
-                    fill="none"
-                  />
-                  {/* 5. Bottom-Right Branch: Sony Spider-Man Universe (Earth-688) */}
-                  <path
-                    d="M 550 282 C 615 282, 645 352, 735 352 L 940 352"
-                    stroke="#818CF8"
-                    strokeWidth={selectedBranchId === 'ssu-earth-688' ? 4 : 2.2}
-                    fill="none"
-                  />
-                  {/* 6. Lower-Left Pioneer Branch: Blade & Independent Adaptations */}
-                  <path
-                    d="M 95 205 C 155 205, 190 345, 280 345 L 470 345"
-                    stroke="#34D399"
-                    strokeWidth={selectedBranchId === 'other-marvel-continuities' ? 4 : 2.2}
-                    fill="none"
-                  />
-
-                  {/* Crossover Convergence Dashed Bridges */}
-                  <path
-                    d="M 655 205 L 655 282"
-                    stroke="#F4F6FA"
-                    strokeOpacity="0.55"
-                    strokeDasharray="4 4"
-                    strokeWidth="1.6"
-                  />
-                  <text
-                    x="665"
-                    y="248"
-                    fill="#F4F6FA"
-                    fontSize="10.5"
-                    fontFamily="IBM Plex Mono, monospace"
-                  >
-                    No Way Home Rift
-                  </text>
-
-                  <path
-                    d="M 790 205 L 790 352"
-                    stroke="#818CF8"
-                    strokeOpacity="0.55"
-                    strokeDasharray="4 4"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="798"
-                    y="322"
-                    fill="#A5B4FC"
-                    fontSize="10"
-                    fontFamily="IBM Plex Mono, monospace"
-                  >
-                    Symbiote Pull
-                  </text>
-
-                  <path
-                    d="M 810 65 L 810 132"
-                    stroke="#E2B76E"
-                    strokeOpacity="0.65"
-                    strokeDasharray="4 4"
-                    strokeWidth="1.6"
-                  />
-                  <text
-                    x="819"
-                    y="104"
-                    fill="#E2B76E"
-                    fontSize="10.5"
-                    fontFamily="IBM Plex Mono, monospace"
-                  >
-                    TVA / Void Bridge
-                  </text>
-
-                  {/* Six Interactive Continuity Nodes */}
-                  {[
-                    {
-                      id: 'mcu-earth-199999',
-                      x: 470,
-                      y: 205,
-                      label: 'MCU Sacred Continuity (37)',
-                      color: '#38BDF8',
-                    },
-                    {
-                      id: 'xmen-earth-10005',
-                      x: 615,
-                      y: 65,
-                      label: 'Fox X-Men & Wolverine (13+1)',
-                      color: '#E2B76E',
-                    },
-                    {
-                      id: 'alternate-realities-nexus',
-                      x: 780,
-                      y: 132,
-                      label: 'Fantastic Four & Earth-838',
-                      color: '#9333EA',
-                    },
-                    {
-                      id: 'spider-continuities',
-                      x: 615,
-                      y: 282,
-                      label: 'Spider-Man & Spider-Verse (8)',
-                      color: '#C81E3A',
-                    },
-                    {
-                      id: 'ssu-earth-688',
-                      x: 840,
-                      y: 352,
-                      label: 'Sony SSU Earth-688 (6)',
-                      color: '#818CF8',
-                    },
-                    {
-                      id: 'other-marvel-continuities',
-                      x: 335,
-                      y: 345,
-                      label: 'Blade & Independent (8)',
-                      color: '#34D399',
-                    },
-                  ].map((node, branchIndex) => {
-                    const active = node.id === selectedBranchId;
-                    return (
-                      <g
-                        key={node.id}
-                        transform={`translate(${node.x}, ${node.y})`}
-                        className="cursor-pointer"
-                        onClick={() => {
-                          setSelectedBranchId(node.id);
-                          const u = UNIVERSE_BY_ID[node.id];
-                          if (u) {
-                            if (onFocusTimelineBranch) {
-                              onFocusTimelineBranch(branchIndex, u.visualTheme.environment);
-                            } else {
-                              onShiftEnvironment(u.visualTheme.environment);
-                            }
-                          }
-                        }}
-                      >
-                        <circle
-                          r={active ? 14 : 9}
-                          fill="#050811"
-                          stroke={node.color}
-                          strokeWidth={active ? 3.5 : 2.2}
-                        />
-                        <text
-                          y={active ? -21 : -16}
-                          textAnchor="middle"
-                          fill="#FFFFFF"
-                          fontSize="11.5"
-                          fontWeight={active ? '700' : '500'}
-                          fontFamily="Plus Jakarta Sans, sans-serif"
-                        >
-                          {node.label}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
-
-              {/* Selected Branch Explorer Panel + Movie Sequence & Characters */}
-              <div className="pt-5 border-t border-white/10 space-y-5">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div className="space-y-1.5 max-w-2xl">
-                    <div
-                      className="text-xs font-mono-tabular"
-                      style={{ color: activeBranchUniverse.visualTheme.primaryHex }}
-                    >
-                      {activeBranchUniverse.designation} · {activeBranchUniverse.eraSpan}
-                    </div>
-                    <h3 className="font-display text-2xl text-white font-semibold">
-                      {activeBranchUniverse.name}
-                    </h3>
-                    <p className="text-sm text-[#C1CCDF]">
-                      {activeBranchUniverse.description}
-                    </p>
-                    <p className="text-xs text-[#9AA8C0]">
-                      <strong className="text-white">Continuity Boundary:</strong>{' '}
-                      {activeBranchUniverse.canonNote}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onOpenUniverse(activeBranchUniverse.id)}
-                    className="h-11 px-5 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#04060B] font-semibold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>Enter Selected Reality</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* Movie Sequence Inside Selected Branch with 2:3 Poster Strip */}
-                <div className="space-y-3">
-                  <div className="text-xs font-mono-tabular text-[#8B98B0]">
-                    Film Sequence in {activeBranchUniverse.name} ({activeBranchUniverse.movieIds.length} Films)
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
-                    {activeBranchUniverse.movieIds.map((mid) => {
-                      const m = MOVIE_BY_ID[mid];
-                      if (!m) return null;
-                      return (
-                        <button
-                          key={m.id}
-                          type="button"
-                          onClick={() => onOpenMovie(m.id)}
-                          className="group text-left space-y-1.5 cursor-pointer"
-                        >
-                          <MoviePosterFrame
-                            movie={m}
-                            size="xs"
-                            showLicenseFooter={false}
-                            className="transition-transform duration-300 group-hover:-translate-y-1"
-                          />
-                          <div className="text-[11px] text-[#E2E8F5] group-hover:text-[#38BDF8] truncate font-medium">
-                            {m.title}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Key Characters in Branch */}
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/8">
-                  <span className="text-xs text-[#8B98B0]">Key Characters:</span>
-                  {activeBranchUniverse.characterIds.map((cid) => {
-                    const c = CHARACTER_BY_ID[cid];
-                    if (!c) return null;
-                    return (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => onOpenCharacter(c.id)}
-                        className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/12 text-xs text-[#38BDF8] hover:text-white cursor-pointer transition-colors"
-                      >
-                        {c.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+          <section className="space-y-10" aria-label="Visual Multiverse Branch Map">
+            <VisualMultiverseMap
+              onOpenMovie={onOpenMovie}
+              onOpenUniverse={onOpenUniverse}
+              onFocusBranchEnvironment={(branchIndex, preset) => {
+                if (onFocusTimelineBranch) {
+                  onFocusTimelineBranch(branchIndex, preset);
+                } else {
+                  onShiftEnvironment(preset);
+                }
+              }}
+            />
+            <MultiverseConceptsGuide onOpenMovie={onOpenMovie} />
           </section>
         )}
 

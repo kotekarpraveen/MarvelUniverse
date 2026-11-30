@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ChevronDown, ChevronUp, Compass, Film, GitBranch } from 'lucide-react';
-import { CHARACTER_BY_ID, CONNECTIONS, MOVIE_BY_ID, UNIVERSES } from '../data';
+import { CHARACTER_BY_ID, MOVIE_BY_ID, UNIVERSES } from '../data';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
+import { VisualMultiverseMap } from '../components/multiverse/VisualMultiverseMap';
+import { MultiverseConceptsGuide } from '../components/multiverse/MultiverseConceptsGuide';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Universe } from '../types/multiverse';
 
@@ -11,7 +13,9 @@ interface MultiverseExplorerViewProps {
   preferredUniverseId: string | null;
   onFocusUniversePortal: (universeId: string | null) => void;
   onEnterUniverse: (universe: Universe) => void;
+  onOpenUniverseById: (universeId: string) => void;
   onOpenMovie: (movieId: string) => void;
+  onOpenWatchGuide: () => void;
 }
 
 export function MultiverseExplorerView({
@@ -19,7 +23,9 @@ export function MultiverseExplorerView({
   preferredUniverseId,
   onFocusUniversePortal,
   onEnterUniverse,
+  onOpenUniverseById,
   onOpenMovie,
+  onOpenWatchGuide,
 }: MultiverseExplorerViewProps) {
   const [viewMode, setViewMode] = useState<'spatial' | 'map'>('spatial');
   const [selectedUniverseId, setSelectedUniverseId] = useState<string>(UNIVERSES[0].id);
@@ -35,19 +41,6 @@ export function MultiverseExplorerView({
   const startingMovie = activeUniverse.movieIds[0]
     ? MOVIE_BY_ID[activeUniverse.movieIds[0]]
     : undefined;
-  const universeLinks = CONNECTIONS.filter(
-    (c) => c.sourceType === 'universe' && c.targetType === 'universe',
-  );
-
-  // Balanced 6-reality constellation layout for the Interactive Connection Map SVG
-  const mapCoords: Record<string, { x: number; y: number }> = {
-    'mcu-earth-199999': { x: 440, y: 195 },
-    'xmen-earth-10005': { x: 165, y: 118 },
-    'spider-continuities': { x: 715, y: 118 },
-    'ssu-earth-688': { x: 165, y: 342 },
-    'alternate-realities-nexus': { x: 440, y: 378 },
-    'other-marvel-continuities': { x: 715, y: 342 },
-  };
 
   return (
     <main className="relative z-10 min-h-screen flex flex-col justify-between pt-20 pb-5 px-4 sm:px-8 pointer-events-none">
@@ -55,172 +48,75 @@ export function MultiverseExplorerView({
       <div className="mx-auto w-full max-w-[1440px] flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-auto">
         <div>
           <p className="text-xs tracking-[0.22em] uppercase text-[#38BDF8]">
-            Multiverse Nexus · {UNIVERSES.length} Independent Continuities
+            Multiverse Nexus · Separate Studio Film Continuities (Never Merged Into One Timeline)
           </p>
           <h1 className="font-display text-2xl sm:text-4xl font-semibold text-white tracking-wider mt-1">
             Explore Distinct Realities
           </h1>
           <p className="text-xs sm:text-sm text-[#A8B3C7] mt-1 max-w-2xl">
-            Not all Marvel films happen in the same world. Hover or pick any of the {UNIVERSES.length} unique 3D dimensional gateways to understand its universe, starting film, and canon boundaries.
+            MCU, Fox X-Men, Raimi Spider-Man, Amazing Spider-Man, Fox Fantastic Four, and Sony Venom are separate film worlds. Switch to the Multiverse Map to see every branch and verified crossover.
           </p>
         </div>
 
-        <div
-          className="inline-flex items-center p-1 rounded-lg bg-[#080E1C]/92 border border-white/10 self-start sm:self-auto"
-          role="tablist"
-          aria-label="Multiverse exploration mode"
-        >
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
           <button
             type="button"
-            role="tab"
-            aria-selected={viewMode === 'spatial'}
-            onClick={() => setViewMode('spatial')}
-            className={`px-3.5 py-2 rounded-md text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
-              viewMode === 'spatial'
-                ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
-                : 'text-[#A8B3C7] hover:text-white'
-            }`}
+            onClick={onOpenWatchGuide}
+            className="h-10 px-3.5 rounded-lg bg-[#080E1C]/92 border border-white/12 text-xs font-medium text-[#E2B76E] hover:border-[#E2B76E]/70 hover:text-[#FDE68A] transition-colors whitespace-nowrap cursor-pointer"
           >
-            <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>3D Spatial Nexus</span>
+            Start Here Watch Guide →
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={viewMode === 'map'}
-            onClick={() => setViewMode('map')}
-            className={`px-3.5 py-2 rounded-md text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
-              viewMode === 'map'
-                ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
-                : 'text-[#A8B3C7] hover:text-white'
-            }`}
+
+          <div
+            className="inline-flex items-center p-1 rounded-lg bg-[#080E1C]/92 border border-white/10"
+            role="tablist"
+            aria-label="Multiverse exploration mode"
           >
-            <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Connection Map</span>
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'spatial'}
+              onClick={() => setViewMode('spatial')}
+              className={`px-3.5 py-2 rounded-md text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
+                viewMode === 'spatial'
+                  ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                  : 'text-[#A8B3C7] hover:text-white'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>3D Spatial Nexus</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'map'}
+              onClick={() => setViewMode('map')}
+              className={`px-3.5 py-2 rounded-md text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
+                viewMode === 'map'
+                  ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                  : 'text-[#A8B3C7] hover:text-white'
+              }`}
+            >
+              <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Multiverse Map</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Optional Interactive Relationship Map Mode */}
+      {/* Interactive Visual Multiverse Branch Map & Beginner Concepts */}
       {viewMode === 'map' && (
         <motion.section
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mx-auto w-full max-w-5xl my-6 rounded-2xl bg-[#060B16]/94 border border-white/12 p-5 sm:p-8 pointer-events-auto"
-          aria-label="Interactive Multiverse Continuity Connection Map"
+          className="mx-auto w-full max-w-[1380px] my-8 space-y-10 pointer-events-auto"
+          aria-label="Interactive Multiverse Branch Map"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <h2 className="font-display text-lg text-white tracking-wide">
-              Cross-Continuity Dimensional Bridges
-            </h2>
-            <p className="text-xs text-[#A8B3C7]">
-              Click any of the {UNIVERSES.length} reality nodes to focus, or double-click to travel through its portal
-            </p>
-          </div>
-
-          <div className="w-full overflow-x-auto">
-            <svg
-              viewBox="0 0 880 470"
-              className="w-full min-w-[640px] h-auto"
-              role="img"
-              aria-label="Graph connecting all six Marvel film continuities"
-            >
-              {/* Curved dimensional crossover bridges */}
-              {universeLinks.map((link) => {
-                const a = mapCoords[link.sourceId];
-                const b = mapCoords[link.targetId];
-                if (!a || !b) return null;
-                const mx = (a.x + b.x) / 2;
-                const my = (a.y + b.y) / 2 - 26;
-                const isHighlighted =
-                  link.sourceId === activeUniverse.id ||
-                  link.targetId === activeUniverse.id;
-                return (
-                  <g key={link.id}>
-                    <path
-                      d={`M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`}
-                      fill="none"
-                      stroke={isHighlighted ? '#38BDF8' : 'rgba(168,179,199,0.28)'}
-                      strokeWidth={isHighlighted ? 2.4 : 1.4}
-                      strokeDasharray={isHighlighted ? 'none' : '5 5'}
-                    />
-                    <text
-                      x={mx}
-                      y={my - 4}
-                      textAnchor="middle"
-                      fill={isHighlighted ? '#E2B76E' : '#7E8CA6'}
-                      fontSize="11"
-                      fontFamily="Plus Jakarta Sans, sans-serif"
-                    >
-                      {link.relationship}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {/* All 6 Universe Nodes */}
-              {UNIVERSES.map((u) => {
-                const pos = mapCoords[u.id];
-                if (!pos) return null;
-                const isSelected = u.id === activeUniverse.id;
-                return (
-                  <g
-                    key={u.id}
-                    transform={`translate(${pos.x}, ${pos.y})`}
-                    className="cursor-pointer"
-                    onClick={() => {
-                      setSelectedUniverseId(u.id);
-                      onFocusUniversePortal(`univ-${u.id}`);
-                    }}
-                    onDoubleClick={() => onEnterUniverse(u)}
-                  >
-                    <circle
-                      r={isSelected ? 40 : 32}
-                      fill="#070C19"
-                      stroke={u.visualTheme.primaryHex}
-                      strokeWidth={isSelected ? 3 : 1.8}
-                    />
-                    <circle
-                      r={isSelected ? 48 : 38}
-                      fill="none"
-                      stroke={u.visualTheme.primaryHex}
-                      strokeOpacity={isSelected ? 0.45 : 0.16}
-                      strokeWidth="1"
-                    />
-                    <text
-                      y="4"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="11"
-                      fontWeight="600"
-                      fontFamily="IBM Plex Mono, monospace"
-                    >
-                      {u.movieIds.length} Films
-                    </text>
-                    <text
-                      y={isSelected ? 60 : 52}
-                      textAnchor="middle"
-                      fill="#F4F6FA"
-                      fontSize="12.5"
-                      fontWeight="600"
-                      fontFamily="Cinzel, serif"
-                    >
-                      {u.name}
-                    </text>
-                    <text
-                      y={isSelected ? 76 : 68}
-                      textAnchor="middle"
-                      fill="#8E9CB5"
-                      fontSize="10.5"
-                      fontFamily="IBM Plex Mono, monospace"
-                    >
-                      {u.designation}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
+          <VisualMultiverseMap
+            onOpenMovie={onOpenMovie}
+            onOpenUniverse={onOpenUniverseById}
+          />
+          <MultiverseConceptsGuide onOpenMovie={onOpenMovie} />
         </motion.section>
       )}
 

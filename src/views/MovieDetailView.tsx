@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   Bookmark,
   Check,
   CheckCircle2,
+  Compass,
   ExternalLink,
   Info,
   Music2,
@@ -21,14 +23,22 @@ import {
   UNIVERSE_BY_ID,
 } from '../data';
 import {
+  getMovieAdjacentFilms,
+  getMovieSpecificContinuityBranch,
+  getMovieWatchPathStatus,
+  WATCH_PATHS,
+  type WatchPathId,
+} from '../data/watchGuides';
+import {
   getLicenseStatusLabel,
   REALM_VISUAL_PROFILES,
+  resolveCharacterPortraitSrc,
   resolveMovieBackdropSrc,
 } from '../data/visualAssetRegistry';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { TrailerModal } from '../components/ui/TrailerModal';
-import type { Movie } from '../types/multiverse';
+import type { Movie, TimelineMode } from '../types/multiverse';
 
 interface MovieDetailViewProps {
   movie: Movie;
@@ -40,7 +50,7 @@ interface MovieDetailViewProps {
   onOpenUniverse: (universeId: string) => void;
   onOpenCharacter: (characterId: string) => void;
   onOpenMovie: (movieId: string) => void;
-  onOpenChronology: () => void;
+  onOpenChronology: (mode?: TimelineMode) => void;
 }
 
 export function MovieDetailView({
@@ -56,6 +66,11 @@ export function MovieDetailView({
   onOpenChronology,
 }: MovieDetailViewProps) {
   const [trailerOpen, setTrailerOpen] = useState(false);
+  const [selectedWatchPath, setSelectedWatchPath] =
+    useState<WatchPathId>('doomsday-prep');
+  const [adjacentOrdering, setAdjacentOrdering] = useState<'release' | 'chronology'>(
+    'release',
+  );
   const universe = UNIVERSE_BY_ID[movie.universeId];
   const saga = SAGA_BY_ID[movie.sagaId];
   const realmProfile = REALM_VISUAL_PROFILES[movie.visualExperience.realm];
@@ -70,6 +85,9 @@ export function MovieDetailView({
 
   const releasePos = getMovieReleasePosition(movie.id);
   const chronoPos = getMovieChronologyPosition(movie.id);
+  const specificBranch = getMovieSpecificContinuityBranch(movie);
+  const watchPathStatus = getMovieWatchPathStatus(movie.id, selectedWatchPath);
+  const adjacent = getMovieAdjacentFilms(movie.id, adjacentOrdering);
 
   return (
     <main className="relative z-10 min-h-screen pt-24 pb-20 px-4 sm:px-8">
@@ -255,35 +273,235 @@ export function MovieDetailView({
           </div>
         </section>
 
-        {/* Chronology Position & Continuity Confidence */}
-        <section className="rounded-xl bg-[#070C18]/90 border border-white/10 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#A8B3C7]">
-              <Info className="w-4 h-4 text-[#E2B76E] shrink-0" aria-hidden="true" />
-              <span className="font-mono-tabular text-white">
-                {movie.chronologyEra}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono-tabular">
-                Release #{releasePos} / Chronology #{chronoPos.position}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="capitalize">
-                Chronology confidence: {movie.chronologyConfidence}
-              </span>
+        {/* Official Canon Continuity & Story Placement */}
+        <section className="rounded-xl bg-[#070C18]/92 border border-white/10 p-6 space-y-5">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
+            <div className="space-y-2.5 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+                <span className="text-[#38BDF8] font-medium">Official Canon Info</span>
+                <span className="text-[#6E7C94]" aria-hidden="true">·</span>
+                <span
+                  className="font-mono-tabular font-medium"
+                  style={{ color: specificBranch.accentHex }}
+                >
+                  {specificBranch.name} ({specificBranch.designation})
+                </span>
+                <span className="text-[#6E7C94]" aria-hidden="true">·</span>
+                <span className={specificBranch.isMcuCanon ? 'text-[#7DD3FC]' : 'text-[#E2B76E]'}>
+                  {specificBranch.canonLabel}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#A8B3C7]">
+                <Info className="w-4 h-4 text-[#E2B76E] shrink-0" aria-hidden="true" />
+                <span className="font-mono-tabular text-white">
+                  Story Placement: {movie.chronologyEra}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono-tabular">
+                  Release Year: {movie.releaseYear}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="capitalize">
+                  Verification: {movie.chronologyConfidence}
+                </span>
+              </div>
+
+              <p className="text-sm text-[#C8D3E6] leading-relaxed">
+                {movie.chronologyNote}
+              </p>
+              {!specificBranch.isMcuCanon && (
+                <p className="text-xs text-[#9AA8C0] leading-relaxed">
+                  Continuity note: {specificBranch.canonBoundaryNote}
+                </p>
+              )}
             </div>
-            <p className="text-sm text-[#B8C4D8] leading-relaxed">
-              {movie.chronologyNote}
-            </p>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0 self-start">
+              <button
+                type="button"
+                onClick={() => onOpenChronology(specificBranch.isMcuCanon ? 'chronology' : 'multiverse')}
+                className="h-10 px-4 rounded-lg bg-white/8 hover:bg-[#38BDF8] hover:text-[#04060B] text-white text-xs font-medium whitespace-nowrap cursor-pointer transition-colors"
+              >
+                {specificBranch.isMcuCanon ? 'Inspect in MCU Chronology' : 'View on Multiverse Map'}
+              </button>
+            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenChronology}
-            className="h-10 px-4 rounded-lg bg-white/8 hover:bg-[#38BDF8] hover:text-[#04060B] text-white text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors self-start md:self-center"
-          >
-            Inspect in MCU Chronology
-          </button>
+          {/* Watch Path Relevance Selector (Essential vs. Optional) */}
+          <div className="pt-5 border-t border-white/10 space-y-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-x-2 text-xs">
+                <Compass className="w-3.5 h-3.5 text-[#E2B76E] shrink-0" aria-hidden="true" />
+                <span className="text-[#E2B76E] font-medium">
+                  {watchPathStatus.path.recommendationLabel}
+                </span>
+                <span className="text-[#6E7C94]" aria-hidden="true">·</span>
+                <span className="text-[#A8B3C7]">Check relevance for a watch path</span>
+              </div>
+
+              <div
+                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#0B1222] border border-white/10"
+                role="tablist"
+                aria-label="Select watch path to check film relevance"
+              >
+                {WATCH_PATHS.map((p) => {
+                  const active = p.id === selectedWatchPath;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setSelectedWatchPath(p.id)}
+                      className={`px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                          : 'text-[#A8B3C7] hover:text-white'
+                      }`}
+                    >
+                      {p.shortTitle}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="rounded-lg bg-[#0B1222]/90 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div
+                  className="text-xs font-mono-tabular font-semibold"
+                  style={{
+                    color: watchPathStatus.tierMeta?.accentHex ?? '#9AA8C0',
+                  }}
+                >
+                  {watchPathStatus.statusLabel}
+                </div>
+                <p className="text-sm text-[#D5DDEB] leading-relaxed">
+                  {watchPathStatus.guidanceText}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenChronology(
+                    selectedWatchPath === 'doomsday-prep'
+                      ? 'doomsday'
+                      : selectedWatchPath === 'mcu-complete'
+                        ? 'release'
+                        : 'guide',
+                  )
+                }
+                className="text-xs font-medium text-[#38BDF8] hover:text-[#7DD3FC] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Open Full Path →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Previous & Next Relevant Films in This Continuity */}
+        <section className="space-y-4" aria-label="Previous and Next Relevant Films">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div>
+              <h2 className="font-display text-xl text-white tracking-wide">
+                Previous & Next in {specificBranch.shortName}
+              </h2>
+              <p className="text-xs text-[#9AA8C0] mt-0.5">
+                {adjacent.contextLabel} · Stays strictly inside this film’s own continuity
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#080E1C]/90 border border-white/10 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setAdjacentOrdering('release')}
+                className={`px-3 py-1 rounded text-xs font-medium cursor-pointer transition-colors ${
+                  adjacentOrdering === 'release'
+                    ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                    : 'text-[#A8B3C7] hover:text-white'
+                }`}
+              >
+                Release Order
+              </button>
+              <button
+                type="button"
+                onClick={() => setAdjacentOrdering('chronology')}
+                className={`px-3 py-1 rounded text-xs font-medium cursor-pointer transition-colors ${
+                  adjacentOrdering === 'chronology'
+                    ? 'bg-[#38BDF8] text-[#04060B] font-semibold'
+                    : 'text-[#A8B3C7] hover:text-white'
+                }`}
+              >
+                Story Chronology
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {adjacent.previous ? (
+              <button
+                type="button"
+                onClick={() => onOpenMovie(adjacent.previous!.id)}
+                className="group p-4 rounded-xl bg-[#070C18]/92 border border-white/10 hover:border-[#38BDF8]/60 flex items-center gap-4 text-left transition-colors cursor-pointer"
+              >
+                <div className="w-14 shrink-0">
+                  <MoviePosterFrame
+                    movie={adjacent.previous}
+                    size="xs"
+                    showLicenseFooter={false}
+                  />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <div className="text-[11px] font-mono-tabular text-[#8B98B0] inline-flex items-center gap-1">
+                    <ArrowLeft className="w-3 h-3" aria-hidden="true" />
+                    <span>Previous Relevant Film · {adjacent.previous.releaseYear}</span>
+                  </div>
+                  <div className="font-display text-base font-semibold text-white group-hover:text-[#38BDF8] transition-colors truncate">
+                    {adjacent.previous.title}
+                  </div>
+                  <div className="text-xs text-[#9AA8C0] truncate">
+                    {adjacent.previous.chronologyEra}
+                  </div>
+                </div>
+              </button>
+            ) : (
+              <div className="p-4 rounded-xl bg-[#070C18]/60 border border-white/8 flex items-center text-xs text-[#8B98B0]">
+                Opening chapter of {adjacent.contextLabel} — no earlier film in this sequence.
+              </div>
+            )}
+
+            {adjacent.next ? (
+              <button
+                type="button"
+                onClick={() => onOpenMovie(adjacent.next!.id)}
+                className="group p-4 rounded-xl bg-[#070C18]/92 border border-white/10 hover:border-[#38BDF8]/60 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer"
+              >
+                <div className="min-w-0 space-y-1">
+                  <div className="text-[11px] font-mono-tabular text-[#8B98B0] inline-flex items-center gap-1">
+                    <span>Next Relevant Film · {adjacent.next.releaseYear}</span>
+                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                  </div>
+                  <div className="font-display text-base font-semibold text-white group-hover:text-[#38BDF8] transition-colors truncate">
+                    {adjacent.next.title}
+                  </div>
+                  <div className="text-xs text-[#9AA8C0] truncate">
+                    {adjacent.next.chronologyEra}
+                  </div>
+                </div>
+                <div className="w-14 shrink-0">
+                  <MoviePosterFrame
+                    movie={adjacent.next}
+                    size="xs"
+                    showLicenseFooter={false}
+                  />
+                </div>
+              </button>
+            ) : (
+              <div className="p-4 rounded-xl bg-[#070C18]/60 border border-white/8 flex items-center text-xs text-[#8B98B0]">
+                Latest released chapter in {adjacent.contextLabel}.
+              </div>
+            )}
+          </div>
         </section>
 
         {/* Main Characters & Connected Films */}
@@ -306,10 +524,11 @@ export function MovieDetailView({
                     className="w-full p-3.5 rounded-xl bg-[#070C18]/90 border border-white/10 hover:border-[#38BDF8]/55 flex items-center gap-4 text-left transition-colors cursor-pointer"
                   >
                     <ResilientPortrait
-                      src={c.portraitUrl}
-                      alt={c.name}
+                      src={resolveCharacterPortraitSrc(c, 'w185')}
+                      alt={c.imageAlt || c.name}
                       accentHex={c.accentHex}
                       fallbackTitle={c.name}
+                      imgClassName="w-full h-full object-cover object-[50%_18%]"
                       className="w-16 h-20 rounded-lg shrink-0"
                     />
                     <div className="min-w-0">

@@ -8,6 +8,7 @@ export type ContinuityCategory =
 
 export type ArtworkLicenseStatus =
   | 'authorized-licensed'
+  | 'authorized-actor-portrait'
   | 'original-editorial-concept'
   | 'awaiting-licensed-key-art';
 
@@ -59,10 +60,12 @@ export type RouteName =
   | 'about';
 
 export type TimelineMode =
+  | 'guide'
+  | 'doomsday'
   | 'release'
   | 'chronology'
-  | 'character'
   | 'multiverse'
+  | 'character'
   | 'saga';
 
 export type VisualQuality = 'high' | 'balanced' | 'performance';
@@ -134,9 +137,12 @@ export interface Character {
   role: string;
   summary: string;
   portraitUrl: string;
+  portraitPath?: string | null;
+  portrayedBy?: string | null;
   heroBackdropUrl: string;
-  artworkType: 'original-placeholder' | 'licensed';
+  artworkType: 'original-placeholder' | 'licensed' | 'authorized-actor-portrait';
   artworkSource: string;
+  artworkSourcePersonId?: string | null;
   artworkLicenseStatus: ArtworkLicenseStatus;
   artworkCreditNote: string;
   imageAlt: string;
@@ -210,6 +216,19 @@ export interface MovieArtworkManifestEntry {
   backdropPath: string | null;
   source: string | null;
   sourceMovieId: string | null;
+  licenseStatus: ArtworkLicenseStatus;
+  missingReason?: string | null;
+}
+
+export interface CharacterArtworkManifestEntry {
+  characterId: string;
+  portraitPath: string | null;
+  portrayedBy: string | null;
+  creditedRole?: string | null;
+  source: string | null;
+  sourcePersonId: string | null;
+  sourceMovieId?: string | null;
+  referenceMovieId?: string | null;
   licenseStatus: ArtworkLicenseStatus;
   missingReason?: string | null;
 }
