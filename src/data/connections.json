@@ -259,5 +259,41 @@
     "targetId": "spider-continuities",
     "relationship": "Adjacent Sony Continuity",
     "description": "Sony's Earth-688 operates independently of Raimi, Webb, and MCU continuities while crossing paths via the No Way Home rift."
+  },
+  {
+    "id": "conn-yelena-widow",
+    "sourceType": "character",
+    "sourceId": "yelena-belova",
+    "targetType": "character",
+    "targetId": "black-widow",
+    "relationship": "Red Room Sisters",
+    "description": "Raised undercover together in Ohio before surviving the Red Room, Natasha and Yelena dismantled Dreykov’s program before Yelena carried the Black Widow mantle into Phase Five and Six."
+  },
+  {
+    "id": "conn-yelena-spider",
+    "sourceType": "character",
+    "sourceId": "yelena-belova",
+    "targetType": "character",
+    "targetId": "spider-man",
+    "relationship": "Phase Six New York Crossroads",
+    "description": "Following her leadership of the Thunderbolts*, Yelena Belova crosses paths with Spider-Man during New York’s Brand New Day crisis."
+  },
+  {
+    "id": "conn-punisher-spider",
+    "sourceType": "character",
+    "sourceId": "punisher",
+    "targetType": "character",
+    "targetId": "spider-man",
+    "relationship": "Clashing Street-Level Codes",
+    "description": "Frank Castle’s lethal war on organized crime collides with Peter Parker’s refusal to kill in Spider-Man: Brand New Day (2026)."
+  },
+  {
+    "id": "conn-punisher-daredevil",
+    "sourceType": "character",
+    "sourceId": "punisher",
+    "targetType": "character",
+    "targetId": "daredevil",
+    "relationship": "Ideological Street-Level Foils",
+    "description": "Both operate on New York’s gritty street-level frontier across standalone adaptations and MCU continuity, divided by the line between justice and execution."
   }
 ]

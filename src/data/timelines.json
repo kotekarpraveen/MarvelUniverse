@@ -144,6 +144,15 @@
     "confidence": "approximate"
   },
   {
+    "id": "evt-brand-new-day",
+    "era": "2028 · Phase Six · New York",
+    "title": "Spider-Man’s Brand New Day",
+    "description": "Four years after Doctor Strange’s spell erased his identity, Peter Parker navigates a street-level underworld collision involving Frank Castle, Bruce Banner, and Yelena Belova ahead of Doomsday.",
+    "movieId": "spider-man-brand-new-day-2026",
+    "universeId": "mcu-earth-199999",
+    "confidence": "approximate"
+  },
+  {
     "id": "evt-ff-2005",
     "era": "2005 · Earth-121698",
     "title": "Marvel's First Family Enters Cinema",

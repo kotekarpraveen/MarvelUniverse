@@ -262,5 +262,27 @@
     "sourceMovieId": "634649",
     "referenceMovieId": "spider-man-no-way-home-2021",
     "licenseStatus": "authorized-actor-portrait"
+  },
+  {
+    "characterId": "yelena-belova",
+    "portraitPath": "/qqDsryavx9rwSMhDAxW6OC7oNQg.jpg",
+    "portrayedBy": "Florence Pugh",
+    "creditedRole": "Yelena Belova",
+    "source": "tmdb",
+    "sourcePersonId": "1373737",
+    "sourceMovieId": "986056",
+    "referenceMovieId": "thunderbolts-2025",
+    "licenseStatus": "authorized-actor-portrait"
+  },
+  {
+    "characterId": "punisher",
+    "portraitPath": "/aSH27tGD4PJoCO54RQnARSSSIQy.jpg",
+    "portrayedBy": "Jon Bernthal",
+    "creditedRole": "Frank Castle / The Punisher",
+    "source": "tmdb",
+    "sourcePersonId": "19498",
+    "sourceMovieId": "969681",
+    "referenceMovieId": "spider-man-brand-new-day-2026",
+    "licenseStatus": "authorized-actor-portrait"
   }
 ]

@@ -20,9 +20,13 @@ import {
   CHARACTERS,
   getMcuChronologyEntries,
   getMoviesByReleaseDate,
+  MCU_RELEASE_YEAR_RANGE,
+  MCU_THEATRICAL_COUNT,
   MOVIE_BY_ID,
   SAGAS,
   SERIES,
+  TOTAL_CHARACTER_COUNT,
+  TOTAL_THEATRICAL_COUNT,
   UNIVERSE_BY_ID,
 } from '../data';
 import { WatchGuideHub } from '../components/multiverse/WatchGuideHub';
@@ -71,8 +75,7 @@ const MODE_BEGINNER_GUIDES: Record<TimelineMode, { title: string; guide: string 
   },
   release: {
     title: 'MCU Release Order vs. All Marvel Studio Releases',
-    guide:
-      'Defaults to the 37 official MCU films in theatrical release order (recommended for first-time viewers). Switch filters below if you want to inspect Fox X-Men, Raimi Spider-Man, Amazing Spider-Man, Fox Fantastic Four, or Sony Venom separately.',
+    guide: `Defaults to the ${MCU_THEATRICAL_COUNT} official MCU films in theatrical release order (recommended for first-time viewers). Switch filters below if you want to inspect Fox X-Men, Raimi Spider-Man, Amazing Spider-Man, Fox Fantastic Four, or Sony Venom separately.`,
   },
   chronology: {
     title: 'In-Universe MCU Story Chronology',
@@ -117,13 +120,13 @@ const MODE_TABS: {
   {
     id: 'release',
     label: 'MCU Release Order',
-    shortDesc: 'Official Marvel Studios theatrical release order (2008–2025) separated cleanly from legacy studio releases',
+    shortDesc: `Official Marvel Studios theatrical release order (${MCU_RELEASE_YEAR_RANGE}) separated cleanly from legacy studio releases`,
     icon: Sparkles,
   },
   {
     id: 'chronology',
     label: 'MCU Chronology',
-    shortDesc: 'Strict in-universe MCU story order (1942–2027+) across Phases 1–6 with optional Disney+ series toggle',
+    shortDesc: 'Strict in-universe MCU story order (1942–2028+) across Phases 1–6 with optional Disney+ series toggle',
     icon: History,
   },
   {
@@ -135,7 +138,7 @@ const MODE_TABS: {
   {
     id: 'character',
     label: 'Characters',
-    shortDesc: 'First appearances, major milestones, variants, and filmography across all 24 figures',
+    shortDesc: `First appearances, major milestones, variants, and filmography across all ${TOTAL_CHARACTER_COUNT} figures`,
     icon: User,
   },
   {
@@ -972,7 +975,7 @@ export function TimelineExplorerView({
                       {currentChronoEntry.series.title}
                     </div>
                     <p className="text-xs text-[#A8B3C7]">
-                      Bridges theatrical MCU films without mixing TV series into the default 74-film cinema catalogue.
+                      Bridges theatrical MCU films without mixing TV series into the default {TOTAL_THEATRICAL_COUNT}-film cinema catalogue.
                     </p>
                     {currentChronoEntry.series.mainCharacterIds.length > 0 && (
                       <div className="pt-2 border-t border-white/8 flex flex-wrap gap-1.5">

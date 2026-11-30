@@ -14,6 +14,23 @@ export type ArtworkLicenseStatus =
 
 export type TrailerVerificationStatus = 'verified-official' | 'unavailable';
 
+export type SourceVerificationCategory =
+  | 'official-studio'
+  | 'verified-third-party'
+  | 'fan-curated-chronology'
+  | 'concept-artwork'
+  | 'unverified';
+
+export interface MovieSourceReference {
+  id: string;
+  category: SourceVerificationCategory;
+  categoryLabel: string;
+  title: string;
+  detail: string;
+  url?: string;
+  urlLabel?: string;
+}
+
 export type MovieEnvironmentRealm =
   | 'cosmic-space'
   | 'earth-metropolis'

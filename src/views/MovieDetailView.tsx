@@ -17,6 +17,7 @@ import {
   CHARACTER_BY_ID,
   getMovieChronologyPosition,
   getMovieReleasePosition,
+  getMovieSourceTransparency,
   MOVIE_BY_ID,
   MOVIES,
   SAGA_BY_ID,
@@ -89,6 +90,15 @@ export function MovieDetailView({
   const specificBranch = getMovieSpecificContinuityBranch(movie);
   const watchPathStatus = getMovieWatchPathStatus(movie.id, selectedWatchPath);
   const adjacent = getMovieAdjacentFilms(movie.id, adjacentOrdering);
+  const sourceReferences = getMovieSourceTransparency(movie);
+
+  const sourceAccentByCategory = {
+    'official-studio': '#38BDF8',
+    'verified-third-party': '#34D399',
+    'fan-curated-chronology': '#C084FC',
+    'concept-artwork': '#E2B76E',
+    unverified: '#FB7185',
+  } as const;
 
   return (
     <main className="relative z-10 min-h-screen pt-24 pb-20 px-4 sm:px-8">
@@ -593,6 +603,57 @@ export function MovieDetailView({
                 </button>
               ))}
             </div>
+          </div>
+        </section>
+        {/* Source Transparency & Verification Provenance */}
+        <section
+          aria-label="Source Transparency and Verification"
+          className="rounded-xl bg-[#070C18]/92 border border-white/10 p-6 space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/10 pb-3">
+            <div>
+              <div className="flex items-center gap-2 text-xs text-[#38BDF8] font-medium">
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                <span>Source Transparency & Provenance</span>
+              </div>
+              <h2 className="font-display text-xl text-white tracking-wide mt-1">
+                Verified Sources & Editorial Classification
+              </h2>
+            </div>
+            <p className="text-xs text-[#9AA8C0]">
+              Distinguishes official studio facts, third-party metadata, curated chronology, concept art & unverified fields
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {sourceReferences.map((ref) => {
+              const accent = sourceAccentByCategory[ref.category];
+              return (
+                <div
+                  key={ref.id}
+                  className="rounded-lg bg-[#0B1222]/90 border border-white/8 p-4 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular">
+                    <span className="font-semibold" style={{ color: accent }}>
+                      {ref.categoryLabel}
+                    </span>
+                    {ref.url && ref.urlLabel && (
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#7DD3FC] hover:text-white transition-colors"
+                      >
+                        <span>{ref.urlLabel}</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                  <div className="text-sm font-semibold text-white">{ref.title}</div>
+                  <p className="text-xs text-[#B8C4D8] leading-relaxed">{ref.detail}</p>
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>

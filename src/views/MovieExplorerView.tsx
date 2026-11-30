@@ -301,7 +301,7 @@ export function MovieExplorerView({
                 Cinematic Movie Showcase
               </h1>
               <p className="text-sm text-[#A8B3C7] max-w-2xl">
-                Browse all 74 theatrical releases grouped strictly by studio continuity—never merging MCU canon with Fox X-Men, Raimi Spider-Man, Amazing Spider-Man, Fox Fantastic Four, or Sony Venom.
+                Browse all {allMovies.length} theatrical releases grouped strictly by studio continuity—never merging MCU canon with Fox X-Men, Raimi Spider-Man, Amazing Spider-Man, Fox Fantastic Four, or Sony Venom.
                 {onOpenWatchGuide && (
                   <>
                     {' '}

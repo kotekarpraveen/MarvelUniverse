@@ -11,7 +11,12 @@ import {
   Sparkles,
   Tv,
 } from 'lucide-react';
-import { MOVIE_BY_ID } from '../../data';
+import {
+  MCU_FIRST_RELEASE_YEAR,
+  MCU_LATEST_RELEASE_YEAR,
+  MCU_THEATRICAL_COUNT,
+  MOVIE_BY_ID,
+} from '../../data';
 import {
   CONTINUITY_BRANCH_BY_ID,
   getMovieSpecificContinuityBranch,
@@ -385,7 +390,7 @@ export function WatchGuideHub({
           </h2>
           <p className="text-sm sm:text-base text-[#D5DDEB] leading-relaxed">
             Not every Marvel movie happens in the same universe. Start with the main{' '}
-            <strong className="text-white">Marvel Cinematic Universe (MCU)</strong>—37 interconnected Marvel Studios films beginning with{' '}
+            <strong className="text-white">Marvel Cinematic Universe (MCU)</strong>—{MCU_THEATRICAL_COUNT} interconnected Marvel Studios films beginning with{' '}
             <strong className="text-white">Iron Man (2008)</strong>—while keeping older Fox and Sony film series in their own separate continuities until multiverse crossovers bridge them.
           </p>
         </div>
@@ -446,7 +451,7 @@ export function WatchGuideHub({
                 <Sparkles className="w-4 h-4" aria-hidden="true" />
               </div>
               <h3 className="font-display text-lg font-semibold text-white">
-                MCU Release Order (37 Films)
+                MCU Release Order ({MCU_THEATRICAL_COUNT} Films)
               </h3>
               <p className="text-xs text-[#C1CCDF] leading-relaxed">
                 Starts with Iron Man (2008) → The Avengers (2012) → Endgame (2019) → Phase Six. Best for first-time viewers.
@@ -523,7 +528,9 @@ export function WatchGuideHub({
           <div className="rounded-xl bg-[#0B1222]/90 border border-white/10 p-5 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-white">MCU Release Order (Recommended First Watch)</span>
-              <span className="font-mono-tabular text-[#38BDF8]">2008 → 2025</span>
+              <span className="font-mono-tabular text-[#38BDF8]">
+                {MCU_FIRST_RELEASE_YEAR} → {MCU_LATEST_RELEASE_YEAR}
+              </span>
             </div>
             <p className="text-xs text-[#B8C4D8] leading-relaxed">
               Follows the exact calendar order Marvel Studios released films in theaters. Preserves twists, post-credits teases, and natural character introductions.
@@ -539,7 +546,7 @@ export function WatchGuideHub({
           <div className="rounded-xl bg-[#0B1222]/90 border border-white/10 p-5 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-white">MCU Story Chronology (Best for Rewatches)</span>
-              <span className="font-mono-tabular text-[#E2B76E]">1942 → 2027+</span>
+              <span className="font-mono-tabular text-[#E2B76E]">1942 → 2028+</span>
             </div>
             <p className="text-xs text-[#B8C4D8] leading-relaxed">
               Orders official MCU stories by when events happen inside the universe. Note that prequels like Captain Marvel (2019) and Black Widow (2021) include post-credits scenes referencing later films.

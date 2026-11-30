@@ -5,7 +5,11 @@
     "continuityCategory": "Marvel Cinematic Universe",
     "span": "2008 – 2019 (Phases 1 – 3 · 23 Films)",
     "description": "An eleven-year serialized cinematic architecture uniting earthbound engineers, soldiers, Asgardian gods, cosmic misfits, and mystic guardians toward a single reckoning over the six Infinity Stones.",
-    "keyThemes": ["Found Family", "Responsibility of Power", "Sacrifice & Legacy"],
+    "keyThemes": [
+      "Found Family",
+      "Responsibility of Power",
+      "Sacrifice & Legacy"
+    ],
     "accentHex": "#38BDF8",
     "phases": [
       {
@@ -65,9 +69,13 @@
     "id": "multiverse-saga",
     "name": "The Multiverse Saga",
     "continuityCategory": "Marvel Cinematic Universe",
-    "span": "2021 – Present (Phases 4 – 6 · 14 Theatrical Films)",
+    "span": "2021 – 2026 (Phases 4 – 6 · 15 Theatrical Films)",
     "description": "In the aftermath of the Time Heist and the fracturing of the Sacred Timeline, dimensional boundaries erode—drawing legacy Spider-Man and X-Men continuities, alternate Earths, and existential incursions into collision.",
-    "keyThemes": ["Alternate Identities", "Grief Across Realities", "Incursion Consequences"],
+    "keyThemes": [
+      "Alternate Identities",
+      "Grief Across Realities",
+      "Incursion Consequences"
+    ],
     "accentHex": "#9333EA",
     "phases": [
       {
@@ -96,11 +104,12 @@
         "focus": "Quantum empires, the Guardians' farewell, jump-point rifts, the TVA bridging Earth-10005, and a new world order on Earth."
       },
       {
-        "name": "Phase Six: New Horizon Launch (2025 – Present)",
+        "name": "Phase Six: New Horizon & Street-Level Reckoning (2025 – 2026)",
         "movieIds": [
-          "fantastic-four-first-steps-2025"
+          "fantastic-four-first-steps-2025",
+          "spider-man-brand-new-day-2026"
         ],
-        "focus": "Entering a retro-futuristic alternate Earth with Marvel's First Family as the Multiverse Saga builds toward convergence."
+        "focus": "Launching Marvel’s First Family on a retro-1960s alternate Earth and returning to an anonymous Peter Parker in New York as the Multiverse Saga converges toward Avengers: Doomsday."
       }
     ],
     "keyCharacterIds": [
@@ -112,7 +121,9 @@
       "captain-marvel",
       "mister-fantastic",
       "deadpool",
-      "wolverine"
+      "wolverine",
+      "yelena-belova",
+      "punisher"
     ]
   },
   {
@@ -121,7 +132,11 @@
     "continuityCategory": "X-Men Film Continuity",
     "span": "2000 – 2024 (Earth-10005 · 13 Films + Crossover)",
     "description": "Twenty-four years of mutant cinema across original, prequel, Wolverine solo, Deadpool, and spin-off chapters—anchored by Logan's endurance and Charles Xavier's dream.",
-    "keyThemes": ["Evolution & Fear", "Rewriting Fate", "Survival & Grace"],
+    "keyThemes": [
+      "Evolution & Fear",
+      "Rewriting Fate",
+      "Survival & Grace"
+    ],
     "accentHex": "#E2B76E",
     "phases": [
       {
@@ -163,7 +178,11 @@
         "focus": "Wade Wilson's chaotic rise, gothic young-mutant survival, and the TVA mission saving Earth-10005."
       }
     ],
-    "keyCharacterIds": ["wolverine", "deadpool", "professor-x"]
+    "keyCharacterIds": [
+      "wolverine",
+      "deadpool",
+      "professor-x"
+    ]
   },
   {
     "id": "spider-multiverse-web",
@@ -171,7 +190,11 @@
     "continuityCategory": "Spider-Man Film Continuities",
     "span": "2002 – Present (Raimi · Webb · Animated Spider-Verse)",
     "description": "Three independent Sony Spider-Man lineages—Sam Raimi's trilogy, Marc Webb's duology, and the Oscar-winning animated Spider-Verse—intertwining with MCU Peter Parker across realities.",
-    "keyThemes": ["Power & Responsibility", "Mentorship Across Worlds", "Leap of Faith"],
+    "keyThemes": [
+      "Power & Responsibility",
+      "Mentorship Across Worlds",
+      "Leap of Faith"
+    ],
     "accentHex": "#C81E3A",
     "phases": [
       {
@@ -201,7 +224,10 @@
         "focus": "Animated collider rifts, live-action convergence of three Peter Parkers, and Earth-928's Spider-Society."
       }
     ],
-    "keyCharacterIds": ["spider-man", "doctor-strange"]
+    "keyCharacterIds": [
+      "spider-man",
+      "doctor-strange"
+    ]
   },
   {
     "id": "ssu-symbiote-saga",
@@ -209,7 +235,11 @@
     "continuityCategory": "Sony Spider-Man Universe",
     "span": "2018 – 2024 (Earth-688 · 6 Theatrical Films)",
     "description": "Sony Pictures' standalone anti-hero continuity led by Tom Hardy's Venom trilogy alongside Morbius, Madame Web, and Kraven the Hunter—kept clearly distinct from MCU canon.",
-    "keyThemes": ["Symbiotic Duality", "Anti-Hero Survival", "Adjacent Realities"],
+    "keyThemes": [
+      "Symbiotic Duality",
+      "Anti-Hero Survival",
+      "Adjacent Realities"
+    ],
     "accentHex": "#818CF8",
     "phases": [
       {
@@ -231,7 +261,10 @@
         "focus": "Living vampire science, clairvoyant origins, and Sergei Kravinoff's hunt."
       }
     ],
-    "keyCharacterIds": ["venom", "spider-man"]
+    "keyCharacterIds": [
+      "venom",
+      "spider-man"
+    ]
   },
   {
     "id": "fantastic-four-continuities",
@@ -239,7 +272,11 @@
     "continuityCategory": "Alternate Realities & Crossovers",
     "span": "2005 – 2025 (3 Separate Cinematic Realities)",
     "description": "Marvel's First Family across three distinct cinematic interpretations: Tim Story's 2005–2007 duology (Earth-121698), Josh Trank's 2015 reimagining (Earth-15866), and MCU Phase Six's retro-1960s First Steps.",
-    "keyThemes": ["Cosmic Exploration", "Scientific Curiosity", "First Family Bond"],
+    "keyThemes": [
+      "Cosmic Exploration",
+      "Scientific Curiosity",
+      "First Family Bond"
+    ],
     "accentHex": "#38BDF8",
     "phases": [
       {
@@ -259,7 +296,9 @@
         "focus": "Planet Zero's darker reimagining contrasted with Marvel Studios' retro-futuristic First Steps."
       }
     ],
-    "keyCharacterIds": ["mister-fantastic", "deadpool"]
+    "keyCharacterIds": [
+      "mister-fantastic"
+    ]
   },
   {
     "id": "independent-pioneer-era",
@@ -267,7 +306,11 @@
     "continuityCategory": "Other Marvel Film Continuities",
     "span": "1998 – 2014 (8 Standalone Realities)",
     "description": "The gothic Blade trilogy that ignited modern superhero cinema alongside standalone pre-MCU dramas (Ang Lee's Hulk, Daredevil, The Punisher, Ghost Rider) and Disney Animation's Marvel-inspired Big Hero 6.",
-    "keyThemes": ["Nocturnal Pioneers", "Standalone Mythos", "Animated Innovation"],
+    "keyThemes": [
+      "Nocturnal Pioneers",
+      "Standalone Mythos",
+      "Animated Innovation"
+    ],
     "accentHex": "#C81E3A",
     "phases": [
       {
@@ -291,6 +334,11 @@
         "focus": "Independent Marvel theatrical realities preserved cleanly outside MCU canon."
       }
     ],
-    "keyCharacterIds": ["blade", "daredevil", "hulk"]
+    "keyCharacterIds": [
+      "blade",
+      "daredevil",
+      "hulk",
+      "punisher"
+    ]
   }
 ]

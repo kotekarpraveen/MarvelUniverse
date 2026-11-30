@@ -200,6 +200,55 @@ export function AboutView({ onNavigate }: AboutViewProps) {
               </ul>
             </div>
           </div>
+
+          {/* 5-Tier Source Transparency Classification */}
+          <div className="space-y-2.5 pt-2 border-t border-white/10">
+            <h3 className="font-display text-base text-white">
+              Source Transparency & Verification Taxonomy
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+              <div className="rounded-lg bg-[#0B1222] border border-white/8 p-3.5 space-y-1">
+                <div className="font-mono-tabular font-semibold text-[#38BDF8]">
+                  Official Studio Info
+                </div>
+                <p className="text-[#9AA8C0] leading-relaxed">
+                  Theatrical release dates, directors, studio continuities, verified runtimes, and official studio YouTube trailers.
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#0B1222] border border-white/8 p-3.5 space-y-1">
+                <div className="font-mono-tabular font-semibold text-[#34D399]">
+                  Verified 3rd-Party
+                </div>
+                <p className="text-[#9AA8C0] leading-relaxed">
+                  Cross-checked TMDB movie & person IDs, theatrical posters, backdrops, and credited actor portraits with direct source links.
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#0B1222] border border-white/8 p-3.5 space-y-1">
+                <div className="font-mono-tabular font-semibold text-[#C084FC]">
+                  Fan-Curated Chronology
+                </div>
+                <p className="text-[#9AA8C0] leading-relaxed">
+                  Approximate in-universe year estimates and curated watch paths (such as the Avengers: Doomsday Prep Path).
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#0B1222] border border-white/8 p-3.5 space-y-1">
+                <div className="font-mono-tabular font-semibold text-[#E2B76E]">
+                  Concept Artwork
+                </div>
+                <p className="text-[#9AA8C0] leading-relaxed">
+                  Original MARVELVERSE 16:9 environmental backdrops when a verified widescreen TMDB backdrop is unavailable.
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#0B1222] border border-white/8 p-3.5 space-y-1">
+                <div className="font-mono-tabular font-semibold text-[#FB7185]">
+                  Unverified Info
+                </div>
+                <p className="text-[#9AA8C0] leading-relaxed">
+                  Missing official trailer URLs, disputed timeline branches, and unreleased films kept explicitly labeled and never invented.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Independent Disclaimer & IP Stewardship */}

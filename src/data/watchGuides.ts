@@ -1,4 +1,12 @@
-import { MOVIE_BY_ID, MOVIES, SERIES } from './index';
+import {
+  MCU_FIRST_RELEASE_YEAR,
+  MCU_LATEST_RELEASE_YEAR,
+  MCU_THEATRICAL_COUNT,
+  MCU_THEATRICAL_MOVIES,
+  MOVIE_BY_ID,
+  MOVIES,
+  SERIES,
+} from './index';
 import type { Movie } from '../types/multiverse';
 
 export type ContinuityBranchId =
@@ -97,52 +105,14 @@ export const CONTINUITY_BRANCHES: ContinuityBranchSpec[] = [
     studioLabel: 'Marvel Studios',
     isMcuCanon: true,
     canonLabel: 'Official MCU Canon',
-    span: '2008 – 2025 (37 Theatrical Films)',
+    span: `${MCU_FIRST_RELEASE_YEAR} – ${MCU_LATEST_RELEASE_YEAR} (${MCU_THEATRICAL_COUNT} Theatrical Films)`,
     accentHex: '#38BDF8',
     summary:
-      'The primary interconnected Marvel Studios film saga beginning with Iron Man (2008) across Phases 1–6. Note: The Fantastic Four: First Steps (2025) is an official MCU Phase Six film set on a retro-1960s alternate Earth within the Multiverse Saga.',
+      'The primary interconnected Marvel Studios film saga beginning with Iron Man (2008) across Phases 1–6—including Phase Six’s retro-1960s The Fantastic Four: First Steps (2025) and Spider-Man: Brand New Day (2026).',
     canonBoundaryNote:
       'Official Marvel Studios continuity. Referred to on-screen as Earth-616 in Doctor Strange in the Multiverse of Madness and catalogued as Earth-199999 in Marvel reference handbooks.',
     linkedUniverseId: 'mcu-earth-199999',
-    movieIds: [
-      'iron-man-2008',
-      'the-incredible-hulk-2008',
-      'iron-man-2-2010',
-      'thor-2011',
-      'captain-america-the-first-avenger-2011',
-      'the-avengers-2012',
-      'iron-man-3-2013',
-      'thor-the-dark-world-2013',
-      'captain-america-the-winter-soldier-2014',
-      'guardians-of-the-galaxy-2014',
-      'avengers-age-of-ultron-2015',
-      'ant-man-2015',
-      'captain-america-civil-war-2016',
-      'doctor-strange-2016',
-      'guardians-of-the-galaxy-vol-2-2017',
-      'spider-man-homecoming-2017',
-      'thor-ragnarok-2017',
-      'black-panther-2018',
-      'avengers-infinity-war-2018',
-      'ant-man-and-the-wasp-2018',
-      'captain-marvel-2019',
-      'avengers-endgame-2019',
-      'spider-man-far-from-home-2019',
-      'black-widow-2021',
-      'shang-chi-2021',
-      'eternals-2021',
-      'spider-man-no-way-home-2021',
-      'doctor-strange-multiverse-of-madness-2022',
-      'thor-love-and-thunder-2022',
-      'black-panther-wakanda-forever-2022',
-      'ant-man-quantumania-2023',
-      'guardians-of-the-galaxy-vol-3-2023',
-      'the-marvels-2023',
-      'deadpool-and-wolverine-2024',
-      'captain-america-brave-new-world-2025',
-      'thunderbolts-2025',
-      'fantastic-four-first-steps-2025',
-    ],
+    movieIds: MCU_THEATRICAL_MOVIES.map((m) => m.id),
     crossoverMovieIds: [
       'spider-man-no-way-home-2021',
       'doctor-strange-multiverse-of-madness-2022',
@@ -593,20 +563,28 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
           'Launches MCU Phase Six by introducing Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm on a retro-1960s alternate Earth directly before Doomsday.',
         canonNote: 'Official MCU Phase Six · Retro-1960s Alternate Earth',
       },
+      {
+        movieId: 'spider-man-brand-new-day-2026',
+        tier: 'essential-mcu',
+        stepNumber: 13,
+        reason:
+          'Latest released MCU Phase Six theatrical film: follows an anonymous Peter Parker four years after No Way Home alongside Frank Castle, Bruce Banner, and Yelena Belova right before Avengers: Doomsday.',
+        canonNote: 'Official MCU Phase Six · Earth-616',
+      },
 
       // Tier 2: Important Multiverse-Related Films
       {
         movieId: 'spider-man-no-way-home-2021',
         tier: 'important-multiverse',
-        stepNumber: 13,
+        stepNumber: 14,
         reason:
-          'Demonstrates how a fractured spell tears open the barrier between MCU Earth-616 and Sony’s Raimi and Webb Spider-Man continuities.',
+          'Demonstrates how a fractured spell tears open the barrier between MCU Earth-616 and Sony’s Raimi and Webb Spider-Man continuities—and sets up Peter’s Brand New Day status quo.',
         canonNote: 'Official MCU Phase Four · Multiverse Crossover',
       },
       {
         movieId: 'doctor-strange-multiverse-of-madness-2022',
         tier: 'important-multiverse',
-        stepNumber: 14,
+        stepNumber: 15,
         reason:
           'Defines incursions, alternate universes (Earth-838), and dreamwalking—the core rules driving the Multiverse Saga’s escalating crisis.',
         canonNote: 'Official MCU Phase Four · Earth-616 & Earth-838',
@@ -614,7 +592,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'ant-man-quantumania-2023',
         tier: 'important-multiverse',
-        stepNumber: 15,
+        stepNumber: 16,
         reason:
           'Explores the Quantum Realm outside normal spacetime and shows how multiverse conflicts ripple across parallel realities.',
         canonNote: 'Official MCU Phase Five · Quantum Realm',
@@ -622,7 +600,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'the-marvels-2023',
         tier: 'important-multiverse',
-        stepNumber: 16,
+        stepNumber: 17,
         reason:
           'Ends with Monica Rambeau sealing a spatial tear from the opposite side, stranding her in an alternate universe populated by X-Men-linked figures.',
         canonNote: 'Official MCU Phase Five · Multiverse Rift',
@@ -630,7 +608,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'deadpool-and-wolverine-2024',
         tier: 'important-multiverse',
-        stepNumber: 17,
+        stepNumber: 18,
         reason:
           'Bridges Fox’s Earth-10005 directly with the TVA and the Void, showing how separate legacy universes interact with the MCU’s multiverse framework.',
         canonNote: 'Official MCU Phase Five · Earth-10005 & The Void',
@@ -640,7 +618,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'x-men-2000',
         tier: 'optional-legacy',
-        stepNumber: 18,
+        stepNumber: 19,
         reason:
           'Introduces Fox’s original mutant universe (Earth-10005), Hugh Jackman’s Wolverine, and Patrick Stewart’s Professor X.',
         canonNote: 'Separate Fox Continuity · Not MCU',
@@ -648,7 +626,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'x-men-days-of-future-past-2014',
         tier: 'optional-legacy',
-        stepNumber: 19,
+        stepNumber: 20,
         reason:
           'Unites both Fox X-Men generations and demonstrates timeline branching inside Earth-10005.',
         canonNote: 'Separate Fox Continuity · Not MCU',
@@ -656,7 +634,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'logan-2017',
         tier: 'optional-legacy',
-        stepNumber: 20,
+        stepNumber: 21,
         reason:
           'Provides the emotional backdrop for Wolverine’s legacy directly referenced throughout Deadpool & Wolverine.',
         canonNote: 'Separate Fox Continuity · Not MCU',
@@ -664,7 +642,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'spider-man-2002',
         tier: 'optional-legacy',
-        stepNumber: 21,
+        stepNumber: 22,
         reason:
           'Establishes Tobey Maguire’s Spider-Man and Green Goblin (Earth-96283) for full payoff in Spider-Man: No Way Home.',
         canonNote: 'Separate Raimi Continuity · Not MCU',
@@ -672,7 +650,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'the-amazing-spider-man-2012',
         tier: 'optional-legacy',
-        stepNumber: 22,
+        stepNumber: 23,
         reason:
           'Introduces Andrew Garfield’s Peter Parker (Earth-120703) ahead of his multiverse return in No Way Home.',
         canonNote: 'Separate Webb Continuity · Not MCU',
@@ -680,7 +658,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'fantastic-four-2005',
         tier: 'optional-legacy',
-        stepNumber: 23,
+        stepNumber: 24,
         reason:
           'Shows the earlier Fox Fantastic Four reality (Earth-121698), clarifying how it differs from MCU Phase Six’s First Steps—plus a Void cameo tie-in.',
         canonNote: 'Separate Fox Continuity · Not MCU',
@@ -688,7 +666,7 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
       {
         movieId: 'venom-2018',
         tier: 'optional-legacy',
-        stepNumber: 24,
+        stepNumber: 25,
         reason:
           'Introduces Sony’s separate Earth-688 Venom continuity, which briefly brushes against MCU Earth-616 during No Way Home.',
         canonNote: 'Separate Sony SSU Continuity · Not MCU',
@@ -701,9 +679,9 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
     shortTitle: 'MCU Starter Path',
     recommendationLabel: 'Fan-Curated Watch Recommendation',
     subtitle:
-      'New to Marvel? Start with these 10 milestone MCU films in release order to experience the full arc from Iron Man (2008) through the Multiverse Saga without getting overwhelmed.',
+      'New to Marvel? Start with these 11 milestone MCU films in release order to experience the full arc from Iron Man (2008) through Phase Six without getting overwhelmed.',
     editorialDisclosure:
-      'Curated beginner recommendation focusing strictly on official Marvel Studios MCU films so newcomers can grasp the core story before branching into all 37 MCU entries or separate legacy universes.',
+      `Curated beginner recommendation focusing strictly on official Marvel Studios MCU films so newcomers can grasp the core story before branching into all ${MCU_THEATRICAL_COUNT} MCU entries or separate legacy universes.`,
     tiers: [
       {
         id: 'essential-mcu',
@@ -791,15 +769,21 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
         reason: 'Launches MCU Phase Six on a fresh retro-1960s alternate Earth.',
         canonNote: 'Official MCU Phase Six',
       },
+      {
+        movieId: 'spider-man-brand-new-day-2026',
+        tier: 'important-multiverse',
+        stepNumber: 11,
+        reason: 'Brings you up to date with the newest released Phase Six film on Earth-616 ahead of Avengers: Doomsday.',
+        canonNote: 'Official MCU Phase Six',
+      },
     ],
   },
   {
     id: 'mcu-complete',
-    title: 'Complete MCU Release Order (All 37 Films)',
-    shortTitle: 'Complete MCU (37)',
+    title: `Complete MCU Release Order (All ${MCU_THEATRICAL_COUNT} Films)`,
+    shortTitle: `Complete MCU (${MCU_THEATRICAL_COUNT})`,
     recommendationLabel: 'Official Release Sequence',
-    subtitle:
-      'Every official Marvel Studios theatrical release from Iron Man (2008) through The Fantastic Four: First Steps (2025), strictly excluding separate Fox and Sony studio continuities.',
+    subtitle: `Every official Marvel Studios theatrical release from Iron Man (${MCU_FIRST_RELEASE_YEAR}) through ${MCU_THEATRICAL_MOVIES[MCU_THEATRICAL_MOVIES.length - 1]?.title ?? 'Phase Six'} (${MCU_LATEST_RELEASE_YEAR}), strictly excluding separate Fox and Sony studio continuities.`,
     editorialDisclosure:
       'Official Marvel Studios theatrical release sequence (Phases 1–6). Recommended for viewers who want every detail, post-credits tease, and surprise in original cinema order.',
     tiers: [
@@ -807,22 +791,17 @@ export const WATCH_PATHS: WatchPathDefinition[] = [
         id: 'essential-mcu',
         label: 'Official MCU Theatrical Sequence (Phases 1–6)',
         shortLabel: 'Official MCU',
-        description: 'All 37 official Marvel Studios theatrical films in calendar release order.',
+        description: `All ${MCU_THEATRICAL_COUNT} official Marvel Studios theatrical films in calendar release order.`,
         accentHex: '#38BDF8',
       },
     ],
-    entries: CONTINUITY_BRANCHES[0].movieIds.map((movieId, idx) => {
-      const m = MOVIE_BY_ID[movieId];
-      return {
-        movieId,
-        tier: 'essential-mcu' as WatchPathTierId,
-        stepNumber: idx + 1,
-        reason: m
-          ? `${m.phaseLabel} theatrical chapter (${m.releaseYear}) in the official Marvel Studios release sequence.`
-          : 'Official Marvel Studios theatrical chapter.',
-        canonNote: m ? `Official MCU · ${m.phaseLabel}` : 'Official MCU',
-      };
-    }),
+    entries: MCU_THEATRICAL_MOVIES.map((m, idx) => ({
+      movieId: m.id,
+      tier: 'essential-mcu' as WatchPathTierId,
+      stepNumber: idx + 1,
+      reason: `${m.phaseLabel} theatrical chapter (${m.releaseYear}) in the official Marvel Studios release sequence.`,
+      canonNote: `Official MCU · ${m.phaseLabel}`,
+    })),
   },
 ];
 
@@ -832,7 +811,7 @@ export const WATCH_PATH_BY_ID: Record<WatchPathId, WatchPathDefinition> =
     WatchPathDefinition
   >;
 
-export const OPTIONAL_DOOMSDAY_SERIES_IDS = ['loki-series', 'wandavision-series'];
+export const OPTIONAL_DOOMSDAY_SERIES_IDS = ['series-loki', 'series-wandavision'];
 
 export function getOptionalDoomsdaySeries() {
   return OPTIONAL_DOOMSDAY_SERIES_IDS.map((id) =>

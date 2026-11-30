@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { ArrowRight, ExternalLink, GitBranch, Info, Sparkles } from 'lucide-react';
-import { MOVIE_BY_ID, UNIVERSE_BY_ID } from '../../data';
+import {
+  MCU_RELEASE_YEAR_RANGE,
+  MCU_THEATRICAL_COUNT,
+  MOVIE_BY_ID,
+  UNIVERSE_BY_ID,
+} from '../../data';
 import {
   CONTINUITY_BRANCH_BY_ID,
   CONTINUITY_BRANCHES,
@@ -57,7 +62,7 @@ const SVG_BRANCH_LAYOUT: {
     endX: 1020,
     nodeX: 270,
     label: 'MCU Sacred Timeline (Main Spine)',
-    sublabel: 'Earth-616 / Earth-199999 · 37 Official Marvel Studios Films (2008–2025)',
+    sublabel: `Earth-616 / Earth-199999 · ${MCU_THEATRICAL_COUNT} Official Marvel Studios Films (${MCU_RELEASE_YEAR_RANGE})`,
     color: '#38BDF8',
     isMcu: true,
   },

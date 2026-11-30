@@ -192,8 +192,7 @@
       "spider-man-homecoming-2017",
       "avengers-infinity-war-2018",
       "avengers-endgame-2019",
-      "captain-america-brave-new-world-2025",
-      "thunderbolts-2025"
+      "captain-america-brave-new-world-2025"
     ],
     "storyArcs": [
       "World War II & The Valkyrie Sacrifice",
@@ -345,7 +344,7 @@
       "avengers-infinity-war-2018",
       "avengers-endgame-2019",
       "shang-chi-2021",
-      "captain-america-brave-new-world-2025"
+      "spider-man-brand-new-day-2026"
     ],
     "storyArcs": [
       "Fugitive Years & Duel with Abomination",
@@ -375,6 +374,13 @@
         "title": "Restoring Half of All Life",
         "eventSummary": "Merges Banner's intellect with Hulk's gamma resilience to survive wielding the Nano Gauntlet.",
         "turningPoint": "Turns Banner's lifelong curse into the very gift that brings billions home."
+      },
+      {
+        "year": "2028",
+        "movieId": "spider-man-brand-new-day-2026",
+        "title": "Return to New York’s Streets",
+        "eventSummary": "Bruce Banner crosses paths with an anonymous Spider-Man amid New York’s escalating Phase Six crisis.",
+        "turningPoint": "Reconnects Banner with Earth-616’s next generation of defenders before Doomsday."
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
@@ -409,8 +415,7 @@
       "captain-america-civil-war-2016",
       "black-widow-2021",
       "avengers-infinity-war-2018",
-      "avengers-endgame-2019",
-      "thunderbolts-2025"
+      "avengers-endgame-2019"
     ],
     "storyArcs": [
       "Wiping the Red from Her Ledger",
@@ -707,7 +712,7 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "firstAppearanceMovieId": "avengers-age-of-ultron-2015",
-    "firstAppearanceLabel": "Avengers: Age of Ultron (2015)",
+    "firstAppearanceLabel": "Captain America: The Winter Soldier (2014, mid-credits) · Starring debut in Age of Ultron (2015)",
     "role": "Chaos Magic Nexus Being",
     "summary": "Forged by grief in Sokovia and amplified by the Mind Stone, Wanda Maximoff transformed from reluctant Avenger into the mythic Scarlet Witch—capable of reshaping reality itself and shaking the foundations of the multiverse.",
     "portraitUrl": "https://image.tmdb.org/t/p/w500/kV1PPpUtxRE7lXYvur7DW41LEDn.jpg",
@@ -717,6 +722,7 @@
     "secondaryHex": "#9333EA",
     "environmentPreset": "dark-dimension",
     "connectedMovieIds": [
+      "captain-america-the-winter-soldier-2014",
       "avengers-age-of-ultron-2015",
       "captain-america-civil-war-2016",
       "avengers-infinity-war-2018",
@@ -857,8 +863,8 @@
       "spider-man-far-from-home-2019",
       "spider-man-no-way-home-2021",
       "spider-man-across-the-spider-verse-2023",
-      "venom-2018",
-      "madame-web-2024"
+      "venom-let-there-be-carnage-2021",
+      "spider-man-brand-new-day-2026"
     ],
     "storyArcs": [
       "Queens Origins & Stark Mentorship",
@@ -907,6 +913,13 @@
         "title": "Erasing Peter Parker to Save Reality",
         "eventSummary": "Unites with his Earth-96283 and Earth-120703 variants at Liberty Island before asking Strange to erase every memory of Peter Parker.",
         "turningPoint": "Becomes an independent, anonymous Spider-Man."
+      },
+      {
+        "year": "2028",
+        "movieId": "spider-man-brand-new-day-2026",
+        "title": "A Brand New Day in New York",
+        "eventSummary": "Operating anonymously four years after the world forgot Peter Parker, Spider-Man confronts a citywide underworld plot alongside Frank Castle, Bruce Banner, and Yelena Belova.",
+        "turningPoint": "Re-establishes Spider-Man as a self-reliant street-level hero at the threshold of Phase Six."
       }
     ],
     "heroBackdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
@@ -1185,7 +1198,6 @@
       "x-men-days-of-future-past-2014",
       "x-men-apocalypse-2016",
       "logan-2017",
-      "the-new-mutants-2020",
       "deadpool-and-wolverine-2024"
     ],
     "storyArcs": [
@@ -1253,7 +1265,7 @@
     "universeId": "xmen-earth-10005",
     "continuityCategory": "X-Men Film Continuity",
     "firstAppearanceMovieId": "deadpool-2016",
-    "firstAppearanceLabel": "Deadpool (2016)",
+    "firstAppearanceLabel": "Deadpool (2016) · Earlier variant in X-Men Origins: Wolverine (2009)",
     "role": "Irreverent Anti-Hero & Multiverse Disruptor",
     "summary": "Armed with an accelerated healing factor, katana blades, and relentless self-awareness, Wade Wilson stumbled from personal vendetta into TVA custody—ultimately fighting beside Wolverine to preserve the home and friends he loves.",
     "portraitUrl": "https://image.tmdb.org/t/p/w500/trzgptffGvAlAT6MEu01fz47cLW.jpg",
@@ -1266,8 +1278,7 @@
       "x-men-origins-wolverine-2009",
       "deadpool-2016",
       "deadpool-2-2018",
-      "deadpool-and-wolverine-2024",
-      "fantastic-four-2005"
+      "deadpool-and-wolverine-2024"
     ],
     "storyArcs": [
       "Weapon X Experiment & Hunting Ajax",
@@ -1333,7 +1344,6 @@
       "blade-1998",
       "blade-2-2002",
       "blade-trinity-2004",
-      "ghost-rider-2007",
       "eternals-2021",
       "deadpool-and-wolverine-2024"
     ],
@@ -1475,9 +1485,7 @@
       "venom-2018",
       "venom-let-there-be-carnage-2021",
       "spider-man-no-way-home-2021",
-      "morbius-2022",
-      "venom-the-last-dance-2024",
-      "kraven-the-hunter-2024"
+      "venom-the-last-dance-2024"
     ],
     "storyArcs": [
       "Life Foundation Escape & Bonding in San Francisco",
@@ -1616,7 +1624,6 @@
     "environmentPreset": "dramatic-crimson",
     "connectedMovieIds": [
       "daredevil-2003",
-      "the-punisher-2004",
       "spider-man-no-way-home-2021"
     ],
     "storyArcs": [
@@ -1661,5 +1668,125 @@
     "portraitPath": "/91fFBazOvuNjwjcES2b199Ukspn.jpg",
     "portrayedBy": "Charlie Cox",
     "artworkSourcePersonId": "23458"
+  },
+  {
+    "id": "yelena-belova",
+    "name": "Yelena Belova",
+    "alias": "Black Widow · New Avengers Leader",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "firstAppearanceMovieId": "black-widow-2021",
+    "firstAppearanceLabel": "Black Widow (2021)",
+    "role": "Red Room Survivor & Phase Five/Six Tactical Leader",
+    "summary": "Trained in the Red Room alongside her adoptive sister Natasha Romanoff, Yelena Belova broke free from Dreykov’s conditioning to become the reluctant heart of the Thunderbolts* and a central Phase Six operative.",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/qqDsryavx9rwSMhDAxW6OC7oNQg.jpg",
+    "portraitPath": "/qqDsryavx9rwSMhDAxW6OC7oNQg.jpg",
+    "portrayedBy": "Florence Pugh",
+    "heroBackdropUrl": "/src/assets/images/backdrop_earth_avengers_skyline_1795498963574.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkSource": "TMDB Person Profile API",
+    "artworkSourcePersonId": "1373737",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Florence Pugh (TMDB Person #1373737) — verified cast likeness for Yelena Belova, not official studio character key art.",
+    "imageAlt": "Florence Pugh as Yelena Belova (Black Widow · New Avengers Leader) — verified TMDB actor portrait",
+    "accentHex": "#E2B76E",
+    "secondaryHex": "#38BDF8",
+    "environmentPreset": "earth-metropolis",
+    "connectedMovieIds": [
+      "black-widow-2021",
+      "thunderbolts-2025",
+      "spider-man-brand-new-day-2026"
+    ],
+    "storyArcs": [
+      "Liberation from the Red Room & Sisterhood with Natasha (2021)",
+      "Leading the Thunderbolts* Through the Sentry Crisis (2025)",
+      "Phase Six Street-Level & Avengers Convergence (2026)"
+    ],
+    "alternateVersions": [],
+    "milestones": [
+      {
+        "year": "2016",
+        "movieId": "black-widow-2021",
+        "title": "Shattering the Red Room",
+        "eventSummary": "Reunites with Natasha Romanoff to free every brainwashed Widow across the globe and bring down Dreykov’s airborne fortress.",
+        "turningPoint": "Claims her independence and carries Natasha’s legacy forward."
+      },
+      {
+        "year": "2027",
+        "movieId": "thunderbolts-2025",
+        "title": "Forging the Thunderbolts*",
+        "eventSummary": "Rallies a fractured crew of disillusioned operatives—including Bucky Barnes, Red Guardian, Ghost, and U.S. Agent—to confront Bob / Sentry.",
+        "turningPoint": "Steps out of covert wetwork into public leadership ahead of Phase Six."
+      },
+      {
+        "year": "2028",
+        "movieId": "spider-man-brand-new-day-2026",
+        "title": "Crossing Paths with Spider-Man",
+        "eventSummary": "Intersects with Peter Parker’s investigation in New York as Phase Six’s urban and global threats begin converging.",
+        "turningPoint": "Links the Thunderbolts* directly with New York’s street-level defenders."
+      }
+    ]
+  },
+  {
+    "id": "punisher",
+    "name": "The Punisher",
+    "alias": "Frank Castle",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "firstAppearanceMovieId": "spider-man-brand-new-day-2026",
+    "firstAppearanceLabel": "Spider-Man: Brand New Day (2026, MCU Film) · Standalone film in The Punisher (2004)",
+    "role": "Relentless Street-Level Vigilante",
+    "summary": "A decorated Marine veteran driven by the murder of his family, Frank Castle wages an uncompromising one-man war on organized crime—spanning independent theatrical cinema (2004) and his official MCU theatrical crossover in Spider-Man: Brand New Day (2026).",
+    "portraitUrl": "https://image.tmdb.org/t/p/w500/aSH27tGD4PJoCO54RQnARSSSIQy.jpg",
+    "portraitPath": "/aSH27tGD4PJoCO54RQnARSSSIQy.jpg",
+    "portrayedBy": "Jon Bernthal",
+    "heroBackdropUrl": "/src/assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg",
+    "artworkType": "authorized-actor-portrait",
+    "artworkSource": "TMDB Person Profile API",
+    "artworkSourcePersonId": "19498",
+    "artworkLicenseStatus": "authorized-actor-portrait",
+    "artworkCreditNote": "Actor portrait: Jon Bernthal (TMDB Person #19498) — verified cast likeness for The Punisher, not official studio character key art.",
+    "imageAlt": "Jon Bernthal as The Punisher (Frank Castle) — verified TMDB actor portrait",
+    "accentHex": "#E11D48",
+    "secondaryHex": "#94A3B8",
+    "environmentPreset": "dramatic-crimson",
+    "connectedMovieIds": [
+      "the-punisher-2004",
+      "spider-man-brand-new-day-2026"
+    ],
+    "storyArcs": [
+      "Standalone Theatrical Vengeance Against Howard Saint (2004)",
+      "MCU Street-Level Collision with Spider-Man (2026)"
+    ],
+    "alternateVersions": [
+      {
+        "name": "Earth-58732 Frank Castle (2004)",
+        "universeId": "other-marvel-continuities",
+        "universeLabel": "Standalone Lionsgate Continuity",
+        "note": "Portrayed by Thomas Jane in the 2004 Tampa-set adaptation—separate from MCU canon."
+      },
+      {
+        "name": "Earth-616 Frank Castle (MCU)",
+        "universeId": "mcu-earth-199999",
+        "universeLabel": "Earth-616 (MCU)",
+        "note": "Portrayed by Jon Bernthal, transitioning from New York street-level series into MCU theatrical cinema in Spider-Man: Brand New Day (2026)."
+      }
+    ],
+    "milestones": [
+      {
+        "year": "2004",
+        "movieId": "the-punisher-2004",
+        "title": "Tampa Reckoning (Standalone Continuity)",
+        "eventSummary": "After his family is massacred by Howard Saint’s cartel, Frank Castle systematically dismantles Saint’s criminal empire.",
+        "turningPoint": "Established the character’s modern theatrical skull-emblem iconography outside the MCU."
+      },
+      {
+        "year": "2028",
+        "movieId": "spider-man-brand-new-day-2026",
+        "title": "Collision Course in New York",
+        "eventSummary": "Frank Castle’s lethal pursuit of New York’s underworld collides directly with Spider-Man’s no-kill code during Phase Six.",
+        "turningPoint": "Marks The Punisher’s first official MCU theatrical feature appearance."
+      }
+    ]
   }
 ]

@@ -21,6 +21,7 @@ import type {
   ContinuityCategory,
   Movie,
   MovieArtworkManifestEntry,
+  MovieSourceReference,
   Saga,
   SeriesItem,
   TimelineEventItem,
@@ -178,6 +179,131 @@ export const SERIES_BY_ID: Record<string, SeriesItem> = Object.fromEntries(
 export const SAGA_BY_ID: Record<string, Saga> = Object.fromEntries(
   SAGAS.map((s) => [s.id, s]),
 );
+
+export const MCU_THEATRICAL_MOVIES: Movie[] = MOVIES.filter(
+  (m) => m.continuityCategory === 'Marvel Cinematic Universe',
+).sort(
+  (a, b) =>
+    new Date(a.releaseDate).getTime() - new Date(b.releaseDate).getTime(),
+);
+
+export const MCU_THEATRICAL_COUNT = MCU_THEATRICAL_MOVIES.length;
+export const TOTAL_THEATRICAL_COUNT = MOVIES.length;
+export const TOTAL_CHARACTER_COUNT = CHARACTERS.length;
+
+const mcuYears = MCU_THEATRICAL_MOVIES.map((m) => m.releaseYear).sort((a, b) => a - b);
+export const MCU_FIRST_RELEASE_YEAR = mcuYears[0] ?? 2008;
+export const MCU_LATEST_RELEASE_YEAR = mcuYears[mcuYears.length - 1] ?? 2026;
+export const MCU_RELEASE_YEAR_RANGE = `${MCU_FIRST_RELEASE_YEAR}–${MCU_LATEST_RELEASE_YEAR}`;
+
+export function getMovieSourceTransparency(movie: Movie): MovieSourceReference[] {
+  const refs: MovieSourceReference[] = [];
+  const tmdbId = movie.artworkSourceMovieId ?? MOVIE_ARTWORK_BY_ID[movie.id]?.sourceMovieId ?? null;
+  const manifestEntry = MOVIE_ARTWORK_BY_ID[movie.id];
+
+  // 1. Official Studio Information
+  const studioSourceLabel =
+    movie.continuityCategory === 'Marvel Cinematic Universe'
+      ? 'Marvel Studios / Walt Disney Studios (Sony co-production for Spider-Man titles)'
+      : movie.continuityCategory === 'X-Men Film Continuity'
+        ? '20th Century Studios (formerly 20th Century Fox)'
+        : movie.continuityCategory === 'Spider-Man Film Continuities' ||
+            movie.continuityCategory === 'Sony Spider-Man Universe'
+          ? 'Sony Pictures / Columbia Pictures'
+          : 'Original Theatrical Distributor';
+
+  refs.push({
+    id: 'studio-release',
+    category: 'official-studio',
+    categoryLabel: 'Official Studio Information',
+    title: 'Theatrical Release & Studio Continuity',
+    detail: `Released ${movie.releaseDate} · Directed by ${movie.director} · ${movie.continuityCategory} (${movie.phaseLabel})${movie.runtimeMinutes ? ` · ${movie.runtimeMinutes} min theatrical runtime` : ''}. Distributor: ${studioSourceLabel}.`,
+    url:
+      movie.trailerVerificationStatus === 'verified-official' && movie.officialTrailerUrl
+        ? movie.officialTrailerUrl
+        : undefined,
+    urlLabel:
+      movie.trailerVerificationStatus === 'verified-official' && movie.officialTrailerUrl
+        ? `Official Trailer (${movie.trailerChannelName ?? 'Studio Channel'})`
+        : undefined,
+  });
+
+  // 2. Verified Third-Party Metadata (TMDB)
+  if (tmdbId) {
+    refs.push({
+      id: 'tmdb-metadata',
+      category: 'verified-third-party',
+      categoryLabel: 'Verified Third-Party Metadata',
+      title: `The Movie Database (TMDB #${tmdbId})`,
+      detail: `Verified theatrical poster path (${movie.posterPath ?? 'manifest-matched'}) and core release metadata cross-checked against TMDB movie record #${tmdbId}.`,
+      url: `https://www.themoviedb.org/movie/${tmdbId}`,
+      urlLabel: `View TMDB #${tmdbId}`,
+    });
+  }
+
+  // 3. Fan-Curated Chronology / Timeline Placement
+  refs.push({
+    id: 'chronology-curation',
+    category:
+      movie.chronologyConfidence === 'confirmed'
+        ? 'official-studio'
+        : 'fan-curated-chronology',
+    categoryLabel:
+      movie.chronologyConfidence === 'confirmed'
+        ? 'Official Studio Information'
+        : 'Fan-Curated Chronology',
+    title: `In-Universe Placement (${movie.chronologyConfidence})`,
+    detail: `${movie.chronologyEra}. ${movie.chronologyNote}`,
+  });
+
+  // 4. Concept Artwork Disclosure (when backdrop or poster uses MARVELVERSE concept art)
+  const hasTmdbBackdrop = Boolean(manifestEntry?.backdropPath || movie.backdropPath);
+  if (!hasTmdbBackdrop) {
+    refs.push({
+      id: 'concept-backdrop',
+      category: 'concept-artwork',
+      categoryLabel: 'Concept Artwork',
+      title: 'Widescreen Hero Backdrop',
+      detail:
+        'The 16:9 atmospheric backdrop behind this detail header is original MARVELVERSE environmental concept art; the 2:3 theatrical movie poster is verified TMDB licensed artwork.',
+    });
+  } else {
+    refs.push({
+      id: 'verified-backdrop',
+      category: 'verified-third-party',
+      categoryLabel: 'Verified Third-Party Metadata',
+      title: 'Widescreen Hero Backdrop',
+      detail: `Sourced from verified TMDB widescreen backdrop path (${manifestEntry?.backdropPath ?? movie.backdropPath}) for TMDB #${tmdbId ?? 'record'}.`,
+    });
+  }
+
+  // 5. Unverified Information Disclosure
+  const unverifiedNotes: string[] = [];
+  if (movie.runtimeMinutes === null) {
+    unverifiedNotes.push('Theatrical runtime is not yet verified and is intentionally omitted.');
+  }
+  if (movie.trailerVerificationStatus !== 'verified-official' || !movie.officialTrailerUrl) {
+    unverifiedNotes.push(
+      'Official studio YouTube trailer URL has not yet been independently verified; no third-party re-uploads or search links are substituted.',
+    );
+  }
+  if (movie.chronologyConfidence === 'disputed') {
+    unverifiedNotes.push(
+      'Exact timeline placement is disputed across studio continuity resets or multiverse branches.',
+    );
+  }
+  if (unverifiedNotes.length > 0) {
+    refs.push({
+      id: 'unverified-fields',
+      category: 'unverified',
+      categoryLabel: 'Unverified Information',
+      title: 'Pending or Unverified Details',
+      detail: unverifiedNotes.join(' '),
+    });
+  }
+
+  return refs;
+}
 
 export function getUniverseById(id?: string): Universe | undefined {
   return id ? UNIVERSE_BY_ID[id] : undefined;
@@ -395,22 +521,16 @@ export function getContentCoverageReport(): ContentCoverageReport {
     ),
     futurePlannedAdditions: [
       {
-        title: 'Spider-Man: Brand New Day',
-        continuity: 'Marvel Cinematic Universe (Phase Six)',
-        expectedWindow: '2026',
-        note: 'Upcoming theatrical release — metadata held until official theatrical verification.',
-      },
-      {
         title: 'Avengers: Doomsday',
         continuity: 'Marvel Cinematic Universe (Phase Six)',
-        expectedWindow: '2026',
-        note: 'Upcoming Multiverse Saga convergence event; runtime and final chronology pending.',
+        expectedWindow: 'Dec 18, 2026',
+        note: 'Upcoming Multiverse Saga convergence event; kept separate from released catalog until theatrical release and runtime verification.',
       },
       {
         title: 'Avengers: Secret Wars',
         continuity: 'Marvel Cinematic Universe (Phase Six)',
         expectedWindow: '2027',
-        note: 'Planned Multiverse Saga climax bridging MCU and legacy film continuities.',
+        note: 'Planned Multiverse Saga climax bridging MCU and legacy film continuities; unreleased.',
       },
       {
         title: 'Spider-Man: Beyond the Spider-Verse',

@@ -462,7 +462,8 @@
     "mainCharacterIds": [
       "captain-america",
       "black-widow",
-      "nick-fury"
+      "nick-fury",
+      "scarlet-witch"
     ],
     "connectedMovieIds": [
       "captain-america-the-first-avenger-2011",
@@ -1321,7 +1322,8 @@
     "runtimeMinutes": 134,
     "director": "Cate Shortland",
     "mainCharacterIds": [
-      "black-widow"
+      "black-widow",
+      "yelena-belova"
     ],
     "connectedMovieIds": [
       "captain-america-civil-war-2016",
@@ -1491,7 +1493,8 @@
       "spider-man-far-from-home-2019",
       "spider-man-2002",
       "the-amazing-spider-man-2012",
-      "doctor-strange-multiverse-of-madness-2022"
+      "doctor-strange-multiverse-of-madness-2022",
+      "spider-man-brand-new-day-2026"
     ],
     "storySummary": "When a fractured Runes of Kof-Kol spell cracks the multiverse, villains and two alternate Peter Parkers from Earth-96283 and Earth-120703 cross into MCU New York, forcing Peter's ultimate sacrifice.",
     "chronologyOrder": 27,
@@ -1557,7 +1560,7 @@
     "chronologyEra": "Late 2024 · Earth-838 & Wundagore",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Unfolds across Earth-616, Earth-838, and an incursion-collapsed world shortly after No Way Home.",
-    "officialTrailerUrl": "https://www.youtube.com/watch?v=Wy1OvwA-1Gc",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=aWzlQ2N6qqg",
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
       "environment": "mystic-sanctum",
@@ -1882,7 +1885,7 @@
     "chronologyEra": "2024 / The Void (Outside Time)",
     "chronologyConfidence": "disputed",
     "chronologyNote": "Takes place primarily across Earth-10005 and the timeless Void, bridging Fox's X-Men and Blade continuities directly into Phase Five of the MCU.",
-    "officialTrailerUrl": "https://www.youtube.com/watch?v=gcEgHZJsvsI",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=73_1biulkYk",
     "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
     "visualExperience": {
       "environment": "violet-multiverse",
@@ -1926,8 +1929,7 @@
     "runtimeMinutes": 118,
     "director": "Julius Onah",
     "mainCharacterIds": [
-      "captain-america",
-      "hulk"
+      "captain-america"
     ],
     "connectedMovieIds": [
       "the-incredible-hulk-2008",
@@ -1939,7 +1941,7 @@
     "chronologyEra": "2026 – 2027 · Adamantium Accord",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Directly resolves plot threads from The Incredible Hulk (2008) and Eternals (2021) within Phase Five.",
-    "officialTrailerUrl": null,
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=t2BVzqHT-5s",
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
       "environment": "earth-metropolis",
@@ -1963,10 +1965,11 @@
     "artworkSource": "TMDB Authorized Artwork API",
     "artworkLicenseStatus": "authorized-licensed",
     "imageAlt": "Captain America: Brave New World (2025) theatrical movie poster",
-    "trailerVerificationStatus": "unavailable",
+    "trailerVerificationStatus": "verified-official",
     "posterPath": "/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg",
     "backdropPath": "/ce3prrjh9ZehEl5JinNqr4jIeaB.jpg",
-    "artworkSourceMovieId": "822119"
+    "artworkSourceMovieId": "822119",
+    "trailerChannelName": "Marvel UK"
   },
   {
     "id": "thunderbolts-2025",
@@ -1980,20 +1983,20 @@
     "runtimeMinutes": 127,
     "director": "Jake Schreier",
     "mainCharacterIds": [
-      "black-widow",
-      "captain-america"
+      "yelena-belova"
     ],
     "connectedMovieIds": [
       "black-widow-2021",
       "captain-america-brave-new-world-2025",
-      "fantastic-four-first-steps-2025"
+      "fantastic-four-first-steps-2025",
+      "spider-man-brand-new-day-2026"
     ],
     "storySummary": "Caught in a covert death trap orchestrated by Valentina Allegra de Fontaine, disillusioned operatives Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and U.S. Agent confront the Void inside Sentry.",
     "chronologyOrder": 36,
     "chronologyEra": "2027 · The New Assembly",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Concludes MCU Phase Five and bridges directly toward the arrival of Phase Six.",
-    "officialTrailerUrl": null,
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=Y7m-w9z1GpQ",
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
       "environment": "earth-metropolis",
@@ -2017,10 +2020,11 @@
     "artworkSource": "TMDB Authorized Artwork API",
     "artworkLicenseStatus": "authorized-licensed",
     "imageAlt": "Thunderbolts* (2025) theatrical movie poster",
-    "trailerVerificationStatus": "unavailable",
+    "trailerVerificationStatus": "verified-official",
     "posterPath": "/hqcexYHbiTBfDIdDWxrxPtVndBX.jpg",
     "backdropPath": "/rthMuZfFv4fqEU4JVbgSW9wQ8rs.jpg",
-    "artworkSourceMovieId": "986056"
+    "artworkSourceMovieId": "986056",
+    "trailerChannelName": "Marvel Benelux"
   },
   {
     "id": "fantastic-four-first-steps-2025",
@@ -2031,21 +2035,22 @@
     "continuityCategory": "Marvel Cinematic Universe",
     "sagaId": "multiverse-saga",
     "phaseLabel": "Phase Six",
-    "runtimeMinutes": null,
+    "runtimeMinutes": 114,
     "director": "Matt Shakman",
     "mainCharacterIds": [
       "mister-fantastic"
     ],
     "connectedMovieIds": [
       "thunderbolts-2025",
-      "doctor-strange-multiverse-of-madness-2022"
+      "doctor-strange-multiverse-of-madness-2022",
+      "spider-man-brand-new-day-2026"
     ],
     "storySummary": "Set on a retro-futuristic 1960s alternate Earth, Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm face the cosmic threat of Galactus and the Silver Surfer to launch MCU Phase Six.",
     "chronologyOrder": 37,
     "chronologyEra": "Retro-1960s Alternate Earth · Phase Six Launch",
     "chronologyConfidence": "approximate",
-    "chronologyNote": "Launches MCU Phase Six inside an alternate retro-futuristic reality prior to future multiversal convergence; theatrical runtime marked unverified until finalized.",
-    "officialTrailerUrl": null,
+    "chronologyNote": "Launches MCU Phase Six inside an alternate retro-1960s reality prior to Earth-616 multiversal convergence; official theatrical runtime verified at 114 minutes.",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=NkxNJ5xAcYE",
     "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
     "visualExperience": {
       "environment": "fantastic-four-frontier",
@@ -2071,10 +2076,71 @@
     "artworkSource": "TMDB Authorized Artwork API",
     "artworkLicenseStatus": "authorized-licensed",
     "imageAlt": "The Fantastic Four: First Steps (2025) theatrical movie poster",
-    "trailerVerificationStatus": "unavailable",
+    "trailerVerificationStatus": "verified-official",
     "posterPath": "/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg",
     "backdropPath": "/s94NjfKkcSczZ1FembwmQZwsuwY.jpg",
-    "artworkSourceMovieId": "617126"
+    "artworkSourceMovieId": "617126",
+    "trailerChannelName": "Marvel UK"
+  },
+  {
+    "id": "spider-man-brand-new-day-2026",
+    "title": "Spider-Man: Brand New Day",
+    "releaseDate": "2026-07-31",
+    "releaseYear": 2026,
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "sagaId": "multiverse-saga",
+    "phaseLabel": "Phase Six",
+    "runtimeMinutes": 145,
+    "director": "Destin Daniel Cretton",
+    "mainCharacterIds": [
+      "spider-man",
+      "punisher",
+      "yelena-belova",
+      "hulk"
+    ],
+    "connectedMovieIds": [
+      "spider-man-no-way-home-2021",
+      "thunderbolts-2025",
+      "fantastic-four-first-steps-2025",
+      "shang-chi-2021"
+    ],
+    "storySummary": "Four years after the world forgot Peter Parker, Spider-Man operates alone as New York’s street-level protector—until an escalating criminal conspiracy and colliding factions pull him into an uneasy crossroads with Frank Castle (The Punisher), Bruce Banner, and Yelena Belova on the eve of Phase Six’s convergence.",
+    "chronologyOrder": 38,
+    "chronologyEra": "2028 · Phase Six · New York",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Second theatrical film of MCU Phase Six, set roughly four years after Spider-Man: No Way Home (2024) as MJ and Ned graduate from MIT and prior to Avengers: Doomsday.",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=62bIsvRcPv0",
+    "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
+    "visualExperience": {
+      "environment": "dramatic-crimson",
+      "lighting": "kinetic",
+      "particleIntensity": 0.9,
+      "primaryHex": "#C81E3A",
+      "accentHex": "#38BDF8",
+      "realm": "spider-man-metropolis",
+      "archetype": "earth-skyline"
+    },
+    "audio": {
+      "trackId": "dramatic-crimson",
+      "trackLabel": "New York Midnight Swing",
+      "transitionDuration": 1.5
+    },
+    "decade": "2020s",
+    "movieType": "live-action",
+    "isMilestone": true,
+    "milestoneLabel": "Opened Peter Parker’s Phase Six street-level chapter",
+    "backdropUrl": "/src/assets/images/backdrop_spider_metropolis_rift_1795411804578.jpg",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/tluwRNA7k0XfTtDkdLYKX1KOSCJ.jpg",
+    "thumbnailUrl": "https://image.tmdb.org/t/p/w342/tluwRNA7k0XfTtDkdLYKX1KOSCJ.jpg",
+    "artworkSource": "TMDB Authorized Artwork API",
+    "artworkLicenseStatus": "authorized-licensed",
+    "imageAlt": "Spider-Man: Brand New Day (2026) theatrical movie poster",
+    "trailerVerificationStatus": "verified-official",
+    "trailerChannelName": "Sony Pictures Entertainment",
+    "posterPath": "/tluwRNA7k0XfTtDkdLYKX1KOSCJ.jpg",
+    "backdropPath": null,
+    "artworkSourceMovieId": "969681"
   },
   {
     "id": "x-men-2000",
@@ -2371,7 +2437,7 @@
     "chronologyEra": "2016 · Earth-10005 Revised Branch",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Takes place inside the revised Earth-10005 timeline alongside Colossus and Negasonic Teenage Warhead.",
-    "officialTrailerUrl": "https://www.youtube.com/watch?v=9WLNjqAt8zE",
+    "officialTrailerUrl": "https://www.youtube.com/watch?v=ONHBaC-pfsk",
     "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
     "visualExperience": {
       "environment": "golden-celestial",
@@ -3002,8 +3068,7 @@
     "runtimeMinutes": 106,
     "director": "Tim Story",
     "mainCharacterIds": [
-      "mister-fantastic",
-      "deadpool"
+      "mister-fantastic"
     ],
     "connectedMovieIds": [
       "fantastic-four-rise-of-the-silver-surfer-2007",
@@ -3055,8 +3120,7 @@
     "runtimeMinutes": 112,
     "director": "Ruben Fleischer",
     "mainCharacterIds": [
-      "venom",
-      "spider-man"
+      "venom"
     ],
     "connectedMovieIds": [
       "venom-let-there-be-carnage-2021",
@@ -3111,7 +3175,8 @@
     "runtimeMinutes": 97,
     "director": "Andy Serkis",
     "mainCharacterIds": [
-      "venom"
+      "venom",
+      "spider-man"
     ],
     "connectedMovieIds": [
       "venom-2018",
@@ -3163,9 +3228,7 @@
     "phaseLabel": "SSU · Earth-688",
     "runtimeMinutes": 104,
     "director": "Daniel Espinosa",
-    "mainCharacterIds": [
-      "venom"
-    ],
+    "mainCharacterIds": [],
     "connectedMovieIds": [
       "venom-2018",
       "spider-man-no-way-home-2021"
@@ -3215,9 +3278,7 @@
     "phaseLabel": "SSU · 2003 Timeline",
     "runtimeMinutes": 116,
     "director": "S. J. Clarkson",
-    "mainCharacterIds": [
-      "spider-man"
-    ],
+    "mainCharacterIds": [],
     "connectedMovieIds": [
       "venom-2018",
       "kraven-the-hunter-2024"
@@ -3320,9 +3381,7 @@
     "phaseLabel": "SSU · Earth-688",
     "runtimeMinutes": 127,
     "director": "J. C. Chandor",
-    "mainCharacterIds": [
-      "venom"
-    ],
+    "mainCharacterIds": [],
     "connectedMovieIds": [
       "venom-2018",
       "morbius-2022"
@@ -3587,9 +3646,7 @@
     "phaseLabel": "Earth-10005 Spin-Off",
     "runtimeMinutes": 94,
     "director": "Josh Boone",
-    "mainCharacterIds": [
-      "wolverine"
-    ],
+    "mainCharacterIds": [],
     "connectedMovieIds": [
       "logan-2017",
       "dark-phoenix-2019"
@@ -3900,7 +3957,7 @@
     "runtimeMinutes": 124,
     "director": "Jonathan Hensleigh",
     "mainCharacterIds": [
-      "daredevil"
+      "punisher"
     ],
     "connectedMovieIds": [
       "daredevil-2003",
@@ -3951,9 +4008,7 @@
     "phaseLabel": "Standalone Adaptation · Earth-121347",
     "runtimeMinutes": 110,
     "director": "Mark Steven Johnson",
-    "mainCharacterIds": [
-      "blade"
-    ],
+    "mainCharacterIds": [],
     "connectedMovieIds": [
       "blade-1998",
       "daredevil-2003"
