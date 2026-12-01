@@ -26,6 +26,7 @@ import {
   type WatchPathTierId,
 } from '../../data/watchGuides';
 import { MoviePosterFrame } from '../ui/MoviePosterFrame';
+import { MultiverseKnowledgeQuiz } from './MultiverseKnowledgeQuiz';
 import { MultiverseConceptsGuide } from './MultiverseConceptsGuide';
 import { portalVars } from '../../utils/portalStyle';
 import type { Movie, TimelineMode } from '../../types/multiverse';
@@ -561,7 +562,10 @@ export function WatchGuideHub({
         </div>
       </div>
 
-      {/* 3. Visual 10-Film Beginner MCU Starter Journey */}
+      {/* 3. Interactive Multiverse Knowledge Check */}
+      <MultiverseKnowledgeQuiz />
+
+      {/* 4. Visual 10-Film Beginner MCU Starter Journey */}
       <div className="rounded-2xl bg-[#070C18]/94 border border-white/12 p-5 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
           <div>
@@ -629,7 +633,7 @@ export function WatchGuideHub({
         </div>
       </div>
 
-      {/* 4. Separate Marvel Continuities at a Glance */}
+      {/* 5. Separate Marvel Continuities at a Glance */}
       <div className="rounded-2xl bg-[#070C18]/94 border border-white/12 p-5 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
           <div>
@@ -690,7 +694,7 @@ export function WatchGuideHub({
         </div>
       </div>
 
-      {/* 5. Beginner-Friendly Multiverse Concepts Glossary */}
+      {/* 6. Beginner-Friendly Multiverse Concepts Glossary */}
       <MultiverseConceptsGuide onOpenMovie={onOpenMovie} />
     </section>
   );
