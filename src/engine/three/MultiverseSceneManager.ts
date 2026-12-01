@@ -96,7 +96,8 @@ export class MultiverseSceneManager {
     phase: number;
   }[] = [];
   private dustMat: THREE.MeshBasicMaterial;
-  private particleCount = 1100;
+  // Maximum particle pool; active count is scaled to device/quality settings.
+  private particleCount = 720;
 
   // Lighting rig
   private keyLight: THREE.DirectionalLight;
@@ -125,6 +126,8 @@ export class MultiverseSceneManager {
   private particleSpeedFactor = 1.0;
   private targetParticleSpeed = 1.0;
   private frameId = 0;
+  private lastFrameTime = 0;
+  private sceneReady = false;
   private disposed = false;
 
   constructor(
@@ -201,7 +204,7 @@ export class MultiverseSceneManager {
 
     // Instanced cosmic particle dust across depth layers
     const isMobileViewport = width < 768;
-    this.particleCount = isMobileViewport || initialQuality === 'performance' ? 480 : 1050;
+    this.particleCount = 720;
     const dustGeo = new THREE.OctahedronGeometry(0.032, 0);
     this.dustMat = new THREE.MeshBasicMaterial({
       color: new THREE.Color('#93C5FD'),
@@ -211,6 +214,7 @@ export class MultiverseSceneManager {
       depthWrite: false,
     });
     this.dustMesh = new THREE.InstancedMesh(dustGeo, this.dustMat, this.particleCount);
+    this.dustMesh.count = this.getParticleCountForQuality(width, initialQuality);
     this.dustMesh.frustumCulled = false;
 
     for (let i = 0; i < this.particleCount; i++) {
@@ -239,13 +243,27 @@ export class MultiverseSceneManager {
     // Raycaster strictly checks Layer 1 invisible portal proxies
     this.raycaster.layers.set(1);
 
-    // Pre-warm shaders on GPU
-    if (!this.isSoftwareGl) {
-      this.renderer.compile(this.scene, this.camera);
-    }
-
     this.bindEvents();
-    this.tick();
+
+    // Compile shaders asynchronously where supported. Synchronous renderer.compile()
+    // can stall the main thread while the rest of the interface is already usable.
+    if (!this.isSoftwareGl && typeof this.renderer.compileAsync === 'function') {
+      this.renderer.domElement.style.visibility = 'hidden';
+      this.renderer.compileAsync(this.scene, this.camera).then(() => {
+        if (this.disposed) return;
+        this.sceneReady = true;
+        this.renderer.domElement.style.visibility = 'visible';
+        if (!document.hidden) this.tick();
+      }).catch(() => {
+        if (this.disposed) return;
+        this.sceneReady = true;
+        this.renderer.domElement.style.visibility = 'visible';
+        if (!document.hidden) this.tick();
+      });
+    } else {
+      this.sceneReady = true;
+      this.tick();
+    }
   }
 
   private setupComposer(width: number, height: number) {
@@ -269,14 +287,22 @@ export class MultiverseSceneManager {
     this.composer = composer;
   }
 
+  private getParticleCountForQuality(width: number, quality: VisualQuality): number {
+    if (this.isSoftwareGl) return 180;
+    if (width < 768) return quality === 'performance' ? 160 : quality === 'balanced' ? 240 : 320;
+    return quality === 'performance' ? 240 : quality === 'balanced' ? 480 : 720;
+  }
+
   private applyPixelRatio() {
     if (this.isSoftwareGl) {
       this.renderer.setPixelRatio(1);
       return;
     }
     const dpr = window.devicePixelRatio || 1;
+    // Avoid rendering at native 2x DPR on large desktop displays; it can
+    // multiply fill-rate cost without a visible benefit at normal viewing distance.
     const cap =
-      this.quality === 'high' ? 2 : this.quality === 'balanced' ? 1.5 : 1;
+      this.quality === 'high' ? 1.5 : this.quality === 'balanced' ? 1.25 : 1;
     this.renderer.setPixelRatio(Math.min(dpr, cap));
   }
 
@@ -285,6 +311,7 @@ export class MultiverseSceneManager {
     this.applyPixelRatio();
     const width = Math.max(1, this.container.clientWidth || window.innerWidth);
     const height = Math.max(1, this.container.clientHeight || window.innerHeight);
+    this.dustMesh.count = this.getParticleCountForQuality(width, quality);
 
     if (quality === 'performance' || this.isSoftwareGl || width < 768) {
       if (this.composer) {
@@ -723,8 +750,19 @@ export class MultiverseSceneManager {
     this.callbacks.onContextLost?.(false);
   };
 
+  private handleVisibilityChange = () => {
+    if (document.hidden) {
+      cancelAnimationFrame(this.frameId);
+      this.frameId = 0;
+      return;
+    }
+    this.lastFrameTime = 0;
+    if (this.sceneReady && !this.disposed) this.tick();
+  };
+
   private bindEvents() {
     window.addEventListener('resize', this.handleResize);
+    document.addEventListener('visibilitychange', this.handleVisibilityChange);
     window.addEventListener('pointermove', this.handlePointerMove, { passive: true });
     this.renderer.domElement.addEventListener('click', this.handleClick);
     this.renderer.domElement.addEventListener('webglcontextlost', this.handleContextLost);
@@ -756,7 +794,15 @@ export class MultiverseSceneManager {
   }
 
   private tick = () => {
-    if (this.disposed) return;
+    if (this.disposed || !this.sceneReady || document.hidden) return;
+
+    const now = performance.now();
+    const frameInterval = this.quality === 'high' ? 1000 / 60 : this.quality === 'balanced' ? 1000 / 30 : 1000 / 24;
+    if (this.lastFrameTime && now - this.lastFrameTime < frameInterval) {
+      this.frameId = requestAnimationFrame(this.tick);
+      return;
+    }
+    this.lastFrameTime = now;
 
     const rawDelta = Math.min(this.clock.getDelta(), 0.05);
     const dt = this.reducedMotion ? rawDelta * 0.12 : rawDelta;
@@ -880,7 +926,7 @@ export class MultiverseSceneManager {
       2.4,
       rawDelta,
     );
-    for (let i = 0; i < this.particleCount; i++) {
+    for (let i = 0; i < this.dustMesh.count; i++) {
       const d = this.dustData[i];
       d.y += dt * d.speed * this.particleSpeedFactor;
       if (d.y > 13) d.y = -13;
@@ -936,6 +982,7 @@ export class MultiverseSceneManager {
     gsap.killTweensOf(this.camera);
 
     window.removeEventListener('resize', this.handleResize);
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     window.removeEventListener('pointermove', this.handlePointerMove);
     this.renderer.domElement.removeEventListener('click', this.handleClick);
     this.renderer.domElement.removeEventListener('webglcontextlost', this.handleContextLost);
