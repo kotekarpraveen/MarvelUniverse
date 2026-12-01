@@ -228,6 +228,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                               movie={movieHit}
                               size="xs"
                               showLicenseFooter={false}
+                              enableAudioPreview={false}
                             />
                           </div>
                         )}

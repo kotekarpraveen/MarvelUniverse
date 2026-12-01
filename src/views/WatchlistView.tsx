@@ -16,13 +16,14 @@ import {
   UNIVERSE_BY_ID,
   UNIVERSES,
 } from '../data';
+import { UNIVERSE_SOUNDSCAPE_LIST } from '../data/audioCatalog';
 import { resolveCharacterPortraitSrc } from '../data/visualAssetRegistry';
-import { AudioDirector } from '../engine/audio/AudioDirector';
+import { useAudioState } from '../hooks/useAudioState';
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { portalVars } from '../utils/portalStyle';
 import type {
-  EnvironmentPresetId,
+  SoundscapeSelection,
   UserProgressState,
   VisualQuality,
 } from '../types/multiverse';
@@ -34,8 +35,11 @@ interface WatchlistViewProps {
   onToggleFavoriteCharacter: (characterId: string) => void;
   onSetPreferredUniverse: (universeId: string | null) => void;
   onToggleAudio: () => void;
-  onChangeVolume: (vol: number) => void;
-  onPreviewSoundscape?: (preset: EnvironmentPresetId) => void;
+  onToggleBackgroundMusic: (enabled: boolean) => void;
+  onToggleMoviePreviews: (enabled: boolean) => void;
+  onChangeBackgroundVolume: (vol: number) => void;
+  onChangePreviewVolume: (vol: number) => void;
+  onSelectSoundscape: (selection: SoundscapeSelection) => void;
   onChangeQuality: (q: VisualQuality) => void;
   onToggleReducedMotion: (reduced: boolean) => void;
   onOpenMovie: (movieId: string) => void;
@@ -50,14 +54,19 @@ export function WatchlistView({
   onToggleFavoriteCharacter,
   onSetPreferredUniverse,
   onToggleAudio,
-  onChangeVolume,
-  onPreviewSoundscape,
+  onToggleBackgroundMusic,
+  onToggleMoviePreviews,
+  onChangeBackgroundVolume,
+  onChangePreviewVolume,
+  onSelectSoundscape,
   onChangeQuality,
   onToggleReducedMotion,
   onOpenMovie,
   onOpenCharacter,
   onOpenUniverse,
 }: WatchlistViewProps) {
+  const audio = useAudioState();
+  const isAudible = audio.isUnlocked && !audio.isMuted;
   const watchlistMovies = progress.watchlist
     .map((id) => MOVIE_BY_ID[id])
     .filter(Boolean);
@@ -252,6 +261,7 @@ export function WatchlistView({
                           movie={m}
                           size="xs"
                           showLicenseFooter={false}
+                          enableAudioPreview={false}
                         />
                       </div>
                       <div className="min-w-0">
@@ -331,22 +341,27 @@ export function WatchlistView({
                 <span>Experience Preferences</span>
               </h2>
 
-              {/* Audio Controls */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-white">
-                    Ambient Multiverse Audio
-                  </span>
+              {/* Dual-Channel Cinematic Audio Controls */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-sm font-medium text-white block">
+                      Cinematic Audio Engine
+                    </span>
+                    <span className="text-[11px] text-[#8B98B0]">
+                      {audio.statusLabel}
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={onToggleAudio}
-                    className={`px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 border cursor-pointer ${
-                      progress.audioEnabled
-                        ? 'bg-[#E2B76E]/20 border-[#E2B76E]/60 text-[#E2B76E]'
+                    className={`px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 border cursor-pointer shrink-0 ${
+                      isAudible
+                        ? 'bg-[#E2B76E]/20 border-[#E2B76E]/60 text-[#FDE68A]'
                         : 'bg-white/5 border-white/10 text-[#A8B3C7]'
                     }`}
                   >
-                    {progress.audioEnabled ? (
+                    {isAudible ? (
                       <>
                         <Volume2 className="w-3.5 h-3.5" />
                         <span>Active</span>
@@ -354,64 +369,143 @@ export function WatchlistView({
                     ) : (
                       <>
                         <VolumeX className="w-3.5 h-3.5" />
-                        <span>Muted</span>
+                        <span>{audio.isMuted ? 'Muted' : 'Off'}</span>
                       </>
                     )}
                   </button>
                 </div>
 
-                <label className="block space-y-1.5">
-                  <div className="flex justify-between text-xs text-[#8B98B0]">
-                    <span>Master Volume</span>
-                    <span className="font-mono-tabular">
-                      {Math.round(progress.audioVolume * 100)}%
+                <div className="space-y-2.5 rounded-xl bg-white/[0.025] border border-white/8 p-3.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-white">
+                      Background Universe Score
                     </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={progress.backgroundMusicEnabled}
+                      onClick={() =>
+                        onToggleBackgroundMusic(!progress.backgroundMusicEnabled)
+                      }
+                      className={`px-2.5 py-0.5 rounded text-[11px] font-medium border cursor-pointer ${
+                        progress.backgroundMusicEnabled
+                          ? 'bg-[#E2B76E]/18 border-[#E2B76E]/55 text-[#FDE68A]'
+                          : 'bg-white/5 border-white/10 text-[#8B98B0]'
+                      }`}
+                    >
+                      {progress.backgroundMusicEnabled ? 'On' : 'Off'}
+                    </button>
                   </div>
-                  <input
-                    type="range"
-                    min={0}
-                    max={1}
-                    step={0.05}
-                    value={progress.audioVolume}
-                    onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
-                    className="w-full accent-[#38BDF8]"
-                    aria-label="Master ambient volume"
-                  />
-                </label>
 
-                {onPreviewSoundscape && (
-                  <div className="pt-2 space-y-2">
-                    <div className="text-xs text-[#8B98B0]">
-                      Original Procedural Soundscapes (10 Profiles)
+                  <label className="block space-y-1">
+                    <div className="flex justify-between text-xs text-[#8B98B0]">
+                      <span>Background Volume</span>
+                      <span className="font-mono-tabular text-white">
+                        {Math.round(progress.backgroundVolume * 100)}%
+                      </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {AudioDirector.getAllSoundscapes().map((track) => {
-                        const active =
-                          progress.audioEnabled &&
-                          AudioDirector.getCurrentPreset() === track.id;
-                        return (
-                          <button
-                            key={track.id}
-                            type="button"
-                            onClick={() => onPreviewSoundscape(track.id)}
-                            className={`px-2.5 py-2 rounded-lg text-left border transition-colors cursor-pointer ${
-                              active
-                                ? 'bg-[#E2B76E]/18 border-[#E2B76E]/65 text-white'
-                                : 'bg-white/[0.03] border-white/8 text-[#B8C4D8] hover:text-white hover:border-white/25'
-                            }`}
-                          >
-                            <div className="text-[11px] font-semibold truncate">
-                              {track.label}
-                            </div>
-                            <div className="text-[10px] text-[#8B98B0] truncate">
-                              {track.environmentTitle}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={progress.backgroundVolume}
+                      onChange={(e) =>
+                        onChangeBackgroundVolume(parseFloat(e.target.value))
+                      }
+                      className="w-full accent-[#E2B76E]"
+                      aria-label="Background score volume"
+                    />
+                  </label>
+                </div>
+
+                <div className="space-y-2.5 rounded-xl bg-white/[0.025] border border-white/8 p-3.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-white">
+                      Movie Hover & Tap Previews
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={progress.moviePreviewsEnabled}
+                      onClick={() =>
+                        onToggleMoviePreviews(!progress.moviePreviewsEnabled)
+                      }
+                      className={`px-2.5 py-0.5 rounded text-[11px] font-medium border cursor-pointer ${
+                        progress.moviePreviewsEnabled
+                          ? 'bg-[#38BDF8]/18 border-[#38BDF8]/55 text-[#7DD3FC]'
+                          : 'bg-white/5 border-white/10 text-[#8B98B0]'
+                      }`}
+                    >
+                      {progress.moviePreviewsEnabled ? 'On' : 'Off'}
+                    </button>
                   </div>
-                )}
+
+                  <label className="block space-y-1">
+                    <div className="flex justify-between text-xs text-[#8B98B0]">
+                      <span>Preview Volume</span>
+                      <span className="font-mono-tabular text-white">
+                        {Math.round(progress.previewVolume * 100)}%
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={progress.previewVolume}
+                      onChange={(e) =>
+                        onChangePreviewVolume(parseFloat(e.target.value))
+                      }
+                      className="w-full accent-[#38BDF8]"
+                      aria-label="Movie preview volume"
+                    />
+                  </label>
+                </div>
+
+                <div className="pt-1 space-y-2">
+                  <div className="flex items-center justify-between text-xs text-[#8B98B0]">
+                    <span>Universe Soundscapes (6 Original Tracks)</span>
+                    <button
+                      type="button"
+                      onClick={() => onSelectSoundscape('auto')}
+                      className={`px-2 py-0.5 rounded text-[10px] font-medium border cursor-pointer ${
+                        progress.selectedSoundscape === 'auto'
+                          ? 'bg-[#38BDF8]/18 border-[#38BDF8]/60 text-[#7DD3FC]'
+                          : 'bg-white/5 border-white/10 text-[#9AA8C0] hover:text-white'
+                      }`}
+                    >
+                      Auto
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {UNIVERSE_SOUNDSCAPE_LIST.map((track) => {
+                      const active =
+                        progress.selectedSoundscape === track.id ||
+                        (progress.selectedSoundscape === 'auto' &&
+                          audio.activeSoundscapeId === track.id);
+                      return (
+                        <button
+                          key={track.id}
+                          type="button"
+                          onClick={() => onSelectSoundscape(track.id)}
+                          className={`px-2.5 py-2 rounded-lg text-left border transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#E2B76E]/18 border-[#E2B76E]/65 text-white'
+                              : 'bg-white/[0.03] border-white/8 text-[#B8C4D8] hover:text-white hover:border-white/25'
+                          }`}
+                        >
+                          <div className="text-[11px] font-semibold truncate">
+                            {track.title}
+                          </div>
+                          <div className="text-[10px] text-[#8B98B0] truncate">
+                            {track.universeLabel}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
 
               {/* 3D Visual Quality */}

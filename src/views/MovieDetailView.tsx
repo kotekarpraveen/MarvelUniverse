@@ -12,6 +12,8 @@ import {
   Play,
   ShieldCheck,
   Sparkles,
+  Square,
+  Volume2,
 } from 'lucide-react';
 import {
   CHARACTER_BY_ID,
@@ -40,6 +42,8 @@ import {
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { TrailerModal } from '../components/ui/TrailerModal';
+import { useMovieAudioPreview } from '../hooks/useMovieAudioPreview';
+import { AudioDirector } from '../engine/audio/AudioDirector';
 import type { Movie, TimelineMode } from '../types/multiverse';
 
 interface MovieDetailViewProps {
@@ -76,6 +80,12 @@ export function MovieDetailView({
   const universe = UNIVERSE_BY_ID[movie.universeId];
   const saga = SAGA_BY_ID[movie.sagaId];
   const realmProfile = REALM_VISUAL_PROFILES[movie.visualExperience.realm];
+  const {
+    metadata: audioMeta,
+    isPlaying: isMotifPlaying,
+    isLoading: isMotifLoading,
+    handleToggleTapPreview,
+  } = useMovieAudioPreview(movie.id);
   const hasVerifiedTrailer =
     movie.trailerVerificationStatus === 'verified-official' && Boolean(movie.officialTrailerUrl);
   const characters = movie.mainCharacterIds
@@ -191,7 +201,9 @@ export function MovieDetailView({
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#9AA8C0] font-mono-tabular">
                 <span className="inline-flex items-center gap-1.5">
                   <Music2 className="w-3.5 h-3.5 text-[#E2B76E]" aria-hidden="true" />
-                  <span>Ambient Theme: {movie.audio.trackLabel}</span>
+                  <span>
+                    Original Motif: {audioMeta.motifTitle} ({audioMeta.genreProfile})
+                  </span>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>
@@ -239,11 +251,39 @@ export function MovieDetailView({
                   <span>{isWatched ? 'Marked as Watched' : 'Mark as Watched'}</span>
                 </button>
 
+                <button
+                  type="button"
+                  onClick={handleToggleTapPreview}
+                  className={`h-11 px-4 rounded-lg border text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                    isMotifPlaying
+                      ? 'bg-[#38BDF8]/20 border-[#38BDF8]/75 text-[#7DD3FC]'
+                      : 'bg-[#091020] border-white/14 text-[#D5DDEB] hover:border-[#38BDF8]/60 hover:text-white'
+                  }`}
+                  aria-pressed={isMotifPlaying}
+                >
+                  {isMotifPlaying ? (
+                    <>
+                      <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                      <span>Stop Motif</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+                      <span>
+                        {isMotifLoading ? 'Loading Motif...' : 'Preview Motif'}
+                      </span>
+                    </>
+                  )}
+                </button>
+
                 {hasVerifiedTrailer && movie.officialTrailerUrl ? (
                   <>
                     <button
                       type="button"
-                      onClick={() => setTrailerOpen(true)}
+                      onClick={() => {
+                        AudioDirector.stopMoviePreview();
+                        setTrailerOpen(true);
+                      }}
                       className="h-11 px-5 rounded-lg border border-[#E2B76E]/60 bg-[#E2B76E]/15 hover:bg-[#E2B76E]/25 text-sm font-semibold text-[#FDE68A] inline-flex items-center gap-2 transition-colors cursor-pointer"
                     >
                       <Play className="w-4 h-4 fill-current" aria-hidden="true" />

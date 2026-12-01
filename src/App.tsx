@@ -23,6 +23,7 @@ import {
   type PortalInstanceConfig,
 } from './engine/three/PortalArchitecture';
 import { useUserProgress } from './hooks/useUserProgress';
+import { useAudioState } from './hooks/useAudioState';
 import { SharedSceneCanvas } from './components/cinematic/SharedSceneCanvas';
 import { JourneyCompass } from './components/cinematic/JourneyCompass';
 import { TopNavigation } from './components/navigation/TopNavigation';
@@ -43,6 +44,7 @@ import type {
   EnvironmentPresetId,
   Movie,
   RouteState,
+  SoundscapeSelection,
   TimelineMode,
   Universe,
 } from './types/multiverse';
@@ -56,10 +58,18 @@ export default function App() {
     setPreferredUniverse,
     recordRecentlyViewed,
     setAudioEnabled,
-    setAudioVolume,
+    setAudioMuted,
+    setBackgroundMusicEnabled,
+    setMoviePreviewsEnabled,
+    setBackgroundVolume,
+    setPreviewVolume,
+    setSelectedSoundscape,
     setVisualQuality,
     setReducedMotion,
   } = useUserProgress();
+
+  const audioState = useAudioState();
+  const isAudioActive = audioState.isUnlocked && !audioState.isMuted;
 
   const [route, setRoute] = useState<RouteState>({ name: 'home' });
   const [introCompleted, setIntroCompleted] = useState(false);
@@ -83,13 +93,54 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Synchronize audio volume
+  // Synchronize persisted dual-channel audio preferences into AudioDirector (never triggers autoplay)
   useEffect(() => {
-    AudioDirector.setVolume(progress.audioVolume);
-  }, [progress.audioVolume]);
+    AudioDirector.syncPreferences({
+      audioMuted: progress.audioMuted,
+      backgroundMusicEnabled: progress.backgroundMusicEnabled,
+      moviePreviewsEnabled: progress.moviePreviewsEnabled,
+      backgroundVolume: progress.backgroundVolume,
+      previewVolume: progress.previewVolume,
+      selectedSoundscape: progress.selectedSoundscape,
+    });
+  }, [
+    progress.audioMuted,
+    progress.backgroundMusicEnabled,
+    progress.moviePreviewsEnabled,
+    progress.backgroundVolume,
+    progress.previewVolume,
+    progress.selectedSoundscape,
+  ]);
+
+  // If an explicit poster tap unlocked/unmuted audio directly in AudioDirector, mirror into persisted prefs
+  useEffect(() => {
+    if (audioState.isUnlocked && !audioState.isMuted) {
+      if (progress.audioMuted) {
+        setAudioMuted(false);
+      }
+      if (!progress.audioEnabled) {
+        setAudioEnabled(true);
+      }
+      if (!progress.moviePreviewsEnabled && audioState.moviePreviewsEnabled) {
+        setMoviePreviewsEnabled(true);
+      }
+    }
+  }, [
+    audioState.isUnlocked,
+    audioState.isMuted,
+    audioState.moviePreviewsEnabled,
+    progress.audioMuted,
+    progress.audioEnabled,
+    progress.moviePreviewsEnabled,
+    setAudioMuted,
+    setAudioEnabled,
+    setMoviePreviewsEnabled,
+  ]);
 
   const navigate = useCallback(
     (next: RouteState) => {
+      // Stop any active movie card preview when changing pages while background music continues seamlessly
+      AudioDirector.stopMoviePreview();
       setRoute(next);
       setHoveredPortal(null);
       window.scrollTo({ top: 0, behavior: progress.reducedMotion ? 'auto' : 'smooth' });
@@ -353,34 +404,85 @@ export default function App() {
     };
   }, [route.name, route.id, route.timelineMode, introCompleted]);
 
-  // Smoothly crossfade Web Audio when environment preset changes across routes
+  // Smoothly crossfade universe soundscape when navigating across universes, movies, or characters
+  const routeAudioContext = useMemo(() => {
+    if (route.name === 'universe-detail' && route.id) {
+      return { universeId: route.id, movie: null as Movie | null };
+    }
+    if (route.name === 'movie-detail' && route.id) {
+      const m = getMovieById(route.id) ?? null;
+      return { universeId: m?.universeId ?? null, movie: m };
+    }
+    if (route.name === 'character-detail' && route.id) {
+      const c = getCharacterById(route.id) ?? null;
+      return { universeId: c?.universeId ?? null, movie: null as Movie | null };
+    }
+    if (route.name === 'movies') {
+      const m = activeShowcaseMovieRef.current ?? null;
+      return { universeId: m?.universeId ?? null, movie: m };
+    }
+    return { universeId: null as string | null, movie: null as Movie | null };
+  }, [route.name, route.id]);
+
   useEffect(() => {
-    AudioDirector.crossfadeTo(sceneConfig.environment, 1800);
-  }, [sceneConfig.environment]);
+    AudioDirector.crossfadeTo(
+      sceneConfig.environment,
+      1600,
+      routeAudioContext.universeId,
+      routeAudioContext.movie,
+    );
+  }, [sceneConfig.environment, routeAudioContext.universeId, routeAudioContext.movie]);
 
   const handleToggleAudio = useCallback(() => {
-    if (progress.audioEnabled) {
+    if (isAudioActive) {
       AudioDirector.disable();
+      setAudioMuted(true);
       setAudioEnabled(false);
     } else {
-      AudioDirector.setVolume(progress.audioVolume);
-      AudioDirector.enable(sceneConfig.environment);
+      setAudioMuted(false);
+      AudioDirector.unlockAndStart({
+        preset: sceneConfig.environment,
+        forceUnmute: true,
+      });
       setAudioEnabled(true);
     }
-  }, [progress.audioEnabled, progress.audioVolume, sceneConfig.environment, setAudioEnabled]);
+  }, [isAudioActive, sceneConfig.environment, setAudioMuted, setAudioEnabled]);
 
-  const handlePreviewSoundscape = useCallback(
-    (preset: EnvironmentPresetId) => {
-      AudioDirector.setVolume(progress.audioVolume);
-      if (!progress.audioEnabled) {
-        AudioDirector.enable(preset);
+  const handleToggleMuteAll = useCallback(() => {
+    const nextMuted = !audioState.isMuted;
+    setAudioMuted(nextMuted);
+    AudioDirector.setMuted(nextMuted);
+    if (!nextMuted) {
+      AudioDirector.unlockAndStart({
+        preset: sceneConfig.environment,
+        forceUnmute: true,
+      });
+      setAudioEnabled(true);
+    } else {
+      setAudioEnabled(false);
+    }
+  }, [audioState.isMuted, sceneConfig.environment, setAudioMuted, setAudioEnabled]);
+
+  const handleSelectSoundscape = useCallback(
+    (selection: SoundscapeSelection) => {
+      setSelectedSoundscape(selection);
+      if (!isAudioActive && !progress.audioMuted) {
+        AudioDirector.unlockAndStart({
+          soundscapeId: selection === 'auto' ? undefined : selection,
+          preset: sceneConfig.environment,
+          forceUnmute: false,
+        });
         setAudioEnabled(true);
-      } else {
-        AudioDirector.crossfadeTo(preset, 1200);
       }
-      sceneManagerRef.current?.setEnvironmentPreset(preset);
+      AudioDirector.setSoundscapeSelection(selection);
     },
-    [progress.audioEnabled, progress.audioVolume, setAudioEnabled],
+    [
+      isAudioActive,
+      progress.audioMuted,
+      sceneConfig.environment,
+      setSelectedSoundscape,
+      setAudioEnabled,
+    ],
   );
 
   const [warpFlash, setWarpFlash] = useState(false);
@@ -416,6 +518,16 @@ export default function App() {
   );
 
   const handleEnterMultiverseFromHome = useCallback(() => {
+    // Respect persisted mute preference: never auto-unmute if user previously muted audio
+    if (!progress.audioMuted && !audioState.isUnlocked) {
+      const started = AudioDirector.unlockAndStart({
+        preset: sceneConfig.environment,
+        forceUnmute: false,
+      });
+      if (started) {
+        setAudioEnabled(true);
+      }
+    }
     AudioDirector.playPortalCue('enter');
     setIntroCompleted(true);
     const manager = sceneManagerRef.current;
@@ -427,7 +539,14 @@ export default function App() {
     } else {
       navigate({ name: 'universes' });
     }
-  }, [navigate, triggerWarpPulse]);
+  }, [
+    progress.audioMuted,
+    audioState.isUnlocked,
+    sceneConfig.environment,
+    setAudioEnabled,
+    navigate,
+    triggerWarpPulse,
+  ]);
 
   const handleEnterUniverseWithTransition = useCallback(
     (universe: Universe) => {
@@ -527,6 +646,8 @@ export default function App() {
     AudioDirector.crossfadeTo(
       movie.visualExperience.environment,
       Math.round((movie.audio.transitionDuration || 1.5) * 1000),
+      movie.universeId,
+      movie,
     );
   }, []);
 
@@ -564,7 +685,7 @@ export default function App() {
         entityId: char.id,
       },
     );
-    AudioDirector.crossfadeTo(char.environmentPreset, 1600);
+    AudioDirector.crossfadeTo(char.environmentPreset, 1600, char.universeId);
   }, []);
 
   const handleFocusGalleryCharacter = useCallback((char: Character) => {
@@ -587,7 +708,7 @@ export default function App() {
         entityId: char.id,
       },
     );
-    AudioDirector.crossfadeTo(char.environmentPreset, 1600);
+    AudioDirector.crossfadeTo(char.environmentPreset, 1600, char.universeId);
   }, []);
 
   return (
@@ -614,14 +735,24 @@ export default function App() {
         }}
       />
 
-      {/* Minimal Floating 3-Zone Navigation */}
+      {/* Minimal Floating 3-Zone Navigation + Cinematic Audio Control Panel */}
       <TopNavigation
         currentRoute={route}
         watchlistCount={progress.watchlist.length}
-        audioEnabled={progress.audioEnabled}
+        backgroundMusicEnabled={progress.backgroundMusicEnabled}
+        moviePreviewsEnabled={progress.moviePreviewsEnabled}
+        backgroundVolume={progress.backgroundVolume}
+        previewVolume={progress.previewVolume}
+        selectedSoundscape={progress.selectedSoundscape}
         onNavigate={navigate}
         onOpenSearch={() => setSearchOpen(true)}
-        onToggleAudio={handleToggleAudio}
+        onEnableOrToggleMute={handleToggleAudio}
+        onToggleMuteAll={handleToggleMuteAll}
+        onToggleBackgroundMusic={setBackgroundMusicEnabled}
+        onToggleMoviePreviews={setMoviePreviewsEnabled}
+        onChangeBackgroundVolume={setBackgroundVolume}
+        onChangePreviewVolume={setPreviewVolume}
+        onSelectSoundscape={handleSelectSoundscape}
       />
 
       {/* Global Keyboard-Navigable Search Modal */}
@@ -638,7 +769,7 @@ export default function App() {
           hoveredPortal={hoveredPortal}
           reducedMotion={progress.reducedMotion}
           introCompleted={introCompleted}
-          audioEnabled={progress.audioEnabled}
+          audioEnabled={isAudioActive}
           onCompleteIntro={() => setIntroCompleted(true)}
           onSelectFeaturedCharacter={handleFocusHomeCharacter}
           onEnterMultiverse={handleEnterMultiverseFromHome}
@@ -725,7 +856,7 @@ export default function App() {
         <MovieExplorerView
           watchlist={progress.watchlist}
           watched={progress.watched}
-          audioEnabled={progress.audioEnabled}
+          audioEnabled={isAudioActive}
           onActiveMovieChange={handleActiveMovieScroll}
           onScrollProgress={handleMovieScrollProgress}
           onOpenMovie={handleOpenMovieWithTransition}
@@ -781,8 +912,11 @@ export default function App() {
           onToggleFavoriteCharacter={toggleFavoriteCharacter}
           onSetPreferredUniverse={setPreferredUniverse}
           onToggleAudio={handleToggleAudio}
-          onChangeVolume={setAudioVolume}
-          onPreviewSoundscape={handlePreviewSoundscape}
+          onToggleBackgroundMusic={setBackgroundMusicEnabled}
+          onToggleMoviePreviews={setMoviePreviewsEnabled}
+          onChangeBackgroundVolume={setBackgroundVolume}
+          onChangePreviewVolume={setPreviewVolume}
+          onSelectSoundscape={handleSelectSoundscape}
           onChangeQuality={setVisualQuality}
           onToggleReducedMotion={setReducedMotion}
           onOpenMovie={(id) => navigate({ name: 'movie-detail', id })}

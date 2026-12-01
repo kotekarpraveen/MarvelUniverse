@@ -1,24 +1,36 @@
 import { useState } from 'react';
-import {
-  Bookmark,
-  Menu,
-  Search,
-  Volume2,
-  VolumeX,
-  X,
-} from 'lucide-react';
-import type { RouteName, RouteState } from '../../types/multiverse';
+import { Bookmark, Menu, Search, X } from 'lucide-react';
+import { AudioControlPanel } from '../audio/AudioControlPanel';
+import type {
+  RouteName,
+  RouteState,
+  SoundscapeSelection,
+} from '../../types/multiverse';
 
 interface TopNavigationProps {
   currentRoute: RouteState;
   watchlistCount: number;
-  audioEnabled: boolean;
+  backgroundMusicEnabled: boolean;
+  moviePreviewsEnabled: boolean;
+  backgroundVolume: number;
+  previewVolume: number;
+  selectedSoundscape: SoundscapeSelection;
   onNavigate: (route: RouteState) => void;
   onOpenSearch: () => void;
-  onToggleAudio: () => void;
+  onEnableOrToggleMute: () => void;
+  onToggleMuteAll: () => void;
+  onToggleBackgroundMusic: (enabled: boolean) => void;
+  onToggleMoviePreviews: (enabled: boolean) => void;
+  onChangeBackgroundVolume: (volume: number) => void;
+  onChangePreviewVolume: (volume: number) => void;
+  onSelectSoundscape: (selection: SoundscapeSelection) => void;
 }
 
-const NAV_ITEMS: { label: string; route: RouteName; defaultTimelineMode?: 'guide' }[] = [
+const NAV_ITEMS: {
+  label: string;
+  route: RouteName;
+  defaultTimelineMode?: 'guide';
+}[] = [
   { label: 'Watch Guide', route: 'timelines', defaultTimelineMode: 'guide' },
   { label: 'Universes', route: 'universes' },
   { label: 'Movies', route: 'movies' },
@@ -29,26 +41,40 @@ const NAV_ITEMS: { label: string; route: RouteName; defaultTimelineMode?: 'guide
 export function TopNavigation({
   currentRoute,
   watchlistCount,
-  audioEnabled,
+  backgroundMusicEnabled,
+  moviePreviewsEnabled,
+  backgroundVolume,
+  previewVolume,
+  selectedSoundscape,
   onNavigate,
   onOpenSearch,
-  onToggleAudio,
+  onEnableOrToggleMute,
+  onToggleMuteAll,
+  onToggleBackgroundMusic,
+  onToggleMoviePreviews,
+  onChangeBackgroundVolume,
+  onChangePreviewVolume,
+  onSelectSoundscape,
 }: TopNavigationProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActive = (route: RouteName) => {
     if (route === 'universes') {
       return (
-        currentRoute.name === 'universes' || currentRoute.name === 'universe-detail'
+        currentRoute.name === 'universes' ||
+        currentRoute.name === 'universe-detail'
       );
     }
     if (route === 'characters') {
       return (
-        currentRoute.name === 'characters' || currentRoute.name === 'character-detail'
+        currentRoute.name === 'characters' ||
+        currentRoute.name === 'character-detail'
       );
     }
     if (route === 'movies') {
-      return currentRoute.name === 'movies' || currentRoute.name === 'movie-detail';
+      return (
+        currentRoute.name === 'movies' || currentRoute.name === 'movie-detail'
+      );
     }
     return currentRoute.name === route;
   };
@@ -83,14 +109,15 @@ export function TopNavigation({
                 onClick={() =>
                   onNavigate(
                     item.defaultTimelineMode
-                      ? { name: item.route, timelineMode: item.defaultTimelineMode }
+                      ? {
+                          name: item.route,
+                          timelineMode: item.defaultTimelineMode,
+                        }
                       : { name: item.route },
                   )
                 }
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  active
-                    ? 'text-white'
-                    : 'text-[#A8B3C7] hover:text-white'
+                  active ? 'text-white' : 'text-[#A8B3C7] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -105,7 +132,7 @@ export function TopNavigation({
           })}
         </nav>
 
-        {/* Zone 3: Compact functional controls (Search, Watchlist, Audio, Mobile Drawer) */}
+        {/* Zone 3: Compact functional controls (Search, Watchlist, Audio Panel, Mobile Drawer) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
@@ -114,7 +141,10 @@ export function TopNavigation({
             aria-label="Search multiverse"
             title="Search (⌘K)"
           >
-            <Search className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+            <Search
+              className="w-3.5 h-3.5 text-[#38BDF8]"
+              aria-hidden="true"
+            />
             <span className="hidden sm:inline">Search</span>
           </button>
 
@@ -137,23 +167,20 @@ export function TopNavigation({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleAudio}
-            className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md border transition-colors shrink-0 cursor-pointer ${
-              audioEnabled
-                ? 'bg-[#E2B76E]/18 border-[#E2B76E]/65 text-[#E2B76E]'
-                : 'bg-[#0B1120]/85 border-white/10 text-[#A8B3C7] hover:text-white hover:border-white/25'
-            }`}
-            aria-label={audioEnabled ? 'Mute ambient audio' : 'Enable ambient audio'}
-            title={audioEnabled ? 'Mute ambience' : 'Enable ambient soundtrack'}
-          >
-            {audioEnabled ? (
-              <Volume2 className="w-4 h-4" aria-hidden="true" />
-            ) : (
-              <VolumeX className="w-4 h-4" aria-hidden="true" />
-            )}
-          </button>
+          <AudioControlPanel
+            backgroundMusicEnabled={backgroundMusicEnabled}
+            moviePreviewsEnabled={moviePreviewsEnabled}
+            backgroundVolume={backgroundVolume}
+            previewVolume={previewVolume}
+            selectedSoundscape={selectedSoundscape}
+            onEnableOrToggleMute={onEnableOrToggleMute}
+            onToggleMuteAll={onToggleMuteAll}
+            onToggleBackgroundMusic={onToggleBackgroundMusic}
+            onToggleMoviePreviews={onToggleMoviePreviews}
+            onChangeBackgroundVolume={onChangeBackgroundVolume}
+            onChangePreviewVolume={onChangePreviewVolume}
+            onSelectSoundscape={onSelectSoundscape}
+          />
 
           <button
             type="button"
@@ -162,7 +189,11 @@ export function TopNavigation({
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>
@@ -188,7 +219,10 @@ export function TopNavigation({
                 setMobileOpen(false);
                 onNavigate(
                   item.defaultTimelineMode
-                    ? { name: item.route, timelineMode: item.defaultTimelineMode }
+                    ? {
+                        name: item.route,
+                        timelineMode: item.defaultTimelineMode,
+                      }
                     : { name: item.route },
                 );
               }}

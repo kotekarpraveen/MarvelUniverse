@@ -428,6 +428,32 @@
   animation: portal-sheen-sweep 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Subtle cinematic equalizer bars for active audio indicators */
+@keyframes audio-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-eq-bar-1 {
+  animation: audio-eq-bar 0.78s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.audio-eq-bar-2 {
+  animation: audio-eq-bar 0.62s ease-in-out 0.18s infinite;
+  transform-origin: bottom;
+}
+
+.audio-eq-bar-3 {
+  animation: audio-eq-bar 0.86s ease-in-out 0.32s infinite;
+  transform-origin: bottom;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -438,6 +464,12 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .audio-eq-bar-1,
+  .audio-eq-bar-2,
+  .audio-eq-bar-3 {
+    animation: none !important;
+    transform: scaleY(0.72) !important;
   }
   .portal-realm-card:hover,
   .portal-realm-card:focus-visible,

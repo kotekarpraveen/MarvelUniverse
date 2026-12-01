@@ -200,21 +200,21 @@ export function CinematicHomeView({
               onClick={onToggleAudio}
               className={`h-11 px-3.5 inline-flex items-center gap-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 audioEnabled
-                  ? 'bg-[#38BDF8]/15 border-[#38BDF8]/45 text-[#7DD3FC]'
-                  : 'bg-[#080E1C]/90 border-white/14 text-[#A8B3C7] hover:text-white hover:border-white/30'
+                  ? 'bg-[#E2B76E]/18 border-[#E2B76E]/60 text-[#FDE68A]'
+                  : 'bg-[#080E1C]/90 border-[#38BDF8]/35 text-[#D5DDEB] hover:text-white hover:border-[#38BDF8]/70'
               }`}
               aria-pressed={audioEnabled}
-              aria-label={audioEnabled ? 'Mute ambient score' : 'Enable ambient score'}
+              aria-label={audioEnabled ? 'Mute cinematic audio' : 'Enable cinematic audio'}
             >
               {audioEnabled ? (
                 <>
-                  <Volume2 className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">Score On</span>
+                  <Volume2 className="w-4 h-4 text-[#E2B76E]" aria-hidden="true" />
+                  <span>Cinematic Audio On</span>
                 </>
               ) : (
                 <>
-                  <VolumeX className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">Ambient Score</span>
+                  <VolumeX className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+                  <span>Enable Cinematic Audio</span>
                 </>
               )}
             </button>

@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
+import { Square, Volume2 } from 'lucide-react';
 import {
   REALM_VISUAL_PROFILES,
   resolveMoviePosterSources,
 } from '../../data/visualAssetRegistry';
+import { useMovieAudioPreview } from '../../hooks/useMovieAudioPreview';
 import { portalVars } from '../../utils/portalStyle';
 import type { Movie, MovieEnvironmentRealm } from '../../types/multiverse';
 
@@ -12,6 +15,8 @@ interface MoviePosterFrameProps {
   className?: string;
   showLicenseFooter?: boolean;
   priority?: boolean;
+  enableAudioPreview?: boolean;
+  hoverManagedByParent?: boolean;
 }
 
 interface PosterAttemptCandidate {
@@ -153,7 +158,29 @@ export function MoviePosterFrame({
   className = '',
   showLicenseFooter = true,
   priority = false,
+  enableAudioPreview,
+  hoverManagedByParent = false,
 }: MoviePosterFrameProps) {
+  const audioPreviewEnabled = enableAudioPreview ?? true;
+  const {
+    metadata: audioMeta,
+    isPlaying: isPreviewPlaying,
+    isLoading: isPreviewLoading,
+    handlePointerEnter,
+    handlePointerLeave,
+    handleToggleTapPreview,
+  } = useMovieAudioPreview(movie.id, { enabled: audioPreviewEnabled });
+
+  const handlePreviewKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLSpanElement>) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        handleToggleTapPreview();
+      }
+    },
+    [handleToggleTapPreview],
+  );
   const sources = useMemo(
     () => resolveMoviePosterSources(movie, size),
     [movie.posterPath, movie.posterUrl, movie.artworkLicenseStatus, size],
@@ -342,7 +369,17 @@ export function MoviePosterFrame({
 
   return (
     <div
-      className={`portal-poster-frame relative aspect-[2/3] overflow-hidden rounded-xl border border-white/15 bg-[#070C18] select-none ${className}`}
+      data-movie-poster-id={movie.id}
+      data-audio-preview-active={isPreviewPlaying ? 'true' : 'false'}
+      onPointerEnter={
+        audioPreviewEnabled && !hoverManagedByParent ? handlePointerEnter : undefined
+      }
+      onPointerLeave={
+        audioPreviewEnabled && !hoverManagedByParent ? handlePointerLeave : undefined
+      }
+      className={`portal-poster-frame relative aspect-[2/3] overflow-hidden rounded-xl border border-white/15 bg-[#070C18] select-none ${
+        isPreviewPlaying ? 'ring-1 ring-[#38BDF8]/75' : ''
+      } ${className}`}
       style={{
         boxShadow: `0 18px 45px -16px ${primary}40`,
         ...portalVars(primary, accent),
@@ -495,6 +532,75 @@ export function MoviePosterFrame({
               )}
             </div>
           </div>
+        </>
+      )}
+
+      {/* Compact Mobile-Tap & Desktop Audio Preview Control (never triggers parent card navigation) */}
+      {audioPreviewEnabled && (
+        <>
+          {isPreviewPlaying && size !== 'sm' && size !== 'xs' && (
+            <div
+              aria-live="polite"
+              className="pointer-events-none absolute top-2 left-2 right-2 z-30 flex items-center gap-1.5 rounded-md bg-[#040711]/88 backdrop-blur-md border border-[#38BDF8]/45 px-2 py-1 text-[10px] text-white shadow-lg"
+            >
+              <span
+                className="inline-flex items-end gap-[2px] h-2.5 shrink-0"
+                aria-hidden="true"
+              >
+                <span className="w-[2px] h-full rounded-full bg-[#38BDF8] audio-eq-bar-1" />
+                <span className="w-[2px] h-full rounded-full bg-[#E2B76E] audio-eq-bar-2" />
+                <span className="w-[2px] h-full rounded-full bg-[#38BDF8] audio-eq-bar-3" />
+              </span>
+              <span className="truncate font-medium text-[#E6F2FF]">
+                {audioMeta.motifTitle}
+              </span>
+            </div>
+          )}
+
+          <span
+            role="button"
+            tabIndex={0}
+            data-audio-preview-trigger={movie.id}
+            onClick={handleToggleTapPreview}
+            onPointerDown={(e) => e.stopPropagation()}
+            onKeyDown={handlePreviewKeyDown}
+            aria-label={
+              isPreviewPlaying
+                ? `Stop ${movie.title} audio motif preview`
+                : `Preview ${movie.title} original audio motif`
+            }
+            aria-pressed={isPreviewPlaying}
+            title={
+              isPreviewPlaying
+                ? `Stop motif: ${audioMeta.motifTitle}`
+                : `Preview motif: ${audioMeta.motifTitle}`
+            }
+            className={`absolute z-30 flex items-center justify-center rounded-full border backdrop-blur-md transition-all cursor-pointer ${
+              size === 'xs'
+                ? 'bottom-1 right-1 w-6 h-6'
+                : size === 'sm'
+                  ? 'bottom-1.5 right-1.5 w-7 h-7'
+                  : 'bottom-2 right-2 w-8 h-8'
+            } ${
+              isPreviewPlaying
+                ? 'bg-[#38BDF8] border-[#7DD3FC] text-[#04060B] shadow-[0_0_16px_rgba(56,189,248,0.65)] opacity-100'
+                : isPreviewLoading
+                  ? 'bg-[#091224]/92 border-[#E2B76E]/75 text-[#E2B76E] opacity-100 animate-pulse'
+                  : 'bg-[#050914]/82 border-white/25 text-[#D5DDEB] hover:border-[#38BDF8] hover:text-white opacity-95 sm:opacity-75 sm:hover:opacity-100 sm:group-hover:opacity-100'
+            }`}
+          >
+            {isPreviewPlaying ? (
+              <Square
+                className={size === 'xs' ? 'w-2.5 h-2.5 fill-current' : 'w-3 h-3 fill-current'}
+                aria-hidden="true"
+              />
+            ) : (
+              <Volume2
+                className={size === 'xs' ? 'w-3 h-3' : 'w-3.5 h-3.5'}
+                aria-hidden="true"
+              />
+            )}
+          </span>
         </>
       )}
     </div>

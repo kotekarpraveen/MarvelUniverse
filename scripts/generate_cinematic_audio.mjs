@@ -96,23 +96,28 @@ class StereoMix {
         const vibRate = vibratoHz + (rng() - 0.5) * 0.6;
         const vibPhase = rng() * Math.PI * 2;
         let phase = rng() * Math.PI * 2;
-        const harmonics = Math.min(10, Math.max(4, Math.floor(6500 / hz)));
+        const harmonics = Math.min(8, Math.max(4, Math.floor(6500 / hz)));
+        const hInv = new Float32Array(harmonics + 1);
+        for (let h = 1; h <= harmonics; h++) {
+          hInv[h] = 1 / Math.pow(h, 1.15);
+        }
 
         for (let i = startIdx; i < endIdx; i++) {
           const t = i / SAMPLE_RATE;
           const env = cinematicEnv(t, startSec, durSec, attack, release);
           if (env <= 0) continue;
           const relT = t - startSec;
-          const vibOnset = Math.min(1, relT / 0.9);
+          const vibOnset = relT < 0.9 ? relT / 0.9 : 1;
           const instHz = hz * (1 + Math.sin(2 * Math.PI * vibRate * t + vibPhase) * vibratoDepth * vibOnset);
           phase += (2 * Math.PI * instHz) / SAMPLE_RATE;
 
           // Band-limited bowed string timbre (warm harmonic rolloff + swell brightness)
           let sample = 0;
           const dynamicBright = brightness * (0.65 + 0.35 * env);
+          let bPow = 1;
           for (let h = 1; h <= harmonics; h++) {
-            const hAmp = Math.pow(dynamicBright, h - 1) / Math.pow(h, 1.15);
-            sample += Math.sin(phase * h) * hAmp;
+            sample += Math.sin(phase * h) * (bPow * hInv[h]);
+            bPow *= dynamicBright;
           }
           const out = sample * env * normGain;
           this.L[i] += out * panL;
@@ -138,7 +143,11 @@ class StereoMix {
     const endIdx = Math.min(this.frames, Math.floor((startSec + durSec) * SAMPLE_RATE));
     const panL = Math.cos(((pan + 1) * Math.PI) / 4);
     const panR = Math.sin(((pan + 1) * Math.PI) / 4);
-    const maxH = Math.min(14, Math.max(5, Math.floor(7200 / baseHz)));
+    const maxH = Math.min(10, Math.max(5, Math.floor(7200 / baseHz)));
+    const hInv = new Float32Array(maxH + 1);
+    for (let h = 1; h <= maxH; h++) {
+      hInv[h] = 1 / Math.pow(h, 0.85);
+    }
     let phase1 = 0;
     let phase2 = 1.1;
 
@@ -147,19 +156,20 @@ class StereoMix {
       const env = cinematicEnv(t, startSec, durSec, attack, release);
       if (env <= 0) continue;
       const relT = t - startSec;
-      // Subtle expressive brass lip-slide into pitch
       const slideFactor = Math.pow(2, (slideCents * Math.exp(-relT * 10)) / 1200);
-      const vib = 1 + Math.sin(2 * Math.PI * 4.7 * t) * 0.0022 * Math.min(1, relT / 0.8);
+      const vib = 1 + Math.sin(2 * Math.PI * 4.7 * t) * 0.0022 * (relT < 0.8 ? relT / 0.8 : 1);
       const hz = baseHz * slideFactor * vib;
       phase1 += (2 * Math.PI * hz) / SAMPLE_RATE;
-      phase2 += (2 * Math.PI * hz * 1.0028) / SAMPLE_RATE; // unison pair
+      phase2 += (2 * Math.PI * hz * 1.0028) / SAMPLE_RATE;
 
-      // Brass flare: upper harmonics bloom nonlinearly as envelope rises
-      const swell = Math.pow(env, 1.3) * flare;
-      let sample = 0;
-      for (let h = 1; h <= maxH; h++) {
-        const tilt = h === 1 ? 0.85 : Math.pow(0.55 + 0.34 * swell, h - 1) / Math.pow(h, 0.85);
+      const swell = env * Math.sqrt(env) * flare;
+      const baseBright = 0.55 + 0.34 * swell;
+      let sample = (Math.sin(phase1) + 0.65 * Math.sin(phase2)) * 0.85;
+      let bPow = baseBright;
+      for (let h = 2; h <= maxH; h++) {
+        const tilt = bPow * hInv[h];
         sample += (Math.sin(phase1 * h) + 0.65 * Math.sin(phase2 * h)) * tilt;
+        bPow *= baseBright;
       }
       const out = sample * 0.42 * env * gain;
       this.L[i] += out * panL;
@@ -992,6 +1002,13 @@ function buildMoviePreviews() {
   }
 }
 
-buildUniverseSoundscapes();
+const existingSoundscapes = fs.existsSync(SOUNDSCAPE_DIR)
+  ? fs.readdirSync(SOUNDSCAPE_DIR).filter((f) => f.endsWith('.mp3'))
+  : [];
+if (existingSoundscapes.length < 6) {
+  buildUniverseSoundscapes();
+} else {
+  console.log(`[1/2] Found all ${existingSoundscapes.length} mastered Universe Soundscapes — skipping regeneration.`);
+}
 buildMoviePreviews();
 console.log('\nAll 22 original MARVELVERSE cinematic audio assets mastered successfully.');

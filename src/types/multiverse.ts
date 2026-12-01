@@ -312,14 +312,38 @@ export interface RecentlyViewedItem {
   timestamp: number;
 }
 
+export type UniverseSoundscapeId =
+  | 'mcu'
+  | 'xmen'
+  | 'spiderman'
+  | 'fantastic-four'
+  | 'sony-ssu'
+  | 'cosmic-multiverse';
+
+export type SoundscapeSelection = 'auto' | UniverseSoundscapeId;
+
 export interface UserProgressState {
   watchlist: string[];
   watched: string[];
   favoriteCharacters: string[];
   preferredUniverseId: string | null;
   recentlyViewed: RecentlyViewedItem[];
+  /** Runtime session audio unlocked state (always resets to false on fresh page load for browser autoplay policy) */
   audioEnabled: boolean;
+  /** Persistent user mute preference — if true, audio will never auto-unmute on reload or interaction */
+  audioMuted: boolean;
+  /** Toggle continuous universe background music independently of movie previews */
+  backgroundMusicEnabled: boolean;
+  /** Toggle movie hover / tap audio previews independently of background music */
+  moviePreviewsEnabled: boolean;
+  /** Legacy alias kept in sync with backgroundVolume for backwards compatibility */
   audioVolume: number;
+  /** Background orchestral soundscape channel volume (0..1) */
+  backgroundVolume: number;
+  /** Movie motif preview channel volume (0..1) */
+  previewVolume: number;
+  /** Selected ambient soundscape mode ('auto' follows active universe/realm or locks to one of 6 universes) */
+  selectedSoundscape: SoundscapeSelection;
   visualQuality: VisualQuality;
   reducedMotion: boolean;
 }

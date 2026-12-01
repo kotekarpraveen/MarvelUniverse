@@ -28,6 +28,7 @@ import {
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { TrailerModal } from '../components/ui/TrailerModal';
+import { AudioDirector } from '../engine/audio/AudioDirector';
 import { portalVars } from '../utils/portalStyle';
 import type { DecadeBucket, Movie, MovieType } from '../types/multiverse';
 
@@ -322,10 +323,10 @@ export function MovieExplorerView({
                 <button
                   type="button"
                   onClick={onToggleAudio}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#080E1C]/92 border border-[#E2B76E]/45 text-xs font-medium text-[#E2B76E] hover:bg-[#E2B76E]/15 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#080E1C]/92 border border-[#E2B76E]/55 text-xs font-medium text-[#FDE68A] hover:bg-[#E2B76E]/15 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Volume2 className="w-4 h-4" aria-hidden="true" />
-                  <span>Enable Ambient Score</span>
+                  <Volume2 className="w-4 h-4 text-[#E2B76E]" aria-hidden="true" />
+                  <span>Enable Cinematic Audio</span>
                 </button>
               )}
 
@@ -747,6 +748,16 @@ export function MovieExplorerView({
                         <article
                           key={movie.id}
                           onMouseEnter={() => setActiveMovieId(movie.id)}
+                          onPointerEnter={(e) => {
+                            if (e.pointerType !== 'touch') {
+                              AudioDirector.startMoviePreview(movie.id, 'hover');
+                            }
+                          }}
+                          onPointerLeave={(e) => {
+                            if (e.pointerType !== 'touch') {
+                              AudioDirector.stopMoviePreview(movie.id);
+                            }
+                          }}
                           style={portalVars(
                             movie.visualExperience.primaryHex,
                             movie.visualExperience.accentHex,
@@ -789,6 +800,7 @@ export function MovieExplorerView({
                                   movie={movie}
                                   size="xs"
                                   showLicenseFooter={false}
+                                  hoverManagedByParent
                                 />
                               </button>
                               <div className="min-w-0 flex-1 space-y-2">
