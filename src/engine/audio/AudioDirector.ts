@@ -94,6 +94,7 @@ class CinematicAudioManager {
   private pendingHoverMovieId: string | null = null;
 
   private bufferCache = new Map<string, AudioBuffer>();
+  private generatedSoundscapeCache = new Map<UniverseSoundscapeId, AudioBuffer>();
   private inFlightLoads = new Map<string, Promise<AudioBuffer | null>>();
 
   private listeners = new Set<() => void>();
@@ -440,6 +441,147 @@ class CinematicAudioManager {
     this.emit();
   }
 
+
+  /**
+   * Builds a fresh, original superhero-cinema score in Web Audio.
+   * No film score, sampled melody, external audio, or copyrighted recording is used.
+   * A four-bar minor/major heroic progression is layered with brass-like harmonics,
+   * sustained strings, bass ostinato and synthesized cinematic percussion.
+   */
+  private createOriginalSoundscapeBuffer(
+    ctx: AudioContext,
+    soundscapeId: UniverseSoundscapeId,
+  ): AudioBuffer {
+    const cached = this.generatedSoundscapeCache.get(soundscapeId);
+    if (cached) return cached;
+
+    const sampleRate = ctx.sampleRate;
+    const duration = 12;
+    const frameCount = Math.floor(sampleRate * duration);
+    const left = new Float32Array(frameCount);
+    const right = new Float32Array(frameCount);
+    const chordMap: Record<UniverseSoundscapeId, number[][]> = {
+      mcu: [[50, 53, 57], [46, 50, 53], [41, 45, 48], [48, 52, 55]],
+      xmen: [[48, 51, 55], [44, 48, 51], [39, 43, 46], [46, 50, 53]],
+      spiderman: [[53, 57, 60], [50, 53, 57], [46, 50, 53], [48, 52, 55]],
+      'fantastic-four': [[51, 55, 58], [44, 48, 51], [46, 50, 53], [51, 55, 58]],
+      'sony-ssu': [[43, 46, 50], [39, 43, 46], [46, 50, 53], [41, 45, 48]],
+      'cosmic-multiverse': [[45, 48, 52], [41, 45, 48], [48, 52, 55], [43, 47, 50]],
+    };
+    const chords = chordMap[soundscapeId];
+    const roots = chords.map((chord) => chord[0]);
+    const melodies: Record<UniverseSoundscapeId, number[]> = {
+      mcu: [74, 69, 65, 69, 70, 65, 62, 65, 72, 69, 65, 69, 67, 64, 60, 64],
+      xmen: [72, 67, 63, 67, 68, 63, 60, 63, 70, 67, 63, 67, 65, 62, 58, 62],
+      spiderman: [77, 72, 69, 72, 74, 69, 65, 69, 76, 72, 69, 72, 74, 72, 67, 72],
+      'fantastic-four': [75, 70, 67, 70, 72, 67, 63, 67, 74, 70, 67, 70, 75, 72, 67, 70],
+      'sony-ssu': [67, 62, 58, 62, 63, 58, 55, 58, 65, 62, 58, 62, 67, 63, 58, 62],
+      'cosmic-multiverse': [76, 72, 69, 72, 74, 69, 65, 69, 72, 67, 64, 67, 71, 67, 62, 67],
+    };
+
+    const midiHz = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12);
+    const addVoice = (
+      midi: number,
+      startSec: number,
+      lengthSec: number,
+      amplitude: number,
+      voice: 'pad' | 'brass' | 'bass',
+      pan = 0,
+    ) => {
+      const start = Math.max(0, Math.floor(startSec * sampleRate));
+      const end = Math.min(frameCount, Math.floor((startSec + lengthSec) * sampleRate));
+      const frequency = midiHz(midi);
+      const attack = voice === 'brass' ? 0.045 : 0.38;
+      const release = voice === 'brass' ? 0.22 : 0.48;
+      let phase = 0;
+      const increment = (Math.PI * 2 * frequency) / sampleRate;
+      const leftGain = Math.sqrt((1 - pan) * 0.5);
+      const rightGain = Math.sqrt((1 + pan) * 0.5);
+      for (let i = start; i < end; i++) {
+        const t = (i - start) / sampleRate;
+        const remaining = (end - i) / sampleRate;
+        const env = Math.min(1, t / attack, remaining / release);
+        phase += increment;
+        let wave: number;
+        if (voice === 'pad') {
+          wave = Math.sin(phase) + 0.34 * Math.sin(phase * 2.003) +
+            0.16 * Math.sin(phase * 3.01) + 0.06 * Math.sin(phase * 5.02);
+        } else if (voice === 'brass') {
+          wave = Math.sin(phase) + 0.52 * Math.sin(phase * 2) +
+            0.24 * Math.sin(phase * 3) + 0.1 * Math.sin(phase * 4);
+        } else {
+          wave = Math.sin(phase) + 0.2 * Math.sin(phase * 2);
+        }
+        const sample = wave * env * amplitude;
+        left[i] += sample * leftGain;
+        right[i] += sample * rightGain;
+      }
+    };
+
+    // Wide, slow string-like chord pads with gentle overlap between bars.
+    chords.forEach((chord, bar) => {
+      const start = bar * 3;
+      chord.forEach((note, voiceIndex) => {
+        addVoice(note, start, 3.18, 0.052, 'pad', voiceIndex === 0 ? -0.24 : voiceIndex === 2 ? 0.24 : 0);
+        addVoice(note + 12, start + 0.08, 3.0, 0.018, 'pad', voiceIndex === 0 ? 0.2 : -0.2);
+      });
+      addVoice(chord[0] - 12, start, 2.8, 0.085, 'bass', -0.08);
+      addVoice(chord[0] - 12, start + 1.5, 1.25, 0.052, 'bass', 0.08);
+    });
+
+    // Original eight-note hero phrase, composed for this generated score.
+    melodies[soundscapeId].forEach((note, index) => {
+      addVoice(note, index * 0.75 + 0.12, 0.66, 0.042, 'brass', index % 2 ? 0.18 : -0.18);
+    });
+
+    // Timpani-like low hits and restrained snare/noise accents, all synthesized.
+    for (let beat = 0; beat < 16; beat++) {
+      const time = beat * 0.75;
+      if (beat % 4 === 0 || beat % 4 === 2) {
+        const start = Math.floor(time * sampleRate);
+        const hitLength = Math.min(Math.floor(0.42 * sampleRate), frameCount - start);
+        for (let j = 0; j < hitLength; j++) {
+          const t = j / sampleRate;
+          const envelope = Math.exp(-t * 9);
+          const frequency = 72 - 34 * Math.min(1, t / 0.32);
+          const sample = Math.sin(2 * Math.PI * frequency * t) * envelope * 0.16;
+          left[start + j] += sample * 0.9;
+          right[start + j] += sample * 0.9;
+        }
+      } else {
+        const start = Math.floor(time * sampleRate);
+        const hitLength = Math.min(Math.floor(0.12 * sampleRate), frameCount - start);
+        for (let j = 0; j < hitLength; j++) {
+          const t = j / sampleRate;
+          const noise = Math.sin((start + j) * 12.9898) * Math.sin((start + j) * 78.233);
+          const sample = noise * Math.exp(-t * 28) * 0.022;
+          left[start + j] += sample;
+          right[start + j] += sample;
+        }
+      }
+    }
+
+    // Avoid clipping and make the loop boundary click-free.
+    let peak = 0;
+    for (let i = 0; i < frameCount; i++) {
+      const fade = Math.min(1, i / (sampleRate * 0.08), (frameCount - 1 - i) / (sampleRate * 0.08));
+      left[i] *= fade;
+      right[i] *= fade;
+      peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+    }
+    const scale = peak > 0.82 ? 0.82 / peak : 1;
+    for (let i = 0; i < frameCount; i++) {
+      left[i] *= scale;
+      right[i] *= scale;
+    }
+
+    const buffer = ctx.createBuffer(2, frameCount, sampleRate);
+    buffer.copyToChannel(left, 0);
+    buffer.copyToChannel(right, 1);
+    this.generatedSoundscapeCache.set(soundscapeId, buffer);
+    return buffer;
+  }
+
   private async playBackgroundSoundscape(
     soundscapeId: UniverseSoundscapeId,
     crossfadeSec = BG_CROSSFADE_SEC,
@@ -462,10 +604,11 @@ class CinematicAudioManager {
 
     const token = ++this.bgRequestToken;
     const trackMeta = UNIVERSE_SOUNDSCAPES[soundscapeId];
-    const assetUrl = trackMeta.licensedTrackUrl || trackMeta.assetUrl;
+    // Generate the MARVELVERSE original score locally; no copyrighted soundtrack is fetched.
+    const assetUrl = `generated://original-soundscape/${soundscapeId}`;
 
     this.emit();
-    const buffer = await this.loadAudioBuffer(assetUrl);
+    const buffer = this.createOriginalSoundscapeBuffer(ctx, soundscapeId);
 
     if (
       !buffer ||
@@ -956,6 +1099,7 @@ class CinematicAudioManager {
     this.stopMoviePreview();
     this.fadeOutBackgroundAndStop(0.05);
     this.bufferCache.clear();
+    this.generatedSoundscapeCache.clear();
     this.inFlightLoads.clear();
     if (this.ctx) {
       void this.ctx.close().catch(() => {});
