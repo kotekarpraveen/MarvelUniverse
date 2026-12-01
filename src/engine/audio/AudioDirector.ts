@@ -603,7 +603,6 @@ class CinematicAudioManager {
     if (!ctx || !this.bgChannelGain) return;
 
     const token = ++this.bgRequestToken;
-    const trackMeta = UNIVERSE_SOUNDSCAPES[soundscapeId];
     // Generate the MARVELVERSE original score locally; no copyrighted soundtrack is fetched.
     const assetUrl = `generated://original-soundscape/${soundscapeId}`;
 
