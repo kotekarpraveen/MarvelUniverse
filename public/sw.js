@@ -7,7 +7,7 @@ const PREFIX = 'marvelverse-';
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`;
 const ASSET_CACHE = `${PREFIX}assets-v1`;
 const IMAGE_CACHE = `${PREFIX}images-v1`;
-const AUDIO_CACHE = `${PREFIX}audio-v1`;
+const AUDIO_CACHE = `${PREFIX}audio-${VERSION}`;
 const SHELL_URLS = ['/', '/manifest.webmanifest', '/marvelverse-icon.svg'];
 const MAX_ASSET_ENTRIES = 180;
 const MAX_IMAGE_ENTRIES = 100;
@@ -37,8 +37,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keep = new Set([SHELL_CACHE, ASSET_CACHE, IMAGE_CACHE, AUDIO_CACHE]);
     const names = await caches.keys();
-    // Keep the versioned HTML shell only for the current build; static/media
-    // caches stay stable across deployments so unchanged hashed files survive.
+    // Keep the versioned HTML shell and audio cache only for the current build.
+    // Audio URLs are stable across releases, so versioning prevents stale MP3s
+    // from masking newly deployed soundtrack files. Static/image caches persist.
     await Promise.all(names.filter((name) => name.startsWith(PREFIX) && !keep.has(name)).map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
