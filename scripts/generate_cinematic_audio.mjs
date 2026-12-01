@@ -6,6 +6,7 @@
  *   - 16 distinct Movie Genre/Character Motif Previews (/public/audio/previews/)
  *
  * Zero copyrighted melodies, samples, or studio recordings.
+ * Source of the original, production-ready soundtrack files for the app.
  * Uses band-limited additive orchestral synthesis, dynamic brass swells,
  * bowed string ensembles, cinematic percussion, and stereo concert-hall reverb,
  * mastered via ffmpeg libmp3lame.
