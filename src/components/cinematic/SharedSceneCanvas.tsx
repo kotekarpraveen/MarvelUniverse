@@ -58,7 +58,7 @@ function WebGLFallbackBackdrop({
     <div
       className="fixed inset-0 z-0 overflow-hidden"
       style={{ background: gradientByEnv[environment] ?? gradientByEnv['cosmic-blue'] }}
-      aria-label="Fallback cosmic background"
+      aria-hidden="true"
     >
       {portraitUrl && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-45">
