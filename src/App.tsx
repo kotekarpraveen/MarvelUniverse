@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CHARACTER_BY_ID,
   CHARACTERS,
@@ -24,21 +24,21 @@ import {
 } from './engine/three/PortalArchitecture';
 import { useUserProgress } from './hooks/useUserProgress';
 import { useAudioState } from './hooks/useAudioState';
-import { SharedSceneCanvas } from './components/cinematic/SharedSceneCanvas';
+const SharedSceneCanvas = lazy(() => import('./components/cinematic/SharedSceneCanvas').then((m) => ({ default: m.SharedSceneCanvas })));
 import { JourneyCompass } from './components/cinematic/JourneyCompass';
 import { TopNavigation } from './components/navigation/TopNavigation';
-import { SearchModal } from './components/search/SearchModal';
-import { CinematicHomeView } from './views/CinematicHomeView';
-import { MultiverseExplorerView } from './views/MultiverseExplorerView';
-import { UniverseDetailView } from './views/UniverseDetailView';
-import { CharacterExplorerView } from './views/CharacterExplorerView';
-import { CharacterDetailView } from './views/CharacterDetailView';
-import { MovieExplorerView } from './views/MovieExplorerView';
-import { MovieDetailView } from './views/MovieDetailView';
-import { TimelineExplorerView } from './views/TimelineExplorerView';
-import { WatchlistView } from './views/WatchlistView';
-import { SearchResultsView } from './views/SearchResultsView';
-import { AboutView } from './views/AboutView';
+const SearchModal = lazy(() => import('./components/search/SearchModal').then((m) => ({ default: m.SearchModal })));
+const CinematicHomeView = lazy(() => import('./views/CinematicHomeView').then((m) => ({ default: m.CinematicHomeView })));
+const MultiverseExplorerView = lazy(() => import('./views/MultiverseExplorerView').then((m) => ({ default: m.MultiverseExplorerView })));
+const UniverseDetailView = lazy(() => import('./views/UniverseDetailView').then((m) => ({ default: m.UniverseDetailView })));
+const CharacterExplorerView = lazy(() => import('./views/CharacterExplorerView').then((m) => ({ default: m.CharacterExplorerView })));
+const CharacterDetailView = lazy(() => import('./views/CharacterDetailView').then((m) => ({ default: m.CharacterDetailView })));
+const MovieExplorerView = lazy(() => import('./views/MovieExplorerView').then((m) => ({ default: m.MovieExplorerView })));
+const MovieDetailView = lazy(() => import('./views/MovieDetailView').then((m) => ({ default: m.MovieDetailView })));
+const TimelineExplorerView = lazy(() => import('./views/TimelineExplorerView').then((m) => ({ default: m.TimelineExplorerView })));
+const WatchlistView = lazy(() => import('./views/WatchlistView').then((m) => ({ default: m.WatchlistView })));
+const SearchResultsView = lazy(() => import('./views/SearchResultsView').then((m) => ({ default: m.SearchResultsView })));
+const AboutView = lazy(() => import('./views/AboutView').then((m) => ({ default: m.AboutView })));
 import type {
   Character,
   EnvironmentPresetId,
@@ -74,6 +74,29 @@ export default function App() {
   const [route, setRoute] = useState<RouteState>({ name: 'home' });
   const [introCompleted, setIntroCompleted] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+
+  // Let the app shell and first route paint before loading the large WebGL/Three.js scene.
+  useEffect(() => {
+    let timeoutId: number | undefined;
+    let idleId: number | undefined;
+    const idleWindow = window as unknown as {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const startScene = () => setSceneReady(true);
+
+    if (idleWindow.requestIdleCallback) {
+      idleId = idleWindow.requestIdleCallback(startScene, { timeout: 1400 });
+    } else {
+      timeoutId = window.setTimeout(startScene, 550);
+    }
+
+    return () => {
+      if (idleId !== undefined) idleWindow.cancelIdleCallback?.(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, []);
   const [hoveredPortal, setHoveredPortal] = useState<HoveredPortalInfo | null>(null);
   const [homeCharacter, setHomeCharacter] = useState<Character>(CHARACTERS[0]);
   const [galleryCharacter, setGalleryCharacter] = useState<Character>(CHARACTERS[0]);
@@ -714,14 +737,20 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-[#04060B] text-[#F4F6FA]">
       {/* Single Persistent Shared 3D Multiverse Scene */}
-      <SharedSceneCanvas
-        sceneConfig={sceneConfig}
-        quality={progress.visualQuality}
-        reducedMotion={progress.reducedMotion}
-        sceneManagerRef={sceneManagerRef}
-        onHoverPortal={handleHoverPortal}
-        onSelectPortal={handleSelectPortal}
-      />
+      {sceneReady ? (
+        <Suspense fallback={<div aria-hidden="true" className="fixed inset-0 z-0 bg-[#04060B]" />}>
+          <SharedSceneCanvas
+            sceneConfig={sceneConfig}
+            quality={progress.visualQuality}
+            reducedMotion={progress.reducedMotion}
+            sceneManagerRef={sceneManagerRef}
+            onHoverPortal={handleHoverPortal}
+            onSelectPortal={handleSelectPortal}
+          />
+        </Suspense>
+      ) : (
+        <div aria-hidden="true" className="fixed inset-0 z-0 bg-[#04060B]" />
+      )}
 
       {/* Subtle Dimensional Travel Radial Threshold Pulse */}
       <div
@@ -756,13 +785,18 @@ export default function App() {
       />
 
       {/* Global Keyboard-Navigable Search Modal */}
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={navigate}
-      />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onNavigate={navigate}
+          />
+        </Suspense>
+      )}
 
       {/* Route-Driven Views */}
+      <Suspense fallback={<main className="relative z-10 min-h-[60vh] grid place-items-center px-6 text-sm text-[#A8B3C7]" aria-live="polite">Opening this reality…</main>}>
       {route.name === 'home' && (
         <CinematicHomeView
           featuredCharacter={homeCharacter}
@@ -930,6 +964,8 @@ export default function App() {
       )}
 
       {route.name === 'about' && <AboutView onNavigate={navigate} />}
+
+      </Suspense>
 
       {/* Collapsible 7-Stage First-Time User Journey & Multiverse Orientation Compass */}
       <JourneyCompass
