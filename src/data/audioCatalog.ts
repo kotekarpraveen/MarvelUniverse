@@ -356,16 +356,16 @@ const EXPLICIT_MOVIE_ASSIGNMENTS: Record<string, MovieAudioAssignment> = {
   'x-men-2000': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 1.0 },
   'x2-2003': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 0.985 },
   'x-men-the-last-stand-2006': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 0.97 },
-  'x-men-origins-wolverine-2009': { motifId: 'hulk-gamma-colossus', soundscapeId: 'xmen', playbackRate: 0.99 },
+  'x-men-origins-wolverine-2009': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 0.99 },
   'x-men-first-class-2011': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 1.02 },
-  'the-wolverine-2013': { motifId: 'shang-chi-ten-rings-resonance', soundscapeId: 'xmen', playbackRate: 0.97 },
+  'the-wolverine-2013': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 0.97 },
   'x-men-days-of-future-past-2014': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 1.01 },
   'deadpool-2016': { motifId: 'deadpool-chaos-overture', soundscapeId: 'xmen', playbackRate: 1.02 },
   'x-men-apocalypse-2016': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 0.965 },
   'logan-2017': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 0.955 },
   'deadpool-2-2018': { motifId: 'deadpool-chaos-overture', soundscapeId: 'xmen', playbackRate: 0.985 },
-  'dark-phoenix-2019': { motifId: 'thor-asgard-thunder', soundscapeId: 'xmen', playbackRate: 0.97 },
-  'the-new-mutants-2020': { motifId: 'venom-nocturnal-symbiote', soundscapeId: 'xmen', playbackRate: 1.02 },
+  'dark-phoenix-2019': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 0.97 },
+  'the-new-mutants-2020': { motifId: 'xmen-mutant-elegy', soundscapeId: 'xmen', playbackRate: 1.02 },
 
   // Raimi, Webb & Spider-Verse Continuities
   'spider-man-2002': { motifId: 'spiderman-no-way-home-heart', soundscapeId: 'spiderman', playbackRate: 0.98 },
@@ -380,9 +380,9 @@ const EXPLICIT_MOVIE_ASSIGNMENTS: Record<string, MovieAudioAssignment> = {
   'venom-2018': { motifId: 'venom-nocturnal-symbiote', soundscapeId: 'sony-ssu', playbackRate: 1.0 },
   'venom-let-there-be-carnage-2021': { motifId: 'venom-nocturnal-symbiote', soundscapeId: 'sony-ssu', playbackRate: 1.025 },
   'morbius-2022': { motifId: 'venom-nocturnal-symbiote', soundscapeId: 'sony-ssu', playbackRate: 0.975 },
-  'madame-web-2024': { motifId: 'doctor-strange-sanctum-prism', soundscapeId: 'sony-ssu', playbackRate: 0.985 },
+  'madame-web-2024': { motifId: 'spiderman-no-way-home-heart', soundscapeId: 'sony-ssu', playbackRate: 0.985 },
   'venom-the-last-dance-2024': { motifId: 'venom-nocturnal-symbiote', soundscapeId: 'sony-ssu', playbackRate: 0.99 },
-  'kraven-the-hunter-2024': { motifId: 'black-panther-vibranium-drums', soundscapeId: 'sony-ssu', playbackRate: 0.96 },
+  'kraven-the-hunter-2024': { motifId: 'venom-nocturnal-symbiote', soundscapeId: 'sony-ssu', playbackRate: 0.96 },
 
   // Fantastic Four Legacy
   'fantastic-four-2005': { motifId: 'fantastic-four-first-steps-wonder', soundscapeId: 'fantastic-four', playbackRate: 1.02 },
