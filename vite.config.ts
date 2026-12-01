@@ -87,6 +87,46 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react-vendor',
+                test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority: 30,
+              },
+              {
+                name: 'three-vendor',
+                test: /node_modules[\\/]three[\\/]/,
+                priority: 25,
+              },
+              {
+                name: 'motion-vendor',
+                test: /node_modules[\\/](motion|framer-motion)[\\/]/,
+                priority: 20,
+              },
+              {
+                // Split icons by the entry points that actually use them, keeping
+                // the initial home-route icon payload from pulling every page's icons.
+                name: 'lucide-icons',
+                test: /node_modules[\\/]lucide-react[\\/]/,
+                entriesAware: true,
+                minSize: 16000,
+                maxSize: 90000,
+                priority: 15,
+              },
+              {
+                name: 'gsap-vendor',
+                test: /node_modules[\\/]gsap[\\/]/,
+                priority: 10,
+              },
+            ],
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
