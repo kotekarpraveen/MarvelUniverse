@@ -57,23 +57,6 @@ async function cacheFirst(request, cacheName, maxEntries) {
   return response;
 }
 
-async function staleWhileRevalidate(request, cacheName, maxEntries) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  const network = fetch(request).then(async (response) => {
-    if (response.ok && response.type === 'basic') {
-      await cache.put(request, response.clone());
-      if (maxEntries) await trimCache(cacheName, maxEntries);
-    }
-    return response;
-  });
-  if (cached) {
-    // Keep the old image visible while refreshing it in the background.
-    return cached;
-  }
-  return network;
-}
-
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -122,7 +105,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (request.destination === 'audio' || /\\.mp3(?:$|\\?)/i.test(url.pathname)) {
+  if (request.destination === 'audio' || /\.mp3(?:$|\?)/i.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(AUDIO_CACHE);
       const cached = await cache.match(request);
