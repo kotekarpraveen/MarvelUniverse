@@ -1,10 +1,14 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
+import {createHash} from 'node:crypto';
 import type {IncomingMessage, ServerResponse} from 'http';
 import path from 'path';
+import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 import tmdbImageHandler from './api/tmdb-image.js';
+
+const configDir = path.dirname(fileURLToPath(import.meta.url));
 
 async function handleLocalTmdbImageProxy(
   req: IncomingMessage,
@@ -64,12 +68,97 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(configDir, 'dist');
+          const srcAssets = path.resolve(configDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+        },
+      },
+      {
+        name: 'marvelverse-pwa-precache',
+        apply: 'build',
+        generateBundle(_options, bundle) {
+          const htmlAsset = bundle['index.html'];
+          const html = htmlAsset?.type === 'asset'
+            ? Buffer.from(htmlAsset.source).toString('utf8')
+            : '';
+          const urls = new Set(['/','/manifest.webmanifest','/marvelverse-icon.svg']);
+          const queue: string[] = [];
+
+          for (const match of html.matchAll(/<script[^>]+src=["']([^"']+\\.js)["']/g)) {
+            const assetUrl = match[1];
+            if (assetUrl.startsWith('/')) queue.push(assetUrl.slice(1).split('?')[0]);
+          }
+          for (const match of html.matchAll(/<link[^>]+href=["']([^"']+\\.css)["']/g)) {
+            const assetUrl = match[1];
+            if (assetUrl.startsWith('/')) urls.add(assetUrl);
+          }
+
+          // Include the first route's lazy chunk in the install-time shell cache.
+          const homeChunk = Object.values(bundle).find(
+            (item) => item.type === 'chunk' &&
+              String(item.facadeModuleId || '').replace(/\\\\/g, '/').endsWith('/src/views/CinematicHomeView.tsx'),
+          );
+          if (homeChunk && homeChunk.type === 'chunk') queue.push(homeChunk.fileName);
+
+          const visited = new Set<string>();
+          while (queue.length) {
+            const fileName = queue.shift()!;
+            if (visited.has(fileName)) continue;
+            visited.add(fileName);
+            const item = bundle[fileName];
+            if (!item || item.type !== 'chunk') continue;
+            urls.add('/' + fileName);
+            for (const cssFile of item.viteMetadata?.importedCss ?? []) urls.add('/' + cssFile);
+            queue.push(...item.imports);
+          }
+
+          const precacheUrls = [...urls];
+          const templatePath = path.resolve(configDir, 'public/sw.js');
+          const template = fs.readFileSync(templatePath, 'utf8');
+          const buildVersion = createHash('sha256')
+            .update(template)
+            .update(precacheUrls.join('\\n'))
+            .digest('hex')
+            .slice(0, 12);
+          this.emitFile({
+            type: 'asset',
+            fileName: '__marvelverse_sw_build_marker.txt',
+            source: buildVersion,
+          });
+          this.meta.marvelversePwa = { buildVersion, precacheUrls };
+        },
+        closeBundle(error?: Error) {
+          if (error) return;
+          const distDir = path.resolve(configDir, 'dist');
+          const swPath = path.resolve(distDir, 'sw.js');
+          if (!fs.existsSync(swPath)) return;
+          const template = fs.readFileSync(swPath, 'utf8');
+          const markerPath = path.resolve(distDir, '__marvelverse_sw_build_marker.txt');
+          const buildVersion = fs.existsSync(markerPath)
+            ? fs.readFileSync(markerPath, 'utf8').trim()
+            : 'dev-build';
+          const htmlPath = path.resolve(distDir, 'index.html');
+          const html = fs.existsSync(htmlPath) ? fs.readFileSync(htmlPath, 'utf8') : '';
+          const scriptUrls = [...html.matchAll(/<script[^>]+src=["']([^"']+\\.js)["']/g)]
+            .map((match) => match[1])
+            .filter((url) => url.startsWith('/'));
+          const cssUrls = [...html.matchAll(/<link[^>]+href=["']([^"']+\\.css)["']/g)]
+            .map((match) => match[1])
+            .filter((url) => url.startsWith('/'));
+          const precacheUrls = [...new Set([
+            '/manifest.webmanifest',
+            '/marvelverse-icon.svg',
+            ...scriptUrls,
+            ...cssUrls,
+          ])];
+          const built = template
+            .replace("const VERSION = '__BUILD_VERSION__';", `const VERSION = '${buildVersion}';`)
+            .replace('const PRECACHE_URLS = [];', `const PRECACHE_URLS = ${JSON.stringify(precacheUrls)};`);
+          fs.writeFileSync(swPath, built, 'utf8');
+          if (fs.existsSync(markerPath)) fs.unlinkSync(markerPath);
         },
       },
       // Mirrors the Vercel `/api/tmdb-image` serverless proxy during local `vite dev` and `vite preview`
@@ -141,7 +230,7 @@ export default defineConfig(() => {
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': configDir,
       },
     },
     server: {
