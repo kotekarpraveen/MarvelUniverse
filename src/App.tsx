@@ -74,6 +74,29 @@ export default function App() {
   const [route, setRoute] = useState<RouteState>({ name: 'home' });
   const [introCompleted, setIntroCompleted] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+
+  // Let the app shell and first route paint before loading the large WebGL/Three.js scene.
+  useEffect(() => {
+    let timeoutId: number | undefined;
+    let idleId: number | undefined;
+    const idleWindow = window as unknown as {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const startScene = () => setSceneReady(true);
+
+    if (idleWindow.requestIdleCallback) {
+      idleId = idleWindow.requestIdleCallback(startScene, { timeout: 1400 });
+    } else {
+      timeoutId = window.setTimeout(startScene, 550);
+    }
+
+    return () => {
+      if (idleId !== undefined) idleWindow.cancelIdleCallback?.(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, []);
   const [hoveredPortal, setHoveredPortal] = useState<HoveredPortalInfo | null>(null);
   const [homeCharacter, setHomeCharacter] = useState<Character>(CHARACTERS[0]);
   const [galleryCharacter, setGalleryCharacter] = useState<Character>(CHARACTERS[0]);
@@ -714,16 +737,20 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-[#04060B] text-[#F4F6FA]">
       {/* Single Persistent Shared 3D Multiverse Scene */}
-      <Suspense fallback={<div aria-hidden="true" className="fixed inset-0 z-0 bg-[#04060B]" />}>
-        <SharedSceneCanvas
-          sceneConfig={sceneConfig}
-          quality={progress.visualQuality}
-          reducedMotion={progress.reducedMotion}
-          sceneManagerRef={sceneManagerRef}
-          onHoverPortal={handleHoverPortal}
-          onSelectPortal={handleSelectPortal}
-        />
-      </Suspense>
+      {sceneReady ? (
+        <Suspense fallback={<div aria-hidden="true" className="fixed inset-0 z-0 bg-[#04060B]" />}>
+          <SharedSceneCanvas
+            sceneConfig={sceneConfig}
+            quality={progress.visualQuality}
+            reducedMotion={progress.reducedMotion}
+            sceneManagerRef={sceneManagerRef}
+            onHoverPortal={handleHoverPortal}
+            onSelectPortal={handleSelectPortal}
+          />
+        </Suspense>
+      ) : (
+        <div aria-hidden="true" className="fixed inset-0 z-0 bg-[#04060B]" />
+      )}
 
       {/* Subtle Dimensional Travel Radial Threshold Pulse */}
       <div
@@ -758,13 +785,15 @@ export default function App() {
       />
 
       {/* Global Keyboard-Navigable Search Modal */}
-      <Suspense fallback={null}>
-        <SearchModal
-          open={searchOpen}
-          onClose={() => setSearchOpen(false)}
-          onNavigate={navigate}
-        />
-      </Suspense>
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onNavigate={navigate}
+          />
+        </Suspense>
+      )}
 
       {/* Route-Driven Views */}
       <Suspense fallback={<main className="relative z-10 min-h-[60vh] grid place-items-center px-6 text-sm text-[#A8B3C7]" aria-live="polite">Opening this reality…</main>}>
