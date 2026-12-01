@@ -758,11 +758,13 @@ export default function App() {
       />
 
       {/* Global Keyboard-Navigable Search Modal */}
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={navigate}
-      />
+      <Suspense fallback={null}>
+        <SearchModal
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          onNavigate={navigate}
+        />
+      </Suspense>
 
       {/* Route-Driven Views */}
       <Suspense fallback={<main className="relative z-10 min-h-[60vh] grid place-items-center px-6 text-sm text-[#A8B3C7]" aria-live="polite">Opening this reality…</main>}>
