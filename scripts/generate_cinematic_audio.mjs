@@ -1003,13 +1003,8 @@ function buildMoviePreviews() {
   }
 }
 
-const existingSoundscapes = fs.existsSync(SOUNDSCAPE_DIR)
-  ? fs.readdirSync(SOUNDSCAPE_DIR).filter((f) => f.endsWith('.mp3'))
-  : [];
-if (existingSoundscapes.length < 6) {
-  buildUniverseSoundscapes();
-} else {
-  console.log(`[1/2] Found all ${existingSoundscapes.length} mastered Universe Soundscapes — skipping regeneration.`);
-}
+// Always rebuild soundscapes during the audio-generation workflow. Existing filenames
+// are not proof that the deployed tracks contain the latest compositions.
+buildUniverseSoundscapes();
 buildMoviePreviews();
 console.log('\nAll 22 original MARVELVERSE cinematic audio assets mastered successfully.');
