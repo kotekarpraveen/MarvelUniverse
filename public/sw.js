@@ -1,25 +1,30 @@
 /* MARVELVERSE offline shell + static asset cache.
  * Cache version is deliberately explicit: bump it when cache rules or shell change.
  */
-const VERSION = '2026-12-01-1';
+const VERSION = '__BUILD_VERSION__';
+const PRECACHE_URLS = [];
 const PREFIX = 'marvelverse-';
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`;
-const ASSET_CACHE = `${PREFIX}assets-${VERSION}`;
-const IMAGE_CACHE = `${PREFIX}images-${VERSION}`;
-const AUDIO_CACHE = `${PREFIX}audio-${VERSION}`;
+const ASSET_CACHE = `${PREFIX}assets-v1`;
+const IMAGE_CACHE = `${PREFIX}images-v1`;
+const AUDIO_CACHE = `${PREFIX}audio-v1`;
 const SHELL_URLS = ['/', '/manifest.webmanifest', '/marvelverse-icon.svg'];
 const MAX_IMAGE_ENTRIES = 100;
 const MAX_AUDIO_ENTRIES = 8;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const cache = await caches.open(SHELL_CACHE);
-    await Promise.all(SHELL_URLS.map(async (url) => {
+    const shell = await caches.open(SHELL_CACHE);
+    const assets = await caches.open(ASSET_CACHE);
+    const urls = [...new Set([...SHELL_URLS, ...PRECACHE_URLS])];
+    await Promise.all(urls.map(async (url) => {
       try {
         const response = await fetch(url, { cache: 'reload' });
-        if (response.ok) await cache.put(url, response);
+        if (!response.ok) return;
+        if (url === '/') await shell.put('/', response);
+        else await assets.put(url, response);
       } catch {
-        // Installation should still succeed if one optional shell resource is unavailable.
+        // A missing optional asset should not prevent the app shell from installing.
       }
     }));
     await self.skipWaiting();
@@ -30,6 +35,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keep = new Set([SHELL_CACHE, ASSET_CACHE, IMAGE_CACHE, AUDIO_CACHE]);
     const names = await caches.keys();
+    // Keep the versioned HTML shell only for the current build; static/media
+    // caches stay stable across deployments so unchanged hashed files survive.
     await Promise.all(names.filter((name) => name.startsWith(PREFIX) && !keep.has(name)).map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
