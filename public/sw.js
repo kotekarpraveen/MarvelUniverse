@@ -1,5 +1,5 @@
 /* MARVELVERSE offline shell + static asset cache.
- * Cache version is deliberately explicit: bump it when cache rules or shell change.
+ * Vite injects a content-based build version and the initial route's precache list.
  */
 const VERSION = '__BUILD_VERSION__';
 const PRECACHE_URLS = [];
@@ -123,7 +123,7 @@ self.addEventListener('fetch', (event) => {
       const response = await fetch(request);
       const size = Number(response.headers.get('content-length') || 0);
       // Avoid filling device storage with long audio files; cache only small previews/tracks.
-      if (response.ok && response.type === 'basic' && (!size || size <= 6 * 1024 * 1024)) {
+      if (response.ok && response.type === 'basic' && (size > 0 && size <= 6 * 1024 * 1024)) {
         await cache.put(request, response.clone());
         await trimCache(AUDIO_CACHE, MAX_AUDIO_ENTRIES);
       }
