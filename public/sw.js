@@ -82,18 +82,18 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    const update = (async () => {
+      const shell = await caches.open(SHELL_CACHE);
+      const response = await fetch(request);
+      if (response.ok) await shell.put('/', response.clone());
+      return response;
+    })();
+    // Attach the refresh to the event immediately so it can finish after cached HTML is returned.
+    event.waitUntil(update.then(() => undefined).catch(() => undefined));
     event.respondWith((async () => {
       const shell = await caches.open(SHELL_CACHE);
       const cached = await shell.match('/');
-      const update = fetch(request).then(async (response) => {
-        if (response.ok) await shell.put('/', response.clone());
-        return response;
-      });
-      if (cached) {
-        event.waitUntil(update.then(() => undefined).catch(() => undefined));
-        return cached;
-      }
-      return update;
+      return cached || update;
     })());
     return;
   }
@@ -105,7 +105,20 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.destination === 'image' || url.pathname.startsWith('/api/tmdb-image')) {
-    event.respondWith(staleWhileRevalidate(request, IMAGE_CACHE, MAX_IMAGE_ENTRIES));
+    const refresh = (async () => {
+      const cache = await caches.open(IMAGE_CACHE);
+      const response = await fetch(request);
+      if (response.ok && response.type === 'basic') {
+        await cache.put(request, response.clone());
+        await trimCache(IMAGE_CACHE, MAX_IMAGE_ENTRIES);
+      }
+      return response;
+    })();
+    event.waitUntil(refresh.then(() => undefined).catch(() => undefined));
+    event.respondWith((async () => {
+      const cache = await caches.open(IMAGE_CACHE);
+      return (await cache.match(request)) || refresh;
+    })());
     return;
   }
 
