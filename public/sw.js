@@ -9,6 +9,7 @@ const ASSET_CACHE = `${PREFIX}assets-v1`;
 const IMAGE_CACHE = `${PREFIX}images-v1`;
 const AUDIO_CACHE = `${PREFIX}audio-v1`;
 const SHELL_URLS = ['/', '/manifest.webmanifest', '/marvelverse-icon.svg'];
+const MAX_ASSET_ENTRIES = 180;
 const MAX_IMAGE_ENTRIES = 100;
 const MAX_AUDIO_ENTRIES = 8;
 
@@ -27,6 +28,7 @@ self.addEventListener('install', (event) => {
         // A missing optional asset should not prevent the app shell from installing.
       }
     }));
+    await trimCache(ASSET_CACHE, MAX_ASSET_ENTRIES);
     await self.skipWaiting();
   })());
 });
@@ -104,7 +106,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.destination === 'script' || request.destination === 'style' || request.destination === 'font' ||
       url.pathname.startsWith('/assets/')) {
-    event.respondWith(cacheFirst(request, ASSET_CACHE));
+    event.respondWith(cacheFirst(request, ASSET_CACHE, MAX_ASSET_ENTRIES));
     return;
   }
 
