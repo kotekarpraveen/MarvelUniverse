@@ -108,7 +108,7 @@ export default defineConfig(() => {
                 // JSON content catalogs are stable across UI changes and can be
                 // cached independently from the React route/application code.
                 name: 'marvel-data',
-                test: /src[\\/]data[\\/].*\\.json$/,
+                test: /src[\\/]data[\\/].*\.json$/,
                 entriesAware: true,
                 minSize: 20000,
                 maxSize: 120000,
