@@ -7,6 +7,7 @@ import {
 import { toDirectTmdbUrl } from '../../data/visualAssetRegistry';
 
 import type { PortalStyleVariant } from './portalStyleVariant';
+export type { PortalStyleVariant } from './portalStyleVariant';
 export { resolvePortalStyleVariant } from './portalStyleVariant';
 
 export interface PortalInstanceConfig {
