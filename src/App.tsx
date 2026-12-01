@@ -18,10 +18,8 @@ import type {
   MultiverseSceneManager,
   SceneDirectorConfig,
 } from './engine/three/MultiverseSceneManager';
-import {
-  resolvePortalStyleVariant,
-  type PortalInstanceConfig,
-} from './engine/three/PortalArchitecture';
+import { resolvePortalStyleVariant } from './engine/three/portalStyleVariant';
+import type { PortalInstanceConfig } from './engine/three/PortalArchitecture';
 import { useUserProgress } from './hooks/useUserProgress';
 import { useAudioState } from './hooks/useAudioState';
 const SharedSceneCanvas = lazy(() => import('./components/cinematic/SharedSceneCanvas').then((m) => ({ default: m.SharedSceneCanvas })));
