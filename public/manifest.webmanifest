@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "MARVELVERSE — Every Reality Has a Story",
+  "short_name": "MARVELVERSE",
+  "description": "Explore Marvel film continuities, characters, movies and multiverse timelines.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#04060B",
+  "theme_color": "#04060B",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/marvelverse-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
