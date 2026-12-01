@@ -566,7 +566,7 @@ export function WatchGuideHub({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
           <div>
             <p className="text-xs text-[#E2B76E] font-medium">
-              {starterPath.recommendationLabel} · 10 Milestone MCU Films
+              {starterPath.recommendationLabel} · {starterPath.entries.length} Milestone MCU Films
             </p>
             <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mt-1">
               Fast-Track Starter Journey for New Viewers
@@ -580,7 +580,7 @@ export function WatchGuideHub({
             onClick={() => onChangeMode('doomsday')}
             className="text-xs font-semibold text-[#38BDF8] hover:text-[#7DD3FC] whitespace-nowrap cursor-pointer"
           >
-            Want full Doomsday Prep (24 films)? →
+            Want full Doomsday Prep ({doomsdayPath.entries.length} films)? →
           </button>
         </div>
 
