@@ -489,6 +489,7 @@ export function MovieExplorerView({
                     sectionRefs.current[movie.id] = el;
                   }}
                   onMouseEnter={() => setActiveMovieId(movie.id)}
+                  style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 520px' }}
                   className={`relative rounded-2xl overflow-hidden border transition-all duration-500 ${
                     isActive
                       ? 'border-white/25 opacity-100'
