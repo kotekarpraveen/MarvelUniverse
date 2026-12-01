@@ -64,6 +64,20 @@ async function cacheFirst(request, cacheName, maxEntries) {
   return response;
 }
 
+async function imageCacheFirst(request) {
+  const cache = await caches.open(IMAGE_CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+
+  const response = await fetch(request);
+  const contentType = response.headers.get('content-type') || '';
+  if (response.ok && response.type === 'basic' && contentType.startsWith('image/')) {
+    await cache.put(request, response.clone());
+    await trimCache(IMAGE_CACHE, MAX_IMAGE_ENTRIES);
+  }
+  return response;
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -95,23 +109,10 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.destination === 'image' || url.pathname.startsWith('/api/tmdb-image')) {
-    const refresh = (async () => {
-      const cache = await caches.open(IMAGE_CACHE);
-      const response = await fetch(request);
-      if (response.ok && response.type === 'basic') {
-        await cache.put(request, response.clone());
-        await trimCache(IMAGE_CACHE, MAX_IMAGE_ENTRIES);
-      }
-      return response;
-    })();
-    event.waitUntil(refresh.then(() => undefined).catch(() => undefined));
-    event.respondWith((async () => {
-      const cache = await caches.open(IMAGE_CACHE);
-      return (await cache.match(request)) || refresh;
-    })());
+    // Movie artwork URLs are stable; cache-first avoids a round trip on repeat visits.
+    event.respondWith(imageCacheFirst(request));
     return;
   }
-
   if (request.destination === 'audio' || /\.mp3(?:$|\?)/i.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(AUDIO_CACHE);
