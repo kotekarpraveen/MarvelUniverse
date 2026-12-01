@@ -1,0 +1,52 @@
+name: Generate original MARVELVERSE audio assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_cinematic_audio.mjs"
+      - ".github/workflows/generate-cinematic-audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-cinematic-audio
+  cancel-in-progress: false
+
+jobs:
+  render-and-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install MP3 encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Render original cinematic soundtrack assets
+        run: node scripts/generate_cinematic_audio.mjs
+
+      - name: Commit rendered audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/soundscapes/*.mp3 public/audio/previews/*.mp3
+          if git diff --cached --quiet; then
+            echo "Audio assets are already up to date."
+          else
+            git commit -m "Add generated original cinematic audio assets"
+            git push origin HEAD:main
+          fi
