@@ -1,0 +1,184 @@
+{
+  "engineVersion": "2.0.0",
+  "generatedAt": "2026-12-01T18:07:02.704Z",
+  "soundscapes": {
+    "mcu": {
+      "file": "mcu-heroic-horizon.mp3",
+      "url": "/audio/soundscapes/mcu-heroic-horizon.mp3?v=95fce4e3c176",
+      "sha256": "95fce4e3c176ac1821d59e132a27894da76b681037d7457bdbfaac8d3dbd1c61",
+      "shortHash": "95fce4e3c176",
+      "sizeBytes": 769507,
+      "durationSeconds": 32
+    },
+    "xmen": {
+      "file": "xmen-amber-sanctuary.mp3",
+      "url": "/audio/soundscapes/xmen-amber-sanctuary.mp3?v=262fa9ca525d",
+      "sha256": "262fa9ca525d000c97e915daa56382eb9b2acfb2ec00bf0645522572365a7ae6",
+      "shortHash": "262fa9ca525d",
+      "sizeBytes": 769510,
+      "durationSeconds": 32
+    },
+    "spiderman": {
+      "file": "spiderman-metropolis-web.mp3",
+      "url": "/audio/soundscapes/spiderman-metropolis-web.mp3?v=9c3173766b19",
+      "sha256": "9c3173766b192577b5195c0e3d466b2c117bcf1db0be391de53f6e287da3357b",
+      "shortHash": "9c3173766b19",
+      "sizeBytes": 769514,
+      "durationSeconds": 32
+    },
+    "fantastic-four": {
+      "file": "fantastic-four-cosmic-frontier.mp3",
+      "url": "/audio/soundscapes/fantastic-four-cosmic-frontier.mp3?v=2d9c6bf9d5f4",
+      "sha256": "2d9c6bf9d5f41cf13838aa74d9d87f6d34d17998f1b069ca27296d83f1aa81b1",
+      "shortHash": "2d9c6bf9d5f4",
+      "sizeBytes": 769519,
+      "durationSeconds": 32
+    },
+    "sony-ssu": {
+      "file": "sony-ssu-obsidian-pulse.mp3",
+      "url": "/audio/soundscapes/sony-ssu-obsidian-pulse.mp3?v=2504812b9789",
+      "sha256": "2504812b9789d4aff3e0760295d6362c1169a0559c469c6e31bd6c79fb5144d8",
+      "shortHash": "2504812b9789",
+      "sizeBytes": 769512,
+      "durationSeconds": 32
+    },
+    "cosmic-multiverse": {
+      "file": "cosmic-multiverse-nexus.mp3",
+      "url": "/audio/soundscapes/cosmic-multiverse-nexus.mp3?v=8af0ef144201",
+      "sha256": "8af0ef144201f5cab08d9e057e465eb5f2d9cba8931c4476bb05a2cc05a8ba74",
+      "shortHash": "8af0ef144201",
+      "sizeBytes": 769512,
+      "durationSeconds": 32
+    }
+  },
+  "previews": {
+    "iron-man-arc-forge": {
+      "file": "iron-man-arc-forge.mp3",
+      "url": "/audio/previews/iron-man-arc-forge.mp3?v=0e58124c1006",
+      "sha256": "0e58124c1006759a12c76ad8be4c35102387ebeb8439e6affe4dca187fb135ef",
+      "shortHash": "0e58124c1006",
+      "sizeBytes": 289886,
+      "durationSeconds": 12
+    },
+    "avengers-endgame-legacy": {
+      "file": "avengers-endgame-legacy.mp3",
+      "url": "/audio/previews/avengers-endgame-legacy.mp3?v=63b60f1ff535",
+      "sha256": "63b60f1ff535c7812fd1faf303dc43e62acd27f4680ac8c32c44d3bb67802bbb",
+      "shortHash": "63b60f1ff535",
+      "sizeBytes": 289890,
+      "durationSeconds": 12
+    },
+    "doctor-strange-sanctum-prism": {
+      "file": "doctor-strange-sanctum-prism.mp3",
+      "url": "/audio/previews/doctor-strange-sanctum-prism.mp3?v=c08bd1757e60",
+      "sha256": "c08bd1757e60d408e1d6e94884a57166f375ead4c8953745acffc8a72c3b5265",
+      "shortHash": "c08bd1757e60",
+      "sizeBytes": 289893,
+      "durationSeconds": 12
+    },
+    "guardians-cosmic-odyssey": {
+      "file": "guardians-cosmic-odyssey.mp3",
+      "url": "/audio/previews/guardians-cosmic-odyssey.mp3?v=97c1985b31d7",
+      "sha256": "97c1985b31d70fc30ad50756f08fe839ba88a0b7f5b5afde0d9cde5a266b8e49",
+      "shortHash": "97c1985b31d7",
+      "sizeBytes": 289892,
+      "durationSeconds": 12
+    },
+    "black-panther-vibranium-drums": {
+      "file": "black-panther-vibranium-drums.mp3",
+      "url": "/audio/previews/black-panther-vibranium-drums.mp3?v=a711bbaacf71",
+      "sha256": "a711bbaacf71883308398daf1317cd4d400806194a481fae9f0159274328cb1b",
+      "shortHash": "a711bbaacf71",
+      "sizeBytes": 289891,
+      "durationSeconds": 12
+    },
+    "spiderman-no-way-home-heart": {
+      "file": "spiderman-no-way-home-heart.mp3",
+      "url": "/audio/previews/spiderman-no-way-home-heart.mp3?v=a65c8dc75aaa",
+      "sha256": "a65c8dc75aaaff202e103c8e1e9740ca8f167390d5ec26b7132dc49ab010fe26",
+      "shortHash": "a65c8dc75aaa",
+      "sizeBytes": 289898,
+      "durationSeconds": 12
+    },
+    "spiderverse-kinetic-dimension": {
+      "file": "spiderverse-kinetic-dimension.mp3",
+      "url": "/audio/previews/spiderverse-kinetic-dimension.mp3?v=201a42a20f1a",
+      "sha256": "201a42a20f1abcf4fcb49dd1565029201d25b7ac56371414dfb20d0a454a4ad3",
+      "shortHash": "201a42a20f1a",
+      "sizeBytes": 289890,
+      "durationSeconds": 12
+    },
+    "captain-america-shield-honor": {
+      "file": "captain-america-shield-honor.mp3",
+      "url": "/audio/previews/captain-america-shield-honor.mp3?v=b4ad982575f1",
+      "sha256": "b4ad982575f1e6d0f5913bc387f1fcb7852add00d03e8a072bf52f831a14100b",
+      "shortHash": "b4ad982575f1",
+      "sizeBytes": 289891,
+      "durationSeconds": 12
+    },
+    "thor-asgard-thunder": {
+      "file": "thor-asgard-thunder.mp3",
+      "url": "/audio/previews/thor-asgard-thunder.mp3?v=a2b8c473154c",
+      "sha256": "a2b8c473154cda175dd9efdc91f263784cfe5a069bbfb442279ea207df671d56",
+      "shortHash": "a2b8c473154c",
+      "sizeBytes": 289888,
+      "durationSeconds": 12
+    },
+    "hulk-gamma-colossus": {
+      "file": "hulk-gamma-colossus.mp3",
+      "url": "/audio/previews/hulk-gamma-colossus.mp3?v=6187b26496de",
+      "sha256": "6187b26496de4f6bf6abd0e375e4aa3f862be3e37dc0e0115375e640b96ba958",
+      "shortHash": "6187b26496de",
+      "sizeBytes": 289888,
+      "durationSeconds": 12
+    },
+    "antman-quantum-clockwork": {
+      "file": "antman-quantum-clockwork.mp3",
+      "url": "/audio/previews/antman-quantum-clockwork.mp3?v=48b38f9eb434",
+      "sha256": "48b38f9eb43443ceb5a619e8f2f4c744a5a867bc9aed48e34eda599d7cfb44fa",
+      "shortHash": "48b38f9eb434",
+      "sizeBytes": 289891,
+      "durationSeconds": 12
+    },
+    "shang-chi-ten-rings-resonance": {
+      "file": "shang-chi-ten-rings-resonance.mp3",
+      "url": "/audio/previews/shang-chi-ten-rings-resonance.mp3?v=cb6132c05c26",
+      "sha256": "cb6132c05c2677c5b65d70dd11c39bd6a2db7cd415f5632f307363fae463e594",
+      "shortHash": "cb6132c05c26",
+      "sizeBytes": 289887,
+      "durationSeconds": 12
+    },
+    "xmen-mutant-elegy": {
+      "file": "xmen-mutant-elegy.mp3",
+      "url": "/audio/previews/xmen-mutant-elegy.mp3?v=ca1ed45cec1c",
+      "sha256": "ca1ed45cec1c47529025aefc8f74f213d2da4a1998cc4631facacf25caabf747",
+      "shortHash": "ca1ed45cec1c",
+      "sizeBytes": 289890,
+      "durationSeconds": 12
+    },
+    "deadpool-chaos-overture": {
+      "file": "deadpool-chaos-overture.mp3",
+      "url": "/audio/previews/deadpool-chaos-overture.mp3?v=c2ab96d8be96",
+      "sha256": "c2ab96d8be961722c19ef1ccce416cd2a99149bf05299cbcf37edf4b832ced1e",
+      "shortHash": "c2ab96d8be96",
+      "sizeBytes": 289890,
+      "durationSeconds": 12
+    },
+    "fantastic-four-first-steps-wonder": {
+      "file": "fantastic-four-first-steps-wonder.mp3",
+      "url": "/audio/previews/fantastic-four-first-steps-wonder.mp3?v=56e80e3ac6c9",
+      "sha256": "56e80e3ac6c957546c1192f609ef9257d78a384d360365973f645a09856580e7",
+      "shortHash": "56e80e3ac6c9",
+      "sizeBytes": 289896,
+      "durationSeconds": 12
+    },
+    "venom-nocturnal-symbiote": {
+      "file": "venom-nocturnal-symbiote.mp3",
+      "url": "/audio/previews/venom-nocturnal-symbiote.mp3?v=9d1100ced762",
+      "sha256": "9d1100ced762cce12e53e19568e1f0d758ff653e0abe159a16be20dd29059bee",
+      "shortHash": "9d1100ced762",
+      "sizeBytes": 289894,
+      "durationSeconds": 12
+    }
+  }
+}

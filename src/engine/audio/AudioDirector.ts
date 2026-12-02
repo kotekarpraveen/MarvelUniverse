@@ -352,7 +352,7 @@ class CinematicAudioManager {
 
     const promise = (async () => {
       try {
-        const res = await fetch(assetUrl, { cache: 'force-cache' });
+        const res = await fetch(assetUrl, { cache: 'default' });
         if (!res.ok) {
           throw new Error(`HTTP ${res.status} loading ${assetUrl}`);
         }

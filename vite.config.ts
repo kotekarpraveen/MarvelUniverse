@@ -152,6 +152,10 @@ export default defineConfig(() => {
       {
         name: 'tmdb-image-local-proxy',
         configureServer(server) {
+          server.middlewares.use('/sw.js', (_req, res, next) => {
+            res.setHeader('Cache-Control', 'no-store, max-age=0');
+            next();
+          });
           server.middlewares.use('/api/tmdb-image', async (req, res) => {
             await handleLocalTmdbImageProxy(req, res);
           });
@@ -215,7 +219,28 @@ export default defineConfig(() => {
         },
       },
     },
+    optimizeDeps: {
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'lucide-react',
+        'motion/react',
+        'gsap',
+        'gsap/ScrollTrigger',
+        'three',
+        'three/addons/environments/RoomEnvironment.js',
+        'three/addons/postprocessing/EffectComposer.js',
+        'three/addons/postprocessing/RenderPass.js',
+        'three/addons/postprocessing/ShaderPass.js',
+        'three/addons/postprocessing/UnrealBloomPass.js',
+        'three/addons/shaders/VignetteShader.js',
+      ],
+    },
     resolve: {
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': configDir,
       },

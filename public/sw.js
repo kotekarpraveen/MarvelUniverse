@@ -2,10 +2,11 @@
  * Vite injects a content-based build version and the initial route's precache list.
  */
 const VERSION = '__BUILD_VERSION__';
+const IS_DEV_SW = VERSION === '__' + 'BUILD_VERSION__';
 const PRECACHE_URLS = [];
 const PREFIX = 'marvelverse-';
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`;
-const ASSET_CACHE = `${PREFIX}assets-v1`;
+const ASSET_CACHE = `${PREFIX}assets-v2`;
 const IMAGE_CACHE = `${PREFIX}images-v1`;
 const AUDIO_CACHE = `${PREFIX}audio-${VERSION}`;
 const SHELL_URLS = ['/', '/manifest.webmanifest', '/marvelverse-icon.svg'];
@@ -14,6 +15,10 @@ const MAX_IMAGE_ENTRIES = 100;
 const MAX_AUDIO_ENTRIES = 8;
 
 self.addEventListener('install', (event) => {
+  if (IS_DEV_SW) {
+    event.waitUntil(self.skipWaiting());
+    return;
+  }
   event.waitUntil((async () => {
     const shell = await caches.open(SHELL_CACHE);
     const assets = await caches.open(ASSET_CACHE);
@@ -34,6 +39,18 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
+  if (IS_DEV_SW) {
+    event.waitUntil((async () => {
+      const names = await caches.keys();
+      await Promise.all(names.filter((name) => name.startsWith(PREFIX)).map((name) => caches.delete(name)));
+      const windowClients = await self.clients.matchAll({ type: 'window' });
+      await self.registration.unregister();
+      await Promise.all(
+        windowClients.map((client) => client.navigate(client.url).catch(() => undefined)),
+      );
+    })());
+    return;
+  }
   event.waitUntil((async () => {
     const keep = new Set([SHELL_CACHE, ASSET_CACHE, IMAGE_CACHE, AUDIO_CACHE]);
     const names = await caches.keys();
@@ -82,6 +99,7 @@ async function imageCacheFirst(request) {
 }
 
 self.addEventListener('fetch', (event) => {
+  if (IS_DEV_SW) return;
   const request = event.request;
   if (request.method !== 'GET') return;
 
@@ -105,8 +123,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (request.destination === 'script' || request.destination === 'style' || request.destination === 'font' ||
-      url.pathname.startsWith('/assets/')) {
+  // Never intercept or cache Vite dev server modules or unhashed source files.
+  if (
+    url.pathname.startsWith('/src/') ||
+    url.pathname.startsWith('/node_modules/') ||
+    url.pathname.startsWith('/@')
+  ) {
+    return;
+  }
+
+  if (
+    url.pathname.startsWith('/assets/') ||
+    request.destination === 'font'
+  ) {
     event.respondWith(cacheFirst(request, ASSET_CACHE, MAX_ASSET_ENTRIES));
     return;
   }
