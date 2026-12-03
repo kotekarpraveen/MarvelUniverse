@@ -301,7 +301,21 @@ export function RelationshipIntelligenceView({
       .map((id) => MOVIES.find((movie) => movie.id === id))
       .filter((movie): movie is (typeof MOVIES)[number] => Boolean(movie))
       .sort((a, b) => a.releaseYear - b.releaseYear);
-    return { curated, sharedMovies, sameUniverse: first.universeId === second.universeId };
+    const ensembleCounts = new Map<string, number>();
+    sharedMovies.forEach((movie) => {
+      movie.mainCharacterIds.forEach((id) => {
+        if (id === first.id || id === second.id) return;
+        ensembleCounts.set(id, (ensembleCounts.get(id) ?? 0) + 1);
+      });
+    });
+    const sharedEnsemble = [...ensembleCounts.entries()]
+      .map(([id, sharedFilmCount]) => ({
+        character: CHARACTERS.find((item) => item.id === id),
+        sharedFilmCount,
+      }))
+      .filter((item): item is { character: (typeof CHARACTERS)[number]; sharedFilmCount: number } => Boolean(item.character))
+      .sort((a, b) => b.sharedFilmCount - a.sharedFilmCount || a.character.name.localeCompare(b.character.name));
+    return { curated, sharedMovies, sharedEnsemble, sameUniverse: first.universeId === second.universeId };
   }, [characterAId, characterBId, graph.edges]);
   const commonConnections = commonConnectionIds
     .map((id) => graph.byId.get(id))
@@ -770,6 +784,19 @@ export function RelationshipIntelligenceView({
                         ))}
                       </div>
                     ) : <p className="text-[9px] text-slate-500">No shared film appearance is recorded for this pair.</p>}
+                  </div>
+                  <div>
+                    <div className="mb-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Shared on-screen ensemble · {characterRelationship.sharedEnsemble.length}</div>
+                    {characterRelationship.sharedEnsemble.length ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {characterRelationship.sharedEnsemble.slice(0, 10).map(({ character, sharedFilmCount }) => (
+                          <button key={character.id} type="button" onClick={() => selectEntity(entityKey('character', character.id))}
+                            className="rounded-full border border-emerald-300/15 bg-emerald-300/[.04] px-2.5 py-1.5 text-[9px] text-emerald-100 hover:border-emerald-300/35">
+                            {character.name} · {sharedFilmCount} shared {sharedFilmCount === 1 ? 'film' : 'films'}
+                          </button>
+                        ))}
+                      </div>
+                    ) : <p className="text-[9px] text-slate-500">No additional cast members are recorded across the shared films.</p>}
                   </div>
                   <div className="text-[8px] leading-4 text-slate-600">
                     {characterRelationship.sameUniverse ? 'Both characters are assigned to the same universe in the project dataset.' : 'The project dataset assigns these characters to different universes.'}
