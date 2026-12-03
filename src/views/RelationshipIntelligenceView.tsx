@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AudioDirector } from '../engine/audio/AudioDirector';
-import { ArrowLeftRight, Atom, ChevronRight, CircleDot, Compass, Film, Network, Search, ShieldCheck, Sparkles, Users, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeftRight, Atom, Check, ChevronRight, CircleDot, Compass, Copy, Film, Network, Search, Share2, ShieldCheck, Sparkles, Users, Volume2, VolumeX } from 'lucide-react';
 import {
   CHARACTERS,
   CONNECTIONS,
@@ -13,7 +13,7 @@ import {
   resolveMoviePosterSrc,
 } from '../data/visualAssetRegistry';
 import type { ConnectionLink } from '../types/multiverse';
-import { findShortestRelationshipPath, getRelationshipNeighborhood } from '../data/relationshipGraphAlgorithms';
+import { findShortestRelationshipPath, getCommonRelationshipConnections, getRelationshipNeighborhood } from '../data/relationshipGraphAlgorithms';
 
 type EntityType = 'character' | 'movie' | 'series' | 'universe';
 type GraphEntity = {
@@ -185,6 +185,42 @@ export function RelationshipIntelligenceView({
   const [fromId, setFromId] = useState('character:iron-man');
   const [toId, setToId] = useState('character:doctor-strange');
   const [showPath, setShowPath] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+  const hasRestoredUrlState = useRef(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const selected = params.get('entity');
+    const from = params.get('from');
+    const to = params.get('to');
+    const type = params.get('type');
+    const layer = params.get('layer');
+    const depth = params.get('depth');
+    const validTypes = ['all', 'character', 'movie', 'series', 'universe'];
+    const validLayers = ['all', 'explicit', 'appearance', 'membership', 'association'];
+    if (selected && graph.byId.has(selected)) setSelectedId(selected);
+    if (from && graph.byId.has(from)) setFromId(from);
+    if (to && graph.byId.has(to)) setToId(to);
+    if (type && validTypes.includes(type)) setTypeFilter(type as 'all' | EntityType);
+    if (layer && validLayers.includes(layer)) setRelationshipFilter(layer as 'all' | GraphEdge['kind']);
+    if (depth === '1' || depth === '2') setNetworkDepth(Number(depth) as 1 | 2);
+    if (params.get('path') === '1') setShowPath(true);
+    hasRestoredUrlState.current = true;
+  }, [graph.byId]);
+
+  useEffect(() => {
+    if (!hasRestoredUrlState.current) return;
+    const params = new URLSearchParams();
+    params.set('view', 'relationship-graph');
+    params.set('entity', selectedId);
+    params.set('type', typeFilter);
+    params.set('layer', relationshipFilter);
+    params.set('depth', String(networkDepth));
+    params.set('from', fromId);
+    params.set('to', toId);
+    if (showPath) params.set('path', '1');
+    window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+  }, [selectedId, typeFilter, relationshipFilter, networkDepth, fromId, toId, showPath]);
   const [soundEffectsEnabled, setSoundEffectsEnabled] = useState(true);
   const [networkDepth, setNetworkDepth] = useState<1 | 2>(1);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -232,6 +268,24 @@ export function RelationshipIntelligenceView({
     () => showPath && fromId !== toId ? findShortestRelationshipPath(filteredEdges, fromId, toId) : null,
     [showPath, filteredEdges, fromId, toId],
   );
+
+  const commonConnectionIds = useMemo(
+    () => getCommonRelationshipConnections(filteredEdges, fromId, toId),
+    [filteredEdges, fromId, toId],
+  );
+  const commonConnections = commonConnectionIds
+    .map((id) => graph.byId.get(id))
+    .filter((entity): entity is GraphEntity => Boolean(entity));
+
+  const copyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2200);
+    } catch {
+      setShareCopied(false);
+    }
+  };
 
   const connected = useMemo(
     () => getRelationshipNeighborhood(
@@ -324,6 +378,11 @@ export function RelationshipIntelligenceView({
             </p>
           </div>
           <div className="flex flex-col gap-2 sm:min-w-[390px]">
+            <button type="button" onClick={copyShareLink}
+              className="ml-auto flex items-center gap-2 rounded-full border border-violet-300/25 bg-violet-300/[.06] px-3 py-2 text-[10px] uppercase tracking-wider text-violet-100 transition hover:bg-violet-300/[.12]">
+              {shareCopied ? <Check size={13} /> : <Share2 size={13} />}
+              {shareCopied ? 'Link copied' : 'Share graph'}
+            </button>
             <button type="button" onClick={() => {
               const nextEnabled = !soundEffectsEnabled;
               setSoundEffectsEnabled(nextEnabled);
@@ -597,6 +656,27 @@ export function RelationshipIntelligenceView({
                 <Sparkles size={13} /> Trace relationship
               </button>
               {fromId === toId && <p className="mt-2 text-[10px] leading-5 text-amber-200/80">Choose two different entities to trace a relationship.</p>}
+              <div className="mt-4 border-t border-white/8 pt-3">
+                <div className="mb-2 flex items-center justify-between">
+                  <div className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Common connections</div>
+                  <span className="text-[9px] text-violet-200">{commonConnections.length}</span>
+                </div>
+                {fromId === toId ? (
+                  <p className="text-[9px] leading-4 text-slate-500">Choose two different entities to find shared connections.</p>
+                ) : commonConnections.length ? (
+                  <div className="space-y-1.5">
+                    {commonConnections.slice(0, 8).map((entity) => (
+                      <button key={entity.id} type="button" onClick={() => selectEntity(entity.id)}
+                        className="flex w-full items-center justify-between rounded-lg border border-violet-300/10 bg-violet-300/[.035] px-2.5 py-2 text-left hover:border-violet-300/30 hover:bg-violet-300/[.08]">
+                        <span className="min-w-0 truncate text-[10px] text-slate-200">{entity.name}</span>
+                        <span className="ml-2 shrink-0 text-[8px] uppercase text-slate-500">{entity.type}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-[9px] leading-4 text-slate-500">No shared direct neighbor exists in this relationship layer.</p>
+                )}
+              </div>
               {showPath && (path ? (
                 <div className="mt-3 space-y-2">
                   <div className="text-[9px] uppercase tracking-wider text-emerald-300">{path.length} relationship steps found</div>
