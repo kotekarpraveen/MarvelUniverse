@@ -80,7 +80,8 @@ export function getRelationshipNeighborhood<T extends RelationshipEdgeLike>(
   const ids = new Set(
     [...distance.entries()]
       .filter(([id, depth]) =>
-        depth === 0 || depth === 1 || typeFilter === 'all' || getEntityType(id) === typeFilter,
+        depth === 0 || typeFilter === 'all' || getEntityType(id) === typeFilter ||
+        (maxDepth > 1 && depth === 1),
       )
       .map(([id]) => id),
   );
