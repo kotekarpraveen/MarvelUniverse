@@ -207,7 +207,9 @@ export function RelationshipIntelligenceView({
   const [soundEffectsEnabled, setSoundEffectsEnabled] = useState(true);
 
   const playGraphCue = (type: 'hover' | 'enter') => {
-    if (soundEffectsEnabled) AudioDirector.playPortalCue(type);
+    if (!soundEffectsEnabled) return;
+    // The first graph interaction is also the browser-approved audio unlock gesture.
+    if (AudioDirector.unlockEffects()) AudioDirector.playPortalCue(type);
   };
 
   const selectEntity = (id: string) => {
@@ -324,7 +326,11 @@ export function RelationshipIntelligenceView({
             </p>
           </div>
           <div className="flex flex-col gap-2 sm:min-w-[390px]">
-            <button onClick={() => setSoundEffectsEnabled((enabled) => !enabled)}
+            <button onClick={() => {
+              const nextEnabled = !soundEffectsEnabled;
+              setSoundEffectsEnabled(nextEnabled);
+              if (nextEnabled && AudioDirector.unlockEffects()) AudioDirector.playPortalCue('enter');
+            }}
               aria-pressed={soundEffectsEnabled}
               className="ml-auto flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.06] px-3 py-2 text-[10px] uppercase tracking-wider text-cyan-100 transition hover:bg-cyan-300/[.12]">
               {soundEffectsEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
