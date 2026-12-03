@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeftRight, Atom, ChevronRight, CircleDot, Compass, Film, Network, Search, ShieldCheck, Sparkles, Users, X } from 'lucide-react';
+import { AudioDirector } from '../engine/audio/AudioDirector';
+import { ArrowLeftRight, Atom, ChevronRight, CircleDot, Compass, Film, Network, Search, ShieldCheck, Sparkles, Users, Volume2, VolumeX } from 'lucide-react';
 import {
   CHARACTERS,
   CONNECTIONS,
@@ -203,6 +204,17 @@ export function RelationshipIntelligenceView({
   const [fromId, setFromId] = useState('character:iron-man');
   const [toId, setToId] = useState('character:doctor-strange');
   const [showPath, setShowPath] = useState(false);
+  const [soundEffectsEnabled, setSoundEffectsEnabled] = useState(true);
+
+  const playGraphCue = (type: 'hover' | 'enter') => {
+    if (soundEffectsEnabled) AudioDirector.playPortalCue(type);
+  };
+
+  const selectEntity = (id: string) => {
+    setSelectedId(id);
+    setShowPath(false);
+    playGraphCue('hover');
+  };
 
   const selected = graph.byId.get(selectedId) ?? graph.entities[0];
   const searchResults = useMemo(() => {
@@ -311,7 +323,14 @@ export function RelationshipIntelligenceView({
               Select an entity to reveal its network.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-2 sm:min-w-[390px]">
+          <div className="flex flex-col gap-2 sm:min-w-[390px]">
+            <button onClick={() => setSoundEffectsEnabled((enabled) => !enabled)}
+              aria-pressed={soundEffectsEnabled}
+              className="ml-auto flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.06] px-3 py-2 text-[10px] uppercase tracking-wider text-cyan-100 transition hover:bg-cyan-300/[.12]">
+              {soundEffectsEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+              SFX {soundEffectsEnabled ? 'On' : 'Off'}
+            </button>
+            <div className="grid grid-cols-3 gap-2">
             {[
               { label: 'Entities', value: graph.entities.length },
               { label: 'Connections', value: graph.edges.length },
@@ -322,6 +341,7 @@ export function RelationshipIntelligenceView({
                 <div className="mt-1 text-[9px] uppercase tracking-[.18em] text-slate-500">{stat.label}</div>
               </div>
             ))}
+            </div>
           </div>
         </div>
 
@@ -339,7 +359,7 @@ export function RelationshipIntelligenceView({
             {searchResults.length > 0 && (
               <div className="mt-2 overflow-hidden rounded-lg border border-white/10 bg-[#0B1424]">
                 {searchResults.map((entity) => (
-                  <button key={entity.id} onClick={() => { setSelectedId(entity.id); setQuery(''); setShowPath(false); }}
+                  <button key={entity.id} onClick={() => { selectEntity(entity.id); setQuery(''); }}
                     className="flex w-full items-center gap-2 border-b border-white/5 px-3 py-2 text-left text-xs hover:bg-white/5">
                     <span className="h-2 w-2 rounded-full" style={{ background: TYPE_META[entity.type].color }} />
                     <span className="min-w-0 flex-1 truncate">{entity.name}</span>
@@ -423,16 +443,17 @@ export function RelationshipIntelligenceView({
                 const point = positions.get(entity.id)!;
                 const active = entity.id === selectedId;
                 const color = TYPE_META[entity.type].color;
-                return <button key={entity.id} onClick={() => { setSelectedId(entity.id); setShowPath(false); }}
+                return <button key={entity.id} onClick={() => selectEntity(entity.id)}
                   title={`${entity.name} · ${TYPE_META[entity.type].label}`}
                   aria-label={`Select ${entity.name}`}
                   className={`group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 transition-all duration-700 ${active ? 'z-20 scale-110' : 'z-10 hover:z-20 hover:scale-110'}`}
                   style={{ left: `${point.x / 10}%`, top: `${point.y / 6.6}%` }}>
-                  <span className={`relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border sm:h-[68px] sm:w-[68px] ${active ? 'border-white shadow-[0_0_0_5px_rgba(56,189,248,.12),0_0_35px_rgba(56,189,248,.65)]' : 'border-white/25 shadow-[0_0_22px_rgba(15,23,42,.7)]'}`}
+                  <span className={`relative grid h-14 w-14 place-items-center overflow-visible rounded-full border-2 sm:h-[68px] sm:w-[68px] ${entity.type === 'character' ? 'border-[#F87171]' : 'border-white/35'} ${active ? 'border-white shadow-[0_0_0_4px_rgba(56,189,248,.16),0_0_18px_rgba(248,113,113,.72),0_0_42px_rgba(56,189,248,.72)]' : 'shadow-[0_0_12px_rgba(15,23,42,.8)]'}`}
                     style={{ background: `radial-gradient(circle at 30% 20%, ${color}55, #0B1220 72%)` }}>
                     {entity.image ? <img src={entity.image} alt="" className="h-full w-full object-cover" loading="lazy" /> :
                       <span className="text-lg font-semibold" style={{ color }}>{entity.name.slice(0, 1)}</span>}
-                    <span className="absolute inset-0 rounded-full border border-white/10" />
+                    <span className={`pointer-events-none absolute -inset-[5px] rounded-full border ${entity.type === 'character' ? 'border-[#FCA5A5]/70 shadow-[0_0_14px_rgba(248,113,113,.42)]' : 'border-white/20'} ${active ? 'animate-pulse border-cyan-200/80 shadow-[0_0_22px_rgba(34,211,238,.75)] motion-reduce:animate-none' : ''}`} />
+                    <span className="pointer-events-none absolute inset-0 rounded-full border border-white/25" />
                   </span>
                   <span className={`max-w-[112px] truncate rounded-md border px-2 py-1 text-[9px] shadow-lg backdrop-blur-md sm:text-[10px] ${active ? 'border-cyan-300/40 bg-[#0B1B2B] text-white' : 'border-white/10 bg-[#080D18]/90 text-slate-300 group-hover:text-white'}`}>
                     {entity.name}
@@ -497,7 +518,7 @@ export function RelationshipIntelligenceView({
                 className="w-full rounded-lg border border-white/10 bg-[#0B1424] px-2.5 py-2 text-[10px] text-white outline-none focus:border-violet-300/50">
                 {entityOptions.map((entity) => <option key={entity.id} value={entity.id}>{entity.name}</option>)}
               </select>
-              <button onClick={() => setShowPath(true)}
+              <button onClick={() => { setShowPath(true); if (shortestPath(graph.edges, fromId, toId)) playGraphCue('enter'); }}
                 className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-400/15 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-violet-100 ring-1 ring-violet-300/25 transition hover:bg-violet-400/25">
                 <Sparkles size={13} /> Trace relationship
               </button>
