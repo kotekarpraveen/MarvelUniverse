@@ -47,4 +47,4 @@ const movieNeighborhood = getRelationshipNeighborhood(edges, 'iron-man', 2, (id)
 assert.ok(movieNeighborhood.ids.has('avengers'));
 assert.ok(!movieNeighborhood.ids.has('doctor-strange'));
 
-console.log('Relationship graph algorithm checks passed (8 assertions).');
+console.log('Relationship graph algorithm checks passed (11 assertions).');
