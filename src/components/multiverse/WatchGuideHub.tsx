@@ -29,6 +29,7 @@ import { MoviePosterFrame } from '../ui/MoviePosterFrame';
 import { MultiverseKnowledgeQuiz } from './MultiverseKnowledgeQuiz';
 import { MultiverseConceptsGuide } from './MultiverseConceptsGuide';
 import { portalVars } from '../../utils/portalStyle';
+import { POST_CREDIT_SCENES } from '../../data/postCreditScenes';
 import type { Movie, TimelineMode } from '../../types/multiverse';
 
 interface WatchGuideHubProps {
@@ -49,6 +50,10 @@ export function WatchGuideHub({
   onOpenUniverse,
 }: WatchGuideHubProps) {
   const [doomsdayTierFilter, setDoomsdayTierFilter] = useState<'all' | WatchPathTierId>('all');
+  const [revealedDoomsdayScenes, setRevealedDoomsdayScenes] = useState<string[]>([]);
+  const doomsdayCreditScenes = POST_CREDIT_SCENES.filter((scene) =>
+    ['thunderbolts-fantastic-four-arrival', 'fantastic-four-doom-franklin'].includes(scene.id),
+  );
 
   const doomsdayPath = WATCH_PATH_BY_ID['doomsday-prep'];
   const starterPath = WATCH_PATH_BY_ID['mcu-starter'];
@@ -122,6 +127,65 @@ export function WatchGuideHub({
               </div>
             </div>
           </div>
+
+          {/* Spoiler-aware direct Doomsday setup: scenes are hidden until the visitor opts in. */}
+          <section className="rounded-xl border border-[#E2B76E]/25 bg-[#0B1222]/80 p-4 sm:p-5 space-y-4" aria-label="Doomsday-critical credit scenes">
+            <div className="space-y-1">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#E2B76E] font-semibold">Credit-scene intelligence · spoiler-safe</p>
+              <h3 className="font-display text-lg sm:text-xl font-semibold text-white">Two scenes worth prioritising</h3>
+              <p className="text-xs sm:text-sm text-[#A8B3C7] leading-relaxed">These are the strongest released-film bridges into Doomsday. Read the spoiler-free hooks first; reveal the details only when you are ready.</p>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              {doomsdayCreditScenes.map((scene) => {
+                const revealed = revealedDoomsdayScenes.includes(scene.id);
+                const linkedMovie = scene.movieId ? MOVIE_BY_ID[scene.movieId] : undefined;
+                return (
+                  <article key={scene.id} className="rounded-lg border border-white/10 bg-[#070C18]/90 p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-mono-tabular text-[#8B98B0]">
+                      <span>{scene.position === 'mid-credits' ? 'MID-CREDITS' : 'POST-CREDITS'}</span>
+                      <span className="text-[#7DD3FC]">DIRECT STORY BRIDGE</span>
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-semibold text-white">{scene.label}</h4>
+                      <p className="text-xs text-[#B8C4D8] mt-1 leading-relaxed">{scene.spoilerFreeHook}</p>
+                    </div>
+                    {revealed ? (
+                      <div className="rounded-md bg-white/[0.035] border border-white/8 p-3 space-y-2">
+                        <p className="text-xs text-[#D5DDEB] leading-relaxed"><strong className="text-white">What happens: </strong>{scene.whatHappens}</p>
+                        <p className="text-xs text-[#D5DDEB] leading-relaxed"><strong className="text-white">Why it matters: </strong>{scene.storyConnection}</p>
+                        <p className="text-[11px] text-[#9AA8C0] leading-relaxed"><strong className="text-[#E2B76E]">What is not confirmed: </strong>{scene.interpretationNote}</p>
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-[#8B98B0]">Spoiler details are hidden.</p>
+                    )}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/8">
+                      <button
+                        type="button"
+                        onClick={() => setRevealedDoomsdayScenes((current) => revealed ? current.filter((id) => id !== scene.id) : [...current, scene.id])}
+                        className="text-xs font-semibold text-[#38BDF8] hover:text-white cursor-pointer"
+                        aria-expanded={revealed}
+                      >
+                        {revealed ? 'Hide spoiler' : 'Reveal scene'}
+                      </button>
+                      {linkedMovie && (
+                        <button type="button" onClick={() => onOpenMovie(linkedMovie.id)} className="text-xs text-[#B8C4D8] hover:text-white cursor-pointer">
+                          Open {linkedMovie.title} →
+                        </button>
+                      )}
+                    </div>
+                    <a href={scene.sourceUrl} target="_blank" rel="noreferrer" className="inline-block text-[10px] text-[#7F8DA5] hover:text-[#B8C4D8] underline underline-offset-2">Source: {scene.sourceLabel}</a>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-[#A855F7]/25 bg-[#100D1C]/85 p-4 sm:p-5 space-y-2" aria-label="Avengers Endgame Encore Doomsday setup">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#C4B5FD] font-semibold">Additional setup · Avengers Endgame: Encore</p>
+            <h3 className="font-display text-lg font-semibold text-white">New footage that directly tees up the multiverse crisis</h3>
+            <p className="text-xs sm:text-sm text-[#C8D3E6] leading-relaxed">Marvel’s 2026 Encore presentation adds footage beyond the original 2019 Endgame cut: Doctor Doom collects Bruce Banner for reasons not yet explained, while TVA personnel witness multiple universes collapsing through concurrent incursions. This is new Encore material, not footage from the original theatrical release.</p>
+            <a href="https://thewaltdisneycompany.com/news/russo-brothers-avengers-endgame-doomsday/" target="_blank" rel="noreferrer" className="inline-block text-xs font-semibold text-[#C4B5FD] hover:text-white underline underline-offset-2">Read the official Disney / Russo Brothers explanation →</a>
+          </section>
 
           {/* 3-Tier Overview & Filter Controls */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-white/8">
