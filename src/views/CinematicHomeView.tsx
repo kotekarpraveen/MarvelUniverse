@@ -93,7 +93,7 @@ export function CinematicHomeView({
   ).filter((c): c is Character => Boolean(c));
 
   return (
-    <main className="relative z-10 min-h-screen flex flex-col justify-between pointer-events-none pt-20 pb-16 lg:pb-5 px-4 sm:px-8">
+    <main className="relative z-10 min-h-[100svh] flex flex-col justify-start pointer-events-none pt-20 pb-10 sm:pb-12 px-4 sm:px-8">
       {/* Top Editorial Framing — Keeps Center 3D Portal 100% Unobstructed */}
       <div className="mx-auto w-full max-w-[1440px] flex flex-col items-center text-center mt-2 sm:mt-4">
         <AnimatePresence>
@@ -133,42 +133,11 @@ export function CinematicHomeView({
         </motion.div>
       </div>
 
-      {/* Desktop poster shelf — use real ensemble film artwork, not actor headshot grids. */}
-      <div className="hidden sm:block mx-auto w-full max-w-[700px] pointer-events-auto -mt-1 mb-2">
-        <div className="flex items-end justify-between gap-3 mb-3 px-1">
-          <div className="text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E2B76E]">Avengers Assemble</p>
-            <p className="text-xs text-[#B8C4D8] mt-1">Choose a saga poster to focus the 3D gateway</p>
-          </div>
-          <span className="text-[10px] uppercase tracking-[0.14em] text-[#8B98B0]">Explore the team</span>
-        </div>
-        <div className="grid grid-cols-3 gap-3">
-          {AVENGERS_POSTER_TEAMS.map((team) => {
-            const movie = MOVIES.find((item) => item.id === team.movieId);
-            const poster = movie ? resolveMoviePosterSrc(movie, 'md') : null;
-            return (
-              <button
-                key={team.id}
-                type="button"
-                onClick={() => {
-                  const lead = CHARACTERS.find((character) => character.id === team.leadId);
-                  if (lead) onSelectFeaturedCharacter(lead);
-                }}
-                aria-label={`Feature ${team.title} in the 3D gateway`}
-                className="group relative aspect-[2/3] min-w-0 overflow-hidden rounded-xl border border-white/15 bg-[#080D1A] text-left shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E2B76E]/70 hover:shadow-[0_16px_40px_rgba(0,0,0,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
-              >
-                {poster && <img src={poster} alt={`${movie?.title} theatrical poster`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030711] via-[#030711]/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-3">
-                  <p className="font-display text-sm font-bold tracking-[0.12em] text-white leading-tight">{team.title}</p>
-                  <p className="text-[10px] text-[#E1E7F0] mt-1">{team.subtitle}</p>
-                  <p className="text-[9px] uppercase tracking-[0.12em] text-[#F5D58A] mt-2">Explore team ↗</p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      {/* Dedicated hero-animation safe zone. No cards, captions, or buttons may enter this area. */}
+      <div
+        aria-hidden="true"
+        className="h-[58svh] sm:h-[62svh] shrink-0 pointer-events-none"
+      />
 
       {/* Contextual Hover Tooltip strictly when hovering the 3D Portal */}
       <AnimatePresence>
@@ -276,8 +245,8 @@ export function CinematicHomeView({
           </div>
         </motion.div>
 
-        {/* Mobile poster shelf follows the hero actions so it never blocks the central 3D gateway. */}
-        <div className="sm:hidden w-full pointer-events-auto">
+        {/* Responsive Avengers poster shelf: deliberately placed after the dedicated hero animation zone and main actions. */}
+        <div className="w-full max-w-[700px] mx-auto pointer-events-auto mt-2 sm:mt-4">
           <div className="flex items-end justify-between gap-2 mb-2 px-1">
             <div className="text-left">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E2B76E]">Avengers Assemble</p>
@@ -285,7 +254,7 @@ export function CinematicHomeView({
             </div>
             <span className="text-[9px] text-[#8B98B0] uppercase tracking-wider">Swipe to explore</span>
           </div>
-          <div className="flex gap-2.5 overflow-x-auto pb-2 snap-x snap-mandatory">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {AVENGERS_POSTER_TEAMS.map((team) => {
               const movie = MOVIES.find((item) => item.id === team.movieId);
               const poster = movie ? resolveMoviePosterSrc(movie, 'sm') : null;
@@ -298,13 +267,13 @@ export function CinematicHomeView({
                     if (lead) onSelectFeaturedCharacter(lead);
                   }}
                   aria-label={`Feature ${team.title} in the 3D gateway`}
-                  className="group relative w-[104px] shrink-0 aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-[#080D1A] text-left shadow-lg snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                  className="group relative min-w-0 aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-[#080D1A] text-left shadow-lg snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
                 >
                   {poster && <img src={poster} alt={`${movie?.title} theatrical poster`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#030711] via-transparent to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-2">
-                    <p className="font-display text-[10px] font-bold tracking-wider text-white leading-tight">{team.title}</p>
-                    <p className="text-[8px] text-[#E1E7F0] mt-1">{team.subtitle}</p>
+                    <p className="font-display text-[9px] sm:text-sm font-bold tracking-wider text-white leading-tight">{team.title}</p>
+                    <p className="text-[7px] sm:text-[10px] text-[#E1E7F0] mt-1">{team.subtitle}</p>
                   </div>
                 </button>
               );
