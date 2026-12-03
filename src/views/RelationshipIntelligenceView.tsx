@@ -60,7 +60,7 @@ function buildGraph() {
     })),
     ...SERIES.map((item) => ({
       id: entityKey('series', item.id), rawId: item.id, type: 'series' as const,
-      name: item.title, subtitle: item.seasons, description: item.storySummary,
+      name: item.title, subtitle: `${item.releaseYear} · ${item.seasons}`, description: `${item.storySummary} Chronology: ${item.chronologyEra}. ${item.chronologyNote}`,
       continuity: item.continuityCategory,
     })),
     ...UNIVERSES.map((item) => ({
@@ -624,7 +624,7 @@ export function RelationshipIntelligenceView({
                     const a = graph.byId.get(edge.source);
                     const b = graph.byId.get(edge.target);
                     return <div key={edge.id} className="rounded-lg border border-white/8 bg-white/[.03] p-2.5">
-                      <div className="text-[10px] text-white">{a?.name} <span className="text-violet-300">→</span> {b?.name}</div>
+                      <div className="text-[10px] text-white">{a?.name} <span className="text-violet-300">↔</span> {b?.name}</div>
                       <div className="mt-1 text-[9px] font-medium text-cyan-200">{edge.label}</div>
                       <p className="mt-1 text-[9px] leading-4 text-slate-500">{edge.description}</p>
                       <div className="mt-1 text-[8px] uppercase tracking-wider text-slate-600">Step {index + 1} · {edge.kind === 'explicit' ? 'Curated dataset link' : 'Dataset-derived link'}</div>
