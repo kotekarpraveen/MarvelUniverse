@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AudioDirector } from '../engine/audio/AudioDirector';
 import { ArrowLeftRight, Atom, ChevronRight, CircleDot, Compass, Film, Network, Search, ShieldCheck, Sparkles, Users, Volume2, VolumeX } from 'lucide-react';
 import {
@@ -73,8 +73,11 @@ function buildGraph() {
   const edges: GraphEdge[] = [];
   const seen = new Set<string>();
   const addEdge = (edge: GraphEdge) => {
-    if (edge.source === edge.target || !byId.has(edge.source) || !byId.has(edge.target) || seen.has(edge.id)) return;
-    seen.add(edge.id);
+    const dedupeKey = edge.kind === 'explicit'
+      ? edge.id
+      : `${edge.kind}:${[edge.source, edge.target].sort().join('::')}`;
+    if (edge.source === edge.target || !byId.has(edge.source) || !byId.has(edge.target) || seen.has(dedupeKey)) return;
+    seen.add(dedupeKey);
     edges.push(edge);
   };
 
@@ -130,6 +133,16 @@ function buildGraph() {
   });
 
   SERIES.forEach((series) => {
+    series.connectedMovieIds.forEach((movieId) => {
+      addEdge({
+        id: `series-film:${series.id}:${movieId}`,
+        source: entityKey('series', series.id),
+        target: entityKey('movie', movieId),
+        label: 'Connected film in dataset',
+        description: `The series dataset lists ${series.title} as connected to this film. This is a project-data association, not a claim that the series and film share a confirmed story event.`,
+        kind: 'appearance',
+      });
+    });
     series.mainCharacterIds.forEach((characterId) => {
       addEdge({
         id: `series-cast:${series.id}:${characterId}`,
@@ -205,6 +218,18 @@ export function RelationshipIntelligenceView({
   const [toId, setToId] = useState('character:doctor-strange');
   const [showPath, setShowPath] = useState(false);
   const [soundEffectsEnabled, setSoundEffectsEnabled] = useState(true);
+  const [networkDepth, setNetworkDepth] = useState<1 | 2>(1);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPreference = () => setPrefersReducedMotion(media.matches);
+    syncPreference();
+    media.addEventListener('change', syncPreference);
+    return () => media.removeEventListener('change', syncPreference);
+  }, []);
 
   const playGraphCue = (type: 'hover' | 'enter') => {
     if (!soundEffectsEnabled) return;
@@ -228,27 +253,43 @@ export function RelationshipIntelligenceView({
     ).slice(0, 8);
   }, [graph.entities, query, typeFilter]);
 
-  const visibleEdges = useMemo(() => {
-    if (showPath) {
-      const path = shortestPath(graph.edges, fromId, toId);
-      return path ?? [];
-    }
-    return graph.edges.filter((edge) =>
+  const filteredEdges = useMemo(
+    () => graph.edges.filter((edge) =>
       relationshipFilter === 'all' || edge.kind === relationshipFilter,
-    );
-  }, [graph.edges, relationshipFilter, showPath, fromId, toId]);
+    ),
+    [graph.edges, relationshipFilter],
+  );
+
+  const path = useMemo(
+    () => showPath ? shortestPath(filteredEdges, fromId, toId) : null,
+    [showPath, filteredEdges, fromId, toId],
+  );
+
+  const visibleEdges = showPath ? (path ?? []) : filteredEdges;
 
   const connected = useMemo(() => {
-    const ids = new Set<string>([selectedId]);
-    const edges = visibleEdges.filter((edge) => {
-      if (edge.source !== selectedId && edge.target !== selectedId) return false;
-      if (typeFilter === 'all') return true;
-      const otherId = edge.source === selectedId ? edge.target : edge.source;
-      return graph.byId.get(otherId)?.type === typeFilter;
-    });
-    edges.forEach((edge) => ids.add(edge.source === selectedId ? edge.target : edge.source));
+    const distance = new Map<string, number>([[selectedId, 0]]);
+    const queue = [selectedId];
+    while (queue.length > 0) {
+      const current = queue.shift()!;
+      const depth = distance.get(current) ?? 0;
+      if (depth >= networkDepth) continue;
+      filteredEdges.forEach((edge) => {
+        if (edge.source !== current && edge.target !== current) return;
+        const next = edge.source === current ? edge.target : edge.source;
+        if (distance.has(next)) return;
+        if (typeFilter !== 'all' && graph.byId.get(next)?.type !== typeFilter) return;
+        distance.set(next, depth + 1);
+        queue.push(next);
+      });
+    }
+    const ids = new Set(distance.keys());
+    const edges = filteredEdges.filter((edge) =>
+      ids.has(edge.source) && ids.has(edge.target) &&
+      Math.min(distance.get(edge.source)!, distance.get(edge.target)!) < networkDepth,
+    );
     return { ids, edges };
-  }, [selectedId, visibleEdges, typeFilter, graph.byId]);
+  }, [selectedId, filteredEdges, typeFilter, graph.byId, networkDepth]);
 
   const displayNodes = useMemo(() => {
     const ids = new Set<string>([selectedId]);
@@ -259,13 +300,9 @@ export function RelationshipIntelligenceView({
       visibleEdges.forEach((edge) => { ids.add(edge.source); ids.add(edge.target); });
     }
     const nodes = [...ids].map((id) => graph.byId.get(id)).filter(Boolean) as GraphEntity[];
-    return nodes.slice(0, 31);
+    return nodes.slice(0, 36);
   }, [selectedId, connected.ids, graph.byId, showPath, fromId, toId, visibleEdges]);
 
-  const path = useMemo(
-    () => showPath ? shortestPath(graph.edges, fromId, toId) : null,
-    [showPath, graph.edges, fromId, toId],
-  );
   const pathNodeIds = useMemo(() => {
     const ids = new Set<string>([fromId]);
     if (path) path.forEach((edge) => { ids.add(edge.source); ids.add(edge.target); });
@@ -292,8 +329,12 @@ export function RelationshipIntelligenceView({
     return map;
   }, [displayNodes, selectedId]);
 
-  const displayEdges = (showPath ? visibleEdges : connected.edges).filter((edge) =>
+  const displayEdges = (showPath ? (path ?? []) : connected.edges).filter((edge) =>
     positions.has(edge.source) && positions.has(edge.target),
+  );
+
+  const directRelationships = filteredEdges.filter((edge) =>
+    edge.source === selectedId || edge.target === selectedId,
   );
 
   const openEntity = (entity: GraphEntity) => {
@@ -302,7 +343,7 @@ export function RelationshipIntelligenceView({
     if (entity.destination === 'universe') onOpenUniverse(entity.rawId);
   };
 
-  const entityOptions = graph.entities.filter((entity) => entity.type === 'character' || entity.type === 'movie' || entity.type === 'universe');
+  const entityOptions = graph.entities;
 
   return (
     <main className="relative z-10 min-h-screen overflow-hidden bg-[#04060B] px-4 pb-16 pt-24 text-white sm:px-7 lg:px-10">
@@ -412,12 +453,21 @@ export function RelationshipIntelligenceView({
               <div className="flex items-center gap-2 text-[10px] uppercase tracking-[.2em] text-slate-400">
                 <Network size={14} className="text-cyan-300" /> Live relationship map
               </div>
-              <div className="flex items-center gap-3 text-[9px] text-slate-500">
+              <div className="flex flex-wrap items-center gap-3 text-[9px] text-slate-500">
                 {Object.entries(TYPE_META).map(([type, meta]) => (
                   <span key={type} className="flex items-center gap-1.5">
                     <i className="h-1.5 w-1.5 rounded-full" style={{ background: meta.color }} />{type}
                   </span>
                 ))}
+                <span className="mx-1 h-3 w-px bg-white/10" aria-hidden="true" />
+                <div className="flex items-center gap-1" role="group" aria-label="Network depth">
+                  <button type="button" onClick={() => { setNetworkDepth(1); setShowPath(false); }}
+                    aria-pressed={networkDepth === 1}
+                    className={`rounded-md px-2 py-1 ${networkDepth === 1 ? 'bg-cyan-300/15 text-cyan-100' : 'text-slate-500 hover:text-white'}`}>1 hop</button>
+                  <button type="button" onClick={() => { setNetworkDepth(2); setShowPath(false); }}
+                    aria-pressed={networkDepth === 2}
+                    className={`rounded-md px-2 py-1 ${networkDepth === 2 ? 'bg-cyan-300/15 text-cyan-100' : 'text-slate-500 hover:text-white'}`}>2 hops</button>
+                </div>
               </div>
             </div>
             <div className="relative min-h-[490px] sm:min-h-[620px]">
@@ -437,10 +487,10 @@ export function RelationshipIntelligenceView({
                       strokeWidth={edge.kind === 'explicit' ? 2 : 1.15}
                       strokeDasharray={edge.kind === 'membership' ? '4 7' : edge.kind === 'appearance' ? '2 6' : 'none'}
                       filter={edge.kind === 'explicit' ? 'url(#relationship-glow)' : undefined}>
-                      <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="4s" repeatCount="indefinite" />
+                      {!prefersReducedMotion && <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="4s" repeatCount="indefinite" />}
                     </line>
                     <circle r="3" fill="#67E8F9" opacity=".9">
-                      <animateMotion dur="3.8s" repeatCount="indefinite" path={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} />
+                      {!prefersReducedMotion && <animateMotion dur="3.8s" repeatCount="indefinite" path={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} />}
                     </circle>
                   </g>;
                 })}
@@ -468,7 +518,7 @@ export function RelationshipIntelligenceView({
               })}
               {displayNodes.length <= 1 && <div className="absolute inset-0 grid place-items-center text-sm text-slate-500">No connected entities found for this selection.</div>}
               <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[9px] text-slate-600">Select a node to refocus · Connections animate along each link</span>
+                <span className="text-[9px] text-slate-600">Select a node to refocus · Choose 1 or 2 hops to expand its network</span>
                 <button onClick={() => { setSelectedId('character:iron-man'); setShowPath(false); setRelationshipFilter('all'); }}
                   className="rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-[10px] text-slate-300 hover:border-cyan-300/40 hover:text-white">
                   Reset network
@@ -507,7 +557,31 @@ export function RelationshipIntelligenceView({
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-300/25 bg-cyan-300/[.07] px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-100 transition hover:bg-cyan-300/[.14]">
                 Open full profile <ChevronRight size={13} />
               </button>}
-              {selected.type === 'series' && <p className="mt-3 text-[9px] text-slate-500">Series detail pages are not yet available in the current application.</p>}
+              {directRelationships.length > 0 && (
+                <div className="mt-4 border-t border-white/8 pt-3">
+                  <div className="mb-2 text-[9px] font-semibold uppercase tracking-[.18em] text-slate-500">Direct relationships</div>
+                  <div className="space-y-1.5">
+                    {directRelationships.slice(0, 6).map((edge) => {
+                      const otherId = edge.source === selectedId ? edge.target : edge.source;
+                      const other = graph.byId.get(otherId);
+                      if (!other) return null;
+                      return (
+                        <button key={edge.id} type="button" onClick={() => selectEntity(other.id)}
+                          className="flex w-full items-center justify-between gap-2 rounded-lg border border-white/5 bg-white/[.025] px-2.5 py-2 text-left transition hover:border-cyan-300/25 hover:bg-cyan-300/[.05]">
+                          <span className="min-w-0">
+                            <span className="block truncate text-[10px] text-slate-200">{other.name}</span>
+                            <span className="mt-0.5 block truncate text-[8px] text-slate-500">{edge.label}</span>
+                          </span>
+                          <ChevronRight size={12} className="shrink-0 text-slate-600" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {directRelationships.length > 6 && (
+                    <p className="mt-2 text-[8px] text-slate-600">Showing 6 of {directRelationships.length} direct links</p>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-[#080D18]/90 p-4 backdrop-blur-xl">
@@ -542,7 +616,7 @@ export function RelationshipIntelligenceView({
                     </div>;
                   })}
                 </div>
-              ) : <p className="mt-3 text-[10px] leading-5 text-amber-200/80">No connection path exists in the current dataset. No relationship has been invented.</p>)}
+              ) : <p className="mt-3 text-[10px] leading-5 text-amber-200/80">No connection path exists in the selected relationship layer. Try another layer or endpoint. No relationship has been invented.</p>)}
             </div>
 
             <div className="rounded-xl border border-white/8 bg-white/[.025] p-3">
