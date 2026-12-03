@@ -11,7 +11,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { CHARACTERS, MOVIES, UNIVERSE_BY_ID, UNIVERSES } from '../data';
-import { resolveCharacterPortraitSrc } from '../data/visualAssetRegistry';
+import { resolveMoviePosterSrc } from '../data/visualAssetRegistry';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Character } from '../types/multiverse';
 
@@ -33,27 +33,9 @@ interface CinematicHomeViewProps {
 }
 
 const AVENGERS_POSTER_TEAMS = [
-  {
-    id: 'original-six',
-    title: 'THE ORIGINAL SIX',
-    subtitle: 'Earth’s Mightiest Heroes',
-    leadId: 'iron-man',
-    members: ['iron-man', 'captain-america', 'thor', 'hulk', 'black-widow', 'hawkeye'],
-  },
-  {
-    id: 'infinity-war',
-    title: 'INFINITY WAR',
-    subtitle: 'The battle for the universe',
-    leadId: 'thor',
-    members: ['iron-man', 'thor', 'doctor-strange', 'spider-man', 'black-panther', 'scarlet-witch'],
-  },
-  {
-    id: 'endgame',
-    title: 'ENDGAME',
-    subtitle: 'Whatever it takes',
-    leadId: 'captain-america',
-    members: ['captain-america', 'iron-man', 'thor', 'hulk', 'black-widow', 'hawkeye'],
-  },
+  { id: 'original-six', title: 'THE AVENGERS', subtitle: 'The team that started it all', movieId: 'the-avengers-2012', leadId: 'iron-man' },
+  { id: 'infinity-war', title: 'INFINITY WAR', subtitle: 'A universe at stake', movieId: 'avengers-infinity-war-2018', leadId: 'thor' },
+  { id: 'endgame', title: 'ENDGAME', subtitle: 'Whatever it takes', movieId: 'avengers-endgame-2019', leadId: 'captain-america' },
 ] as const;
 
 const FEATURED_GATEWAY_IDS = [
@@ -85,7 +67,7 @@ export function CinematicHomeView({
   onToggleAudio,
 }: CinematicHomeViewProps) {
   const [phase, setPhase] = useState<number>(introCompleted || reducedMotion ? 3 : 0);
-  const [dockOpen, setDockOpen] = useState(true);
+  const [dockOpen, setDockOpen] = useState(false);
 
   useEffect(() => {
     if (introCompleted || reducedMotion) {
@@ -151,67 +133,41 @@ export function CinematicHomeView({
         </motion.div>
       </div>
 
-      {/* Avengers ensemble poster wall — cast portraits are arranged as original editorial collages, not official studio posters. */}
-      <div className="mx-auto w-full max-w-[760px] pointer-events-auto -mt-1 mb-2">
-        <div className="flex items-end justify-between gap-3 mb-2 px-1">
+      {/* Desktop poster shelf — use real ensemble film artwork, not actor headshot grids. */}
+      <div className="hidden sm:block mx-auto w-full max-w-[700px] pointer-events-auto -mt-1 mb-2">
+        <div className="flex items-end justify-between gap-3 mb-3 px-1">
           <div className="text-left">
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#E2B76E]">
-              Avengers Assemble
-            </p>
-            <p className="text-[10px] sm:text-xs text-[#A8B3C7] mt-0.5">
-              Explore the teams that shaped the MCU
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E2B76E]">Avengers Assemble</p>
+            <p className="text-xs text-[#B8C4D8] mt-1">Choose a saga poster to focus the 3D gateway</p>
           </div>
-          <span className="text-[9px] uppercase tracking-[0.14em] text-[#74829A] whitespace-nowrap">
-            Select a team
-          </span>
+          <span className="text-[10px] uppercase tracking-[0.14em] text-[#8B98B0]">Explore the team</span>
         </div>
-        <div className="flex gap-2.5 sm:gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
-          {AVENGERS_POSTER_TEAMS.map((team) => (
-            <button
-              key={team.id}
-              type="button"
-              onClick={() => {
-                const lead = CHARACTERS.find((character) => character.id === team.leadId);
-                if (lead) onSelectFeaturedCharacter(lead);
-              }}
-              aria-label={`Feature ${team.title} team in the 3D gateway`}
-              className="group relative w-[116px] sm:w-[142px] shrink-0 aspect-[4/5] overflow-hidden rounded-lg border border-white/15 bg-[#080D1A]/90 text-left snap-start transition-all duration-300 hover:-translate-y-1 hover:border-[#E2B76E]/70 hover:shadow-[0_12px_35px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
-            >
-              <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-[2px] p-1.5 pb-8">
-                {team.members.map((memberId) => {
-                  const character = CHARACTERS.find((item) => item.id === memberId);
-                  return character ? (
-                    <div key={memberId} className="relative min-w-0 min-h-0 overflow-hidden rounded-sm bg-[#172238]">
-                      <img
-                        src={resolveCharacterPortraitSrc(character, 'w342')}
-                        alt={character.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  ) : null;
-                })}
-              </div>
-              <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#030711] via-[#030711]/90 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-2">
-                <p className="font-display text-[10px] sm:text-xs font-bold tracking-[0.12em] text-white leading-tight">
-                  {team.title}
-                </p>
-                <p className="text-[8px] sm:text-[9px] text-[#D5DDEB] mt-1 leading-tight">
-                  {team.subtitle}
-                </p>
-                <p className="text-[8px] uppercase tracking-[0.12em] text-[#E2B76E] mt-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                  Feature team ↗
-                </p>
-              </div>
-              <div className="absolute inset-0 rounded-lg ring-1 ring-inset ring-white/10 pointer-events-none" />
-            </button>
-          ))}
+        <div className="grid grid-cols-3 gap-3">
+          {AVENGERS_POSTER_TEAMS.map((team) => {
+            const movie = MOVIES.find((item) => item.id === team.movieId);
+            const poster = movie ? resolveMoviePosterSrc(movie, 'md') : null;
+            return (
+              <button
+                key={team.id}
+                type="button"
+                onClick={() => {
+                  const lead = CHARACTERS.find((character) => character.id === team.leadId);
+                  if (lead) onSelectFeaturedCharacter(lead);
+                }}
+                aria-label={`Feature ${team.title} in the 3D gateway`}
+                className="group relative aspect-[2/3] min-w-0 overflow-hidden rounded-xl border border-white/15 bg-[#080D1A] text-left shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E2B76E]/70 hover:shadow-[0_16px_40px_rgba(0,0,0,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+              >
+                {poster && <img src={poster} alt={`${movie?.title} theatrical poster`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030711] via-[#030711]/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-3">
+                  <p className="font-display text-sm font-bold tracking-[0.12em] text-white leading-tight">{team.title}</p>
+                  <p className="text-[10px] text-[#E1E7F0] mt-1">{team.subtitle}</p>
+                  <p className="text-[9px] uppercase tracking-[0.12em] text-[#F5D58A] mt-2">Explore team ↗</p>
+                </div>
+              </button>
+            );
+          })}
         </div>
-        <p className="text-[9px] text-[#74829A] px-1">
-          Original fan-style collages using catalog cast portraits · Not official movie posters
-        </p>
       </div>
 
       {/* Contextual Hover Tooltip strictly when hovering the 3D Portal */}
@@ -250,7 +206,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onOpenWatchGuide}
-              className="group h-11 px-6 inline-flex items-center gap-2.5 rounded-lg bg-[#38BDF8] text-[#04060B] font-semibold text-sm tracking-wide hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_28px_rgba(56,189,248,0.28)]"
+              className="col-span-2 sm:col-span-1 group h-11 px-4 sm:px-6 inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#38BDF8] text-[#04060B] font-semibold text-sm tracking-wide hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_28px_rgba(56,189,248,0.28)]"
             >
               <Compass className="w-4 h-4" aria-hidden="true" />
               <span>Start Here: Watch Guide</span>
@@ -263,7 +219,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onOpenInfinityStones}
-              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#A855F7]/55 text-sm font-medium text-[#E9D5FF] hover:border-[#C084FC] hover:bg-[#A855F7]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-2 sm:px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#A855F7]/55 text-sm font-medium text-[#E9D5FF] hover:border-[#C084FC] hover:bg-[#A855F7]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-[#C084FC]" aria-hidden="true" />
               <span>Infinity Stones</span>
@@ -272,7 +228,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onOpenDoomsdayPath}
-              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#E2B76E]/55 text-sm font-medium text-[#FDE68A] hover:border-[#E2B76E] hover:bg-[#E2B76E]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-2 sm:px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#E2B76E]/55 text-sm font-medium text-[#FDE68A] hover:border-[#E2B76E] hover:bg-[#E2B76E]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-[#E2B76E]" aria-hidden="true" />
               <span>Avengers: Doomsday Path</span>
@@ -281,7 +237,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onEnterMultiverse}
-              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#38BDF8]/70 hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-2 sm:px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#38BDF8]/70 hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Enter 3D Multiverse</span>
             </button>
@@ -289,7 +245,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onStartGuidedJourney}
-              className="h-11 px-3.5 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-xs font-medium text-[#C8D3E6] hover:border-white/30 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-2 sm:px-3.5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-xs font-medium text-[#C8D3E6] hover:border-white/30 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>7-Stage Tour</span>
             </button>
@@ -297,7 +253,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onToggleAudio}
-              className={`h-11 px-3.5 inline-flex items-center gap-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-11 px-2 sm:px-3.5 inline-flex items-center justify-center gap-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 audioEnabled
                   ? 'bg-[#E2B76E]/18 border-[#E2B76E]/60 text-[#FDE68A]'
                   : 'bg-[#080E1C]/90 border-[#38BDF8]/35 text-[#D5DDEB] hover:text-white hover:border-[#38BDF8]/70'
@@ -319,6 +275,42 @@ export function CinematicHomeView({
             </button>
           </div>
         </motion.div>
+
+        {/* Mobile poster shelf follows the hero actions so it never blocks the central 3D gateway. */}
+        <div className="sm:hidden w-full pointer-events-auto">
+          <div className="flex items-end justify-between gap-2 mb-2 px-1">
+            <div className="text-left">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E2B76E]">Avengers Assemble</p>
+              <p className="text-[10px] text-[#B8C4D8] mt-0.5">Choose a saga poster</p>
+            </div>
+            <span className="text-[9px] text-[#8B98B0] uppercase tracking-wider">Swipe to explore</span>
+          </div>
+          <div className="flex gap-2.5 overflow-x-auto pb-2 snap-x snap-mandatory">
+            {AVENGERS_POSTER_TEAMS.map((team) => {
+              const movie = MOVIES.find((item) => item.id === team.movieId);
+              const poster = movie ? resolveMoviePosterSrc(movie, 'sm') : null;
+              return (
+                <button
+                  key={team.id}
+                  type="button"
+                  onClick={() => {
+                    const lead = CHARACTERS.find((character) => character.id === team.leadId);
+                    if (lead) onSelectFeaturedCharacter(lead);
+                  }}
+                  aria-label={`Feature ${team.title} in the 3D gateway`}
+                  className="group relative w-[104px] shrink-0 aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-[#080D1A] text-left shadow-lg snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                >
+                  {poster && <img src={poster} alt={`${movie?.title} theatrical poster`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#030711] via-transparent to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-2">
+                    <p className="font-display text-[10px] font-bold tracking-wider text-white leading-tight">{team.title}</p>
+                    <p className="text-[8px] text-[#E1E7F0] mt-1">{team.subtitle}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Collapsible Unified Bottom Control Dock */}
         <motion.div
