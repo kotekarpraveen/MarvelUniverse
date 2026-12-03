@@ -25,6 +25,7 @@ import { useAudioState } from './hooks/useAudioState';
 const SharedSceneCanvas = lazy(() => import('./components/cinematic/SharedSceneCanvas').then((m) => ({ default: m.SharedSceneCanvas })));
 import { JourneyCompass } from './components/cinematic/JourneyCompass';
 import { TopNavigation } from './components/navigation/TopNavigation';
+import { SiteFooter } from './components/layout/SiteFooter';
 const SearchModal = lazy(() => import('./components/search/SearchModal').then((m) => ({ default: m.SearchModal })));
 const CinematicHomeView = lazy(() => import('./views/CinematicHomeView').then((m) => ({ default: m.CinematicHomeView })));
 const InfinityStonesView = lazy(() => import('./views/InfinityStonesView').then((m) => ({ default: m.InfinityStonesView })));
@@ -1060,6 +1061,9 @@ export default function App() {
       {route.name === 'about' && <AboutView onNavigate={navigate} />}
 
       </Suspense>
+
+      {/* Shared footer: optional one-time support, visually separated from the cinematic hero. */}
+      <SiteFooter />
 
       {/* Collapsible 7-Stage First-Time User Journey & Multiverse Orientation Compass */}
       <JourneyCompass
