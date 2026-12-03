@@ -905,6 +905,19 @@ class CinematicAudioManager {
   }
 
   /**
+   * Unlock the Web Audio context from an explicit graph interaction without
+   * automatically starting the background score. Browser audio requires a user gesture.
+   */
+  public unlockEffects(): boolean {
+    if (this.isMuted) return false;
+    const ctx = this.ensureAudioGraph();
+    if (!ctx) return false;
+    this.isUnlocked = true;
+    this.emit();
+    return true;
+  }
+
+  /**
    * Subtle non-intrusive dimensional portal interaction chime on the SFX channel.
    */
   public playPortalCue(type: 'hover' | 'enter' = 'hover'): void {
