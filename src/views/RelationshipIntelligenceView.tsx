@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AudioDirector } from '../engine/audio/AudioDirector';
-import { ArrowLeftRight, Atom, Check, ChevronRight, CircleDot, Compass, Copy, Film, Network, Search, Share2, ShieldCheck, Sparkles, Users, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeftRight, Atom, Check, ChevronRight, CircleDot, Compass, Film, Network, Search, Share2, ShieldCheck, Sparkles, Users, Volume2, VolumeX } from 'lucide-react';
 import {
   CHARACTERS,
   CONNECTIONS,
