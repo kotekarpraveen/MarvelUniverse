@@ -11,6 +11,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { CHARACTERS, MOVIES, UNIVERSE_BY_ID, UNIVERSES } from '../data';
+import { resolveCharacterPortraitSrc } from '../data/visualAssetRegistry';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Character } from '../types/multiverse';
 
@@ -30,6 +31,30 @@ interface CinematicHomeViewProps {
   onInspectCharacter: (characterId: string) => void;
   onToggleAudio: () => void;
 }
+
+const AVENGERS_POSTER_TEAMS = [
+  {
+    id: 'original-six',
+    title: 'THE ORIGINAL SIX',
+    subtitle: 'Earth’s Mightiest Heroes',
+    leadId: 'iron-man',
+    members: ['iron-man', 'captain-america', 'thor', 'hulk', 'black-widow', 'hawkeye'],
+  },
+  {
+    id: 'infinity-war',
+    title: 'INFINITY WAR',
+    subtitle: 'The battle for the universe',
+    leadId: 'thor',
+    members: ['iron-man', 'thor', 'doctor-strange', 'spider-man', 'black-panther', 'scarlet-witch'],
+  },
+  {
+    id: 'endgame',
+    title: 'ENDGAME',
+    subtitle: 'Whatever it takes',
+    leadId: 'captain-america',
+    members: ['captain-america', 'iron-man', 'thor', 'hulk', 'black-widow', 'hawkeye'],
+  },
+] as const;
 
 const FEATURED_GATEWAY_IDS = [
   'doctor-strange',
@@ -124,6 +149,69 @@ export function CinematicHomeView({
             Start with the MCU watch guide, prepare for Avengers: Doomsday, or explore how separate Marvel film universes connect across the multiverse.
           </p>
         </motion.div>
+      </div>
+
+      {/* Avengers ensemble poster wall — cast portraits are arranged as original editorial collages, not official studio posters. */}
+      <div className="mx-auto w-full max-w-[760px] pointer-events-auto -mt-1 mb-2">
+        <div className="flex items-end justify-between gap-3 mb-2 px-1">
+          <div className="text-left">
+            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#E2B76E]">
+              Avengers Assemble
+            </p>
+            <p className="text-[10px] sm:text-xs text-[#A8B3C7] mt-0.5">
+              Explore the teams that shaped the MCU
+            </p>
+          </div>
+          <span className="text-[9px] uppercase tracking-[0.14em] text-[#74829A] whitespace-nowrap">
+            Select a team
+          </span>
+        </div>
+        <div className="flex gap-2.5 sm:gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
+          {AVENGERS_POSTER_TEAMS.map((team) => (
+            <button
+              key={team.id}
+              type="button"
+              onClick={() => {
+                const lead = CHARACTERS.find((character) => character.id === team.leadId);
+                if (lead) onSelectFeaturedCharacter(lead);
+              }}
+              aria-label={`Feature ${team.title} team in the 3D gateway`}
+              className="group relative w-[116px] sm:w-[142px] shrink-0 aspect-[4/5] overflow-hidden rounded-lg border border-white/15 bg-[#080D1A]/90 text-left snap-start transition-all duration-300 hover:-translate-y-1 hover:border-[#E2B76E]/70 hover:shadow-[0_12px_35px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+            >
+              <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-[2px] p-1.5 pb-8">
+                {team.members.map((memberId) => {
+                  const character = CHARACTERS.find((item) => item.id === memberId);
+                  return character ? (
+                    <div key={memberId} className="relative min-w-0 min-h-0 overflow-hidden rounded-sm bg-[#172238]">
+                      <img
+                        src={resolveCharacterPortraitSrc(character, 'w342')}
+                        alt={character.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  ) : null;
+                })}
+              </div>
+              <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#030711] via-[#030711]/90 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-2">
+                <p className="font-display text-[10px] sm:text-xs font-bold tracking-[0.12em] text-white leading-tight">
+                  {team.title}
+                </p>
+                <p className="text-[8px] sm:text-[9px] text-[#D5DDEB] mt-1 leading-tight">
+                  {team.subtitle}
+                </p>
+                <p className="text-[8px] uppercase tracking-[0.12em] text-[#E2B76E] mt-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                  Feature team ↗
+                </p>
+              </div>
+              <div className="absolute inset-0 rounded-lg ring-1 ring-inset ring-white/10 pointer-events-none" />
+            </button>
+          ))}
+        </div>
+        <p className="text-[9px] text-[#74829A] px-1">
+          Original fan-style collages using catalog cast portraits · Not official movie posters
+        </p>
       </div>
 
       {/* Contextual Hover Tooltip strictly when hovering the 3D Portal */}
