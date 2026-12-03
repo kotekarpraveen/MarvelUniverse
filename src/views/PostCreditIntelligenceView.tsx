@@ -159,7 +159,7 @@ export function PostCreditIntelligenceView({ onOpenMovie, onOpenCharacter }: Pos
             {visibleScenes.map((scene) => {
               const isRevealed = revealed.includes(scene.id);
               const movie = scene.movieId ? MOVIES.find((item) => item.id === scene.movieId) : undefined;
-              const poster = movie ? resolveMoviePosterSrc(movie, 'w342') : null;
+              const poster = movie ? resolveMoviePosterSrc(movie, 'sm') : null;
               return (
                 <article key={scene.id} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#090f1c]/95 transition-colors hover:border-cyan-200/25">
                   <div className="relative flex min-h-[132px] items-end gap-4 overflow-hidden bg-[radial-gradient(ellipse_at_80%_20%,rgba(34,211,238,.16),transparent_45%),linear-gradient(130deg,#111c31,#090f1b)] p-4">
