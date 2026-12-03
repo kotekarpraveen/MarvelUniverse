@@ -286,7 +286,7 @@ export function RelationshipIntelligenceView({
     const first = CHARACTERS.find((item) => item.id === characterAId);
     const second = CHARACTERS.find((item) => item.id === characterBId);
     if (!first || !second || first.id === second.id) {
-      return { curated: [], sharedMovies: [], sameUniverse: false };
+      return { curated: [], sharedMovies: [], sharedEnsemble: [], sameUniverse: false };
     }
     const firstKey = entityKey('character', first.id);
     const secondKey = entityKey('character', second.id);
