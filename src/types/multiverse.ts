@@ -90,6 +90,7 @@ export type RouteName =
   | 'watchlist'
   | 'relationship-graph'
   | 'post-credit-scenes'
+  | 'doomsday-prep'
   | 'search'
   | 'about';
 
