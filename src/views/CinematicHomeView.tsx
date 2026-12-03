@@ -202,7 +202,7 @@ export function CinematicHomeView({
             Every Reality Has a Story.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3 w-full">
             <button
               type="button"
               onClick={onOpenWatchGuide}
