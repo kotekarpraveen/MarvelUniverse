@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "tsx scripts/test-relationship-graph.ts && tsc --noEmit && vite build",
+    "build": "tsx scripts/test-relationship-graph.ts && tsx scripts/test-post-credit-scenes.ts && tsc --noEmit && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
@@ -16,7 +16,8 @@
     "sync:character-artwork": "node scripts/sync-character-artwork.mjs",
     "validate:character-artwork": "node scripts/validate-character-artwork.mjs",
     "validate:character-artwork:strict": "node scripts/validate-character-artwork.mjs --check-urls --strict",
-    "test:relationship-graph": "tsx scripts/test-relationship-graph.ts"
+    "test:relationship-graph": "tsx scripts/test-relationship-graph.ts",
+    "test:post-credit-scenes": "tsx scripts/test-post-credit-scenes.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
