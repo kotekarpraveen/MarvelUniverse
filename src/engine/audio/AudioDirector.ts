@@ -44,7 +44,7 @@ interface ActiveTrackNode {
   cleanupTimer: number | null;
 }
 
-const DUCKED_BG_MULTIPLIER = 0.24;
+const DUCKED_BG_MULTIPLIER = 0.2;
 const HOVER_DEBOUNCE_MS = 110;
 const BG_CROSSFADE_SEC = 1.6;
 const PREVIEW_FADE_IN_SEC = 0.35;
@@ -243,12 +243,23 @@ class CinematicAudioManager {
       if (!AudioCtx) return null;
 
       const ctx = new AudioCtx();
+
+      const cinemaWarmth = ctx.createBiquadFilter();
+      cinemaWarmth.type = 'lowshelf';
+      cinemaWarmth.frequency.value = 88;
+      cinemaWarmth.gain.value = 2.4;
+
+      const cinemaAir = ctx.createBiquadFilter();
+      cinemaAir.type = 'highshelf';
+      cinemaAir.frequency.value = 4400;
+      cinemaAir.gain.value = 1.6;
+
       const compressor = ctx.createDynamicsCompressor();
-      compressor.threshold.value = -14;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 3;
-      compressor.attack.value = 0.008;
-      compressor.release.value = 0.22;
+      compressor.threshold.value = -10;
+      compressor.knee.value = 14;
+      compressor.ratio.value = 2.5;
+      compressor.attack.value = 0.006;
+      compressor.release.value = 0.2;
 
       const masterGain = ctx.createGain();
       masterGain.gain.value = this.isMuted ? 0.0001 : 1.0;
@@ -263,13 +274,15 @@ class CinematicAudioManager {
       previewChannelGain.gain.value = this.computePreviewGain();
 
       const sfxChannelGain = ctx.createGain();
-      sfxChannelGain.gain.value = 0.28;
+      sfxChannelGain.gain.value = 0.32;
 
       bgChannelGain.connect(bgDuckingGain);
       bgDuckingGain.connect(masterGain);
       previewChannelGain.connect(masterGain);
       sfxChannelGain.connect(masterGain);
-      masterGain.connect(compressor);
+      masterGain.connect(cinemaWarmth);
+      cinemaWarmth.connect(cinemaAir);
+      cinemaAir.connect(compressor);
       compressor.connect(ctx.destination);
 
       this.ctx = ctx;
@@ -292,12 +305,12 @@ class CinematicAudioManager {
 
   private computeBgGain(): number {
     if (this.isMuted || !this.backgroundMusicEnabled) return 0.0001;
-    return Math.max(0.0001, this.backgroundVolume * 0.72);
+    return Math.max(0.0001, this.backgroundVolume * 0.86);
   }
 
   private computePreviewGain(): number {
     if (this.isMuted || !this.moviePreviewsEnabled) return 0.0001;
-    return Math.max(0.0001, this.previewVolume * 0.92);
+    return Math.max(0.0001, this.previewVolume * 0.98);
   }
 
   private applyBusGains(timeConstant = 0.12): void {
