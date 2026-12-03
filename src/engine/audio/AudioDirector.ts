@@ -72,7 +72,7 @@ class CinematicAudioManager {
   private isMuted = false;
   private backgroundMusicEnabled = true;
   private moviePreviewsEnabled = true;
-  private backgroundVolume = 0.62;
+  private backgroundVolume = 0.10;
   private previewVolume = 0.82;
   private selectedSoundscape: SoundscapeSelection = 'auto';
   private routeSoundscapeId: UniverseSoundscapeId = 'mcu';
@@ -274,7 +274,7 @@ class CinematicAudioManager {
       previewChannelGain.gain.value = this.computePreviewGain();
 
       const sfxChannelGain = ctx.createGain();
-      sfxChannelGain.gain.value = 0.32;
+      sfxChannelGain.gain.value = 0.55;
 
       bgChannelGain.connect(bgDuckingGain);
       bgDuckingGain.connect(masterGain);
