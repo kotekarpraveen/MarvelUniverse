@@ -3,6 +3,7 @@ import { CHARACTERS, CONNECTIONS, MOVIES, SERIES, UNIVERSES } from '../src/data'
 import {
   findShortestRelationshipPath,
   getRelationshipNeighborhood,
+  getCommonRelationshipConnections,
 } from '../src/data/relationshipGraphAlgorithms';
 
 type Edge = { id: string; source: string; target: string };
@@ -46,6 +47,14 @@ assert.equal(oneHop.edges.length, 2);
 const oneHopCharacters = getRelationshipNeighborhood(edges, 'iron-man', 1, (id) => types[id], 'character');
 assert.deepEqual([...oneHopCharacters.ids], ['iron-man']);
 assert.equal(oneHopCharacters.edges.length, 0);
+
+assert.deepEqual(
+  getCommonRelationshipConnections(edges, 'iron-man', 'doctor-strange'),
+  ['avengers'],
+  'common connections should return shared immediate neighbors',
+);
+assert.deepEqual(getCommonRelationshipConnections(edges, 'iron-man', 'iron-man'), []);
+assert.deepEqual(getCommonRelationshipConnections(edges, 'iron-man', 'unreachable'), []);
 
 const movieNeighborhood = getRelationshipNeighborhood(edges, 'iron-man', 2, (id) => types[id], 'movie');
 assert.ok(movieNeighborhood.ids.has('avengers'));
