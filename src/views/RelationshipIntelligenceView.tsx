@@ -264,7 +264,6 @@ export function RelationshipIntelligenceView({
   const layoutCenterId = showPath ? fromId : selectedId;
   const positions = useMemo(() => {
     const center = { x: 500, y: 330 };
-    const radius = displayNodes.length > 12 ? 255 : displayNodes.length > 6 ? 220 : 170;
     const map = new Map<string, { x: number; y: number }>();
     const others = displayNodes.filter((item) => item.id !== selectedId);
     const ringSize = 12;
