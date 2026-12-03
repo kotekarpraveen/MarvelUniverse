@@ -32,7 +32,7 @@ type GraphEdge = {
   target: string;
   label: string;
   description: string;
-  kind: 'explicit' | 'appearance' | 'membership';
+  kind: 'explicit' | 'appearance' | 'membership' | 'association';
 };
 
 const TYPE_META: Record<EntityType, { label: string; color: string; icon: typeof Users }> = {
@@ -140,7 +140,7 @@ function buildGraph() {
         target: entityKey('movie', movieId),
         label: 'Connected film in dataset',
         description: `The series dataset lists ${series.title} as connected to this film. This is a project-data association, not a claim that the series and film share a confirmed story event.`,
-        kind: 'appearance',
+        kind: 'association',
       });
     });
     series.mainCharacterIds.forEach((characterId) => {
@@ -441,6 +441,7 @@ export function RelationshipIntelligenceView({
                 ['explicit', 'Curated relationships'],
                 ['appearance', 'Appearances'],
                 ['membership', 'Universe membership'],
+                ['association', 'Series / film associations'],
               ] as const).map(([kind, label]) => (
                 <button key={kind} onClick={() => { setRelationshipFilter(kind); setShowPath(false); }}
                   className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[11px] transition ${relationshipFilter === kind ? 'bg-white/[.08] text-white' : 'text-slate-500 hover:bg-white/[.04] hover:text-slate-200'}`}>
@@ -495,7 +496,7 @@ export function RelationshipIntelligenceView({
                     <line x1={a.x} y1={a.y} x2={b.x} y2={b.y}
                       stroke={edge.kind === 'explicit' ? 'url(#relationship-line)' : '#64748B'}
                       strokeWidth={edge.kind === 'explicit' ? 2 : 1.15}
-                      strokeDasharray={edge.kind === 'membership' ? '4 7' : edge.kind === 'appearance' ? '2 6' : 'none'}
+                      strokeDasharray={edge.kind === 'membership' ? '4 7' : edge.kind === 'appearance' ? '2 6' : edge.kind === 'association' ? '1 4' : 'none'}
                       filter={edge.kind === 'explicit' ? 'url(#relationship-glow)' : undefined}>
                       {!prefersReducedMotion && <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="4s" repeatCount="indefinite" />}
                     </line>
@@ -638,6 +639,7 @@ export function RelationshipIntelligenceView({
               <div className="mt-2 space-y-2 text-[9px] text-slate-500">
                 <div className="flex items-center gap-2"><span className="h-[2px] w-7 bg-gradient-to-r from-cyan-400 to-violet-400" /> Curated relationship in source dataset</div>
                 <div className="flex items-center gap-2"><span className="w-7 border-t border-dashed border-slate-500" /> Appearance / universe assignment</div>
+                <div className="flex items-center gap-2"><span className="w-7 border-t border-dotted border-violet-300/70" /> Series / film dataset association</div>
               </div>
             </div>
           </aside>
