@@ -38,6 +38,7 @@ const TimelineExplorerView = lazy(() => import('./views/TimelineExplorerView').t
 const WatchlistView = lazy(() => import('./views/WatchlistView').then((m) => ({ default: m.WatchlistView })));
 const SearchResultsView = lazy(() => import('./views/SearchResultsView').then((m) => ({ default: m.SearchResultsView })));
 const AboutView = lazy(() => import('./views/AboutView').then((m) => ({ default: m.AboutView })));
+const RelationshipIntelligenceView = lazy(() => import('./views/RelationshipIntelligenceView').then((m) => ({ default: m.RelationshipIntelligenceView })));
 import type {
   Character,
   EnvironmentPresetId,
@@ -70,7 +71,11 @@ export default function App() {
   const audioState = useAudioState();
   const isAudioActive = audioState.isUnlocked && !audioState.isMuted;
 
-  const [route, setRoute] = useState<RouteState>({ name: 'home' });
+  const [route, setRoute] = useState<RouteState>(() =>
+    new URLSearchParams(window.location.search).get('view') === 'relationship-graph'
+      ? { name: 'relationship-graph' }
+      : { name: 'home' },
+  );
   const [introCompleted, setIntroCompleted] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
@@ -987,6 +992,14 @@ export default function App() {
 
       {route.name === 'search' && (
         <SearchResultsView initialQuery={route.query} onNavigate={navigate} />
+      )}
+
+      {route.name === 'relationship-graph' && (
+        <RelationshipIntelligenceView
+          onOpenCharacter={handleOpenCharacterWithTransition}
+          onOpenMovie={handleOpenMovieWithTransition}
+          onOpenUniverse={(id) => navigate({ name: 'universe-detail', id })}
+        />
       )}
 
       {route.name === 'about' && <AboutView onNavigate={navigate} />}

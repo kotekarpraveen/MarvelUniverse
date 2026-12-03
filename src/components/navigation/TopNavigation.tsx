@@ -36,6 +36,7 @@ const NAV_ITEMS: {
   { label: 'Universes', route: 'universes' },
   { label: 'Movies', route: 'movies' },
   { label: 'Characters', route: 'characters' },
+  { label: 'Relationship Graph', route: 'relationship-graph' },
   { label: 'About', route: 'about' },
 ];
 
