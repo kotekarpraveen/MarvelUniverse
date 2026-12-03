@@ -325,7 +325,7 @@ export function RelationshipIntelligenceView({
             </p>
           </div>
           <div className="flex flex-col gap-2 sm:min-w-[390px]">
-            <button onClick={() => {
+            <button type="button" onClick={() => {
               const nextEnabled = !soundEffectsEnabled;
               setSoundEffectsEnabled(nextEnabled);
               if (nextEnabled && AudioDirector.unlockEffects()) AudioDirector.playPortalCue('enter');
@@ -364,7 +364,7 @@ export function RelationshipIntelligenceView({
             {searchResults.length > 0 && (
               <div className="mt-2 overflow-hidden rounded-lg border border-white/10 bg-[#0B1424]">
                 {searchResults.map((entity) => (
-                  <button key={entity.id} onClick={() => { selectEntity(entity.id); setQuery(''); }}
+                  <button key={entity.id} type="button" onClick={() => { selectEntity(entity.id); setQuery(''); }}
                     className="flex w-full items-center gap-2 border-b border-white/5 px-3 py-2 text-left text-xs hover:bg-white/5">
                     <span className="h-2 w-2 rounded-full" style={{ background: TYPE_META[entity.type].color }} />
                     <span className="min-w-0 flex-1 truncate">{entity.name}</span>
@@ -381,7 +381,7 @@ export function RelationshipIntelligenceView({
             <div className="mt-5 text-[9px] font-semibold uppercase tracking-[.2em] text-slate-500">Entity type</div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {(['all', 'character', 'movie', 'series', 'universe'] as const).map((type) => (
-                <button key={type} onClick={() => setTypeFilter(type)}
+                <button key={type} type="button" onClick={() => setTypeFilter(type)} aria-pressed={typeFilter === type}
                   className={`rounded-full border px-2.5 py-1.5 text-[10px] capitalize transition ${typeFilter === type ? 'border-cyan-300/50 bg-cyan-300/10 text-cyan-100' : 'border-white/10 text-slate-400 hover:border-white/25'}`}>
                   {type === 'all' ? 'All' : TYPE_META[type].label}
                 </button>
@@ -396,7 +396,7 @@ export function RelationshipIntelligenceView({
                 ['membership', 'Universe membership'],
                 ['association', 'Series / film associations'],
               ] as const).map(([kind, label]) => (
-                <button key={kind} onClick={() => { setRelationshipFilter(kind); setShowPath(false); }}
+                <button key={kind} type="button" onClick={() => { setRelationshipFilter(kind); setShowPath(false); }} aria-pressed={relationshipFilter === kind}
                   className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[11px] transition ${relationshipFilter === kind ? 'bg-white/[.08] text-white' : 'text-slate-500 hover:bg-white/[.04] hover:text-slate-200'}`}>
                   {label}{relationshipFilter === kind && <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />}
                 </button>
@@ -487,7 +487,7 @@ export function RelationshipIntelligenceView({
                     ? `Showing ${displayNodes.length} of ${connected.ids.size} matching and bridge nodes · narrow filters to inspect more`
                     : 'Select a node to refocus · Choose 1 or 2 hops to expand its network'}
                 </span>
-                <button onClick={() => { setSelectedId('character:iron-man'); setShowPath(false); setRelationshipFilter('all'); }}
+                <button type="button" onClick={() => { setSelectedId('character:iron-man'); setShowPath(false); setRelationshipFilter('all'); setTypeFilter('all'); setNetworkDepth(1); setQuery(''); setFromId('character:iron-man'); setToId('character:doctor-strange'); }}
                   className="rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-[10px] text-slate-300 hover:border-cyan-300/40 hover:text-white">
                   Reset network
                 </button>
