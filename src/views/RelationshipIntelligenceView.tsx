@@ -313,18 +313,23 @@ export function RelationshipIntelligenceView({
     const center = { x: 500, y: 330 };
     const radius = displayNodes.length > 12 ? 255 : displayNodes.length > 6 ? 220 : 170;
     const map = new Map<string, { x: number; y: number }>();
-    displayNodes.forEach((node, index) => {
+    const others = displayNodes.filter((item) => item.id !== selectedId);
+    const ringSize = 12;
+    displayNodes.forEach((node) => {
       if (node.id === selectedId) {
         map.set(node.id, center);
-      } else {
-        const others = displayNodes.filter((item) => item.id !== selectedId);
-        const slot = others.findIndex((item) => item.id === node.id);
-        const angle = (Math.PI * 2 * slot) / Math.max(others.length, 1) - Math.PI / 2;
-        map.set(node.id, {
-          x: center.x + Math.cos(angle) * radius,
-          y: center.y + Math.sin(angle) * radius * 0.82,
-        });
+        return;
       }
+      const slot = others.findIndex((item) => item.id === node.id);
+      const ringIndex = Math.floor(slot / ringSize);
+      const ringSlot = slot % ringSize;
+      const ringCount = Math.min(ringSize, others.length - ringIndex * ringSize);
+      const ringRadius = ringIndex === 0 ? 180 : ringIndex === 1 ? 275 : 365;
+      const angle = (Math.PI * 2 * ringSlot) / Math.max(ringCount, 1) - Math.PI / 2;
+      map.set(node.id, {
+        x: center.x + Math.cos(angle) * ringRadius,
+        y: center.y + Math.sin(angle) * ringRadius * 0.76,
+      });
     });
     return map;
   }, [displayNodes, selectedId]);
@@ -414,6 +419,11 @@ export function RelationshipIntelligenceView({
                   </button>
                 ))}
               </div>
+            )}
+            {query.trim() && searchResults.length === 0 && (
+              <p className="mt-2 rounded-lg border border-white/5 bg-white/[.025] px-3 py-2 text-[10px] text-slate-500">
+                No matching entities in the selected type. Try another name or entity filter.
+              </p>
             )}
             <div className="mt-5 text-[9px] font-semibold uppercase tracking-[.2em] text-slate-500">Entity type</div>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -518,7 +528,11 @@ export function RelationshipIntelligenceView({
               })}
               {displayNodes.length <= 1 && <div className="absolute inset-0 grid place-items-center text-sm text-slate-500">No connected entities found for this selection.</div>}
               <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[9px] text-slate-600">Select a node to refocus · Choose 1 or 2 hops to expand its network</span>
+                <span className="text-[9px] text-slate-600">
+                  {connected.ids.size > displayNodes.length
+                    ? `Showing ${displayNodes.length} of ${connected.ids.size} reachable nodes · narrow filters to inspect more`
+                    : 'Select a node to refocus · Choose 1 or 2 hops to expand its network'}
+                </span>
                 <button onClick={() => { setSelectedId('character:iron-man'); setShowPath(false); setRelationshipFilter('all'); }}
                   className="rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-[10px] text-slate-300 hover:border-cyan-300/40 hover:text-white">
                   Reset network
