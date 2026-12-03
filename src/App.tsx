@@ -106,7 +106,7 @@ export default function App() {
     };
   }, []);
   const [hoveredPortal, setHoveredPortal] = useState<HoveredPortalInfo | null>(null);
-  const [homeCharacter, setHomeCharacter] = useState<Character>(CHARACTERS[0]);
+  const [homeCharacter, setHomeCharacter] = useState<Character>(CHARACTER_BY_ID['iron-man'] ?? CHARACTERS[0]);
   const [galleryCharacter, setGalleryCharacter] = useState<Character>(CHARACTERS[0]);
   const [compassOpenSignal, setCompassOpenSignal] = useState(0);
 
@@ -230,7 +230,17 @@ export default function App() {
         environment: activeChar.environmentPreset,
         archetype: 'cosmic-gateway',
         introOpen: !introCompleted,
-        cameraPos: [0, 0.25, 10.6],
+        // Give the landing hero its own clear visual zone on tall phones and desktop.
+        // The farther home camera keeps the animated portal from sitting underneath CTAs/posters.
+        cameraPos: [
+          0,
+          0.25,
+          window.innerWidth < 768
+            ? window.innerHeight > 950
+              ? 15.4
+              : 13.8
+            : 12.4,
+        ],
         cameraLookAt: [0, 0.28, 0],
         portals: [
           {
@@ -710,7 +720,7 @@ export default function App() {
     [],
   );
 
-  const handleFocusHomeCharacter = useCallback((char: Character) => {
+  const handleFocusHomeCharacter = useCallback((char: Character, playAudio = true) => {
     setHomeCharacter(char);
     const u = getUniverseById(char.universeId);
     sceneManagerRef.current?.setEnvironmentPreset(char.environmentPreset);
@@ -727,8 +737,35 @@ export default function App() {
         entityId: char.id,
       },
     );
-    AudioDirector.crossfadeTo(char.environmentPreset, 1600, char.universeId);
+    if (playAudio) {
+      AudioDirector.crossfadeTo(char.environmentPreset, 1600, char.universeId);
+    }
   }, []);
+
+  // The portal frame keeps rotating continuously; its portrait gently advances
+  // through the featured heroes. Respect reduced-motion and pause background tabs.
+  useEffect(() => {
+    if (route.name !== 'home' || progress.reducedMotion) return;
+    const rotationIds = [
+      'iron-man',
+      'captain-america',
+      'thor',
+      'spider-man',
+      'black-panther',
+      'scarlet-witch',
+      'doctor-strange',
+      'wolverine',
+      'deadpool',
+    ];
+    let index = Math.max(0, rotationIds.indexOf(homeCharacter.id));
+    const interval = window.setInterval(() => {
+      if (document.hidden) return;
+      index = (index + 1) % rotationIds.length;
+      const next = CHARACTER_BY_ID[rotationIds[index]];
+      if (next) handleFocusHomeCharacter(next, false);
+    }, 5600);
+    return () => window.clearInterval(interval);
+  }, [route.name, progress.reducedMotion, homeCharacter.id, handleFocusHomeCharacter]);
 
   const handleFocusGalleryCharacter = useCallback((char: Character) => {
     setGalleryCharacter(char);

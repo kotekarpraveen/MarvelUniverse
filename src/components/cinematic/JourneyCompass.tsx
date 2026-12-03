@@ -314,7 +314,7 @@ export function JourneyCompass({
 
   return (
     <aside
-      className="fixed left-4 bottom-4 z-30 pointer-events-auto max-w-[calc(100vw-2rem)]"
+      className={currentRoute.name === 'home' ? 'hidden sm:block fixed left-4 bottom-4 z-30 pointer-events-auto max-w-[calc(100vw-2rem)]' : 'fixed left-4 bottom-4 z-30 pointer-events-auto max-w-[calc(100vw-2rem)]'}
       aria-label="First-Time Visitor Journey Guide"
     >
       {!expanded ? (

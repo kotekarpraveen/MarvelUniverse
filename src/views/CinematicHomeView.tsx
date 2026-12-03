@@ -11,6 +11,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { CHARACTERS, MOVIES, UNIVERSE_BY_ID, UNIVERSES } from '../data';
+import { resolveMoviePosterSrc } from '../data/visualAssetRegistry';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Character } from '../types/multiverse';
 
@@ -30,6 +31,12 @@ interface CinematicHomeViewProps {
   onInspectCharacter: (characterId: string) => void;
   onToggleAudio: () => void;
 }
+
+const AVENGERS_POSTER_TEAMS = [
+  { id: 'original-six', title: 'THE AVENGERS', subtitle: 'The team that started it all', movieId: 'the-avengers-2012', leadId: 'iron-man' },
+  { id: 'infinity-war', title: 'INFINITY WAR', subtitle: 'A universe at stake', movieId: 'avengers-infinity-war-2018', leadId: 'thor' },
+  { id: 'endgame', title: 'ENDGAME', subtitle: 'Whatever it takes', movieId: 'avengers-endgame-2019', leadId: 'captain-america' },
+] as const;
 
 const FEATURED_GATEWAY_IDS = [
   'doctor-strange',
@@ -60,7 +67,7 @@ export function CinematicHomeView({
   onToggleAudio,
 }: CinematicHomeViewProps) {
   const [phase, setPhase] = useState<number>(introCompleted || reducedMotion ? 3 : 0);
-  const [dockOpen, setDockOpen] = useState(true);
+  const [dockOpen, setDockOpen] = useState(false);
 
   useEffect(() => {
     if (introCompleted || reducedMotion) {
@@ -86,7 +93,7 @@ export function CinematicHomeView({
   ).filter((c): c is Character => Boolean(c));
 
   return (
-    <main className="relative z-10 min-h-screen flex flex-col justify-between pointer-events-none pt-20 pb-16 lg:pb-5 px-4 sm:px-8">
+    <main className="relative z-10 min-h-[100svh] flex flex-col justify-start pointer-events-none pt-20 pb-10 sm:pb-12 px-4 sm:px-8">
       {/* Top Editorial Framing — Keeps Center 3D Portal 100% Unobstructed */}
       <div className="mx-auto w-full max-w-[1440px] flex flex-col items-center text-center mt-2 sm:mt-4">
         <AnimatePresence>
@@ -126,6 +133,12 @@ export function CinematicHomeView({
         </motion.div>
       </div>
 
+      {/* Dedicated hero-animation safe zone. No cards, captions, or buttons may enter this area. */}
+      <div
+        aria-hidden="true"
+        className="h-[58svh] sm:h-[62svh] shrink-0 pointer-events-none"
+      />
+
       {/* Contextual Hover Tooltip strictly when hovering the 3D Portal */}
       <AnimatePresence>
         {hoveredPortal && phase >= 2 && (
@@ -158,11 +171,11 @@ export function CinematicHomeView({
             Every Reality Has a Story.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3 w-full">
             <button
               type="button"
               onClick={onOpenWatchGuide}
-              className="group h-11 px-6 inline-flex items-center gap-2.5 rounded-lg bg-[#38BDF8] text-[#04060B] font-semibold text-sm tracking-wide hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_28px_rgba(56,189,248,0.28)]"
+              className="col-span-2 sm:col-span-1 group h-11 px-4 sm:px-6 inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#38BDF8] text-[#04060B] font-semibold text-sm tracking-wide hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_28px_rgba(56,189,248,0.28)]"
             >
               <Compass className="w-4 h-4" aria-hidden="true" />
               <span>Start Here: Watch Guide</span>
@@ -175,7 +188,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onOpenInfinityStones}
-              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#A855F7]/55 text-sm font-medium text-[#E9D5FF] hover:border-[#C084FC] hover:bg-[#A855F7]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-2 sm:px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#A855F7]/55 text-sm font-medium text-[#E9D5FF] hover:border-[#C084FC] hover:bg-[#A855F7]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-[#C084FC]" aria-hidden="true" />
               <span>Infinity Stones</span>
@@ -184,7 +197,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onOpenDoomsdayPath}
-              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#E2B76E]/55 text-sm font-medium text-[#FDE68A] hover:border-[#E2B76E] hover:bg-[#E2B76E]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-2 sm:px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#E2B76E]/55 text-sm font-medium text-[#FDE68A] hover:border-[#E2B76E] hover:bg-[#E2B76E]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-[#E2B76E]" aria-hidden="true" />
               <span>Avengers: Doomsday Path</span>
@@ -193,7 +206,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onEnterMultiverse}
-              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#38BDF8]/70 hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-2 sm:px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-sm font-medium text-white hover:border-[#38BDF8]/70 hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Enter 3D Multiverse</span>
             </button>
@@ -201,7 +214,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onStartGuidedJourney}
-              className="h-11 px-3.5 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-xs font-medium text-[#C8D3E6] hover:border-white/30 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-11 px-2 sm:px-3.5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#080E1C]/90 border border-white/14 text-xs font-medium text-[#C8D3E6] hover:border-white/30 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>7-Stage Tour</span>
             </button>
@@ -209,7 +222,7 @@ export function CinematicHomeView({
             <button
               type="button"
               onClick={onToggleAudio}
-              className={`h-11 px-3.5 inline-flex items-center gap-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-11 px-2 sm:px-3.5 inline-flex items-center justify-center gap-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 audioEnabled
                   ? 'bg-[#E2B76E]/18 border-[#E2B76E]/60 text-[#FDE68A]'
                   : 'bg-[#080E1C]/90 border-[#38BDF8]/35 text-[#D5DDEB] hover:text-white hover:border-[#38BDF8]/70'
@@ -231,6 +244,42 @@ export function CinematicHomeView({
             </button>
           </div>
         </motion.div>
+
+        {/* Responsive Avengers poster shelf: deliberately placed after the dedicated hero animation zone and main actions. */}
+        <div className="w-full max-w-[700px] mx-auto pointer-events-auto mt-2 sm:mt-4">
+          <div className="flex items-end justify-between gap-2 mb-2 px-1">
+            <div className="text-left">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E2B76E]">Avengers Assemble</p>
+              <p className="text-[10px] text-[#B8C4D8] mt-0.5">Choose a saga poster</p>
+            </div>
+            <span className="text-[9px] text-[#8B98B0] uppercase tracking-wider">Swipe to explore</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            {AVENGERS_POSTER_TEAMS.map((team) => {
+              const movie = MOVIES.find((item) => item.id === team.movieId);
+              const poster = movie ? resolveMoviePosterSrc(movie, 'sm') : null;
+              return (
+                <button
+                  key={team.id}
+                  type="button"
+                  onClick={() => {
+                    const lead = CHARACTERS.find((character) => character.id === team.leadId);
+                    if (lead) onSelectFeaturedCharacter(lead);
+                  }}
+                  aria-label={`Feature ${team.title} in the 3D gateway`}
+                  className="group relative min-w-0 aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-[#080D1A] text-left shadow-lg snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                >
+                  {poster && <img src={poster} alt={`${movie?.title} theatrical poster`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#030711] via-transparent to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-2">
+                    <p className="font-display text-[9px] sm:text-sm font-bold tracking-wider text-white leading-tight">{team.title}</p>
+                    <p className="text-[7px] sm:text-[10px] text-[#E1E7F0] mt-1">{team.subtitle}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Collapsible Unified Bottom Control Dock */}
         <motion.div
