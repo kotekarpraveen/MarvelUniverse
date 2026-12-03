@@ -40,6 +40,7 @@ const SearchResultsView = lazy(() => import('./views/SearchResultsView').then((m
 const AboutView = lazy(() => import('./views/AboutView').then((m) => ({ default: m.AboutView })));
 const RelationshipIntelligenceView = lazy(() => import('./views/RelationshipIntelligenceView').then((m) => ({ default: m.RelationshipIntelligenceView })));
 const PostCreditIntelligenceView = lazy(() => import('./views/PostCreditIntelligenceView').then((m) => ({ default: m.PostCreditIntelligenceView })));
+const DoomsdayPreparationView = lazy(() => import('./views/DoomsdayPreparationView').then((m) => ({ default: m.DoomsdayPreparationView })));
 import type {
   Character,
   EnvironmentPresetId,
@@ -76,6 +77,7 @@ export default function App() {
     const initialView = new URLSearchParams(window.location.search).get('view');
     if (initialView === 'relationship-graph') return { name: 'relationship-graph' };
     if (initialView === 'post-credit-scenes') return { name: 'post-credit-scenes' };
+    if (initialView === 'doomsday-prep') return { name: 'doomsday-prep' };
     return { name: 'home' };
   });
   const [introCompleted, setIntroCompleted] = useState(false);
@@ -1001,6 +1003,13 @@ export default function App() {
           onOpenCharacter={handleOpenCharacterWithTransition}
           onOpenMovie={handleOpenMovieWithTransition}
           onOpenUniverse={(id) => navigate({ name: 'universe-detail', id })}
+        />
+      )}
+
+      {route.name === 'doomsday-prep' && (
+        <DoomsdayPreparationView
+          onOpenMovie={handleOpenMovieWithTransition}
+          onBack={() => navigate({ name: 'timelines', timelineMode: 'doomsday' })}
         />
       )}
 
