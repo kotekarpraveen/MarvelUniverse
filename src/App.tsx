@@ -38,6 +38,7 @@ const TimelineExplorerView = lazy(() => import('./views/TimelineExplorerView').t
 const WatchlistView = lazy(() => import('./views/WatchlistView').then((m) => ({ default: m.WatchlistView })));
 const SearchResultsView = lazy(() => import('./views/SearchResultsView').then((m) => ({ default: m.SearchResultsView })));
 const AboutView = lazy(() => import('./views/AboutView').then((m) => ({ default: m.AboutView })));
+const RelationshipIntelligenceView = lazy(() => import('./views/RelationshipIntelligenceView').then((m) => ({ default: m.RelationshipIntelligenceView })));
 import type {
   Character,
   EnvironmentPresetId,
@@ -987,6 +988,14 @@ export default function App() {
 
       {route.name === 'search' && (
         <SearchResultsView initialQuery={route.query} onNavigate={navigate} />
+      )}
+
+      {route.name === 'relationship-graph' && (
+        <RelationshipIntelligenceView
+          onOpenCharacter={handleOpenCharacterWithTransition}
+          onOpenMovie={handleOpenMovieWithTransition}
+          onOpenUniverse={(id) => navigate({ name: 'universe-detail', id })}
+        />
       )}
 
       {route.name === 'about' && <AboutView onNavigate={navigate} />}
