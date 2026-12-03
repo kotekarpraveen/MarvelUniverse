@@ -261,34 +261,43 @@ export function RelationshipIntelligenceView({
   );
 
   const path = useMemo(
-    () => showPath ? shortestPath(filteredEdges, fromId, toId) : null,
+    () => showPath && fromId !== toId ? shortestPath(filteredEdges, fromId, toId) : null,
     [showPath, filteredEdges, fromId, toId],
   );
 
   const visibleEdges = showPath ? (path ?? []) : filteredEdges;
 
   const connected = useMemo(() => {
+    // Traverse every relationship so a type filter never blocks a valid
+    // two-hop route. Keep first-hop nodes as bridge/context nodes, then filter
+    // the outer ring by the selected entity type.
     const distance = new Map<string, number>([[selectedId, 0]]);
     const queue = [selectedId];
-    while (queue.length > 0) {
-      const current = queue.shift()!;
+    let cursor = 0;
+    while (cursor < queue.length) {
+      const current = queue[cursor++];
       const depth = distance.get(current) ?? 0;
       if (depth >= networkDepth) continue;
       filteredEdges.forEach((edge) => {
         if (edge.source !== current && edge.target !== current) return;
         const next = edge.source === current ? edge.target : edge.source;
         if (distance.has(next)) return;
-        if (typeFilter !== 'all' && graph.byId.get(next)?.type !== typeFilter) return;
         distance.set(next, depth + 1);
         queue.push(next);
       });
     }
-    const ids = new Set(distance.keys());
+    const ids = new Set(
+      [...distance.entries()]
+        .filter(([id, depth]) =>
+          depth === 0 || depth === 1 || typeFilter === 'all' || graph.byId.get(id)?.type === typeFilter,
+        )
+        .map(([id]) => id),
+    );
     const edges = filteredEdges.filter((edge) =>
       ids.has(edge.source) && ids.has(edge.target) &&
       Math.min(distance.get(edge.source)!, distance.get(edge.target)!) < networkDepth,
     );
-    return { ids, edges };
+    return { ids, edges, distance };
   }, [selectedId, filteredEdges, typeFilter, graph.byId, networkDepth]);
 
   const displayNodes = useMemo(() => {
@@ -483,7 +492,7 @@ export function RelationshipIntelligenceView({
             </div>
             <div className="relative min-h-[490px] sm:min-h-[620px]">
               <div className="absolute inset-0 opacity-40" style={{ background: 'radial-gradient(circle at center, rgba(14,165,233,.10), transparent 52%)' }} />
-              <svg viewBox="0 0 1000 660" className="absolute inset-0 h-full w-full" role="img" aria-label="Interactive network connections around the selected entity">
+              <svg viewBox="0 0 1000 660" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" role="img" aria-label="Interactive network connections around the selected entity">
                 <defs>
                   <filter id="relationship-glow"><feGaussianBlur stdDeviation="3.5" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
                   <linearGradient id="relationship-line" x1="0" x2="1"><stop offset="0%" stopColor="#38BDF8" stopOpacity=".08" /><stop offset="50%" stopColor="#A78BFA" stopOpacity=".8" /><stop offset="100%" stopColor="#38BDF8" stopOpacity=".08" /></linearGradient>
@@ -531,7 +540,7 @@ export function RelationshipIntelligenceView({
               <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[9px] text-slate-600">
                   {connected.ids.size > displayNodes.length
-                    ? `Showing ${displayNodes.length} of ${connected.ids.size} reachable nodes · narrow filters to inspect more`
+                    ? `Showing ${displayNodes.length} of ${connected.ids.size} matching and bridge nodes · narrow filters to inspect more`
                     : 'Select a node to refocus · Choose 1 or 2 hops to expand its network'}
                 </span>
                 <button onClick={() => { setSelectedId('character:iron-man'); setShowPath(false); setRelationshipFilter('all'); }}
@@ -560,7 +569,7 @@ export function RelationshipIntelligenceView({
               <p className="mt-4 text-[11px] leading-5 text-slate-400">{selected.description}</p>
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <div className="rounded-lg bg-white/[.04] p-2">
-                  <div className="font-mono text-lg text-white">{connected.edges.length}</div>
+                  <div className="font-mono text-lg text-white">{directRelationships.length}</div>
                   <div className="text-[8px] uppercase tracking-wider text-slate-500">Direct links</div>
                 </div>
                 <div className="rounded-lg bg-white/[.04] p-2">
@@ -613,11 +622,13 @@ export function RelationshipIntelligenceView({
                 className="w-full rounded-lg border border-white/10 bg-[#0B1424] px-2.5 py-2 text-[10px] text-white outline-none focus:border-violet-300/50">
                 {entityOptions.map((entity) => <option key={entity.id} value={entity.id}>{entity.name}</option>)}
               </select>
-              <button onClick={() => { setShowPath(true); if (shortestPath(graph.edges, fromId, toId)) playGraphCue('enter'); }}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-400/15 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-violet-100 ring-1 ring-violet-300/25 transition hover:bg-violet-400/25">
+              <button type="button" disabled={fromId === toId} onClick={() => { setShowPath(true); if (shortestPath(filteredEdges, fromId, toId)) playGraphCue('enter'); }}
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-400/15 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-violet-100 ring-1 ring-violet-300/25 transition hover:bg-violet-400/25 disabled:cursor-not-allowed disabled:opacity-40">
                 <Sparkles size={13} /> Trace relationship
               </button>
-              {showPath && (path ? (
+              {showPath && (fromId === toId ? (
+                <p className="mt-3 text-[10px] leading-5 text-amber-200/80">Choose two different entities to trace a relationship.</p>
+              ) : path ? (
                 <div className="mt-3 space-y-2">
                   <div className="text-[9px] uppercase tracking-wider text-emerald-300">{path.length} relationship steps found</div>
                   {path.map((edge, index) => {
