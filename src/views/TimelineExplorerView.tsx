@@ -288,10 +288,16 @@ export function TimelineExplorerView({
   // Interactive MCU navigator: filter the story rail without changing chronology data.
   const [chronoSearch, setChronoSearch] = useState('');
   const [chronoPhaseFilter, setChronoPhaseFilter] = useState('all');
-  const chronoPhaseOptions = useMemo(
-    () => Array.from(new Set(mcuChronoEntries.map((entry) => entry.phaseLabel))),
-    [mcuChronoEntries],
-  );
+  const chronoPhaseOptions = useMemo(() => {
+    const phaseOrder = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+    return Array.from(new Set(mcuChronoEntries.map((entry) => entry.phaseLabel))).sort(
+      (a, b) => {
+        const aPhase = a.match(/Phase (One|Two|Three|Four|Five|Six)/)?.[1] ?? '';
+        const bPhase = b.match(/Phase (One|Two|Three|Four|Five|Six)/)?.[1] ?? '';
+        return phaseOrder.indexOf(aPhase) - phaseOrder.indexOf(bPhase) || a.localeCompare(b);
+      },
+    );
+  }, [mcuChronoEntries]);
   const filteredChronoEntries = useMemo(() => {
     const query = chronoSearch.trim().toLowerCase();
     return mcuChronoEntries
@@ -896,7 +902,7 @@ export function TimelineExplorerView({
               </div>
             </div>
 
-                        {/* Active Chronology Stage */}
+            {/* Active Chronology Stage */}
             <div className="rounded-2xl bg-[#070C18]/92 border border-white/12 p-6 sm:p-10 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
@@ -1129,8 +1135,14 @@ export function TimelineExplorerView({
               )}
 
               {/* Chronology Scrubber Bar */}
-              <div className="pt-4 border-t border-white/8 flex items-center gap-1.5 overflow-x-auto pb-1">
-                {filteredChronoEntries.map(({ entry, index }) => {
+              <div className="pt-4 border-t border-white/8 space-y-2">
+                {filteredChronoEntries.length === 0 ? (
+                  <p className="py-3 text-center text-xs text-[#A8B3C7]">
+                    No timeline entries match those filters. Try another title or phase.
+                  </p>
+                ) : (
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    {filteredChronoEntries.map(({ entry, index }) => {
                   const title = entry.kind === 'movie' ? entry.movie.title : entry.series.title;
                   return (
                     <button
@@ -1150,8 +1162,10 @@ export function TimelineExplorerView({
                       </span>
                       {entry.kind === 'series' ? `[Series] ${title}` : title}
                     </button>
-                  );
-                })}
+                    );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           </section>
