@@ -185,6 +185,7 @@ export function RelationshipIntelligenceView({
   const [fromId, setFromId] = useState('character:iron-man');
   const [toId, setToId] = useState('character:doctor-strange');
   const [showPath, setShowPath] = useState(false);
+  const [networkDepth, setNetworkDepth] = useState<1 | 2>(1);
   const [shareCopied, setShareCopied] = useState(false);
   const hasRestoredUrlState = useRef(false);
 
@@ -222,7 +223,6 @@ export function RelationshipIntelligenceView({
     window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
   }, [selectedId, typeFilter, relationshipFilter, networkDepth, fromId, toId, showPath]);
   const [soundEffectsEnabled, setSoundEffectsEnabled] = useState(true);
-  const [networkDepth, setNetworkDepth] = useState<1 | 2>(1);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
