@@ -72,7 +72,7 @@ class CinematicAudioManager {
   private isMuted = false;
   private backgroundMusicEnabled = true;
   private moviePreviewsEnabled = true;
-  private backgroundVolume = 0.03;
+  private backgroundVolume = 0.02;
   private previewVolume = 0.82;
   private selectedSoundscape: SoundscapeSelection = 'auto';
   private routeSoundscapeId: UniverseSoundscapeId = 'mcu';
