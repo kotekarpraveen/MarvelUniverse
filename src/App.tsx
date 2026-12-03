@@ -144,11 +144,11 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
       seen.add(entry.target);
       const section = entry.target as HTMLElement;
       sendAnalyticsEvent('section_view', {
-        section_name: (section.dataset.analyticsSection || section.id || 'content_section').slice(0, 80),
+        section_name: (section.dataset.analyticsSection || section.id || section.querySelector('h1,h2,h3')?.textContent || 'content_section').trim().replace(/\\s+/g, ' ').slice(0, 80),
         page_route: routeKey,
       });
     }), { threshold: 0.45 });
-    document.querySelectorAll<HTMLElement>('[data-analytics-section], main section[id], main [id].analytics-section')
+    document.querySelectorAll<HTMLElement>('[data-analytics-section], main section, main [id].analytics-section')
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [consent, routeKey]);
