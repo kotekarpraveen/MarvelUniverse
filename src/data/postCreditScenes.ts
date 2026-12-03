@@ -479,6 +479,38 @@ export const POST_CREDIT_SCENES: PostCreditScene[] = [
     sourceUrl: 'https://www.cinemablend.com/superheroes/marvel-cinematic-universe/every-marvel-movie-post-credits-scene-in-order',
   },
 
+
+  {
+    id: 'thunderbolts-fantastic-four-arrival',
+    movieId: 'thunderbolts-2025',
+    position: 'post-credits',
+    sequence: 2,
+    label: 'An extra-dimensional arrival is detected',
+    kind: 'continuity-bridge',
+    characterIds: [],
+    spoilerFreeHook: 'The newly formed team detects an unexpected visitor approaching their world.',
+    whatHappens: 'The New Avengers detect an extra-dimensional spacecraft bearing the Fantastic Four emblem approaching Earth-616.',
+    storyConnection: 'This is the clearest on-screen bridge between the Thunderbolts* team and the Fantastic Four ahead of Avengers: Doomsday.',
+    interpretationNote: 'The scene confirms the approaching ship and the crossover setup; it does not explain the full journey or the Fantastic Four’s intentions.',
+    sourceLabel: 'GamesRadar+ · Thunderbolts* post-credits explained',
+    sourceUrl: 'https://www.gamesradar.com/entertainment/marvel-movies/thunderbolts-post-credits-scenes-explained-fantastic-four-new-avengers/',
+  },
+  {
+    id: 'fantastic-four-doom-franklin',
+    movieId: 'fantastic-four-first-steps-2025',
+    position: 'mid-credits',
+    sequence: 1,
+    label: 'A masked visitor approaches Franklin',
+    kind: 'future-story-tease',
+    characterIds: [],
+    spoilerFreeHook: 'A mysterious visitor appears inside the Baxter Building.',
+    whatHappens: 'A green-cloaked figure carrying a metal mask appears near the young Franklin Richards; the figure is identified as Doctor Doom.',
+    storyConnection: 'The scene introduces Doom as a direct threat or presence in the Fantastic Four story and explicitly points toward their return in Avengers: Doomsday.',
+    interpretationNote: 'The scene confirms Doom’s appearance and interest in Franklin, but does not explain his motive or the full significance of Franklin’s powers.',
+    sourceLabel: 'GamesRadar+ · Fantastic Four: First Steps credits explained',
+    sourceUrl: 'https://www.gamesradar.com/entertainment/marvel-movies/fantastic-four-first-steps-post-credits-scene-explained/',
+  },
+
 ];
 
 export interface ResolvedCreditScene extends PostCreditScene {
