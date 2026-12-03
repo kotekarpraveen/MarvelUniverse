@@ -11,6 +11,7 @@ import {
   History,
   Layers,
   Rows,
+  Search,
   Sparkles,
   Tv,
   User,
@@ -283,6 +284,49 @@ export function TimelineExplorerView({
   }, [chronoIndex, mcuChronoEntries.length]);
 
   const currentChronoEntry = mcuChronoEntries[chronoIndex] ?? mcuChronoEntries[0];
+
+  // Interactive MCU navigator: filter the story rail without changing chronology data.
+  const [chronoSearch, setChronoSearch] = useState('');
+  const [chronoPhaseFilter, setChronoPhaseFilter] = useState('all');
+  const chronoPhaseOptions = useMemo(() => {
+    const phaseOrder = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+    return Array.from(new Set(mcuChronoEntries.map((entry) => entry.phaseLabel))).sort(
+      (a, b) => {
+        const aPhase = a.match(/Phase (One|Two|Three|Four|Five|Six)/)?.[1] ?? '';
+        const bPhase = b.match(/Phase (One|Two|Three|Four|Five|Six)/)?.[1] ?? '';
+        return phaseOrder.indexOf(aPhase) - phaseOrder.indexOf(bPhase) || a.localeCompare(b);
+      },
+    );
+  }, [mcuChronoEntries]);
+  const filteredChronoEntries = useMemo(() => {
+    const query = chronoSearch.trim().toLowerCase();
+    return mcuChronoEntries
+      .map((entry, index) => ({ entry, index }))
+      .filter(({ entry }) => {
+        const matchesPhase = chronoPhaseFilter === 'all' || entry.phaseLabel === chronoPhaseFilter;
+        const title = entry.kind === 'movie' ? entry.movie.title : entry.series.title;
+        const matchesSearch =
+          !query ||
+          `${title} ${entry.chronologyEra} ${entry.phaseLabel}`.toLowerCase().includes(query);
+        return matchesPhase && matchesSearch;
+      });
+  }, [mcuChronoEntries, chronoPhaseFilter, chronoSearch]);
+  const chronologyMovies = mcuChronoEntries.filter((entry) => entry.kind === 'movie');
+  const watchedChronologyCount = chronologyMovies.filter(
+    (entry) => entry.kind === 'movie' && watchedMovieIds.includes(entry.movie.id),
+  ).length;
+  const chronologyProgress = Math.round(
+    (watchedChronologyCount / Math.max(1, chronologyMovies.length)) * 100,
+  );
+
+  useEffect(() => {
+    if (
+      filteredChronoEntries.length > 0 &&
+      !filteredChronoEntries.some(({ index }) => index === chronoIndex)
+    ) {
+      setChronoIndex(filteredChronoEntries[0].index);
+    }
+  }, [chronoIndex, filteredChronoEntries]);
 
   // Mode C state: Character Timeline selected hero
   const [selectedCharId, setSelectedCharId] = useState<string>(
@@ -767,6 +811,97 @@ export function TimelineExplorerView({
               </button>
             </div>
 
+            {/* Interactive Timeline Navigator */}
+            <div className="rounded-xl bg-[#070C18]/92 border border-white/12 p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#38BDF8]">
+                    Interactive MCU Timeline
+                  </div>
+                  <p className="text-xs text-[#A8B3C7] mt-1">
+                    Search stories, filter by phase, and jump directly to any point in the in-universe sequence.
+                  </p>
+                </div>
+                <div className="min-w-[190px] sm:text-right">
+                  <div className="text-xs font-mono-tabular text-white">
+                    {watchedChronologyCount} / {chronologyMovies.length} MCU films watched
+                  </div>
+                  <div
+                    className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden"
+                    role="progressbar"
+                    aria-label="MCU film watch progress"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={chronologyProgress}
+                  >
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#E2B76E] transition-all"
+                      style={{ width: `${chronologyProgress}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2">
+                <label className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8B98B0]" aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={chronoSearch}
+                    onChange={(event) => setChronoSearch(event.target.value)}
+                    placeholder="Search films, series, story eras…"
+                    aria-label="Search MCU timeline"
+                    className="w-full h-10 rounded-lg bg-[#0B1222] border border-white/12 pl-9 pr-3 text-sm text-white placeholder:text-[#718096] outline-none focus:border-[#38BDF8]/70"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChronoSearch('');
+                    setChronoPhaseFilter('all');
+                  }}
+                  disabled={!chronoSearch && chronoPhaseFilter === 'all'}
+                  className="h-10 px-3 rounded-lg border border-white/12 text-xs font-medium text-[#C1CCDF] hover:text-white hover:border-white/25 disabled:opacity-35 disabled:cursor-not-allowed"
+                >
+                  Clear filters
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter MCU timeline by phase">
+                <button
+                  type="button"
+                  aria-pressed={chronoPhaseFilter === 'all'}
+                  onClick={() => setChronoPhaseFilter('all')}
+                  className={`px-3 py-1.5 rounded-full border text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                    chronoPhaseFilter === 'all'
+                      ? 'bg-[#38BDF8] border-[#38BDF8] text-[#04060B]'
+                      : 'bg-white/[0.03] border-white/10 text-[#A8B3C7] hover:text-white'
+                  }`}
+                >
+                  All Phases
+                </button>
+                {chronoPhaseOptions.map((phase) => (
+                  <button
+                    key={phase}
+                    type="button"
+                    aria-pressed={chronoPhaseFilter === phase}
+                    onClick={() => setChronoPhaseFilter(phase)}
+                    className={`px-3 py-1.5 rounded-full border text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                      chronoPhaseFilter === phase
+                        ? 'bg-[#9333EA] border-[#9333EA] text-white'
+                        : 'bg-white/[0.03] border-white/10 text-[#A8B3C7] hover:text-white'
+                    }`}
+                  >
+                    {phase}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center justify-between text-[11px] text-[#8B98B0]">
+                <span>{filteredChronoEntries.length} of {mcuChronoEntries.length} timeline entries</span>
+                <span>Placement confidence is shown on each story card</span>
+              </div>
+            </div>
+
             {/* Active Chronology Stage */}
             <div className="rounded-2xl bg-[#070C18]/92 border border-white/12 p-6 sm:p-10 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
@@ -1000,16 +1135,22 @@ export function TimelineExplorerView({
               )}
 
               {/* Chronology Scrubber Bar */}
-              <div className="pt-4 border-t border-white/8 flex items-center gap-1.5 overflow-x-auto pb-1">
-                {mcuChronoEntries.map((entry, i) => {
+              <div className="pt-4 border-t border-white/8 space-y-2">
+                {filteredChronoEntries.length === 0 ? (
+                  <p className="py-3 text-center text-xs text-[#A8B3C7]">
+                    No timeline entries match those filters. Try another title or phase.
+                  </p>
+                ) : (
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    {filteredChronoEntries.map(({ entry, index }) => {
                   const title = entry.kind === 'movie' ? entry.movie.title : entry.series.title;
                   return (
                     <button
                       key={`${entry.kind}-${entry.id}`}
                       type="button"
-                      onClick={() => handleChronoStep(i)}
+                      onClick={() => handleChronoStep(index)}
                       className={`px-3 py-2 rounded-lg text-xs whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${
-                        i === chronoIndex
+                        index === chronoIndex
                           ? 'bg-white text-[#04060B] border-white font-semibold'
                           : entry.kind === 'series'
                             ? 'bg-[#9333EA]/12 border-[#9333EA]/35 text-[#D8B4FE] hover:text-white'
@@ -1017,12 +1158,14 @@ export function TimelineExplorerView({
                       }`}
                     >
                       <span className="font-mono-tabular mr-1.5">
-                        {String(i + 1).padStart(2, '0')}.
+                        {String(index + 1).padStart(2, '0')}.
                       </span>
                       {entry.kind === 'series' ? `[Series] ${title}` : title}
                     </button>
-                  );
-                })}
+                    );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           </section>
