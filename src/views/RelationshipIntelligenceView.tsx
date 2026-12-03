@@ -184,6 +184,8 @@ export function RelationshipIntelligenceView({
   const [relationshipFilter, setRelationshipFilter] = useState<'all' | GraphEdge['kind']>('all');
   const [fromId, setFromId] = useState('character:iron-man');
   const [toId, setToId] = useState('character:doctor-strange');
+  const [characterAId, setCharacterAId] = useState('iron-man');
+  const [characterBId, setCharacterBId] = useState('doctor-strange');
   const [showPath, setShowPath] = useState(false);
   const [networkDepth, setNetworkDepth] = useState<1 | 2>(1);
   const [shareCopied, setShareCopied] = useState(false);
@@ -194,6 +196,8 @@ export function RelationshipIntelligenceView({
     const selected = params.get('entity');
     const from = params.get('from');
     const to = params.get('to');
+    const characterA = params.get('characterA');
+    const characterB = params.get('characterB');
     const type = params.get('type');
     const layer = params.get('layer');
     const depth = params.get('depth');
@@ -202,6 +206,8 @@ export function RelationshipIntelligenceView({
     if (selected && graph.byId.has(selected)) setSelectedId(selected);
     if (from && graph.byId.has(from)) setFromId(from);
     if (to && graph.byId.has(to)) setToId(to);
+    if (characterA && CHARACTERS.some((item) => item.id === characterA)) setCharacterAId(characterA);
+    if (characterB && CHARACTERS.some((item) => item.id === characterB)) setCharacterBId(characterB);
     if (type && validTypes.includes(type)) setTypeFilter(type as 'all' | EntityType);
     if (layer && validLayers.includes(layer)) setRelationshipFilter(layer as 'all' | GraphEdge['kind']);
     if (depth === '1' || depth === '2') setNetworkDepth(Number(depth) as 1 | 2);
@@ -219,9 +225,11 @@ export function RelationshipIntelligenceView({
     params.set('depth', String(networkDepth));
     params.set('from', fromId);
     params.set('to', toId);
+    params.set('characterA', characterAId);
+    params.set('characterB', characterBId);
     if (showPath) params.set('path', '1');
     window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
-  }, [selectedId, typeFilter, relationshipFilter, networkDepth, fromId, toId, showPath]);
+  }, [selectedId, typeFilter, relationshipFilter, networkDepth, fromId, toId, characterAId, characterBId, showPath]);
   const [soundEffectsEnabled, setSoundEffectsEnabled] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -273,6 +281,42 @@ export function RelationshipIntelligenceView({
     () => getCommonRelationshipConnections(filteredEdges, fromId, toId),
     [filteredEdges, fromId, toId],
   );
+
+  const characterRelationship = useMemo(() => {
+    const first = CHARACTERS.find((item) => item.id === characterAId);
+    const second = CHARACTERS.find((item) => item.id === characterBId);
+    if (!first || !second || first.id === second.id) {
+      return { curated: [], sharedMovies: [], sharedEnsemble: [], sameUniverse: false };
+    }
+    const firstKey = entityKey('character', first.id);
+    const secondKey = entityKey('character', second.id);
+    const curated = graph.edges.filter((edge) =>
+      edge.kind === 'explicit' &&
+      ((edge.source === firstKey && edge.target === secondKey) ||
+       (edge.source === secondKey && edge.target === firstKey)),
+    );
+    const firstMovies = new Set(first.connectedMovieIds);
+    const sharedMovieIds = second.connectedMovieIds.filter((id) => firstMovies.has(id));
+    const sharedMovies = sharedMovieIds
+      .map((id) => MOVIES.find((movie) => movie.id === id))
+      .filter((movie): movie is (typeof MOVIES)[number] => Boolean(movie))
+      .sort((a, b) => a.releaseYear - b.releaseYear);
+    const ensembleCounts = new Map<string, number>();
+    sharedMovies.forEach((movie) => {
+      movie.mainCharacterIds.forEach((id) => {
+        if (id === first.id || id === second.id) return;
+        ensembleCounts.set(id, (ensembleCounts.get(id) ?? 0) + 1);
+      });
+    });
+    const sharedEnsemble = [...ensembleCounts.entries()]
+      .map(([id, sharedFilmCount]) => ({
+        character: CHARACTERS.find((item) => item.id === id),
+        sharedFilmCount,
+      }))
+      .filter((item): item is { character: (typeof CHARACTERS)[number]; sharedFilmCount: number } => Boolean(item.character))
+      .sort((a, b) => b.sharedFilmCount - a.sharedFilmCount || a.character.name.localeCompare(b.character.name));
+    return { curated, sharedMovies, sharedEnsemble, sameUniverse: first.universeId === second.universeId };
+  }, [characterAId, characterBId, graph.edges]);
   const commonConnections = commonConnectionIds
     .map((id) => graph.byId.get(id))
     .filter((entity): entity is GraphEntity => Boolean(entity));
@@ -692,6 +736,74 @@ export function RelationshipIntelligenceView({
                   })}
                 </div>
               ) : <p className="mt-3 text-[10px] leading-5 text-amber-200/80">No connection path exists in the selected relationship layer. Try another layer or endpoint. No relationship has been invented.</p>)}
+            </div>
+
+            <div className="rounded-2xl border border-cyan-300/15 bg-[#080D18]/90 p-4 backdrop-blur-xl">
+              <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.2em] text-cyan-100">
+                <Users size={14} className="text-cyan-300" /> Character relationship explorer
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="min-w-0 text-[9px] uppercase tracking-wider text-slate-500">
+                  Character A
+                  <select value={characterAId} onChange={(event) => setCharacterAId(event.target.value)}
+                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#0B1424] px-2 py-2 text-[10px] normal-case text-white outline-none focus:border-cyan-300/50">
+                    {CHARACTERS.map((character) => <option key={character.id} value={character.id}>{character.name}</option>)}
+                  </select>
+                </label>
+                <label className="min-w-0 text-[9px] uppercase tracking-wider text-slate-500">
+                  Character B
+                  <select value={characterBId} onChange={(event) => setCharacterBId(event.target.value)}
+                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#0B1424] px-2 py-2 text-[10px] normal-case text-white outline-none focus:border-cyan-300/50">
+                    {CHARACTERS.map((character) => <option key={character.id} value={character.id}>{character.name}</option>)}
+                  </select>
+                </label>
+              </div>
+              {characterAId === characterBId ? (
+                <p className="mt-3 text-[10px] text-amber-200/80">Choose two different characters to compare their relationship evidence.</p>
+              ) : (
+                <div className="mt-3 space-y-3">
+                  <div>
+                    <div className="mb-1 text-[9px] font-semibold uppercase tracking-wider text-violet-200">Curated relationship records</div>
+                    {characterRelationship.curated.length ? characterRelationship.curated.map((edge) => (
+                      <div key={edge.id} className="rounded-lg border border-violet-300/15 bg-violet-300/[.04] p-2.5">
+                        <div className="text-[10px] font-semibold text-white">{edge.label}</div>
+                        <p className="mt-1 text-[9px] leading-4 text-slate-400">{edge.description}</p>
+                        <div className="mt-1 text-[8px] uppercase tracking-wider text-violet-200/70">Project-curated dataset record</div>
+                      </div>
+                    )) : <p className="text-[9px] leading-4 text-slate-500">No direct curated relationship record exists for this pair in the current dataset. This does not prove that no story relationship exists.</p>}
+                  </div>
+                  <div>
+                    <div className="mb-1 text-[9px] font-semibold uppercase tracking-wider text-cyan-200">Shared film appearances · {characterRelationship.sharedMovies.length}</div>
+                    {characterRelationship.sharedMovies.length ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {characterRelationship.sharedMovies.map((movie) => (
+                          <button key={movie.id} type="button" onClick={() => selectEntity(entityKey('movie', movie.id))}
+                            className="rounded-full border border-cyan-300/15 bg-cyan-300/[.04] px-2.5 py-1.5 text-[9px] text-cyan-100 hover:border-cyan-300/35">
+                            {movie.title} ({movie.releaseYear})
+                          </button>
+                        ))}
+                      </div>
+                    ) : <p className="text-[9px] text-slate-500">No shared film appearance is recorded for this pair.</p>}
+                  </div>
+                  <div>
+                    <div className="mb-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-200">Shared on-screen ensemble · {characterRelationship.sharedEnsemble.length}</div>
+                    {characterRelationship.sharedEnsemble.length ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {characterRelationship.sharedEnsemble.slice(0, 10).map(({ character, sharedFilmCount }) => (
+                          <button key={character.id} type="button" onClick={() => selectEntity(entityKey('character', character.id))}
+                            className="rounded-full border border-emerald-300/15 bg-emerald-300/[.04] px-2.5 py-1.5 text-[9px] text-emerald-100 hover:border-emerald-300/35">
+                            {character.name} · {sharedFilmCount} shared {sharedFilmCount === 1 ? 'film' : 'films'}
+                          </button>
+                        ))}
+                      </div>
+                    ) : <p className="text-[9px] text-slate-500">No additional cast members are recorded across the shared films.</p>}
+                  </div>
+                  <div className="text-[8px] leading-4 text-slate-600">
+                    {characterRelationship.sameUniverse ? 'Both characters are assigned to the same universe in the project dataset.' : 'The project dataset assigns these characters to different universes.'}
+                    {' '}Shared appearances indicate co-appearance only, not formal team membership or a specific personal bond.
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="rounded-xl border border-white/8 bg-white/[.025] p-3">
