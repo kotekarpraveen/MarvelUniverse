@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Bookmark, Clapperboard, Filter, Info, Search, ShieldAlert, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Clapperboard, Filter, Info, Search, ShieldAlert, Sparkles, X } from 'lucide-react';
 import { CHARACTERS, MOVIES, SERIES } from '../data';
 import { resolveCharacterPortraitSrc, resolveMoviePosterSrc } from '../data/visualAssetRegistry';
 import { resolvePostCreditScenes, type CreditSceneKind, type CreditScenePosition } from '../data/postCreditScenes';
