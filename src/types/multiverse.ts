@@ -89,6 +89,7 @@ export type RouteName =
   | 'timelines'
   | 'watchlist'
   | 'relationship-graph'
+  | 'post-credit-scenes'
   | 'search'
   | 'about';
 
