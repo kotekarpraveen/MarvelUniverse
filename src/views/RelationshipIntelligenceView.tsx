@@ -469,7 +469,7 @@ export function RelationshipIntelligenceView({
                   style={{ left: `${point.x / 10}%`, top: `${point.y / 6.6}%` }}>
                   <span className={`relative grid h-14 w-14 place-items-center overflow-visible rounded-full border-2 sm:h-[68px] sm:w-[68px] ${entity.type === 'character' ? 'border-[#F87171]' : 'border-white/35'} ${active ? 'border-white shadow-[0_0_0_4px_rgba(56,189,248,.16),0_0_18px_rgba(248,113,113,.72),0_0_42px_rgba(56,189,248,.72)]' : 'shadow-[0_0_12px_rgba(15,23,42,.8)]'}`}
                     style={{ background: `radial-gradient(circle at 30% 20%, ${color}55, #0B1220 72%)` }}>
-                    {entity.image ? <img src={entity.image} alt="" className="h-full w-full object-cover" loading="lazy" /> :
+                    {entity.image ? <img src={entity.image} alt="" className="block h-full w-full rounded-full object-cover object-center" loading="lazy" /> :
                       <span className="text-lg font-semibold" style={{ color }}>{entity.name.slice(0, 1)}</span>}
                     <span className={`pointer-events-none absolute -inset-[5px] rounded-full border ${entity.type === 'character' ? 'border-[#FCA5A5]/70 shadow-[0_0_14px_rgba(248,113,113,.42)]' : 'border-white/20'} ${active ? 'animate-pulse border-cyan-200/80 shadow-[0_0_22px_rgba(34,211,238,.75)] motion-reduce:animate-none' : ''}`} />
                     <span className="pointer-events-none absolute inset-0 rounded-full border border-white/25" />
