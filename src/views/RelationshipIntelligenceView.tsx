@@ -233,8 +233,6 @@ export function RelationshipIntelligenceView({
     [showPath, filteredEdges, fromId, toId],
   );
 
-  const visibleEdges = showPath ? (path ?? []) : filteredEdges;
-
   const connected = useMemo(
     () => getRelationshipNeighborhood(
       filteredEdges,
@@ -247,23 +245,23 @@ export function RelationshipIntelligenceView({
   );
 
   const displayNodes = useMemo(() => {
-    const ids = new Set<string>([selectedId]);
-    connected.ids.forEach((id) => ids.add(id));
-    if (showPath) {
-      ids.add(fromId);
-      ids.add(toId);
-      visibleEdges.forEach((edge) => { ids.add(edge.source); ids.add(edge.target); });
+    const ids = showPath
+      ? new Set<string>([fromId, toId])
+      : new Set<string>([selectedId, ...connected.ids]);
+    if (showPath && path) {
+      path.forEach((edge) => { ids.add(edge.source); ids.add(edge.target); });
     }
     const nodes = [...ids].map((id) => graph.byId.get(id)).filter(Boolean) as GraphEntity[];
     return nodes.slice(0, 36);
-  }, [selectedId, connected.ids, graph.byId, showPath, fromId, toId, visibleEdges]);
+  }, [selectedId, connected.ids, graph.byId, showPath, fromId, toId, path]);
 
   const pathNodeIds = useMemo(() => {
-    const ids = new Set<string>([fromId]);
+    const ids = new Set<string>([fromId, toId]);
     if (path) path.forEach((edge) => { ids.add(edge.source); ids.add(edge.target); });
     return ids;
-  }, [fromId, path]);
+  }, [fromId, toId, path]);
 
+  const layoutCenterId = showPath ? fromId : selectedId;
   const positions = useMemo(() => {
     const center = { x: 500, y: 330 };
     const radius = displayNodes.length > 12 ? 255 : displayNodes.length > 6 ? 220 : 170;
@@ -271,7 +269,7 @@ export function RelationshipIntelligenceView({
     const others = displayNodes.filter((item) => item.id !== selectedId);
     const ringSize = 12;
     displayNodes.forEach((node) => {
-      if (node.id === selectedId) {
+      if (node.id === layoutCenterId) {
         map.set(node.id, center);
         return;
       }
@@ -287,7 +285,7 @@ export function RelationshipIntelligenceView({
       });
     });
     return map;
-  }, [displayNodes, selectedId]);
+  }, [displayNodes, layoutCenterId]);
 
   const displayEdges = (showPath ? (path ?? []) : connected.edges).filter((edge) =>
     positions.has(edge.source) && positions.has(edge.target),
