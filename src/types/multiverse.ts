@@ -63,8 +63,23 @@ export type EnvironmentArchetype =
   | 'earth-skyline'
   | 'mystic-mandala';
 
+export type InfinityStoneId =
+  | 'space'
+  | 'mind'
+  | 'reality'
+  | 'power'
+  | 'time'
+  | 'soul';
+
+export type InfinityChapterId =
+  | 'birth'
+  | 'explorer'
+  | 'quest'
+  | 'gauntlet';
+
 export type RouteName =
   | 'home'
+  | 'infinity-stones'
   | 'universes'
   | 'universe-detail'
   | 'characters'
@@ -97,6 +112,8 @@ export interface RouteState {
   query?: string;
   timelineMode?: TimelineMode;
   timelineCharacterId?: string;
+  stoneId?: InfinityStoneId;
+  infinityChapter?: InfinityChapterId;
 }
 
 export interface UniverseVisualTheme {

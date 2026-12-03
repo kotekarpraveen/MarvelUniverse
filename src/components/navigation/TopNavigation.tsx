@@ -31,6 +31,7 @@ const NAV_ITEMS: {
   route: RouteName;
   defaultTimelineMode?: 'guide';
 }[] = [
+  { label: 'Infinity Stones', route: 'infinity-stones' },
   { label: 'Watch Guide', route: 'timelines', defaultTimelineMode: 'guide' },
   { label: 'Universes', route: 'universes' },
   { label: 'Movies', route: 'movies' },
@@ -95,10 +96,10 @@ export function TopNavigation({
           MARVELVERSE
         </button>
 
-        {/* Zone 2: 5 clean single-line text navigation links */}
+        {/* Zone 2: Clean single-line text navigation links */}
         <nav
           aria-label="Primary Multiverse Navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium tracking-wide"
+          className="hidden md:flex items-center gap-4 lg:gap-6 text-xs lg:text-sm font-medium tracking-wide"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.route);

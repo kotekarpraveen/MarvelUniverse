@@ -22,6 +22,7 @@ interface SearchModalProps {
 
 const CATEGORIES: { id: SearchCategory; label: string }[] = [
   { id: 'all', label: 'All' },
+  { id: 'stones', label: 'Infinity Stones' },
   { id: 'characters', label: 'Characters' },
   { id: 'movies', label: 'Movies' },
   { id: 'universes', label: 'Universes' },
@@ -57,6 +58,12 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
     onClose();
     if (item.routeName === 'timelines') {
       onNavigate({ name: 'timelines', timelineMode: item.timelineMode });
+    } else if (item.routeName === 'infinity-stones') {
+      onNavigate({
+        name: 'infinity-stones',
+        stoneId: item.stoneId,
+        infinityChapter: item.infinityChapter,
+      });
     } else {
       onNavigate({ name: item.routeName, id: item.targetId });
     }
@@ -191,12 +198,14 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                     ? MOVIE_BY_ID[item.targetId]
                     : undefined;
                 const primaryHex =
+                  item.accentHex ??
                   movieHit?.visualExperience.primaryHex ??
                   charHit?.accentHex ??
                   '#38BDF8';
                 const secondaryHex =
                   movieHit?.visualExperience.accentHex ??
                   charHit?.secondaryHex ??
+                  item.accentHex ??
                   '#E2B76E';
                 return (
                   <li key={item.id}>

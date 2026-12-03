@@ -24,6 +24,7 @@ interface CinematicHomeViewProps {
   onSelectFeaturedCharacter: (character: Character) => void;
   onEnterMultiverse: () => void;
   onOpenWatchGuide: () => void;
+  onOpenInfinityStones: () => void;
   onOpenDoomsdayPath: () => void;
   onStartGuidedJourney: () => void;
   onInspectCharacter: (characterId: string) => void;
@@ -52,6 +53,7 @@ export function CinematicHomeView({
   onSelectFeaturedCharacter,
   onEnterMultiverse,
   onOpenWatchGuide,
+  onOpenInfinityStones,
   onOpenDoomsdayPath,
   onStartGuidedJourney,
   onInspectCharacter,
@@ -168,6 +170,15 @@ export function CinematicHomeView({
                 className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenInfinityStones}
+              className="h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-[#080E1C]/90 border border-[#A855F7]/55 text-sm font-medium text-[#E9D5FF] hover:border-[#C084FC] hover:bg-[#A855F7]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4 text-[#C084FC]" aria-hidden="true" />
+              <span>Infinity Stones</span>
             </button>
 
             <button

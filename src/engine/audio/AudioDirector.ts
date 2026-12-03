@@ -954,6 +954,191 @@ class CinematicAudioManager {
     osc.stop(now + (type === 'enter' ? 0.52 : 0.28));
   }
 
+  /**
+   * Plays a distinctive, 100% original Web Audio harmonic signature for each Infinity Stone
+   * on the SFX bus (respects mute, master compressor, and never collides with previews/BGM).
+   */
+  public playStoneSignature(
+    stoneId: 'space' | 'mind' | 'reality' | 'power' | 'time' | 'soul',
+  ): void {
+    if (!this.isUnlocked || this.isMuted || !this.ctx || !this.sfxChannelGain) {
+      return;
+    }
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+
+    const profiles: Record<
+      'space' | 'mind' | 'reality' | 'power' | 'time' | 'soul',
+      { freqs: number[]; type: OscillatorType; duration: number; cutoff: number; spread: number }
+    > = {
+      space: { freqs: [293.66, 440.0, 587.33], type: 'sine', duration: 0.72, cutoff: 2600, spread: 0.04 },
+      mind: { freqs: [369.99, 554.37, 739.99], type: 'triangle', duration: 0.68, cutoff: 2900, spread: 0.035 },
+      reality: { freqs: [220.0, 311.13, 466.16], type: 'sawtooth', duration: 0.76, cutoff: 1450, spread: 0.05 },
+      power: { freqs: [98.0, 146.83, 293.66], type: 'sawtooth', duration: 0.82, cutoff: 1150, spread: 0.02 },
+      time: { freqs: [329.63, 493.88, 659.25, 987.77], type: 'sine', duration: 0.65, cutoff: 3200, spread: 0.065 },
+      soul: { freqs: [246.94, 369.99, 493.88], type: 'sine', duration: 0.95, cutoff: 1800, spread: 0.06 },
+    };
+
+    const profile = profiles[stoneId];
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(profile.cutoff, now);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(420, profile.cutoff * 0.45), now + profile.duration);
+
+    const bus = ctx.createGain();
+    bus.gain.setValueAtTime(0.0001, now);
+    bus.gain.linearRampToValueAtTime(0.24, now + 0.045);
+    bus.gain.exponentialRampToValueAtTime(0.0001, now + profile.duration);
+
+    filter.connect(bus);
+    bus.connect(this.sfxChannelGain);
+
+    profile.freqs.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const voiceGain = ctx.createGain();
+      osc.type = idx === 0 && stoneId === 'power' ? 'sine' : profile.type;
+      const startAt = now + idx * profile.spread;
+      osc.frequency.setValueAtTime(freq, startAt);
+      voiceGain.gain.setValueAtTime(1 / profile.freqs.length, startAt);
+      osc.connect(voiceGain);
+      voiceGain.connect(filter);
+      osc.onended = () => {
+        try {
+          osc.disconnect();
+          voiceGain.disconnect();
+        } catch {
+          // Already disconnected
+        }
+      };
+      osc.start(startAt);
+      osc.stop(now + profile.duration + 0.04);
+    });
+
+    window.setTimeout(() => {
+      try {
+        filter.disconnect();
+        bus.disconnect();
+      } catch {
+        // Already cleaned up
+      }
+    }, Math.ceil((profile.duration + 0.12) * 1000));
+  }
+
+  /**
+   * Plays an original cinematic Gauntlet socket lock + cosmic surge chord.
+   * Escalates harmonically from 1/6 up to full 6/6 completion.
+   */
+  public playGauntletSlotCue(collectedCount: number, isComplete = false): void {
+    if (!this.isUnlocked || this.isMuted || !this.ctx || !this.sfxChannelGain) {
+      return;
+    }
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    const clamped = Math.max(1, Math.min(6, collectedCount));
+
+    // Deep Uru sub-impact drop
+    const subOsc = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    subOsc.type = 'sine';
+    subOsc.frequency.setValueAtTime(118 + clamped * 6, now);
+    subOsc.frequency.exponentialRampToValueAtTime(42, now + 0.45);
+    subGain.gain.setValueAtTime(0.0001, now);
+    subGain.gain.linearRampToValueAtTime(isComplete ? 0.42 : 0.3, now + 0.02);
+    subGain.gain.exponentialRampToValueAtTime(0.0001, now + (isComplete ? 0.9 : 0.52));
+    subOsc.connect(subGain);
+    subGain.connect(this.sfxChannelGain);
+    subOsc.start(now);
+    subOsc.stop(now + (isComplete ? 0.94 : 0.56));
+
+    // Harmonic surge chord scaling with stone count
+    const ladder = [146.83, 174.61, 220.0, 261.63, 329.63, 440.0];
+    const chord = isComplete ? [146.83, 220.0, 293.66, 369.99, 440.0, 587.33] : [ladder[clamped - 1], ladder[clamped - 1] * 1.5];
+    const chordFilter = ctx.createBiquadFilter();
+    chordFilter.type = 'lowpass';
+    chordFilter.frequency.setValueAtTime(isComplete ? 3600 : 2100, now);
+    chordFilter.frequency.exponentialRampToValueAtTime(620, now + (isComplete ? 1.5 : 0.85));
+
+    const chordGain = ctx.createGain();
+    chordGain.gain.setValueAtTime(0.0001, now);
+    chordGain.gain.linearRampToValueAtTime(isComplete ? 0.34 : 0.22, now + 0.05);
+    chordGain.gain.exponentialRampToValueAtTime(0.0001, now + (isComplete ? 1.55 : 0.88));
+    chordFilter.connect(chordGain);
+    chordGain.connect(this.sfxChannelGain);
+
+    chord.forEach((hz, i) => {
+      const osc = ctx.createOscillator();
+      osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+      const t0 = now + (isComplete ? i * 0.045 : i * 0.02);
+      osc.frequency.setValueAtTime(hz, t0);
+      osc.connect(chordFilter);
+      osc.start(t0);
+      osc.stop(now + (isComplete ? 1.6 : 0.92));
+    });
+
+    window.setTimeout(() => {
+      try {
+        subOsc.disconnect();
+        subGain.disconnect();
+        chordFilter.disconnect();
+        chordGain.disconnect();
+      } catch {
+        // Already disconnected
+      }
+    }, isComplete ? 1750 : 1050);
+  }
+
+  /**
+   * Subtle primordial singularity expansion swell for the Birth of the Stones sequence.
+   */
+  public playCosmicBirthCue(): void {
+    if (!this.isUnlocked || this.isMuted || !this.ctx || !this.sfxChannelGain) {
+      return;
+    }
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    const oscA = ctx.createOscillator();
+    const oscB = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    oscA.type = 'sine';
+    oscB.type = 'triangle';
+    oscA.frequency.setValueAtTime(65.41, now);
+    oscA.frequency.exponentialRampToValueAtTime(130.81, now + 1.2);
+    oscB.frequency.setValueAtTime(196.0, now);
+    oscB.frequency.exponentialRampToValueAtTime(392.0, now + 1.2);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(320, now);
+    filter.frequency.exponentialRampToValueAtTime(2200, now + 0.85);
+    filter.frequency.exponentialRampToValueAtTime(540, now + 1.65);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.55);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.7);
+
+    oscA.connect(filter);
+    oscB.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.sfxChannelGain);
+
+    oscA.start(now);
+    oscB.start(now);
+    oscA.stop(now + 1.75);
+    oscB.stop(now + 1.75);
+
+    window.setTimeout(() => {
+      try {
+        oscA.disconnect();
+        oscB.disconnect();
+        filter.disconnect();
+        gain.disconnect();
+      } catch {
+        // Already disconnected
+      }
+    }, 1850);
+  }
+
   public getAllSoundscapes(): UniverseSoundscapeTrack[] {
     return UNIVERSE_SOUNDSCAPE_LIST;
   }

@@ -19,6 +19,8 @@ import type {
   CharacterArtworkManifestEntry,
   ConnectionLink,
   ContinuityCategory,
+  InfinityChapterId,
+  InfinityStoneId,
   Movie,
   MovieArtworkManifestEntry,
   MovieSourceReference,
@@ -27,6 +29,7 @@ import type {
   TimelineEventItem,
   Universe,
 } from '../types/multiverse';
+import { INFINITY_STONES } from './infinityStones';
 
 export const MOVIE_ARTWORK_MANIFEST: MovieArtworkManifestEntry[] =
   movieArtworkRaw as MovieArtworkManifestEntry[];
@@ -574,7 +577,14 @@ export function getCharacterConnections(characterId: string): {
   return results;
 }
 
-export type SearchCategory = 'all' | 'characters' | 'movies' | 'universes' | 'sagas' | 'events';
+export type SearchCategory =
+  | 'all'
+  | 'stones'
+  | 'characters'
+  | 'movies'
+  | 'universes'
+  | 'sagas'
+  | 'events';
 
 export interface SearchResultItem {
   id: string;
@@ -582,22 +592,29 @@ export interface SearchResultItem {
   title: string;
   subtitle: string;
   meta: string;
-  routeName: 'character-detail' | 'movie-detail' | 'universe-detail' | 'timelines';
+  routeName:
+    | 'character-detail'
+    | 'movie-detail'
+    | 'universe-detail'
+    | 'timelines'
+    | 'infinity-stones';
   targetId?: string;
+  stoneId?: InfinityStoneId;
+  infinityChapter?: InfinityChapterId;
+  accentHex?: string;
   timelineMode?: 'saga' | 'chronology';
   score: number;
 }
 
 export const SEARCH_SUGGESTIONS = [
+  'Infinity Stones',
+  'Tesseract',
+  'Vormir',
   'Phase One',
-  'Phase Six',
   'Doctor Strange',
-  'Fantastic Four',
-  'Venom',
-  'Professor X',
+  'Thanos',
   'Spider-Man',
   'Wolverine',
-  'Daredevil',
   'Earth-688',
 ];
 
@@ -619,6 +636,47 @@ export function searchMultiverse(
     if (s.includes(q)) return 45;
     return 0;
   };
+
+  if (category === 'all' || category === 'stones') {
+    const hubScore = matchScore(
+      'Infinity Stones & Infinity Gauntlet',
+      'six singularities thanos quest time heist cosmic origins endgame gauntlet',
+    );
+    if (hubScore > 0) {
+      results.push({
+        id: 'stone-hub',
+        category: 'stones',
+        title: 'Infinity Stones: Cosmic Origins & Thanos Quest',
+        subtitle: 'Six Singularities · Interactive 3D Experience',
+        meta: 'Earth-199999 · 6 Stones & Infinity Gauntlet',
+        routeName: 'infinity-stones',
+        infinityChapter: q.includes('gauntlet') ? 'gauntlet' : q.includes('quest') ? 'quest' : 'explorer',
+        accentHex: '#E5B95C',
+        score: hubScore,
+      });
+    }
+
+    for (const stone of INFINITY_STONES) {
+      const score = matchScore(
+        `${stone.name} ${stone.container} ${stone.secondaryVessel ?? ''}`,
+        `${stone.aspect} ${stone.colorName} ${stone.primaryLocation} ${stone.powerSummary} ${stone.history} infinity stones`,
+      );
+      if (score > 0) {
+        results.push({
+          id: `stone-${stone.id}`,
+          category: 'stones',
+          title: stone.name,
+          subtitle: `${stone.colorName} · ${stone.container}`,
+          meta: `${stone.aspect} · ${stone.movieConnections.length} MCU films`,
+          routeName: 'infinity-stones',
+          stoneId: stone.id,
+          infinityChapter: 'explorer',
+          accentHex: stone.hex,
+          score,
+        });
+      }
+    }
+  }
 
   if (category === 'all' || category === 'characters') {
     for (const c of CHARACTERS) {

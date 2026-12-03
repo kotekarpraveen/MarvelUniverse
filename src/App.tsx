@@ -27,6 +27,7 @@ import { JourneyCompass } from './components/cinematic/JourneyCompass';
 import { TopNavigation } from './components/navigation/TopNavigation';
 const SearchModal = lazy(() => import('./components/search/SearchModal').then((m) => ({ default: m.SearchModal })));
 const CinematicHomeView = lazy(() => import('./views/CinematicHomeView').then((m) => ({ default: m.CinematicHomeView })));
+const InfinityStonesView = lazy(() => import('./views/InfinityStonesView').then((m) => ({ default: m.InfinityStonesView })));
 const MultiverseExplorerView = lazy(() => import('./views/MultiverseExplorerView').then((m) => ({ default: m.MultiverseExplorerView })));
 const UniverseDetailView = lazy(() => import('./views/UniverseDetailView').then((m) => ({ default: m.UniverseDetailView })));
 const CharacterExplorerView = lazy(() => import('./views/CharacterExplorerView').then((m) => ({ default: m.CharacterExplorerView })));
@@ -414,6 +415,17 @@ export default function App() {
       };
     }
 
+    if (route.name === 'infinity-stones') {
+      return {
+        mode: 'movie-stage',
+        environment: 'celestial-cosmos',
+        archetype: 'celestial-realm',
+        cameraPos: [0, 0.4, 10.8],
+        cameraLookAt: [0, 0, -2.5],
+        portals: [],
+      };
+    }
+
     // Watchlist, Search, About share an atmospheric cosmic stage
     return {
       mode: 'movie-stage',
@@ -734,8 +746,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#04060B] text-[#F4F6FA]">
-      {/* Single Persistent Shared 3D Multiverse Scene */}
-      {sceneReady ? (
+      {/* Single Persistent Shared 3D Multiverse Scene (yields GPU exclusively to Infinity Stones 3D stage when active) */}
+      {sceneReady && route.name !== 'infinity-stones' ? (
         <Suspense fallback={<div aria-hidden="true" className="fixed inset-0 z-0 bg-[#04060B]" />}>
           <SharedSceneCanvas
             sceneConfig={sceneConfig}
@@ -809,6 +821,10 @@ export default function App() {
             setIntroCompleted(true);
             navigate({ name: 'timelines', timelineMode: 'guide' });
           }}
+          onOpenInfinityStones={() => {
+            setIntroCompleted(true);
+            navigate({ name: 'infinity-stones' });
+          }}
           onOpenDoomsdayPath={() => {
             setIntroCompleted(true);
             navigate({ name: 'timelines', timelineMode: 'doomsday' });
@@ -819,6 +835,18 @@ export default function App() {
           }}
           onInspectCharacter={handleOpenCharacterWithTransition}
           onToggleAudio={handleToggleAudio}
+        />
+      )}
+
+      {route.name === 'infinity-stones' && (
+        <InfinityStonesView
+          initialChapter={route.infinityChapter}
+          initialStoneId={route.stoneId}
+          visualQuality={progress.visualQuality}
+          reducedMotion={progress.reducedMotion}
+          onToggleReducedMotion={setReducedMotion}
+          onOpenMovie={(movieId) => navigate({ name: 'movie-detail', id: movieId })}
+          onOpenCharacter={(characterId) => navigate({ name: 'character-detail', id: characterId })}
         />
       )}
 
