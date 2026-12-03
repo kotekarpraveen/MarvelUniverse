@@ -7,6 +7,7 @@ import type {
 } from '../types/multiverse';
 
 const STORAGE_KEY = 'marvelverse_user_progress_v1';
+const AUDIO_MIX_MIGRATION_KEY = 'marvelverse_audio_mix_v2';
 
 const VALID_SOUNDSCAPES: SoundscapeSelection[] = [
   'auto',
@@ -33,8 +34,8 @@ const DEFAULT_STATE: UserProgressState = {
   audioMuted: false,
   backgroundMusicEnabled: true,
   moviePreviewsEnabled: true,
-  audioVolume: 0.62,
-  backgroundVolume: 0.62,
+  audioVolume: 0.10,
+  backgroundVolume: 0.10,
   previewVolume: 0.82,
   selectedSoundscape: 'auto',
   visualQuality: 'high',
@@ -57,10 +58,17 @@ function loadState(): UserProgressState {
       };
     }
     const parsed = JSON.parse(raw) as Partial<UserProgressState>;
-    const backgroundVolume = clamp01(
-      parsed.backgroundVolume ?? parsed.audioVolume,
-      DEFAULT_STATE.backgroundVolume,
-    );
+    const hasAppliedQuietBackgroundMix =
+      window.localStorage.getItem(AUDIO_MIX_MIGRATION_KEY) === '1';
+    const backgroundVolume = hasAppliedQuietBackgroundMix
+      ? clamp01(
+          parsed.backgroundVolume ?? parsed.audioVolume,
+          DEFAULT_STATE.backgroundVolume,
+        )
+      : DEFAULT_STATE.backgroundVolume;
+    if (!hasAppliedQuietBackgroundMix) {
+      window.localStorage.setItem(AUDIO_MIX_MIGRATION_KEY, '1');
+    }
     const previewVolume = clamp01(parsed.previewVolume, DEFAULT_STATE.previewVolume);
     const selectedSoundscape: SoundscapeSelection =
       parsed.selectedSoundscape && VALID_SOUNDSCAPES.includes(parsed.selectedSoundscape)
