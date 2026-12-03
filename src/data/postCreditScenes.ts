@@ -466,7 +466,7 @@ export const POST_CREDIT_SCENES: PostCreditScene[] = [
   {
     id: 'moon-knight-jake-lockley',
     seriesId: 'series-moon-knight',
-    position: 'mid-credits',
+    position: 'post-credits',
     sequence: 1,
     label: 'A third identity is revealed',
     kind: 'character-introduction',
