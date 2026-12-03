@@ -41,7 +41,7 @@ const TYPE_META: Record<EntityType, { label: string; color: string; icon: typeof
   universe: { label: 'Universes', color: '#34D399', icon: Network },
 };
 
-const entityKey = (type: EntityType, id: string) => \`\${type}:\${id}\`;
+const entityKey = (type: EntityType, id: string) => `${type}:${id}`;
 
 function buildGraph() {
   const entities: GraphEntity[] = [
@@ -89,20 +89,20 @@ function buildGraph() {
   CHARACTERS.forEach((character) => {
     character.connectedMovieIds.forEach((movieId) => {
       addEdge({
-        id: \`appearance:\${character.id}:\${movieId}\`,
+        id: `appearance:${character.id}:${movieId}`,
         source: entityKey('character', character.id),
         target: entityKey('movie', movieId),
         label: 'Appears in',
-        description: \`The MARVELVERSE character dataset lists \${character.name} among the connected characters for this film.\`,
+        description: `The MARVELVERSE character dataset lists ${character.name} among the connected characters for this film.`,
         kind: 'appearance',
       });
     });
     addEdge({
-      id: \`universe-character:\${character.id}\`,
+      id: `universe-character:${character.id}`,
       source: entityKey('character', character.id),
       target: entityKey('universe', character.universeId),
       label: 'Belongs to universe',
-      description: \`The character dataset assigns \${character.name} to this continuity universe.\`,
+      description: `The character dataset assigns ${character.name} to this continuity universe.`,
       kind: 'membership',
     });
   });
@@ -110,20 +110,20 @@ function buildGraph() {
   MOVIES.forEach((movie) => {
     movie.mainCharacterIds.forEach((characterId) => {
       addEdge({
-        id: \`film-credit:\${movie.id}:\${characterId}\`,
+        id: `film-credit:${movie.id}:${characterId}`,
         source: entityKey('character', characterId),
         target: entityKey('movie', movie.id),
         label: 'Featured in',
-        description: \`The movie dataset lists this character in the main character IDs for \${movie.title}.\`,
+        description: `The movie dataset lists this character in the main character IDs for ${movie.title}.`,
         kind: 'appearance',
       });
     });
     addEdge({
-      id: \`universe-movie:\${movie.id}\`,
+      id: `universe-movie:${movie.id}`,
       source: entityKey('movie', movie.id),
       target: entityKey('universe', movie.universeId),
       label: 'Takes place in',
-      description: \`The movie dataset assigns \${movie.title} to this continuity universe.\`,
+      description: `The movie dataset assigns ${movie.title} to this continuity universe.`,
       kind: 'membership',
     });
   });
@@ -131,20 +131,20 @@ function buildGraph() {
   SERIES.forEach((series) => {
     series.mainCharacterIds.forEach((characterId) => {
       addEdge({
-        id: \`series-cast:\${series.id}:\${characterId}\`,
+        id: `series-cast:${series.id}:${characterId}`,
         source: entityKey('character', characterId),
         target: entityKey('series', series.id),
         label: 'Appears in series',
-        description: \`The series dataset lists this character among the main character IDs for \${series.title}.\`,
+        description: `The series dataset lists this character among the main character IDs for ${series.title}.`,
         kind: 'appearance',
       });
     });
     addEdge({
-      id: \`universe-series:\${series.id}\`,
+      id: `universe-series:${series.id}`,
       source: entityKey('series', series.id),
       target: entityKey('universe', series.universeId),
       label: 'Takes place in',
-      description: \`The series dataset assigns \${series.title} to this continuity universe.\`,
+      description: `The series dataset assigns ${series.title} to this continuity universe.`,
       kind: 'membership',
     });
   });
@@ -210,7 +210,7 @@ export function RelationshipIntelligenceView({
     if (!term) return [];
     return graph.entities.filter((entity) =>
       (typeFilter === 'all' || entity.type === typeFilter) &&
-      \`\${entity.name} \${entity.subtitle} \${entity.continuity}\`.toLowerCase().includes(term),
+      `${entity.name} ${entity.subtitle} ${entity.continuity}`.toLowerCase().includes(term),
     ).slice(0, 8);
   }, [graph.entities, query, typeFilter]);
 
@@ -352,7 +352,7 @@ export function RelationshipIntelligenceView({
             <div className="mt-2 flex flex-wrap gap-1.5">
               {(['all', 'character', 'movie', 'series', 'universe'] as const).map((type) => (
                 <button key={type} onClick={() => setTypeFilter(type)}
-                  className={\`rounded-full border px-2.5 py-1.5 text-[10px] capitalize transition \${typeFilter === type ? 'border-cyan-300/50 bg-cyan-300/10 text-cyan-100' : 'border-white/10 text-slate-400 hover:border-white/25'}\`}>
+                  className={`rounded-full border px-2.5 py-1.5 text-[10px] capitalize transition ${typeFilter === type ? 'border-cyan-300/50 bg-cyan-300/10 text-cyan-100' : 'border-white/10 text-slate-400 hover:border-white/25'}`}>
                   {type === 'all' ? 'All' : TYPE_META[type].label}
                 </button>
               ))}
@@ -366,7 +366,7 @@ export function RelationshipIntelligenceView({
                 ['membership', 'Universe membership'],
               ] as const).map(([kind, label]) => (
                 <button key={kind} onClick={() => { setRelationshipFilter(kind); setShowPath(false); }}
-                  className={\`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[11px] transition \${relationshipFilter === kind ? 'bg-white/[.08] text-white' : 'text-slate-500 hover:bg-white/[.04] hover:text-slate-200'}\`}>
+                  className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[11px] transition ${relationshipFilter === kind ? 'bg-white/[.08] text-white' : 'text-slate-500 hover:bg-white/[.04] hover:text-slate-200'}`}>
                   {label}{relationshipFilter === kind && <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />}
                 </button>
               ))}
@@ -414,7 +414,7 @@ export function RelationshipIntelligenceView({
                       <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="4s" repeatCount="indefinite" />
                     </line>
                     <circle r="3" fill="#67E8F9" opacity=".9">
-                      <animateMotion dur="3.8s" repeatCount="indefinite" path={\`M \${a.x} \${a.y} L \${b.x} \${b.y}\`} />
+                      <animateMotion dur="3.8s" repeatCount="indefinite" path={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} />
                     </circle>
                   </g>;
                 })}
@@ -424,17 +424,17 @@ export function RelationshipIntelligenceView({
                 const active = entity.id === selectedId;
                 const color = TYPE_META[entity.type].color;
                 return <button key={entity.id} onClick={() => { setSelectedId(entity.id); setShowPath(false); }}
-                  title={\`\${entity.name} · \${TYPE_META[entity.type].label}\`}
-                  aria-label={\`Select \${entity.name}\`}
-                  className={\`group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 transition-all duration-700 \${active ? 'z-20 scale-110' : 'z-10 hover:z-20 hover:scale-110'}\`}
-                  style={{ left: \`\${point.x / 10}%\`, top: \`\${point.y / 6.6}%\` }}>
-                  <span className={\`relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border sm:h-[68px] sm:w-[68px] \${active ? 'border-white shadow-[0_0_0_5px_rgba(56,189,248,.12),0_0_35px_rgba(56,189,248,.65)]' : 'border-white/25 shadow-[0_0_22px_rgba(15,23,42,.7)]'}\`}
-                    style={{ background: \`radial-gradient(circle at 30% 20%, \${color}55, #0B1220 72%)\` }}>
+                  title={`${entity.name} · ${TYPE_META[entity.type].label}`}
+                  aria-label={`Select ${entity.name}`}
+                  className={`group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 transition-all duration-700 ${active ? 'z-20 scale-110' : 'z-10 hover:z-20 hover:scale-110'}`}
+                  style={{ left: `${point.x / 10}%`, top: `${point.y / 6.6}%` }}>
+                  <span className={`relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border sm:h-[68px] sm:w-[68px] ${active ? 'border-white shadow-[0_0_0_5px_rgba(56,189,248,.12),0_0_35px_rgba(56,189,248,.65)]' : 'border-white/25 shadow-[0_0_22px_rgba(15,23,42,.7)]'}`}
+                    style={{ background: `radial-gradient(circle at 30% 20%, ${color}55, #0B1220 72%)` }}>
                     {entity.image ? <img src={entity.image} alt="" className="h-full w-full object-cover" loading="lazy" /> :
                       <span className="text-lg font-semibold" style={{ color }}>{entity.name.slice(0, 1)}</span>}
                     <span className="absolute inset-0 rounded-full border border-white/10" />
                   </span>
-                  <span className={\`max-w-[112px] truncate rounded-md border px-2 py-1 text-[9px] shadow-lg backdrop-blur-md sm:text-[10px] \${active ? 'border-cyan-300/40 bg-[#0B1B2B] text-white' : 'border-white/10 bg-[#080D18]/90 text-slate-300 group-hover:text-white'}\`}>
+                  <span className={`max-w-[112px] truncate rounded-md border px-2 py-1 text-[9px] shadow-lg backdrop-blur-md sm:text-[10px] ${active ? 'border-cyan-300/40 bg-[#0B1B2B] text-white' : 'border-white/10 bg-[#080D18]/90 text-slate-300 group-hover:text-white'}`}>
                     {entity.name}
                   </span>
                 </button>;
