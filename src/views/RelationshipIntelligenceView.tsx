@@ -226,10 +226,15 @@ export function RelationshipIntelligenceView({
 
   const connected = useMemo(() => {
     const ids = new Set<string>([selectedId]);
-    const edges = visibleEdges.filter((edge) => edge.source === selectedId || edge.target === selectedId);
+    const edges = visibleEdges.filter((edge) => {
+      if (edge.source !== selectedId && edge.target !== selectedId) return false;
+      if (typeFilter === 'all') return true;
+      const otherId = edge.source === selectedId ? edge.target : edge.source;
+      return graph.byId.get(otherId)?.type === typeFilter;
+    });
     edges.forEach((edge) => ids.add(edge.source === selectedId ? edge.target : edge.source));
     return { ids, edges };
-  }, [selectedId, visibleEdges]);
+  }, [selectedId, visibleEdges, typeFilter, graph.byId]);
 
   const displayNodes = useMemo(() => {
     const ids = new Set<string>([selectedId]);
@@ -273,7 +278,7 @@ export function RelationshipIntelligenceView({
     return map;
   }, [displayNodes, selectedId]);
 
-  const displayEdges = connected.edges.filter((edge) =>
+  const displayEdges = (showPath ? visibleEdges : connected.edges).filter((edge) =>
     positions.has(edge.source) && positions.has(edge.target),
   );
 
