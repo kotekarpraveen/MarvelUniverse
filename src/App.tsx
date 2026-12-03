@@ -720,7 +720,7 @@ export default function App() {
     [],
   );
 
-  const handleFocusHomeCharacter = useCallback((char: Character) => {
+  const handleFocusHomeCharacter = useCallback((char: Character, playAudio = true) => {
     setHomeCharacter(char);
     const u = getUniverseById(char.universeId);
     sceneManagerRef.current?.setEnvironmentPreset(char.environmentPreset);
@@ -737,8 +737,35 @@ export default function App() {
         entityId: char.id,
       },
     );
-    AudioDirector.crossfadeTo(char.environmentPreset, 1600, char.universeId);
+    if (playAudio) {
+      AudioDirector.crossfadeTo(char.environmentPreset, 1600, char.universeId);
+    }
   }, []);
+
+  // The portal frame keeps rotating continuously; its portrait gently advances
+  // through the featured heroes. Respect reduced-motion and pause background tabs.
+  useEffect(() => {
+    if (route.name !== 'home' || progress.reducedMotion) return;
+    const rotationIds = [
+      'iron-man',
+      'captain-america',
+      'thor',
+      'spider-man',
+      'black-panther',
+      'scarlet-witch',
+      'doctor-strange',
+      'wolverine',
+      'deadpool',
+    ];
+    let index = Math.max(0, rotationIds.indexOf(homeCharacter.id));
+    const interval = window.setInterval(() => {
+      if (document.hidden) return;
+      index = (index + 1) % rotationIds.length;
+      const next = CHARACTER_BY_ID[rotationIds[index]];
+      if (next) handleFocusHomeCharacter(next, false);
+    }, 5600);
+    return () => window.clearInterval(interval);
+  }, [route.name, progress.reducedMotion, homeCharacter.id, handleFocusHomeCharacter]);
 
   const handleFocusGalleryCharacter = useCallback((char: Character) => {
     setGalleryCharacter(char);
