@@ -92,3 +92,18 @@ export function getRelationshipNeighborhood<T extends RelationshipEdgeLike>(
 
   return { ids, edges: visibleEdges, distance };
 }
+
+/** Returns shared immediate neighbors for two entities, excluding the endpoints. */
+export function getCommonRelationshipConnections<T extends RelationshipEdgeLike>(
+  edges: T[],
+  firstId: string,
+  secondId: string,
+): string[] {
+  if (firstId === secondId) return [];
+  const neighborsOf = (id: string) => new Set(
+    edges.flatMap((edge) => edge.source === id ? [edge.target] : edge.target === id ? [edge.source] : []),
+  );
+  const first = neighborsOf(firstId);
+  const second = neighborsOf(secondId);
+  return [...first].filter((id) => id !== firstId && id !== secondId && second.has(id)).sort();
+}
