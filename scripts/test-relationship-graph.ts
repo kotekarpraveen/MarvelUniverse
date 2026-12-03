@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { CHARACTERS, CONNECTIONS, MOVIES, SERIES, UNIVERSES } from '../src/data';
 import {
   findShortestRelationshipPath,
   getRelationshipNeighborhood,
@@ -47,4 +48,52 @@ const movieNeighborhood = getRelationshipNeighborhood(edges, 'iron-man', 2, (id)
 assert.ok(movieNeighborhood.ids.has('avengers'));
 assert.ok(!movieNeighborhood.ids.has('doctor-strange'));
 
-console.log('Relationship graph algorithm checks passed (11 assertions).');
+
+const entityIds = {
+  character: new Set(CHARACTERS.map((item) => item.id)),
+  movie: new Set(MOVIES.map((item) => item.id)),
+  series: new Set(SERIES.map((item) => item.id)),
+  universe: new Set(UNIVERSES.map((item) => item.id)),
+};
+const assertUniqueIds = (label: string, ids: string[]) => {
+  assert.equal(new Set(ids).size, ids.length, `${label} IDs must be unique`);
+};
+assertUniqueIds('Character', CHARACTERS.map((item) => item.id));
+assertUniqueIds('Movie', MOVIES.map((item) => item.id));
+assertUniqueIds('Series', SERIES.map((item) => item.id));
+assertUniqueIds('Universe', UNIVERSES.map((item) => item.id));
+
+for (const character of CHARACTERS) {
+  assert.ok(entityIds.universe.has(character.universeId), `Character ${character.id} references a missing universe`);
+  for (const movieId of character.connectedMovieIds) {
+    assert.ok(entityIds.movie.has(movieId), `Character ${character.id} references missing movie ${movieId}`);
+  }
+}
+for (const movie of MOVIES) {
+  assert.ok(entityIds.universe.has(movie.universeId), `Movie ${movie.id} references a missing universe`);
+  for (const characterId of movie.mainCharacterIds) {
+    assert.ok(entityIds.character.has(characterId), `Movie ${movie.id} references missing character ${characterId}`);
+  }
+}
+for (const series of SERIES) {
+  assert.ok(entityIds.universe.has(series.universeId), `Series ${series.id} references a missing universe`);
+  for (const characterId of series.mainCharacterIds) {
+    assert.ok(entityIds.character.has(characterId), `Series ${series.id} references missing character ${characterId}`);
+  }
+  for (const movieId of series.connectedMovieIds) {
+    assert.ok(entityIds.movie.has(movieId), `Series ${series.id} references missing movie ${movieId}`);
+  }
+}
+const hasEntity = (type: string, id: string) => {
+  if (type === 'character') return entityIds.character.has(id);
+  if (type === 'movie') return entityIds.movie.has(id);
+  if (type === 'series') return entityIds.series.has(id);
+  if (type === 'universe') return entityIds.universe.has(id);
+  return false;
+};
+for (const link of CONNECTIONS) {
+  assert.ok(hasEntity(link.sourceType, link.sourceId), `Curated link ${link.id} has a missing source`);
+  assert.ok(hasEntity(link.targetType, link.targetId), `Curated link ${link.id} has a missing target`);
+}
+
+console.log(`Relationship graph checks passed: algorithms plus ${CHARACTERS.length} characters, ${MOVIES.length} movies, ${SERIES.length} series, ${UNIVERSES.length} universes, and ${CONNECTIONS.length} curated links validated.`);
