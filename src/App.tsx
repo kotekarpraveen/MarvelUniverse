@@ -106,7 +106,7 @@ export default function App() {
     };
   }, []);
   const [hoveredPortal, setHoveredPortal] = useState<HoveredPortalInfo | null>(null);
-  const [homeCharacter, setHomeCharacter] = useState<Character>(CHARACTERS[0]);
+  const [homeCharacter, setHomeCharacter] = useState<Character>(CHARACTER_BY_ID['iron-man'] ?? CHARACTERS[0]);
   const [galleryCharacter, setGalleryCharacter] = useState<Character>(CHARACTERS[0]);
   const [compassOpenSignal, setCompassOpenSignal] = useState(0);
 
