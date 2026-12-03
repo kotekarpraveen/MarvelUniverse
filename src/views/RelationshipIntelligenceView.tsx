@@ -565,13 +565,14 @@ export function RelationshipIntelligenceView({
                 className="w-full rounded-lg border border-white/10 bg-[#0B1424] px-2.5 py-2 text-[10px] text-white outline-none focus:border-violet-300/50">
                 {entityOptions.map((entity) => <option key={entity.id} value={entity.id}>{entity.name}</option>)}
               </select>
-              <button type="button" disabled={fromId === toId} onClick={() => { setShowPath(true); if (findShortestRelationshipPath(filteredEdges, fromId, toId)) playGraphCue('enter'); }}
+              <button type="button" disabled={fromId === toId}
+                title={fromId === toId ? 'Choose two different entities' : 'Trace the shortest supported relationship path'}
+                onClick={() => { setShowPath(true); if (findShortestRelationshipPath(filteredEdges, fromId, toId)) playGraphCue('enter'); }}
                 className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-400/15 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-violet-100 ring-1 ring-violet-300/25 transition hover:bg-violet-400/25 disabled:cursor-not-allowed disabled:opacity-40">
                 <Sparkles size={13} /> Trace relationship
               </button>
-              {showPath && (fromId === toId ? (
-                <p className="mt-3 text-[10px] leading-5 text-amber-200/80">Choose two different entities to trace a relationship.</p>
-              ) : path ? (
+              {fromId === toId && <p className="mt-2 text-[10px] leading-5 text-amber-200/80">Choose two different entities to trace a relationship.</p>}
+              {showPath && (path ? (
                 <div className="mt-3 space-y-2">
                   <div className="text-[9px] uppercase tracking-wider text-emerald-300">{path.length} relationship steps found</div>
                   {path.map((edge, index) => {
