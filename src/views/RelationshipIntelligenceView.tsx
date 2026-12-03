@@ -13,6 +13,7 @@ import {
   resolveMoviePosterSrc,
 } from '../data/visualAssetRegistry';
 import type { ConnectionLink } from '../types/multiverse';
+import { findShortestRelationshipPath, getRelationshipNeighborhood } from '../data/relationshipGraphAlgorithms';
 
 type EntityType = 'character' | 'movie' | 'series' | 'universe';
 type GraphEntity = {
@@ -166,39 +167,6 @@ function buildGraph() {
   return { entities, edges, byId };
 }
 
-function shortestPath(edges: GraphEdge[], start: string, end: string): GraphEdge[] | null {
-  if (start === end) return [];
-  const adjacency = new Map<string, GraphEdge[]>();
-  edges.forEach((edge) => {
-    adjacency.set(edge.source, [...(adjacency.get(edge.source) ?? []), edge]);
-    adjacency.set(edge.target, [...(adjacency.get(edge.target) ?? []), edge]);
-  });
-  const queue = [start];
-  const previous = new Map<string, { from: string; edge: GraphEdge }>();
-  const visited = new Set([start]);
-  while (queue.length) {
-    const current = queue.shift()!;
-    for (const edge of adjacency.get(current) ?? []) {
-      const next = edge.source === current ? edge.target : edge.source;
-      if (visited.has(next)) continue;
-      visited.add(next);
-      previous.set(next, { from: current, edge });
-      if (next === end) {
-        const path: GraphEdge[] = [];
-        let cursor = end;
-        while (cursor !== start) {
-          const step = previous.get(cursor);
-          if (!step) return null;
-          path.unshift(step.edge);
-          cursor = step.from;
-        }
-        return path;
-      }
-      queue.push(next);
-    }
-  }
-  return null;
-}
 
 export function RelationshipIntelligenceView({
   onOpenCharacter,
@@ -261,44 +229,22 @@ export function RelationshipIntelligenceView({
   );
 
   const path = useMemo(
-    () => showPath && fromId !== toId ? shortestPath(filteredEdges, fromId, toId) : null,
+    () => showPath && fromId !== toId ? findShortestRelationshipPath(filteredEdges, fromId, toId) : null,
     [showPath, filteredEdges, fromId, toId],
   );
 
   const visibleEdges = showPath ? (path ?? []) : filteredEdges;
 
-  const connected = useMemo(() => {
-    // Traverse every relationship so a type filter never blocks a valid
-    // two-hop route. Keep first-hop nodes as bridge/context nodes, then filter
-    // the outer ring by the selected entity type.
-    const distance = new Map<string, number>([[selectedId, 0]]);
-    const queue = [selectedId];
-    let cursor = 0;
-    while (cursor < queue.length) {
-      const current = queue[cursor++];
-      const depth = distance.get(current) ?? 0;
-      if (depth >= networkDepth) continue;
-      filteredEdges.forEach((edge) => {
-        if (edge.source !== current && edge.target !== current) return;
-        const next = edge.source === current ? edge.target : edge.source;
-        if (distance.has(next)) return;
-        distance.set(next, depth + 1);
-        queue.push(next);
-      });
-    }
-    const ids = new Set(
-      [...distance.entries()]
-        .filter(([id, depth]) =>
-          depth === 0 || depth === 1 || typeFilter === 'all' || graph.byId.get(id)?.type === typeFilter,
-        )
-        .map(([id]) => id),
-    );
-    const edges = filteredEdges.filter((edge) =>
-      ids.has(edge.source) && ids.has(edge.target) &&
-      Math.min(distance.get(edge.source)!, distance.get(edge.target)!) < networkDepth,
-    );
-    return { ids, edges, distance };
-  }, [selectedId, filteredEdges, typeFilter, graph.byId, networkDepth]);
+  const connected = useMemo(
+    () => getRelationshipNeighborhood(
+      filteredEdges,
+      selectedId,
+      networkDepth,
+      (id) => graph.byId.get(id)?.type,
+      typeFilter,
+    ),
+    [selectedId, filteredEdges, typeFilter, graph.byId, networkDepth],
+  );
 
   const displayNodes = useMemo(() => {
     const ids = new Set<string>([selectedId]);
@@ -622,7 +568,7 @@ export function RelationshipIntelligenceView({
                 className="w-full rounded-lg border border-white/10 bg-[#0B1424] px-2.5 py-2 text-[10px] text-white outline-none focus:border-violet-300/50">
                 {entityOptions.map((entity) => <option key={entity.id} value={entity.id}>{entity.name}</option>)}
               </select>
-              <button type="button" disabled={fromId === toId} onClick={() => { setShowPath(true); if (shortestPath(filteredEdges, fromId, toId)) playGraphCue('enter'); }}
+              <button type="button" disabled={fromId === toId} onClick={() => { setShowPath(true); if (findShortestRelationshipPath(filteredEdges, fromId, toId)) playGraphCue('enter'); }}
                 className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-400/15 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-violet-100 ring-1 ring-violet-300/25 transition hover:bg-violet-400/25 disabled:cursor-not-allowed disabled:opacity-40">
                 <Sparkles size={13} /> Trace relationship
               </button>
