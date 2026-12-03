@@ -230,7 +230,17 @@ export default function App() {
         environment: activeChar.environmentPreset,
         archetype: 'cosmic-gateway',
         introOpen: !introCompleted,
-        cameraPos: [0, 0.25, 10.6],
+        // Give the landing hero its own clear visual zone on tall phones and desktop.
+        // The farther home camera keeps the animated portal from sitting underneath CTAs/posters.
+        cameraPos: [
+          0,
+          0.25,
+          window.innerWidth < 768
+            ? window.innerHeight > 950
+              ? 15.4
+              : 13.8
+            : 12.4,
+        ],
         cameraLookAt: [0, 0.28, 0],
         portals: [
           {
