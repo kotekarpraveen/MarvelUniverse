@@ -1,0 +1,528 @@
+import { useMemo, useState } from 'react';
+import { ArrowLeftRight, Atom, ChevronRight, CircleDot, Compass, Film, Network, Search, ShieldCheck, Sparkles, Users, X } from 'lucide-react';
+import {
+  CHARACTERS,
+  CONNECTIONS,
+  MOVIES,
+  SERIES,
+  UNIVERSES,
+} from '../data';
+import {
+  resolveCharacterPortraitSrc,
+  resolveMoviePosterSrc,
+} from '../data/visualAssetRegistry';
+import type { ConnectionLink } from '../types/multiverse';
+
+type EntityType = 'character' | 'movie' | 'series' | 'universe';
+type GraphEntity = {
+  id: string;
+  rawId: string;
+  type: EntityType;
+  name: string;
+  subtitle: string;
+  description: string;
+  image?: string | null;
+  continuity: string;
+  destination?: 'character' | 'movie' | 'universe';
+};
+type GraphEdge = {
+  id: string;
+  source: string;
+  target: string;
+  label: string;
+  description: string;
+  kind: 'explicit' | 'appearance' | 'membership';
+};
+
+const TYPE_META: Record<EntityType, { label: string; color: string; icon: typeof Users }> = {
+  character: { label: 'Characters', color: '#60A5FA', icon: Users },
+  movie: { label: 'Movies', color: '#F59E0B', icon: Film },
+  series: { label: 'Series', color: '#C084FC', icon: Atom },
+  universe: { label: 'Universes', color: '#34D399', icon: Network },
+};
+
+const entityKey = (type: EntityType, id: string) => \`\${type}:\${id}\`;
+
+function buildGraph() {
+  const entities: GraphEntity[] = [
+    ...CHARACTERS.map((item) => ({
+      id: entityKey('character', item.id), rawId: item.id, type: 'character' as const,
+      name: item.name, subtitle: item.alias, description: item.summary,
+      image: resolveCharacterPortraitSrc(item, 'w342'), continuity: item.continuityCategory,
+      destination: 'character' as const,
+    })),
+    ...MOVIES.map((item) => ({
+      id: entityKey('movie', item.id), rawId: item.id, type: 'movie' as const,
+      name: item.title, subtitle: String(item.releaseYear), description: item.storySummary,
+      image: resolveMoviePosterSrc(item, 'sm'), continuity: item.continuityCategory,
+      destination: 'movie' as const,
+    })),
+    ...SERIES.map((item) => ({
+      id: entityKey('series', item.id), rawId: item.id, type: 'series' as const,
+      name: item.title, subtitle: item.seasons, description: item.storySummary,
+      continuity: item.continuityCategory,
+    })),
+    ...UNIVERSES.map((item) => ({
+      id: entityKey('universe', item.id), rawId: item.id, type: 'universe' as const,
+      name: item.name, subtitle: item.designation, description: item.description,
+      continuity: item.continuityCategory, destination: 'universe' as const,
+    })),
+  ];
+  const byId = new Map(entities.map((entity) => [entity.id, entity]));
+  const edges: GraphEdge[] = [];
+  const seen = new Set<string>();
+  const addEdge = (edge: GraphEdge) => {
+    if (edge.source === edge.target || !byId.has(edge.source) || !byId.has(edge.target) || seen.has(edge.id)) return;
+    seen.add(edge.id);
+    edges.push(edge);
+  };
+
+  (CONNECTIONS as ConnectionLink[]).forEach((link) => {
+    const source = entityKey(link.sourceType, link.sourceId);
+    const target = entityKey(link.targetType, link.targetId);
+    addEdge({
+      id: link.id, source, target, label: link.relationship,
+      description: link.description, kind: 'explicit',
+    });
+  });
+
+  CHARACTERS.forEach((character) => {
+    character.connectedMovieIds.forEach((movieId) => {
+      addEdge({
+        id: \`appearance:\${character.id}:\${movieId}\`,
+        source: entityKey('character', character.id),
+        target: entityKey('movie', movieId),
+        label: 'Appears in',
+        description: \`The MARVELVERSE character dataset lists \${character.name} among the connected characters for this film.\`,
+        kind: 'appearance',
+      });
+    });
+    addEdge({
+      id: \`universe-character:\${character.id}\`,
+      source: entityKey('character', character.id),
+      target: entityKey('universe', character.universeId),
+      label: 'Belongs to universe',
+      description: \`The character dataset assigns \${character.name} to this continuity universe.\`,
+      kind: 'membership',
+    });
+  });
+
+  MOVIES.forEach((movie) => {
+    movie.mainCharacterIds.forEach((characterId) => {
+      addEdge({
+        id: \`film-credit:\${movie.id}:\${characterId}\`,
+        source: entityKey('character', characterId),
+        target: entityKey('movie', movie.id),
+        label: 'Featured in',
+        description: \`The movie dataset lists this character in the main character IDs for \${movie.title}.\`,
+        kind: 'appearance',
+      });
+    });
+    addEdge({
+      id: \`universe-movie:\${movie.id}\`,
+      source: entityKey('movie', movie.id),
+      target: entityKey('universe', movie.universeId),
+      label: 'Takes place in',
+      description: \`The movie dataset assigns \${movie.title} to this continuity universe.\`,
+      kind: 'membership',
+    });
+  });
+
+  SERIES.forEach((series) => {
+    series.mainCharacterIds.forEach((characterId) => {
+      addEdge({
+        id: \`series-cast:\${series.id}:\${characterId}\`,
+        source: entityKey('character', characterId),
+        target: entityKey('series', series.id),
+        label: 'Appears in series',
+        description: \`The series dataset lists this character among the main character IDs for \${series.title}.\`,
+        kind: 'appearance',
+      });
+    });
+    addEdge({
+      id: \`universe-series:\${series.id}\`,
+      source: entityKey('series', series.id),
+      target: entityKey('universe', series.universeId),
+      label: 'Takes place in',
+      description: \`The series dataset assigns \${series.title} to this continuity universe.\`,
+      kind: 'membership',
+    });
+  });
+
+  return { entities, edges, byId };
+}
+
+function shortestPath(edges: GraphEdge[], start: string, end: string): GraphEdge[] | null {
+  if (start === end) return [];
+  const adjacency = new Map<string, GraphEdge[]>();
+  edges.forEach((edge) => {
+    adjacency.set(edge.source, [...(adjacency.get(edge.source) ?? []), edge]);
+    adjacency.set(edge.target, [...(adjacency.get(edge.target) ?? []), edge]);
+  });
+  const queue = [start];
+  const previous = new Map<string, { from: string; edge: GraphEdge }>();
+  const visited = new Set([start]);
+  while (queue.length) {
+    const current = queue.shift()!;
+    for (const edge of adjacency.get(current) ?? []) {
+      const next = edge.source === current ? edge.target : edge.source;
+      if (visited.has(next)) continue;
+      visited.add(next);
+      previous.set(next, { from: current, edge });
+      if (next === end) {
+        const path: GraphEdge[] = [];
+        let cursor = end;
+        while (cursor !== start) {
+          const step = previous.get(cursor);
+          if (!step) return null;
+          path.unshift(step.edge);
+          cursor = step.from;
+        }
+        return path;
+      }
+      queue.push(next);
+    }
+  }
+  return null;
+}
+
+export function RelationshipIntelligenceView({
+  onOpenCharacter,
+  onOpenMovie,
+  onOpenUniverse,
+}: {
+  onOpenCharacter: (id: string) => void;
+  onOpenMovie: (id: string) => void;
+  onOpenUniverse: (id: string) => void;
+}) {
+  const graph = useMemo(() => buildGraph(), []);
+  const [selectedId, setSelectedId] = useState('character:iron-man');
+  const [query, setQuery] = useState('');
+  const [typeFilter, setTypeFilter] = useState<'all' | EntityType>('all');
+  const [relationshipFilter, setRelationshipFilter] = useState<'all' | GraphEdge['kind']>('all');
+  const [fromId, setFromId] = useState('character:iron-man');
+  const [toId, setToId] = useState('character:doctor-strange');
+  const [showPath, setShowPath] = useState(false);
+
+  const selected = graph.byId.get(selectedId) ?? graph.entities[0];
+  const searchResults = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    if (!term) return [];
+    return graph.entities.filter((entity) =>
+      (typeFilter === 'all' || entity.type === typeFilter) &&
+      \`\${entity.name} \${entity.subtitle} \${entity.continuity}\`.toLowerCase().includes(term),
+    ).slice(0, 8);
+  }, [graph.entities, query, typeFilter]);
+
+  const visibleEdges = useMemo(() => {
+    if (showPath) {
+      const path = shortestPath(graph.edges, fromId, toId);
+      return path ?? [];
+    }
+    return graph.edges.filter((edge) =>
+      relationshipFilter === 'all' || edge.kind === relationshipFilter,
+    );
+  }, [graph.edges, relationshipFilter, showPath, fromId, toId]);
+
+  const connected = useMemo(() => {
+    const ids = new Set<string>([selectedId]);
+    const edges = visibleEdges.filter((edge) => edge.source === selectedId || edge.target === selectedId);
+    edges.forEach((edge) => ids.add(edge.source === selectedId ? edge.target : edge.source));
+    return { ids, edges };
+  }, [selectedId, visibleEdges]);
+
+  const displayNodes = useMemo(() => {
+    const ids = new Set<string>([selectedId]);
+    connected.ids.forEach((id) => ids.add(id));
+    if (showPath) {
+      ids.add(fromId);
+      ids.add(toId);
+      visibleEdges.forEach((edge) => { ids.add(edge.source); ids.add(edge.target); });
+    }
+    const nodes = [...ids].map((id) => graph.byId.get(id)).filter(Boolean) as GraphEntity[];
+    return nodes.slice(0, 31);
+  }, [selectedId, connected.ids, graph.byId, showPath, fromId, toId, visibleEdges]);
+
+  const path = useMemo(
+    () => showPath ? shortestPath(graph.edges, fromId, toId) : null,
+    [showPath, graph.edges, fromId, toId],
+  );
+  const pathNodeIds = useMemo(() => {
+    const ids = new Set<string>([fromId]);
+    if (path) path.forEach((edge) => { ids.add(edge.source); ids.add(edge.target); });
+    return ids;
+  }, [fromId, path]);
+
+  const positions = useMemo(() => {
+    const center = { x: 500, y: 330 };
+    const radius = displayNodes.length > 12 ? 255 : displayNodes.length > 6 ? 220 : 170;
+    const map = new Map<string, { x: number; y: number }>();
+    displayNodes.forEach((node, index) => {
+      if (node.id === selectedId) {
+        map.set(node.id, center);
+      } else {
+        const others = displayNodes.filter((item) => item.id !== selectedId);
+        const slot = others.findIndex((item) => item.id === node.id);
+        const angle = (Math.PI * 2 * slot) / Math.max(others.length, 1) - Math.PI / 2;
+        map.set(node.id, {
+          x: center.x + Math.cos(angle) * radius,
+          y: center.y + Math.sin(angle) * radius * 0.82,
+        });
+      }
+    });
+    return map;
+  }, [displayNodes, selectedId]);
+
+  const displayEdges = connected.edges.filter((edge) =>
+    positions.has(edge.source) && positions.has(edge.target),
+  );
+
+  const openEntity = (entity: GraphEntity) => {
+    if (entity.destination === 'character') onOpenCharacter(entity.rawId);
+    if (entity.destination === 'movie') onOpenMovie(entity.rawId);
+    if (entity.destination === 'universe') onOpenUniverse(entity.rawId);
+  };
+
+  const entityOptions = graph.entities.filter((entity) => entity.type === 'character' || entity.type === 'movie' || entity.type === 'universe');
+
+  return (
+    <main className="relative z-10 min-h-screen overflow-hidden bg-[#04060B] px-4 pb-16 pt-24 text-white sm:px-7 lg:px-10">
+      <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"
+        style={{ background: 'radial-gradient(ellipse at 50% 44%, rgba(30,64,175,.22), transparent 42%), radial-gradient(ellipse at 85% 12%, rgba(124,58,237,.16), transparent 34%)' }} />
+      <div className="pointer-events-none absolute inset-0 opacity-[.12]" aria-hidden="true"
+        style={{ backgroundImage: 'radial-gradient(#93c5fd 0.7px, transparent 0.7px)', backgroundSize: '28px 28px' }} />
+
+      <section className="relative mx-auto max-w-[1500px]">
+        <div className="mb-7 flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
+          <div>
+            <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.34em] text-cyan-300">
+              <Sparkles size={13} /> MARVELVERSE INTELLIGENCE DIVISION
+            </div>
+            <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+              Relationship <span className="text-cyan-300">Intelligence</span>
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
+              Explore the connections linking Marvel characters, films, series and universes.
+              Select an entity to reveal its network.
+            </p>
+          </div>
+          <div className="grid grid-cols-3 gap-2 sm:min-w-[390px]">
+            {[
+              { label: 'Entities', value: graph.entities.length },
+              { label: 'Connections', value: graph.edges.length },
+              { label: 'Explicit links', value: graph.edges.filter((edge) => edge.kind === 'explicit').length },
+            ].map((stat) => (
+              <div key={stat.label} className="rounded-xl border border-white/10 bg-white/[.035] px-3 py-3 backdrop-blur-xl">
+                <div className="font-mono text-xl text-white">{stat.value}</div>
+                <div className="mt-1 text-[9px] uppercase tracking-[.18em] text-slate-500">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)_300px]">
+          <aside className="order-2 rounded-2xl border border-white/10 bg-[#080D18]/90 p-4 backdrop-blur-xl xl:order-1">
+            <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-slate-300">
+              <Compass size={15} className="text-cyan-300" /> Explore network
+            </div>
+            <label className="relative block">
+              <Search size={15} className="absolute left-3 top-3 text-slate-500" />
+              <input value={query} onChange={(event) => setQuery(event.target.value)}
+                placeholder="Find a character, film..." aria-label="Search relationship entities"
+                className="w-full rounded-lg border border-white/10 bg-black/35 py-2.5 pl-9 pr-3 text-xs text-white outline-none transition focus:border-cyan-400/60" />
+            </label>
+            {searchResults.length > 0 && (
+              <div className="mt-2 overflow-hidden rounded-lg border border-white/10 bg-[#0B1424]">
+                {searchResults.map((entity) => (
+                  <button key={entity.id} onClick={() => { setSelectedId(entity.id); setQuery(''); setShowPath(false); }}
+                    className="flex w-full items-center gap-2 border-b border-white/5 px-3 py-2 text-left text-xs hover:bg-white/5">
+                    <span className="h-2 w-2 rounded-full" style={{ background: TYPE_META[entity.type].color }} />
+                    <span className="min-w-0 flex-1 truncate">{entity.name}</span>
+                    <span className="text-[9px] uppercase text-slate-500">{entity.type}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="mt-5 text-[9px] font-semibold uppercase tracking-[.2em] text-slate-500">Entity type</div>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {(['all', 'character', 'movie', 'series', 'universe'] as const).map((type) => (
+                <button key={type} onClick={() => setTypeFilter(type)}
+                  className={\`rounded-full border px-2.5 py-1.5 text-[10px] capitalize transition \${typeFilter === type ? 'border-cyan-300/50 bg-cyan-300/10 text-cyan-100' : 'border-white/10 text-slate-400 hover:border-white/25'}\`}>
+                  {type === 'all' ? 'All' : TYPE_META[type].label}
+                </button>
+              ))}
+            </div>
+            <div className="mt-5 text-[9px] font-semibold uppercase tracking-[.2em] text-slate-500">Connection layer</div>
+            <div className="mt-2 space-y-1">
+              {([
+                ['all', 'All relationship types'],
+                ['explicit', 'Curated relationships'],
+                ['appearance', 'Appearances'],
+                ['membership', 'Universe membership'],
+              ] as const).map(([kind, label]) => (
+                <button key={kind} onClick={() => { setRelationshipFilter(kind); setShowPath(false); }}
+                  className={\`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[11px] transition \${relationshipFilter === kind ? 'bg-white/[.08] text-white' : 'text-slate-500 hover:bg-white/[.04] hover:text-slate-200'}\`}>
+                  {label}{relationshipFilter === kind && <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />}
+                </button>
+              ))}
+            </div>
+            <div className="mt-6 rounded-xl border border-cyan-300/15 bg-cyan-300/[.04] p-3">
+              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-cyan-200">
+                <ShieldCheck size={13} /> Data transparency
+              </div>
+              <p className="mt-2 text-[10px] leading-5 text-slate-500">
+                Curated links come from the existing MARVELVERSE connection dataset. Appearance and universe links are generated from the project's entity records.
+              </p>
+            </div>
+          </aside>
+
+          <section className="order-1 min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#070D19]/85 shadow-[0_25px_100px_rgba(0,0,0,.35)] backdrop-blur-xl xl:order-2">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+              <div className="flex items-center gap-2 text-[10px] uppercase tracking-[.2em] text-slate-400">
+                <Network size={14} className="text-cyan-300" /> Live relationship map
+              </div>
+              <div className="flex items-center gap-3 text-[9px] text-slate-500">
+                {Object.entries(TYPE_META).map(([type, meta]) => (
+                  <span key={type} className="flex items-center gap-1.5">
+                    <i className="h-1.5 w-1.5 rounded-full" style={{ background: meta.color }} />{type}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="relative min-h-[490px] sm:min-h-[620px]">
+              <div className="absolute inset-0 opacity-40" style={{ background: 'radial-gradient(circle at center, rgba(14,165,233,.10), transparent 52%)' }} />
+              <svg viewBox="0 0 1000 660" className="absolute inset-0 h-full w-full" role="img" aria-label="Interactive network connections around the selected entity">
+                <defs>
+                  <filter id="relationship-glow"><feGaussianBlur stdDeviation="3.5" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+                  <linearGradient id="relationship-line" x1="0" x2="1"><stop offset="0%" stopColor="#38BDF8" stopOpacity=".08" /><stop offset="50%" stopColor="#A78BFA" stopOpacity=".8" /><stop offset="100%" stopColor="#38BDF8" stopOpacity=".08" /></linearGradient>
+                </defs>
+                {displayEdges.map((edge) => {
+                  const a = positions.get(edge.source)!;
+                  const b = positions.get(edge.target)!;
+                  const active = showPath ? pathNodeIds.has(edge.source) && pathNodeIds.has(edge.target) : true;
+                  return <g key={edge.id} className="transition-opacity duration-500" opacity={active ? 1 : .25}>
+                    <line x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+                      stroke={edge.kind === 'explicit' ? 'url(#relationship-line)' : '#64748B'}
+                      strokeWidth={edge.kind === 'explicit' ? 2 : 1.15}
+                      strokeDasharray={edge.kind === 'membership' ? '4 7' : edge.kind === 'appearance' ? '2 6' : 'none'}
+                      filter={edge.kind === 'explicit' ? 'url(#relationship-glow)' : undefined}>
+                      <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="4s" repeatCount="indefinite" />
+                    </line>
+                    <circle r="3" fill="#67E8F9" opacity=".9">
+                      <animateMotion dur="3.8s" repeatCount="indefinite" path={\`M \${a.x} \${a.y} L \${b.x} \${b.y}\`} />
+                    </circle>
+                  </g>;
+                })}
+              </svg>
+              {displayNodes.map((entity) => {
+                const point = positions.get(entity.id)!;
+                const active = entity.id === selectedId;
+                const color = TYPE_META[entity.type].color;
+                return <button key={entity.id} onClick={() => { setSelectedId(entity.id); setShowPath(false); }}
+                  title={\`\${entity.name} · \${TYPE_META[entity.type].label}\`}
+                  aria-label={\`Select \${entity.name}\`}
+                  className={\`group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 transition-all duration-700 \${active ? 'z-20 scale-110' : 'z-10 hover:z-20 hover:scale-110'}\`}
+                  style={{ left: \`\${point.x / 10}%\`, top: \`\${point.y / 6.6}%\` }}>
+                  <span className={\`relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border sm:h-[68px] sm:w-[68px] \${active ? 'border-white shadow-[0_0_0_5px_rgba(56,189,248,.12),0_0_35px_rgba(56,189,248,.65)]' : 'border-white/25 shadow-[0_0_22px_rgba(15,23,42,.7)]'}\`}
+                    style={{ background: \`radial-gradient(circle at 30% 20%, \${color}55, #0B1220 72%)\` }}>
+                    {entity.image ? <img src={entity.image} alt="" className="h-full w-full object-cover" loading="lazy" /> :
+                      <span className="text-lg font-semibold" style={{ color }}>{entity.name.slice(0, 1)}</span>}
+                    <span className="absolute inset-0 rounded-full border border-white/10" />
+                  </span>
+                  <span className={\`max-w-[112px] truncate rounded-md border px-2 py-1 text-[9px] shadow-lg backdrop-blur-md sm:text-[10px] \${active ? 'border-cyan-300/40 bg-[#0B1B2B] text-white' : 'border-white/10 bg-[#080D18]/90 text-slate-300 group-hover:text-white'}\`}>
+                    {entity.name}
+                  </span>
+                </button>;
+              })}
+              {displayNodes.length <= 1 && <div className="absolute inset-0 grid place-items-center text-sm text-slate-500">No connected entities found for this selection.</div>}
+              <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[9px] text-slate-600">Select a node to refocus · Connections animate along each link</span>
+                <button onClick={() => { setSelectedId('character:iron-man'); setShowPath(false); setRelationshipFilter('all'); }}
+                  className="rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-[10px] text-slate-300 hover:border-cyan-300/40 hover:text-white">
+                  Reset network
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <aside className="order-3 space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-[#080D18]/90 p-4 backdrop-blur-xl">
+              <div className="mb-3 flex items-center justify-between">
+                <div className="text-[10px] font-semibold uppercase tracking-[.2em] text-slate-400">Entity intelligence</div>
+                <span className="rounded-full border border-white/10 px-2 py-1 text-[8px] uppercase tracking-wider" style={{ color: TYPE_META[selected.type].color }}>{selected.type}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                {selected.image ? <img src={selected.image} alt="" className="h-16 w-12 rounded-lg border border-white/10 object-cover" /> :
+                  <div className="grid h-16 w-12 place-items-center rounded-lg border border-white/10 bg-white/5 text-xl">{selected.name.slice(0, 1)}</div>}
+                <div className="min-w-0">
+                  <h2 className="text-lg font-semibold leading-tight">{selected.name}</h2>
+                  <p className="mt-1 text-[10px] text-slate-500">{selected.subtitle}</p>
+                  <p className="mt-1 line-clamp-2 text-[9px] text-slate-600">{selected.continuity}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-[11px] leading-5 text-slate-400">{selected.description}</p>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <div className="rounded-lg bg-white/[.04] p-2">
+                  <div className="font-mono text-lg text-white">{connected.edges.length}</div>
+                  <div className="text-[8px] uppercase tracking-wider text-slate-500">Direct links</div>
+                </div>
+                <div className="rounded-lg bg-white/[.04] p-2">
+                  <div className="font-mono text-lg text-white">{connected.ids.size - 1}</div>
+                  <div className="text-[8px] uppercase tracking-wider text-slate-500">Connected nodes</div>
+                </div>
+              </div>
+              {selected.destination && <button onClick={() => openEntity(selected)}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-300/25 bg-cyan-300/[.07] px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-100 transition hover:bg-cyan-300/[.14]">
+                Open full profile <ChevronRight size={13} />
+              </button>}
+              {selected.type === 'series' && <p className="mt-3 text-[9px] text-slate-500">Series detail pages are not yet available in the current application.</p>}
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-[#080D18]/90 p-4 backdrop-blur-xl">
+              <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.2em] text-slate-300">
+                <ArrowLeftRight size={14} className="text-violet-300" /> Discover a connection
+              </div>
+              <label className="mb-2 block text-[9px] uppercase tracking-wider text-slate-500">From</label>
+              <select value={fromId} onChange={(event) => { setFromId(event.target.value); setShowPath(false); }}
+                className="w-full rounded-lg border border-white/10 bg-[#0B1424] px-2.5 py-2 text-[10px] text-white outline-none focus:border-violet-300/50">
+                {entityOptions.map((entity) => <option key={entity.id} value={entity.id}>{entity.name}</option>)}
+              </select>
+              <label className="mb-2 mt-3 block text-[9px] uppercase tracking-wider text-slate-500">To</label>
+              <select value={toId} onChange={(event) => { setToId(event.target.value); setShowPath(false); }}
+                className="w-full rounded-lg border border-white/10 bg-[#0B1424] px-2.5 py-2 text-[10px] text-white outline-none focus:border-violet-300/50">
+                {entityOptions.map((entity) => <option key={entity.id} value={entity.id}>{entity.name}</option>)}
+              </select>
+              <button onClick={() => setShowPath(true)}
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-400/15 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-violet-100 ring-1 ring-violet-300/25 transition hover:bg-violet-400/25">
+                <Sparkles size={13} /> Trace relationship
+              </button>
+              {showPath && (path ? (
+                <div className="mt-3 space-y-2">
+                  <div className="text-[9px] uppercase tracking-wider text-emerald-300">{path.length} relationship steps found</div>
+                  {path.map((edge, index) => {
+                    const a = graph.byId.get(edge.source);
+                    const b = graph.byId.get(edge.target);
+                    return <div key={edge.id} className="rounded-lg border border-white/8 bg-white/[.03] p-2.5">
+                      <div className="text-[10px] text-white">{a?.name} <span className="text-violet-300">→</span> {b?.name}</div>
+                      <div className="mt-1 text-[9px] font-medium text-cyan-200">{edge.label}</div>
+                      <p className="mt-1 text-[9px] leading-4 text-slate-500">{edge.description}</p>
+                      <div className="mt-1 text-[8px] uppercase tracking-wider text-slate-600">Step {index + 1} · {edge.kind === 'explicit' ? 'Curated dataset link' : 'Dataset-derived link'}</div>
+                    </div>;
+                  })}
+                </div>
+              ) : <p className="mt-3 text-[10px] leading-5 text-amber-200/80">No connection path exists in the current dataset. No relationship has been invented.</p>)}
+            </div>
+
+            <div className="rounded-xl border border-white/8 bg-white/[.025] p-3">
+              <div className="flex items-center gap-2 text-[9px] font-semibold uppercase tracking-wider text-slate-400"><CircleDot size={12} /> Relationship legend</div>
+              <div className="mt-2 space-y-2 text-[9px] text-slate-500">
+                <div className="flex items-center gap-2"><span className="h-[2px] w-7 bg-gradient-to-r from-cyan-400 to-violet-400" /> Curated relationship in source dataset</div>
+                <div className="flex items-center gap-2"><span className="w-7 border-t border-dashed border-slate-500" /> Appearance / universe assignment</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
+}
