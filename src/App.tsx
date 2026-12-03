@@ -71,7 +71,11 @@ export default function App() {
   const audioState = useAudioState();
   const isAudioActive = audioState.isUnlocked && !audioState.isMuted;
 
-  const [route, setRoute] = useState<RouteState>({ name: 'home' });
+  const [route, setRoute] = useState<RouteState>(() =>
+    new URLSearchParams(window.location.search).get('view') === 'relationship-graph'
+      ? { name: 'relationship-graph' }
+      : { name: 'home' },
+  );
   const [introCompleted, setIntroCompleted] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
