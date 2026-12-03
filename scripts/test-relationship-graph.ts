@@ -43,6 +43,9 @@ assert.ok(characterNeighborhood.ids.has('avengers'), 'first-hop movie remains as
 const oneHop = getRelationshipNeighborhood(edges, 'iron-man', 1, (id) => types[id], 'all');
 assert.deepEqual([...oneHop.ids].sort(), ['avengers', 'earth-616', 'iron-man'].sort());
 assert.equal(oneHop.edges.length, 2);
+const oneHopCharacters = getRelationshipNeighborhood(edges, 'iron-man', 1, (id) => types[id], 'character');
+assert.deepEqual([...oneHopCharacters.ids], ['iron-man']);
+assert.equal(oneHopCharacters.edges.length, 0);
 
 const movieNeighborhood = getRelationshipNeighborhood(edges, 'iron-man', 2, (id) => types[id], 'movie');
 assert.ok(movieNeighborhood.ids.has('avengers'));
