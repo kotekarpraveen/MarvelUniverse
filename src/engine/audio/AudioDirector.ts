@@ -864,7 +864,7 @@ class CinematicAudioManager {
       this.stopMoviePreview(movieId);
       return false;
     }
-    this.startMoviePreview(movieId, 'tap');
+    this.startMoviePreview(movieId);
     return true;
   }
 
