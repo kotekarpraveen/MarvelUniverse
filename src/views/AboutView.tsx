@@ -264,6 +264,9 @@ export function AboutView({ onNavigate }: AboutViewProps) {
               MARVELVERSE is an independent fan-created discovery platform. It is <strong className="text-white">not</strong> affiliated with, endorsed by, sponsored by, or connected to Marvel Entertainment, Marvel Studios, Sony Pictures, 20th Century Studios, or The Walt Disney Company.
             </p>
             <p>
+              This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability data is provided by JustWatch.
+            </p>
+            <p>
               Character dossiers display {report.verifiedCharacterPortraitsCount} verified TMDB actor portraits (transparently labeled as actor likenesses rather than official studio character key art{report.conceptCharacterPortraitsCount > 0 ? `, with ${report.conceptCharacterPortraitsCount} original concept fallback portraits` : ''}), theatrical film cards display {report.authorizedMoviePostersCount} verified TMDB movie posters{report.conceptMoviePostersCount > 0 ? ` and ${report.conceptMoviePostersCount} editorial concept posters` : ''}, and the 9 widescreen 16:9 environmental backdrops are original MARVELVERSE concept artworks. All 6 continuous universe soundscapes and 16 movie motif audio previews are original MARVELVERSE compositions stored in <code className="text-[#7DD3FC]">/audio/</code> with zero copyrighted studio film scores; the audio catalog includes optional <code className="text-[#7DD3FC]">licensedPreviewUrl</code> configuration fields for future licensed soundtrack integration.
             </p>
             <p>
