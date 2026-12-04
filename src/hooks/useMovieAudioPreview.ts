@@ -10,8 +10,8 @@ interface UseMovieAudioPreviewOptions {
 }
 
 /**
- * Reusable hook attaching desktop hover previews + mobile/keyboard tap previews
- * to any movie card, poster frame, or detail view.
+ * Reusable hook for explicitly activated movie motif previews.
+ * Pointer events are intentionally inert; hover never starts or stops audio.
  */
 export function useMovieAudioPreview(
   movieId: string,
@@ -33,19 +33,16 @@ export function useMovieAudioPreview(
 
   const handlePointerEnter = useCallback(
     (e: PointerEvent<HTMLElement>) => {
-      if (!enabled) return;
-      // Hover previews are strictly for non-touch pointers; touch devices use explicit tap controls
-      if (e.pointerType === 'touch') return;
-      AudioDirector.startMoviePreview(movieId, 'hover');
+      void e;
+      // Intentionally inert: hover must never start movie audio.
     },
     [enabled, movieId],
   );
 
   const handlePointerLeave = useCallback(
     (e: PointerEvent<HTMLElement>) => {
-      if (!enabled) return;
-      if (e.pointerType === 'touch') return;
-      AudioDirector.stopMoviePreview(movieId);
+      void e;
+      // Intentionally inert: pointer leave must not control audio.
     },
     [enabled, movieId],
   );
@@ -69,8 +66,7 @@ export function useMovieAudioPreview(
     metadata,
     isPlaying,
     isLoading,
-    canHoverPreview:
-      enabled && audio.isUnlocked && !audio.isMuted && audio.moviePreviewsEnabled,
+    canHoverPreview: false,
     handlePointerEnter,
     handlePointerLeave,
     handleToggleTapPreview,

@@ -749,16 +749,6 @@ export function MovieExplorerView({
                         <article
                           key={movie.id}
                           onMouseEnter={() => setActiveMovieId(movie.id)}
-                          onPointerEnter={(e) => {
-                            if (e.pointerType !== 'touch') {
-                              AudioDirector.startMoviePreview(movie.id, 'hover');
-                            }
-                          }}
-                          onPointerLeave={(e) => {
-                            if (e.pointerType !== 'touch') {
-                              AudioDirector.stopMoviePreview(movie.id);
-                            }
-                          }}
                           style={portalVars(
                             movie.visualExperience.primaryHex,
                             movie.visualExperience.accentHex,
@@ -801,7 +791,6 @@ export function MovieExplorerView({
                                   movie={movie}
                                   size="xs"
                                   showLicenseFooter={false}
-                                  hoverManagedByParent
                                 />
                               </button>
                               <div className="min-w-0 flex-1 space-y-2">

@@ -42,6 +42,7 @@ import {
 import { ResilientPortrait } from '../components/ui/ResilientPortrait';
 import { MoviePosterFrame } from '../components/ui/MoviePosterFrame';
 import { TrailerModal } from '../components/ui/TrailerModal';
+import { WhereToWatch } from '../components/ui/WhereToWatch';
 import { useMovieAudioPreview } from '../hooks/useMovieAudioPreview';
 import { AudioDirector } from '../engine/audio/AudioDirector';
 import type { Movie, TimelineMode } from '../types/multiverse';
@@ -323,6 +324,8 @@ export function MovieDetailView({
             </div>
           </div>
         </section>
+
+        <WhereToWatch tmdbMovieId={movie.artworkSourceMovieId} />
 
         {/* Official Canon Continuity & Story Placement */}
         <section className="rounded-xl bg-[#070C18]/92 border border-white/10 p-6 space-y-5">
