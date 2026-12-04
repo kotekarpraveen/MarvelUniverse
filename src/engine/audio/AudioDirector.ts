@@ -12,8 +12,6 @@ import type {
   UniverseSoundscapeId,
 } from '../../types/multiverse';
 
-export type PreviewTrigger = 'hover' | 'tap';
-
 export interface AudioEngineSnapshot {
   isUnlocked: boolean;
   isMuted: boolean;
@@ -45,7 +43,6 @@ interface ActiveTrackNode {
 }
 
 const DUCKED_BG_MULTIPLIER = 0.2;
-const HOVER_DEBOUNCE_MS = 110;
 const BG_CROSSFADE_SEC = 1.6;
 const PREVIEW_FADE_IN_SEC = 0.35;
 const PREVIEW_FADE_OUT_SEC = 0.26;
@@ -90,8 +87,6 @@ class CinematicAudioManager {
   private activePreviewTitle: string | null = null;
   private loadingPreviewMovieId: string | null = null;
   private previewRequestToken = 0;
-  private hoverDebounceTimer: number | null = null;
-  private pendingHoverMovieId: string | null = null;
 
   private bufferCache = new Map<string, AudioBuffer>();
   private inFlightLoads = new Map<string, Promise<AudioBuffer | null>>();
@@ -688,39 +683,13 @@ class CinematicAudioManager {
    * - Stops any previous movie preview so two previews never overlap.
    * - Smoothly ducks background music during playback and restores volume afterward.
    */
-  public startMoviePreview(movieId: string, trigger: PreviewTrigger = 'hover'): void {
-    // Movie previews are never started by hover. Only explicit user activation may play one.
-    if (trigger === 'hover') return;
-
-    // Cancel any pending hover timer targeting a different movie
-    if (this.hoverDebounceTimer !== null) {
-      window.clearTimeout(this.hoverDebounceTimer);
-      this.hoverDebounceTimer = null;
-      this.pendingHoverMovieId = null;
-    }
+  public startMoviePreview(movieId: string): void {
 
     // Do not repeatedly restart while pointer remains on the same card
     if (
       this.activePreviewMovieId === movieId ||
       this.loadingPreviewMovieId === movieId
     ) {
-      return;
-    }
-
-    if (trigger === 'hover') {
-      // Hover respects muted state, autoplay lock, and preview toggle
-      if (!this.isUnlocked || this.isMuted || !this.moviePreviewsEnabled) {
-        return;
-      }
-
-      this.pendingHoverMovieId = movieId;
-      this.hoverDebounceTimer = window.setTimeout(() => {
-        this.hoverDebounceTimer = null;
-        if (this.pendingHoverMovieId === movieId) {
-          this.pendingHoverMovieId = null;
-          void this.executeMoviePreview(movieId);
-        }
-      }, HOVER_DEBOUNCE_MS);
       return;
     }
 
@@ -857,14 +826,6 @@ class CinematicAudioManager {
    * and restores background music volume smoothly.
    */
   public stopMoviePreview(movieId?: string): void {
-    if (this.hoverDebounceTimer !== null) {
-      if (!movieId || this.pendingHoverMovieId === movieId) {
-        window.clearTimeout(this.hoverDebounceTimer);
-        this.hoverDebounceTimer = null;
-        this.pendingHoverMovieId = null;
-      }
-    }
-
     if (
       movieId &&
       this.activePreviewMovieId !== movieId &&
