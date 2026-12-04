@@ -173,9 +173,11 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
               localStorage.setItem(GA_CONSENT_KEY, 'granted'); initializeGoogleAnalytics();
               window.gtag?.('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
               setConsent('granted'); setSettingsOpen(false);
-            }} className="min-h-9 rounded-lg bg-[#D6A85F] px-3 text-xs font-semibold text-[#17120A]">Allow analytics</button>
+            }} className="min-h-9 rounded-lg bg-[#D6A85F] px-3 text-xs font-semibold text-[#17120A]">Accept Analytics</button>
             <button type="button" onClick={() => {
-              localStorage.setItem(GA_CONSENT_KEY, 'denied'); initializeGoogleAnalytics();
+              localStorage.setItem(GA_CONSENT_KEY, 'denied');
+              // Do not load Google Analytics when a visitor declines. If it was
+              // already initialized after a previous opt-in, revoke analytics consent.
               window.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
               setConsent('denied'); setSettingsOpen(false);
             }} className="min-h-9 rounded-lg border border-white/15 px-3 text-xs text-[#D8DFEA]">Decline</button>
