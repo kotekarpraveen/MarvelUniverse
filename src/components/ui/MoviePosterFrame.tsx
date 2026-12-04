@@ -16,7 +16,6 @@ interface MoviePosterFrameProps {
   showLicenseFooter?: boolean;
   priority?: boolean;
   enableAudioPreview?: boolean;
-  hoverManagedByParent?: boolean;
 }
 
 interface PosterAttemptCandidate {
@@ -159,7 +158,6 @@ export function MoviePosterFrame({
   showLicenseFooter = true,
   priority = false,
   enableAudioPreview,
-  hoverManagedByParent = false,
 }: MoviePosterFrameProps) {
   const audioPreviewEnabled = enableAudioPreview ?? true;
   const {
