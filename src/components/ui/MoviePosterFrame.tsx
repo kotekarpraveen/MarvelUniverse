@@ -166,8 +166,6 @@ export function MoviePosterFrame({
     metadata: audioMeta,
     isPlaying: isPreviewPlaying,
     isLoading: isPreviewLoading,
-    handlePointerEnter,
-    handlePointerLeave,
     handleToggleTapPreview,
   } = useMovieAudioPreview(movie.id, { enabled: audioPreviewEnabled });
 
@@ -371,12 +369,6 @@ export function MoviePosterFrame({
     <div
       data-movie-poster-id={movie.id}
       data-audio-preview-active={isPreviewPlaying ? 'true' : 'false'}
-      onPointerEnter={
-        audioPreviewEnabled && !hoverManagedByParent ? handlePointerEnter : undefined
-      }
-      onPointerLeave={
-        audioPreviewEnabled && !hoverManagedByParent ? handlePointerLeave : undefined
-      }
       className={`portal-poster-frame relative aspect-[2/3] overflow-hidden rounded-xl border border-white/15 bg-[#070C18] select-none ${
         isPreviewPlaying ? 'ring-1 ring-[#38BDF8]/75' : ''
       } ${className}`}
