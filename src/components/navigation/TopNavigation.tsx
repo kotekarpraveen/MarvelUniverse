@@ -85,7 +85,7 @@ export function TopNavigation({
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto">
-      <div className="mx-auto max-w-[1440px] px-3 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6 lg:gap-8 bg-gradient-to-b from-[#04060B]/92 via-[#04060B]/70 to-transparent">
+      <div className="mx-auto max-w-[1440px] 2xl:max-w-none px-3 sm:px-8 2xl:px-4 h-16 flex items-center justify-between gap-2 sm:gap-6 lg:gap-8 2xl:gap-4 bg-gradient-to-b from-[#04060B]/92 via-[#04060B]/70 to-transparent">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
@@ -102,7 +102,7 @@ export function TopNavigation({
         {/* Zone 2: Clean single-line text navigation links */}
         <nav
           aria-label="Primary Multiverse Navigation"
-          className="hidden md:flex items-center gap-4 lg:gap-6 text-xs lg:text-sm font-medium tracking-wide"
+          className="hidden 2xl:flex items-center gap-3 text-xs lg:text-sm font-medium tracking-wide"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.route);
@@ -189,7 +189,7 @@ export function TopNavigation({
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md bg-[#0B1120]/90 border border-white/10 text-white shrink-0 cursor-pointer"
+            className="2xl:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md bg-[#0B1120]/90 border border-white/10 text-white shrink-0 cursor-pointer"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -204,7 +204,7 @@ export function TopNavigation({
 
       {/* Dedicated Mobile Navigation Sheet */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#060913]/96 border-b border-white/10 px-6 py-5 space-y-1">
+        <div className="2xl:hidden bg-[#060913]/96 border-b border-white/10 px-6 py-5 space-y-1">
           <button
             type="button"
             onClick={() => {
