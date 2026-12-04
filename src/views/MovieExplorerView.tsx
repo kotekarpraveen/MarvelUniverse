@@ -801,7 +801,6 @@ export function MovieExplorerView({
                                   movie={movie}
                                   size="xs"
                                   showLicenseFooter={false}
-                                  hoverManagedByParent
                                 />
                               </button>
                               <div className="min-w-0 flex-1 space-y-2">
