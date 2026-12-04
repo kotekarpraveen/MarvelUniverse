@@ -689,6 +689,9 @@ class CinematicAudioManager {
    * - Smoothly ducks background music during playback and restores volume afterward.
    */
   public startMoviePreview(movieId: string, trigger: PreviewTrigger = 'hover'): void {
+    // Movie previews are never started by hover. Only explicit user activation may play one.
+    if (trigger === 'hover') return;
+
     // Cancel any pending hover timer targeting a different movie
     if (this.hoverDebounceTimer !== null) {
       window.clearTimeout(this.hoverDebounceTimer);
