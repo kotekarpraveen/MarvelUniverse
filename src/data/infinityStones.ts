@@ -776,7 +776,7 @@ export const THANOS_QUEST_STEPS: ThanosQuestStep[] = [
     containerTransition: 'Extracted from Nova Corps containment → Gauntlet Index Knuckle',
     headline: 'Power Stone Claimed on Xandar',
     narrative:
-      'One week before intercepting the Asgardian vessel, Thanos assaults Xandar and breaches the Nova Corps vault to seize the Power Stone. This assault is not depicted on-screen; Thor confirms Xandar’s decimation to the Guardians of the Galaxy in Avengers: Infinity War.',
+      'Between Guardians of the Galaxy (2014) and Avengers: Infinity War (2018), Thanos acquires the Power Stone from Xandar off-screen. In Avengers: Infinity War, Thor confirms through dialogue that Xandar has been destroyed; the acquisition itself is not shown.',
     emotionalTone: 'ominous',
     gauntletSlotName: 'Index Knuckle (1/6)',
     mapPosition: [-6.4, 1.5, -2.6],
