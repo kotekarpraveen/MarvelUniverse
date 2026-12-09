@@ -223,19 +223,31 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
   const [spoilersVisible, setSpoilersVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('origin');
   const [countdownVisible, setCountdownVisible] = useState(false);
+  const [releaseDayActive, setReleaseDayActive] = useState(false);
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    // Calendar-day countdown uses the visitor's local timezone. It hides automatically
-    // as soon as December 18, 2026 begins in that timezone.
+    // Use the visitor's local calendar day: count down to Dec 18, show a
+    // release-day state throughout Dec 18, then remove the banner on Dec 19.
     const releaseAt = new Date(2026, 11, 18, 0, 0, 0, 0).getTime();
+    const releaseDayEnds = new Date(2026, 11, 19, 0, 0, 0, 0).getTime();
+    let intervalId = 0;
     const updateCountdown = () => {
-      const remaining = releaseAt - Date.now();
-      if (remaining <= 0) {
+      const now = Date.now();
+      if (now >= releaseDayEnds) {
         setCountdownVisible(false);
+        setReleaseDayActive(false);
+        if (intervalId) window.clearInterval(intervalId);
         return;
       }
       setCountdownVisible(true);
+      if (now >= releaseAt) {
+        setReleaseDayActive(true);
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        return;
+      }
+      setReleaseDayActive(false);
+      const remaining = releaseAt - now;
       setTimeLeft({
         days: Math.floor(remaining / 86400000),
         hours: Math.floor((remaining % 86400000) / 3600000),
@@ -244,7 +256,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
       });
     };
     updateCountdown();
-    const intervalId = window.setInterval(updateCountdown, 1000);
+    intervalId = window.setInterval(updateCountdown, 1000);
     return () => window.clearInterval(intervalId);
   }, []);
 
@@ -537,19 +549,26 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
                   <span className="doom-countdown-kicker">THE FINAL COUNTDOWN</span>
                   <h3 className="mt-3 font-display text-3xl sm:text-5xl text-white tracking-tight">AVENGERS: <span>DOOMSDAY</span></h3>
                   <p className="mt-3 text-xs sm:text-sm text-[#C1D0C5]">The multiverse collision begins · 18 December 2026</p>
-                  <div className="doom-countdown-clock" role="timer" aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes and ${timeLeft.seconds} seconds until the release date`}>
-                    {([
-                      ['DAYS', timeLeft.days],
-                      ['HOURS', timeLeft.hours],
-                      ['MINUTES', timeLeft.minutes],
-                      ['SECONDS', timeLeft.seconds],
-                    ] as const).map(([label, value]) => (
-                      <div className="doom-countdown-unit" key={label}>
-                        <span>{String(value).padStart(2, '0')}</span>
-                        <small>{label}</small>
-                      </div>
-                    ))}
-                  </div>
+                  {releaseDayActive ? (
+                    <div className="doom-countdown-release" role="status">
+                      <span>IT'S DOOMSDAY</span>
+                      <small>NOW IN THEATRES · 18 DECEMBER 2026</small>
+                    </div>
+                  ) : (
+                    <div className="doom-countdown-clock" role="timer" aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes and ${timeLeft.seconds} seconds until the release date`}>
+                      {([
+                        ['DAYS', timeLeft.days],
+                        ['HOURS', timeLeft.hours],
+                        ['MINUTES', timeLeft.minutes],
+                        ['SECONDS', timeLeft.seconds],
+                      ] as const).map(([label, value]) => (
+                        <div className="doom-countdown-unit" key={label}>
+                          <span>{String(value).padStart(2, '0')}</span>
+                          <small>{label}</small>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <button type="button" onClick={playDoomsdaySting} className="doom-countdown-sound">
                     <Volume2 size={15} /> Play cinematic sound
                   </button>
