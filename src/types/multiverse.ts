@@ -91,6 +91,7 @@ export type RouteName =
   | 'relationship-graph'
   | 'post-credit-scenes'
   | 'doomsday-prep'
+  | 'doctor-doom'
   | 'search'
   | 'about';
 

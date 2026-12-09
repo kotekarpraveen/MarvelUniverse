@@ -1,0 +1,343 @@
+/* Doctor Doom — emerald Doomsday visual system */
+.doom-dossier {
+  --doom-emerald: #55c985;
+  --doom-acid: #9ce8b5;
+  --doom-deep: #07170e;
+  --doom-metal: #9eafa4;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 128, 72, .22), transparent 42%),
+    #061109;
+}
+.doom-dossier :is(h1,h2,h3) { text-shadow: 0 2px 28px rgba(0,0,0,.35); }
+.doom-dossier section[id^="doom-"] { position: relative; }
+.doom-dossier section[id^="doom-"] > div,
+.doom-dossier section[id^="doom-"] article { transition: border-color .35s ease, background-color .35s ease, transform .35s ease, box-shadow .35s ease; }
+.doom-dossier section[id^="doom-"] article:hover {
+  border-color: rgba(112,224,160,.24);
+  box-shadow: 0 18px 48px rgba(0,0,0,.18), inset 0 1px 0 rgba(182,244,201,.035);
+}
+.doom-dossier button { -webkit-tap-highlight-color: transparent; }
+.doom-dossier button:focus-visible, .doom-dossier a:focus-visible {
+  outline: 2px solid var(--doom-emerald);
+  outline-offset: 4px;
+}
+.doom-hero { isolation: isolate; background: #06110b; }
+.doom-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 76% 42%, rgba(79,210,128,.20), transparent 28%),
+    radial-gradient(ellipse at 88% 75%, rgba(26,120,66,.22), transparent 34%),
+    linear-gradient(115deg, rgba(3,10,6,.28), transparent 52%, rgba(7,28,16,.22));
+  mix-blend-mode: screen;
+}
+.doom-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  box-shadow: inset 0 -90px 110px -65px #050b08, inset 0 0 100px rgba(0,0,0,.34);
+}
+.doom-steam-layer {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none;
+  mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+.doom-steam-layer span {
+  position: absolute; bottom: -32%; left: var(--steam-x, 70%);
+  width: var(--steam-w, 180px); height: var(--steam-h, 470px);
+  opacity: 0; border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(196,255,216,.18) 0%, rgba(106,220,151,.105) 24%, rgba(57,150,95,.035) 48%, transparent 72%);
+  filter: blur(var(--steam-blur, 20px));
+  transform: translate3d(0,0,0) rotate(var(--steam-tilt, 8deg)) scaleX(.72);
+  animation: doom-steam-rise var(--steam-speed, 15s) ease-in-out var(--steam-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+.doom-steam-layer span:nth-child(1) { --steam-x: 58%; --steam-w: 230px; --steam-h: 540px; --steam-speed: 17s; --steam-delay: -8s; --steam-tilt: -12deg; }
+.doom-steam-layer span:nth-child(2) { --steam-x: 70%; --steam-w: 190px; --steam-h: 470px; --steam-speed: 13s; --steam-delay: -3s; --steam-tilt: 13deg; --steam-blur: 25px; }
+.doom-steam-layer span:nth-child(3) { --steam-x: 82%; --steam-w: 260px; --steam-h: 610px; --steam-speed: 19s; --steam-delay: -12s; --steam-tilt: -7deg; --steam-blur: 30px; }
+.doom-steam-layer span:nth-child(4) { --steam-x: 48%; --steam-w: 150px; --steam-h: 390px; --steam-speed: 16s; --steam-delay: -5s; --steam-tilt: 18deg; }
+.doom-steam-layer span:nth-child(5) { --steam-x: 91%; --steam-w: 180px; --steam-h: 500px; --steam-speed: 14s; --steam-delay: -10s; --steam-tilt: -18deg; --steam-blur: 26px; }
+.doom-steam-layer span:nth-child(6) { --steam-x: 64%; --steam-w: 120px; --steam-h: 340px; --steam-speed: 12s; --steam-delay: -1s; --steam-tilt: 8deg; }
+@keyframes doom-steam-rise {
+  0% { opacity: 0; transform: translate3d(-18px, 12%, 0) rotate(var(--steam-tilt)) scaleX(.55) scaleY(.82); }
+  18% { opacity: .48; }
+  52% { opacity: .26; transform: translate3d(26px, -42%, 0) rotate(calc(var(--steam-tilt) * -1)) scaleX(1.02) scaleY(1.08); }
+  82% { opacity: .34; }
+  100% { opacity: 0; transform: translate3d(-12px, -118%, 0) rotate(var(--steam-tilt)) scaleX(.72) scaleY(1.18); }
+}
+.doom-dossier nav[aria-label] { border-color: rgba(112,224,160,.14); }
+.doom-dossier nav[aria-label] button[aria-current="true"] { box-shadow: 0 0 22px rgba(112,224,160,.12); }
+@media (max-width: 640px) {
+  .doom-steam-layer span { filter: blur(24px); opacity: .7; }
+  .doom-hero::before { background: radial-gradient(ellipse at 78% 42%, rgba(79,210,128,.16), transparent 34%), linear-gradient(90deg, rgba(3,10,6,.3), transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doom-steam-layer span { animation: none; opacity: .12; transform: translateY(-12%) scaleX(1); }
+  .doom-dossier section[id^="doom-"] > div,
+  .doom-dossier section[id^="doom-"] article { transition: none; }
+}
+
+/* Shared MARVELVERSE interaction language, tinted for Doctor Doom */
+.doom-dossier button {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color .25s ease,
+    background-color .25s ease,
+    border-color .25s ease,
+    box-shadow .3s cubic-bezier(.16,1,.3,1),
+    transform .3s cubic-bezier(.16,1,.3,1);
+}
+.doom-dossier button:not(:disabled):active { transform: translateY(0) scale(.985); }
+.doom-dossier button:focus-visible,
+.doom-dossier a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #07170e, 0 0 0 4px rgba(85,201,133,.9);
+}
+.doom-dossier .doom-primary {
+  background: #42b875 !important;
+  color: #041109 !important;
+  border: 1px solid rgba(156,232,181,.45);
+  box-shadow: 0 0 28px rgba(66,184,117,.22);
+}
+.doom-dossier .doom-primary:hover {
+  background: #65d993 !important;
+  color: #031008 !important;
+  border-color: #9ce8b5;
+  box-shadow: 0 8px 28px rgba(66,184,117,.3), 0 0 0 1px rgba(156,232,181,.12);
+  transform: translateY(-2px);
+}
+.doom-dossier .doom-secondary {
+  background: rgba(8,18,12,.88);
+  border: 1px solid rgba(255,255,255,.14);
+}
+.doom-dossier .doom-secondary:hover {
+  background: rgba(65,171,103,.13);
+  border-color: rgba(85,201,133,.65);
+  color: #eaffef;
+  box-shadow: 0 8px 24px rgba(30,120,65,.16);
+}
+.doom-dossier nav[aria-label="Doctor Doom dossier sections"] button[aria-current="true"],
+.doom-dossier nav[aria-label="Doctor Doom dossier sections"] button:hover {
+  background: #42b875;
+  color: #041109;
+}
+.doom-dossier nav[aria-label="Doctor Doom dossier sections"] button:hover {
+  box-shadow: 0 5px 18px rgba(66,184,117,.2);
+}
+.doom-dossier .doom-selectable:hover {
+  border-color: rgba(85,201,133,.5) !important;
+  background: rgba(65,171,103,.105) !important;
+  box-shadow: inset 0 1px 0 rgba(156,232,181,.06), 0 8px 24px rgba(0,0,0,.14);
+}
+.doom-dossier .doom-selectable[aria-pressed="true"] {
+  border-color: rgba(85,201,133,.72) !important;
+  background: rgba(65,171,103,.16) !important;
+  box-shadow: inset 3px 0 0 #55c985, 0 0 22px rgba(65,171,103,.1);
+}
+.doom-dossier .doom-muted-action:hover { color: #9ce8b5; }
+
+
+/* Cinematic emerald energy buttons */
+.doom-dossier .doom-primary {
+  background: linear-gradient(115deg, #1c8a50 0%, #35c879 48%, #a0f0b8 100%) !important;
+  color: #031009 !important;
+  border: 1px solid rgba(190,255,211,.68);
+  box-shadow: 0 0 22px rgba(48,210,116,.24), 0 8px 30px rgba(7,70,36,.28), inset 0 1px 0 rgba(255,255,255,.32);
+  background-size: 160% 100%;
+  background-position: 0% 50%;
+}
+.doom-dossier .doom-primary:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 0 34px rgba(74,235,142,.42), 0 12px 36px rgba(7,70,36,.36), inset 0 1px 0 rgba(255,255,255,.42);
+  transform: translateY(-3px) scale(1.015);
+}
+.doom-dossier .doom-secondary:hover {
+  box-shadow: 0 0 24px rgba(55,210,118,.18), inset 0 0 18px rgba(65,190,110,.08);
+}
+
+/* Atmospheric character portraits drifting behind the dossier title */
+.doom-character-floaters {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1000px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 100%);
+}
+.doom-character-floater {
+  position: absolute;
+  width: clamp(120px, 16vw, 245px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 48% 48% 22% 22%;
+  opacity: .2;
+  filter: saturate(.72) contrast(1.12) brightness(.72) drop-shadow(0 0 28px rgba(78,220,132,.24));
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  animation: doom-character-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+.doom-character-floater--one { right: 23%; top: 8%; animation-delay: -5s; }
+.doom-character-floater--two { right: 5%; top: 18%; width: clamp(145px, 19vw, 285px); animation-delay: -12s; opacity: .24; }
+.doom-character-floater--three { right: 38%; top: 25%; width: clamp(105px, 13vw, 195px); animation-delay: -9s; opacity: .14; }
+@keyframes doom-character-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(-8deg) scale(.98); }
+  50% { transform: translate3d(-12px, -22px, 0) rotateY(7deg) scale(1.035); }
+}
+@media (max-width: 700px) {
+  .doom-character-floater--one { right: 5%; top: 16%; width: 125px; opacity: .14; }
+  .doom-character-floater--two { right: -5%; top: 32%; width: 145px; opacity: .13; }
+  .doom-character-floater--three { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doom-character-floater { animation: none; }
+  .doom-dossier .doom-primary { transition: none; }
+}
+
+
+/* Feature-film scale faction face-off */
+.doom-showdown-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  isolation: isolate;
+}
+.doom-faction {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(190,230,202,.14);
+  border-radius: 22px;
+  background: #080e0a;
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+}
+.doom-faction--doom { border-color: rgba(74,220,132,.26); }
+.doom-faction--heroes { border-color: rgba(130,180,255,.24); }
+.doom-faction-image {
+  position: relative;
+  min-height: 410px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(20px, 3vw, 36px);
+}
+.doom-faction-image > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1), filter 700ms ease;
+  filter: saturate(.82) brightness(.72);
+}
+.doom-faction:hover .doom-faction-image > img { transform: scale(1.055); filter: saturate(1.05) brightness(.86); }
+.doom-faction--doom .doom-faction-image > img { object-position: 58% center; }
+.doom-faction--heroes .doom-faction-image > img { object-position: center; }
+.doom-faction-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(3,8,5,.98) 0%, rgba(3,8,5,.58) 42%, rgba(3,8,5,.08) 100%);
+}
+.doom-faction--doom .doom-faction-shade {
+  background: linear-gradient(0deg, rgba(2,9,5,.98) 0%, rgba(2,9,5,.48) 52%, rgba(2,9,5,.05) 100%), linear-gradient(110deg, rgba(24,117,61,.2), transparent 70%);
+}
+.doom-faction--heroes .doom-faction-shade {
+  background: linear-gradient(0deg, rgba(3,7,13,.98) 0%, rgba(3,7,13,.55) 48%, rgba(3,7,13,.08) 100%), linear-gradient(110deg, rgba(40,92,155,.18), transparent 70%);
+}
+.doom-faction-kicker, .doom-faction-image h3, .doom-faction-image p { position: relative; z-index: 1; }
+.doom-faction-kicker {
+  color: #c0d9c8;
+  font-size: 9px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.doom-faction-image h3 {
+  margin-top: 12px;
+  color: #f5f8f5;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: .92;
+  letter-spacing: -.045em;
+  text-shadow: 0 6px 28px rgba(0,0,0,.55);
+}
+.doom-faction--doom .doom-faction-image h3 span { color: #74e19c; }
+.doom-faction--heroes .doom-faction-image h3 span { color: #a8caff; }
+.doom-faction-image p { margin-top: 13px; color: rgba(235,242,237,.78); font-size: 12px; }
+.doom-faction-support {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(110deg, rgba(29,91,51,.18), rgba(7,13,9,.94));
+}
+.doom-faction-support--heroes {
+  grid-template-columns: 1fr 40%;
+  background: linear-gradient(110deg, rgba(33,67,110,.22), rgba(7,11,17,.94));
+}
+.doom-faction-support img { width: 100%; height: 105px; object-fit: cover; border-radius: 10px; }
+.doom-faction-support span { color: #a9cdb4; font-size: 9px; letter-spacing: .18em; }
+.doom-faction-support p { margin-top: 7px; color: #aebbb1; font-size: 11px; line-height: 1.55; }
+.doom-showdown-versus {
+  position: absolute;
+  z-index: 3;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(214,239,221,.42);
+  border-radius: 50%;
+  background: radial-gradient(circle, #203d2a 0%, #08110b 72%);
+  box-shadow: 0 0 32px rgba(78,220,132,.28), 0 0 0 8px rgba(4,10,6,.5);
+}
+.doom-showdown-versus span { color: #e7f8ec; font-family: var(--font-display, Georgia, serif); font-size: 22px; }
+.doom-showdown-versus i { position: absolute; z-index: -1; width: 1px; height: 170px; background: linear-gradient(transparent, rgba(111,220,150,.55), transparent); }
+.doom-poster-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 14px;
+}
+.doom-poster-card {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  aspect-ratio: 2 / 3;
+  border: 1px solid rgba(211,237,218,.15);
+  border-radius: 14px;
+  background: #08100b;
+  box-shadow: 0 12px 34px rgba(0,0,0,.25);
+}
+.doom-poster-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(.2,.7,.2,1), filter 500ms ease;
+  filter: saturate(.84) brightness(.82);
+}
+.doom-poster-card:hover img { transform: scale(1.06); filter: saturate(1.08) brightness(1); }
+.doom-poster-card span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 32px 12px 13px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  background: linear-gradient(transparent, rgba(0,0,0,.9));
+}
+@media (max-width: 760px) {
+  .doom-showdown-stage { grid-template-columns: 1fr; gap: 16px; }
+  .doom-faction-image { min-height: 340px; }
+  .doom-showdown-versus { top: 50%; width: 54px; height: 54px; }
+  .doom-showdown-versus i { height: 100px; }
+  .doom-poster-gallery { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doom-faction-image > img, .doom-poster-card img { transition: none; }
+}
