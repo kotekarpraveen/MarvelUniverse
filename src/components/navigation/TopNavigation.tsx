@@ -37,7 +37,8 @@ const NAV_ITEMS: {
   { label: 'Movies', route: 'movies' },
   { label: 'Characters', route: 'characters' },
   { label: 'Relationship Graph', route: 'relationship-graph' },
-  { label: 'Doomsday Prep', route: 'doomsday-prep' },\n  { label: 'Doctor Doom', route: 'doctor-doom' },
+  { label: 'Doomsday Prep', route: 'doomsday-prep' },
+  { label: 'Doctor Doom', route: 'doctor-doom' },
   { label: 'Post-Credit Scenes', route: 'post-credit-scenes' },
   { label: 'About', route: 'about' },
 ];
