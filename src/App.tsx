@@ -41,7 +41,8 @@ const SearchResultsView = lazy(() => import('./views/SearchResultsView').then((m
 const AboutView = lazy(() => import('./views/AboutView').then((m) => ({ default: m.AboutView })));
 const RelationshipIntelligenceView = lazy(() => import('./views/RelationshipIntelligenceView').then((m) => ({ default: m.RelationshipIntelligenceView })));
 const PostCreditIntelligenceView = lazy(() => import('./views/PostCreditIntelligenceView').then((m) => ({ default: m.PostCreditIntelligenceView })));
-const DoomsdayPreparationView = lazy(() => import('./views/DoomsdayPreparationView').then((m) => ({ default: m.DoomsdayPreparationView })));\nconst DoctorDoomView = lazy(() => import('./views/DoctorDoomView').then((m) => ({ default: m.DoctorDoomView })));
+const DoomsdayPreparationView = lazy(() => import('./views/DoomsdayPreparationView').then((m) => ({ default: m.DoomsdayPreparationView })));
+const DoctorDoomView = lazy(() => import('./views/DoctorDoomView').then((m) => ({ default: m.DoctorDoomView })));
 import type {
   Character,
   EnvironmentPresetId,
@@ -183,7 +184,8 @@ export default function App() {
     const initialView = new URLSearchParams(window.location.search).get('view');
     if (initialView === 'relationship-graph') return { name: 'relationship-graph' };
     if (initialView === 'post-credit-scenes') return { name: 'post-credit-scenes' };
-    if (initialView === 'doomsday-prep') return { name: 'doomsday-prep' };\n    if (initialView === 'doctor-doom') return { name: 'doctor-doom' };
+    if (initialView === 'doomsday-prep') return { name: 'doomsday-prep' };
+    if (initialView === 'doctor-doom') return { name: 'doctor-doom' };
     return { name: 'home' };
   });
   const [introCompleted, setIntroCompleted] = useState(false);
@@ -1164,7 +1166,9 @@ export default function App() {
         />
       )}
 
-      {route.name === 'doctor-doom' && <DoctorDoomView onBack={() => navigate({ name: 'home' })} />}\n\n      {route.name === 'about' && <AboutView onNavigate={navigate} />
+      {route.name === 'doctor-doom' && <DoctorDoomView onBack={() => navigate({ name: 'home' })} />}
+
+      {route.name === 'about' && <AboutView onNavigate={navigate} />}
 
       </Suspense>
 
