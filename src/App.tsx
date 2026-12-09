@@ -62,7 +62,7 @@ const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? '';
 function initializeGoogleAnalytics(): void {
   if (!GA_ID || typeof window === 'undefined' || window.gtag) return;
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = (...args: unknown[]) => window.dataLayer?.push(Object.assign([], args, { length: args.length }));
+  window.gtag = function () { window.dataLayer?.push(arguments); };
   window.gtag('js', new Date());
   // Analytics is enabled by default. Advertising-related storage and signals stay disabled.
   window.gtag('consent', 'default', {
