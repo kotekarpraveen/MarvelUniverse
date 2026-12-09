@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -16,6 +16,7 @@ import {
   Sparkles,
   Swords,
   WandSparkles,
+  Volume2,
 } from 'lucide-react';
 import './doctor-doom-theme.css';
 import gothicBackdrop from '../assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg';
@@ -221,6 +222,73 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
   const [expandedTheory, setExpandedTheory] = useState(0);
   const [spoilersVisible, setSpoilersVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('origin');
+  const [countdownVisible, setCountdownVisible] = useState(false);
+  const [releaseDayActive, setReleaseDayActive] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    // Use the visitor's local calendar day: count down to Dec 18, show a
+    // release-day state throughout Dec 18, then remove the banner on Dec 19.
+    const releaseAt = new Date(2026, 11, 18, 0, 0, 0, 0).getTime();
+    const releaseDayEnds = new Date(2026, 11, 19, 0, 0, 0, 0).getTime();
+    let intervalId = 0;
+    const updateCountdown = () => {
+      const now = Date.now();
+      if (now >= releaseDayEnds) {
+        setCountdownVisible(false);
+        setReleaseDayActive(false);
+        if (intervalId) window.clearInterval(intervalId);
+        return;
+      }
+      setCountdownVisible(true);
+      if (now >= releaseAt) {
+        setReleaseDayActive(true);
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        return;
+      }
+      setReleaseDayActive(false);
+      const remaining = releaseAt - now;
+      setTimeLeft({
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000),
+      });
+    };
+    updateCountdown();
+    intervalId = window.setInterval(updateCountdown, 1000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  const playDoomsdaySting = () => {
+    const AudioContextConstructor = window.AudioContext;
+    if (!AudioContextConstructor) return;
+    const audioContext = new AudioContextConstructor();
+    const master = audioContext.createGain();
+    const filter = audioContext.createBiquadFilter();
+    const now = audioContext.currentTime;
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(420, now);
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.16, now + 0.12);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+    filter.connect(master);
+    master.connect(audioContext.destination);
+
+    [55, 82.41, 110].forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const voiceGain = audioContext.createGain();
+      oscillator.type = index === 2 ? 'triangle' : 'sine';
+      oscillator.frequency.setValueAtTime(frequency, now);
+      oscillator.detune.setValueAtTime(index === 1 ? -7 : 0, now);
+      voiceGain.gain.setValueAtTime(index === 2 ? 0.18 : 0.42, now);
+      oscillator.connect(voiceGain);
+      voiceGain.connect(filter);
+      oscillator.start(now);
+      oscillator.stop(now + 2.45);
+    });
+    window.setTimeout(() => { void audioContext.close(); }, 2800);
+  };
 
   const jumpTo = (id: string) => {
     setActiveSection(id);
@@ -473,6 +541,41 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">Two sides. One Doomsday.</h2>
               <p className="text-sm sm:text-base leading-relaxed text-[#AAB5B0]">Step into the conflict through official Marvel Studios imagery: Doom’s Latverian circle on one side, the heroes gathering across universes on the other.</p>
             </div>
+
+            {countdownVisible && (
+              <div className="doom-countdown-panel" data-analytics-section="Doomsday release countdown">
+                <div className="doom-countdown-atmosphere" aria-hidden="true" />
+                <div className="relative z-10 flex flex-col items-center text-center">
+                  <span className="doom-countdown-kicker">THE FINAL COUNTDOWN</span>
+                  <h3 className="mt-3 font-display text-3xl sm:text-5xl text-white tracking-tight">AVENGERS: <span>DOOMSDAY</span></h3>
+                  <p className="mt-3 text-xs sm:text-sm text-[#C1D0C5]">The multiverse collision begins · 18 December 2026</p>
+                  {releaseDayActive ? (
+                    <div className="doom-countdown-release" role="status">
+                      <span>IT'S DOOMSDAY</span>
+                      <small>NOW IN THEATRES · 18 DECEMBER 2026</small>
+                    </div>
+                  ) : (
+                    <div className="doom-countdown-clock" role="timer" aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes and ${timeLeft.seconds} seconds until the release date`}>
+                      {([
+                        ['DAYS', timeLeft.days],
+                        ['HOURS', timeLeft.hours],
+                        ['MINUTES', timeLeft.minutes],
+                        ['SECONDS', timeLeft.seconds],
+                      ] as const).map(([label, value]) => (
+                        <div className="doom-countdown-unit" key={label}>
+                          <span>{String(value).padStart(2, '0')}</span>
+                          <small>{label}</small>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <button type="button" onClick={playDoomsdaySting} className="doom-countdown-sound">
+                    <Volume2 size={15} /> Play cinematic sound
+                  </button>
+                  <p className="mt-3 text-[10px] text-[#82958A]">Sound is optional and plays only when you press the button.</p>
+                </div>
+              </div>
+            )}
 
             <div className="doom-showdown-stage">
               <article className="doom-faction doom-faction--doom">
