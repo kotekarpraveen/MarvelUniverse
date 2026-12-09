@@ -190,6 +190,7 @@ const sections = [
   ['comics', 'Comics'],
   ['secret-wars', 'Secret Wars'],
   ['mcu', 'MCU'],
+  ['showdown', 'Doomsday'],
   ['theories', 'Theory Lab'],
 ] as const;
 
@@ -223,7 +224,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
 
   const jumpTo = (id: string) => {
     setActiveSection(id);
-    document.getElementById('doom-' + id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    document.getElementById(id === 'showdown' ? 'doom-showdown' : 'doom-' + id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   };
 
   return (
@@ -463,6 +464,73 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
             </div>
             <button onClick={() => setSpoilersVisible((v) => !v)} className="doom-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs text-[#D4DDD5]"><ChevronDown size={14} className={spoilersVisible ? 'rotate-180' : ''} /> {spoilersVisible ? 'Hide spoiler policy' : 'Show spoiler policy'}</button>
             {spoilersVisible && <div className="rounded-xl border border-white/10 bg-[#0D1510] p-5 text-sm leading-relaxed text-[#AAB5AD]">This dossier currently focuses on public announcements and comic-book context. Future trailer observations and post-release plot explanations will be placed behind explicit spoiler warnings and labelled with their source and publication date.</div>}
+          </section>
+
+
+          <section id="doom-showdown" data-analytics-section="Avengers Doomsday teams and posters" className="doom-showdown scroll-mt-36 space-y-10">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-[10px] sm:text-xs uppercase tracking-[.28em] text-[#A9C9B5] font-semibold">09 · The coming collision</p>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">Two sides. One Doomsday.</h2>
+              <p className="text-sm sm:text-base leading-relaxed text-[#AAB5B0]">Step into the conflict through official Marvel Studios imagery: Doom’s Latverian circle on one side, the heroes gathering across universes on the other.</p>
+            </div>
+
+            <div className="doom-showdown-stage">
+              <article className="doom-faction doom-faction--doom">
+                <div className="doom-faction-image">
+                  <img src="https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_d23update_poster_8c2ab836.jpeg?region=0%2C0%2C1300%2C730" alt="Official Avengers: Doomsday Doctor Doom poster in green stained-glass light" loading="lazy" />
+                  <div className="doom-faction-shade" />
+                  <span className="doom-faction-kicker">THE SOVEREIGN OF LATVERIA</span>
+                  <h3>TEAM <span>DOOM</span></h3>
+                  <p>Victor von Doom · The Latverian Witches</p>
+                </div>
+                <div className="doom-faction-support">
+                  <img src="https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_15_409f5c7c.jpeg?region=0%2C0%2C1300%2C730" alt="The Latverian Witches in Avengers: Doomsday" loading="lazy" />
+                  <div><span>LATVERIAN CIRCLE</span><p>Mystery surrounds Doom’s masked followers. Their full role in the story is for the film to reveal.</p></div>
+                </div>
+              </article>
+
+              <div className="doom-showdown-versus" aria-hidden="true"><span>VS</span><i /></div>
+
+              <article className="doom-faction doom-faction--heroes">
+                <div className="doom-faction-image">
+                  <img src="https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_1_9269927f.jpeg?region=0%2C0%2C1300%2C730" alt="Official Avengers: Doomsday ensemble image featuring heroes from across Marvel teams" loading="lazy" />
+                  <div className="doom-faction-shade" />
+                  <span className="doom-faction-kicker">ALLIES FROM THREE UNIVERSES</span>
+                  <h3>THE <span>AVENGERS</span></h3>
+                  <p>Avengers · Fantastic Four · X-Men and allies</p>
+                </div>
+                <div className="doom-faction-support doom-faction-support--heroes">
+                  <div><span>THE HEROIC ALLIANCE</span><p>Familiar heroes and unexpected allies face an existential threat together. The official film synopsis confirms heroes from three distinct universes.</p></div>
+                  <img src="https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_final_poster_53e86aac.jpeg?region=0%2C0%2C1300%2C730" alt="Official close-up Avengers: Doomsday Doctor Doom mask poster" loading="lazy" />
+                </div>
+              </article>
+            </div>
+
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div><p className="text-[10px] uppercase tracking-[.22em] text-[#9DB9A4]">Official key art</p><h3 className="mt-2 font-display text-2xl sm:text-3xl text-white">The Doomsday poster vault</h3></div>
+                <span className="text-[10px] uppercase tracking-[.14em] text-[#7F9184]">Marvel Studios · Official imagery</span>
+              </div>
+              <div className="doom-poster-gallery">
+                <a className="doom-poster-card" href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noreferrer">
+                  <img src="https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_d23update_poster_8c2ab836.jpeg?region=0%2C0%2C1300%2C730" alt="Doctor Doom before green stained glass official poster" loading="lazy" />
+                  <span>Doom · Stained glass</span>
+                </a>
+                <a className="doom-poster-card" href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noreferrer">
+                  <img src="https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_drdoom_poster_2f49df7d.jpeg?region=0%2C0%2C1300%2C730" alt="Doctor Doom in front of an ornate tapestry official poster" loading="lazy" />
+                  <span>Doom · The throne room</span>
+                </a>
+                <a className="doom-poster-card" href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noreferrer">
+                  <img src="https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_final_poster_53e86aac.jpeg?region=0%2C0%2C1300%2C730" alt="Close-up Doctor Doom mask official poster" loading="lazy" />
+                  <span>Doom · Behind the mask</span>
+                </a>
+                <a className="doom-poster-card" href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noreferrer">
+                  <img src="https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_teaser_poster_2953f540.jpeg?region=0%2C0%2C1300%2C730" alt="Avengers Doomsday green stained glass emblem teaser poster" loading="lazy" />
+                  <span>Avengers · The warning</span>
+                </a>
+              </div>
+              <p className="text-xs leading-relaxed text-[#7F8C82]">Artwork and character photography are served from Disney’s official Avengers: Doomsday gallery. Select a poster to open the official film page. © Marvel Studios.</p>
+            </div>
           </section>
 
           <section id="doom-theories" data-analytics-section="Doctor Doom theory lab" className="scroll-mt-36 space-y-9">
