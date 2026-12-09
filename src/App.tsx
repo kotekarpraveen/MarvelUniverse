@@ -158,6 +158,28 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
   return null;
 }
 
+function DoomsdayTransitionLoader() {
+  return (
+    <div className="doom-transition-loader" role="status" aria-live="polite" aria-label="Opening a new MARVELVERSE reality">
+      <div className="doom-loader-vortex" aria-hidden="true">
+        <span className="doom-loader-ring doom-loader-ring--outer" />
+        <span className="doom-loader-ring doom-loader-ring--inner" />
+        <span className="doom-loader-core" />
+        <span className="doom-loader-smoke doom-loader-smoke--one" />
+        <span className="doom-loader-smoke doom-loader-smoke--two" />
+        <span className="doom-loader-smoke doom-loader-smoke--three" />
+        <span className="doom-loader-particles" />
+      </div>
+      <div className="doom-loader-copy">
+        <span className="doom-loader-kicker">REALITY SHIFT IN PROGRESS</span>
+        <strong>MARVELVERSE</strong>
+        <span className="doom-loader-date">18 DECEMBER 2026</span>
+        <span className="doom-loader-tagline">THE MULTIVERSE IS COUNTING DOWN</span>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const {
     progress,
@@ -191,6 +213,7 @@ export default function App() {
   const [introCompleted, setIntroCompleted] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  const [doomsdayTransitionActive, setDoomsdayTransitionActive] = useState(false);
 
   // Let the app shell and first route paint before loading the large WebGL/Three.js scene.
   useEffect(() => {
@@ -219,6 +242,11 @@ export default function App() {
   const [compassOpenSignal, setCompassOpenSignal] = useState(0);
 
   const sceneManagerRef = useRef<MultiverseSceneManager | null>(null);
+  const transitionTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (transitionTimeoutRef.current !== null) window.clearTimeout(transitionTimeoutRef.current);
+  }, []);
 
   // Keyboard shortcut Cmd/Ctrl + K for instant global search
   useEffect(() => {
@@ -278,13 +306,28 @@ export default function App() {
 
   const navigate = useCallback(
     (next: RouteState) => {
+      const sameRoute =
+        route.name === next.name &&
+        route.id === next.id &&
+        route.query === next.query &&
+        route.timelineMode === next.timelineMode &&
+        route.timelineCharacterId === next.timelineCharacterId;
+
       // Stop any active movie card preview when changing pages while background music continues seamlessly
       AudioDirector.stopMoviePreview();
+      if (!sameRoute) {
+        setDoomsdayTransitionActive(true);
+        if (transitionTimeoutRef.current !== null) window.clearTimeout(transitionTimeoutRef.current);
+        transitionTimeoutRef.current = window.setTimeout(() => {
+          setDoomsdayTransitionActive(false);
+          transitionTimeoutRef.current = null;
+        }, progress.reducedMotion ? 180 : 920);
+      }
       setRoute(next);
       setHoveredPortal(null);
       window.scrollTo({ top: 0, behavior: progress.reducedMotion ? 'auto' : 'smooth' });
     },
-    [progress.reducedMotion],
+    [progress.reducedMotion, route],
   );
 
   // Record recently viewed items cleanly when opening detail views
@@ -960,8 +1003,10 @@ export default function App() {
         </Suspense>
       )}
 
+      {doomsdayTransitionActive && <DoomsdayTransitionLoader />}
+
       {/* Route-Driven Views */}
-      <Suspense fallback={<main className="relative z-10 min-h-[60vh] grid place-items-center px-6 text-sm text-[#A8B3C7]" aria-live="polite">Opening this reality…</main>}>
+      <Suspense fallback={<DoomsdayTransitionLoader />}>
       {route.name === 'home' && (
         <CinematicHomeView
           featuredCharacter={homeCharacter}
