@@ -441,3 +441,30 @@
   .doom-countdown-atmosphere, .doom-countdown-unit span { animation: none; }
   .doom-countdown-sound { transition: none; }
 }
+
+.doom-countdown-release {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 24px 30px;
+  border: 1px solid rgba(155,232,180,.38);
+  border-radius: 16px;
+  background: radial-gradient(ellipse, rgba(56,174,96,.22), rgba(3,12,7,.76));
+  box-shadow: 0 0 44px rgba(63,205,113,.16);
+}
+.doom-countdown-release span {
+  color: #D9FFE4;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(30px, 6vw, 58px);
+  letter-spacing: .06em;
+  text-shadow: 0 0 30px rgba(84,235,137,.42);
+}
+.doom-countdown-release small {
+  color: #A9D7B6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-align: center;
+}
