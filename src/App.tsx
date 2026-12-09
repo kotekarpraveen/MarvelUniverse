@@ -1168,7 +1168,7 @@ export default function App() {
 
       {route.name === 'doctor-doom' && <DoctorDoomView onBack={() => navigate({ name: 'home' })} />}
 
-      {route.name === 'about' && <AboutView onNavigate={navigate} />}
+      {route.name === 'about' && <AboutView onNavigate={navigate} />}}
 
       </Suspense>
 
