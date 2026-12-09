@@ -17,6 +17,7 @@ import {
   Swords,
   WandSparkles,
 } from 'lucide-react';
+import './doctor-doom-theme.css';
 import gothicBackdrop from '../assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg';
 
 type Chapter = {
@@ -223,12 +224,13 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
   };
 
   return (
-    <main className="relative z-10 min-h-screen overflow-hidden bg-[#070B09] text-[#EEF2ED]">
+    <main className="doom-dossier relative z-10 min-h-screen overflow-hidden bg-[#070B09] text-[#EEF2ED]">
       <div className="pointer-events-none fixed inset-0 z-0 opacity-30" style={{ backgroundImage: 'radial-gradient(ellipse at 80% 12%, rgba(48,105,72,.24), transparent 34%), radial-gradient(ellipse at 8% 55%, rgba(37,73,53,.16), transparent 32%)' }} />
       <div className="relative z-10">
-        <section className="relative min-h-[720px] sm:min-h-[780px] flex items-end border-b border-emerald-100/10">
+        <section className="doom-hero relative min-h-[720px] sm:min-h-[780px] flex items-end border-b border-emerald-100/10">
           <div className="absolute inset-0">
             <img src={gothicBackdrop} alt="" className="w-full h-full object-cover object-center opacity-45" />
+            <div className="doom-steam-layer" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,9,6,.98)_0%,rgba(4,9,6,.84)_48%,rgba(4,9,6,.38)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(0deg,#070B09_0%,transparent_44%,rgba(3,7,5,.22)_100%)]" />
             <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 72% 34%, rgba(132,183,145,.34), transparent 2px)', backgroundSize: '34px 34px' }} />
