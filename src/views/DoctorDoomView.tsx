@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -11,7 +11,6 @@ import {
   Crown,
   FlaskConical,
   Fingerprint,
-  Globe2,
   LockKeyhole,
   Shield,
   Sparkles,
@@ -200,7 +199,7 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
   );
 }
 
-function StatusTag({ children, tone = 'neutral' }: { children: React.ReactNode; tone?: 'official' | 'comic' | 'theory' | 'neutral' }) {
+function StatusTag({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'official' | 'comic' | 'theory' | 'neutral' }) {
   const styles = {
     official: 'border-emerald-300/30 bg-emerald-300/10 text-emerald-200',
     comic: 'border-sky-300/25 bg-sky-300/10 text-sky-200',
