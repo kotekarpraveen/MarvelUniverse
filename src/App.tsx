@@ -53,67 +53,67 @@ import type {
 } from './types/multiverse';
 
 
-type AnalyticsConsent = 'granted' | 'denied';
 declare global {
   interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; }
 }
-const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? '';
-const GA_CONSENT_KEY = 'marvelverse_analytics_consent';
 
-function readAnalyticsConsent(): AnalyticsConsent | null {
-  try {
-    const value = localStorage.getItem(GA_CONSENT_KEY);
-    return value === 'granted' || value === 'denied' ? value : null;
-  } catch { return null; }
-}
+const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? '';
+
 function initializeGoogleAnalytics(): void {
   if (!GA_ID || typeof window === 'undefined' || window.gtag) return;
   window.dataLayer = window.dataLayer ?? [];
   window.gtag = (...args: unknown[]) => window.dataLayer?.push(args);
   window.gtag('js', new Date());
+  // Analytics is enabled by default. Advertising-related storage and signals stay disabled.
   window.gtag('consent', 'default', {
-    analytics_storage: 'denied', ad_storage: 'denied',
-    ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
   });
   window.gtag('config', GA_ID, {
-    send_page_view: false, anonymize_ip: true,
-    allow_google_signals: false, allow_ad_personalization_signals: false,
+    send_page_view: false,
+    anonymize_ip: true,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
   });
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
   document.head.appendChild(script);
 }
+
 function sendAnalyticsEvent(name: string, params: Record<string, string | number> = {}): void {
-  if (!GA_ID || readAnalyticsConsent() !== 'granted') return;
+  if (!GA_ID || typeof window === 'undefined') return;
   initializeGoogleAnalytics();
   window.gtag?.('event', name, params);
 }
-function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
-  const [consent, setConsent] = useState<AnalyticsConsent | null>(readAnalyticsConsent);
-  const [settingsOpen, setSettingsOpen] = useState(false);
 
+function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
   useEffect(() => {
-    if (!GA_ID || consent !== 'granted') return;
+    if (!GA_ID) return;
     initializeGoogleAnalytics();
     const title = routeKey.replace(/-/g, ' ');
     window.gtag?.('event', 'page_view', {
-      page_title: title, page_path: window.location.pathname + window.location.search,
+      page_title: title,
+      page_path: window.location.pathname + window.location.search,
       page_location: window.location.href,
     });
-  }, [consent, routeKey]);
+  }, [routeKey]);
 
   useEffect(() => {
-    if (!GA_ID || consent !== 'granted') return;
+    if (!GA_ID) return;
     const click = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
       const el = target.closest<HTMLElement>('a,button,[role="button"],[data-analytics-event]');
       if (!el) return;
       const label = (el.dataset.analyticsLabel || el.getAttribute('aria-label') || el.textContent || 'interactive_element')
-        .trim().replace(/\\s+/g, ' ').slice(0, 80);
+        .trim().replace(/\s+/g, ' ').slice(0, 80);
       sendAnalyticsEvent(el.dataset.analyticsEvent || 'engagement_click', {
-        element_label: label, element_type: el.tagName.toLowerCase(), page_route: routeKey,
+        element_label: label,
+        element_type: el.tagName.toLowerCase(),
+        page_route: routeKey,
       });
     };
     const scroll = () => {
@@ -134,60 +134,27 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
       document.removeEventListener('click', click, true);
       window.removeEventListener('scroll', scroll);
     };
-  }, [consent, routeKey]);
+  }, [routeKey]);
 
   useEffect(() => {
-    if (!GA_ID || consent !== 'granted') return;
+    if (!GA_ID) return;
     const seen = new WeakSet<Element>();
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (!entry.isIntersecting || seen.has(entry.target)) return;
       seen.add(entry.target);
       const section = entry.target as HTMLElement;
       sendAnalyticsEvent('section_view', {
-        section_name: (section.dataset.analyticsSection || section.id || section.querySelector('h1,h2,h3')?.textContent || 'content_section').trim().replace(/\\s+/g, ' ').slice(0, 80),
+        section_name: (section.dataset.analyticsSection || section.id || section.querySelector('h1,h2,h3')?.textContent || 'content_section')
+          .trim().replace(/\s+/g, ' ').slice(0, 80),
         page_route: routeKey,
       });
     }), { threshold: 0.45 });
     document.querySelectorAll<HTMLElement>('[data-analytics-section], main section, main [id].analytics-section')
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [consent, routeKey]);
+  }, [routeKey]);
 
-  if (!GA_ID) return null;
-  if (consent !== null && !settingsOpen) {
-    return <button type="button" onClick={() => setSettingsOpen(true)}
-      className="fixed bottom-3 left-3 z-[70] rounded-full border border-white/15 bg-[#080D18]/90 px-3 py-2 text-[10px] text-[#A8B3C7] shadow-lg backdrop-blur"
-      aria-label="Open analytics privacy settings">Privacy settings</button>;
-  }
-  return (
-    <aside aria-label="Analytics privacy preferences"
-      className="fixed inset-x-3 bottom-3 z-[80] mx-auto max-w-xl rounded-2xl border border-[#D6A85F]/30 bg-[#080D18]/95 p-4 shadow-2xl backdrop-blur-xl sm:inset-x-auto sm:bottom-5 sm:right-5">
-      <div className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-white">Help us improve MARVELVERSE</p>
-          <p className="mt-1 text-xs leading-5 text-[#A8B3C7]">
-            With your permission, Google Analytics measures visits, popular sections and approximate city/country. We do not send names, email addresses or form contents.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={() => {
-              localStorage.setItem(GA_CONSENT_KEY, 'granted'); initializeGoogleAnalytics();
-              window.gtag?.('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-              setConsent('granted'); setSettingsOpen(false);
-            }} className="min-h-9 rounded-lg bg-[#D6A85F] px-3 text-xs font-semibold text-[#17120A]">Accept Analytics</button>
-            <button type="button" onClick={() => {
-              localStorage.setItem(GA_CONSENT_KEY, 'denied');
-              // Do not load Google Analytics when a visitor declines. If it was
-              // already initialized after a previous opt-in, revoke analytics consent.
-              window.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-              setConsent('denied'); setSettingsOpen(false);
-            }} className="min-h-9 rounded-lg border border-white/15 px-3 text-xs text-[#D8DFEA]">Decline</button>
-            {consent !== null && <button type="button" onClick={() => setSettingsOpen(false)} className="min-h-9 px-3 text-xs text-[#A8B3C7]">Close</button>}
-          </div>
-          <p className="mt-2 text-[10px] leading-4 text-[#748198]">Optional. Change this choice anytime in Privacy settings. Location is approximate and inferred by Google, not GPS.</p>
-        </div>
-      </div>
-    </aside>
-  );
+  return null;
 }
 
 export default function App() {
