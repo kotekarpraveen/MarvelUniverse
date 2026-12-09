@@ -236,7 +236,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
             <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 72% 34%, rgba(132,183,145,.34), transparent 2px)', backgroundSize: '34px 34px' }} />
           </div>
           <div className="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pt-28 pb-16 sm:pb-20">
-            <button onClick={onBack} className="mb-12 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/25 px-4 py-2 text-xs text-[#D5DDD6] hover:border-emerald-200/50 hover:text-white transition-colors">
+            <button onClick={onBack} className="doom-secondary mb-12 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium text-[#D5DDD6]">
               <ArrowLeft size={14} /> Back to MARVELVERSE
             </button>
             <div className="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(260px,.65fr)] gap-10 items-end">
@@ -250,7 +250,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
                 <h1 className="font-display text-6xl sm:text-7xl lg:text-[112px] leading-[.88] tracking-[-.055em] text-white">DOCTOR<br /><span className="text-[#B8C9BB]">DOOM</span></h1>
                 <p className="mt-7 max-w-2xl text-lg sm:text-xl text-[#D4DDD5] leading-relaxed">The man behind the mask. Genius scientist. Master of sorcery. Ruler of Latveria. One of Marvel’s most complicated adversaries.</p>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#9EAAA1]">Start at the beginning and discover why Victor von Doom believes the world needs his rule—and why that belief makes him so dangerous.</p>
-                <button onClick={() => jumpTo('origin')} className="mt-9 inline-flex items-center gap-3 rounded-md bg-[#DCE8DD] px-6 py-3.5 text-sm font-semibold text-[#101B13] hover:bg-white transition-colors">
+                <button onClick={() => jumpTo('origin')} className="doom-primary mt-9 h-11 inline-flex items-center gap-3 rounded-lg px-6 text-sm font-semibold transition-colors">
                   Begin the dossier <ArrowDown size={16} />
                 </button>
               </div>
@@ -281,7 +281,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
         <nav aria-label="Doctor Doom dossier sections" className="sticky top-16 z-30 border-b border-white/10 bg-[#080D0A]/95 backdrop-blur-xl">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-8 flex gap-2 overflow-x-auto py-3 scrollbar-hide">
             {sections.map(([id, label]) => (
-              <button key={id} onClick={() => jumpTo(id)} className={'shrink-0 rounded-full px-3.5 py-2 text-[11px] transition-colors ' + (activeSection === id ? 'bg-[#DCE8DD] text-[#101B13]' : 'text-[#AEB9B0] hover:bg-white/10 hover:text-white')}>
+              <button key={id} onClick={() => jumpTo(id)} className={'shrink-0 rounded-full px-3.5 py-2 text-[11px] transition-colors ' + (activeSection === id ? 'bg-[#42B875] text-[#041109]' : 'text-[#B6CBB9] hover:bg-emerald-400/10 hover:text-[#E9FFF0]')}>
                 {label}
               </button>
             ))}
@@ -310,7 +310,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
                 <div className="grid sm:grid-cols-[190px_1fr] gap-5">
                   <div className="space-y-2">
                     {chapters.map((chapter, index) => (
-                      <button key={chapter.title} onClick={() => setActiveChapter(index)} className={'w-full rounded-lg border px-3 py-3 text-left transition-colors ' + (activeChapter === index ? 'border-emerald-200/40 bg-emerald-100/10 text-white' : 'border-white/8 text-[#AAB5AD] hover:bg-white/[.04]')}>
+                      <button key={chapter.title} onClick={() => setActiveChapter(index)} aria-pressed={activeChapter === index} className={'doom-selectable w-full rounded-lg border px-3 py-3 text-left transition-colors ' + (activeChapter === index ? 'border-emerald-300/50 bg-emerald-400/10 text-white' : 'border-white/8 text-[#B6CBB9]')}>
                         <span className="block text-[9px] uppercase tracking-[.16em] text-[#91A998]">0{index + 1} · {chapter.era}</span>
                         <span className="mt-1 block text-xs font-medium">{chapter.title}</span>
                       </button>
@@ -356,7 +356,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
               <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-2">
                 {abilities.map((ability, index) => {
                   const Icon = ability.icon;
-                  return <button key={ability.name} onClick={() => setActiveAbility(index)} className={'flex items-center gap-3 rounded-xl border p-4 text-left transition-colors ' + (activeAbility === index ? 'border-emerald-200/40 bg-emerald-100/10' : 'border-white/10 bg-[#0D1510] hover:bg-white/[.04]')}>
+                  return <button key={ability.name} onClick={() => setActiveAbility(index)} aria-pressed={activeAbility === index} className={'doom-selectable flex items-center gap-3 rounded-xl border p-4 text-left transition-colors ' + (activeAbility === index ? 'border-emerald-300/50 bg-emerald-400/10' : 'border-white/10 bg-[#0D1510]')}>
                     <span className="grid h-10 w-10 place-items-center rounded-lg bg-emerald-100/[.08] text-[#B8D3BE]"><Icon size={18} /></span>
                     <span className="min-w-0 flex-1"><span className="block text-sm text-white">{ability.name}</span><span className="block mt-1 text-[10px] uppercase tracking-[.16em] text-[#8FA295]">{ability.category}</span></span>
                     <ChevronRight size={15} className="text-[#829087]" />
@@ -398,7 +398,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
             <SectionHeading eyebrow="05 · People around Doom" title="Every great mind needs a rival." description="Doom’s relationships reveal different sides of his character. Choose a person to explore the connection. These are comic-book relationships; the MCU may interpret them differently." />
             <div className="grid lg:grid-cols-[.72fr_1.28fr] gap-5">
               <div className="space-y-2">
-                {relationships.map((person, index) => <button key={person.name} onClick={() => setActiveRelationship(index)} className={'w-full rounded-xl border px-4 py-3.5 text-left transition-colors ' + (activeRelationship === index ? 'border-emerald-200/40 bg-emerald-100/10' : 'border-white/10 bg-[#0D1510] hover:bg-white/[.04]')}><span className="block text-sm text-white">{person.name}</span><span className="mt-1 block text-[10px] text-[#8FA295]">{person.role}</span></button>)}
+                {relationships.map((person, index) => <button key={person.name} onClick={() => setActiveRelationship(index)} aria-pressed={activeRelationship === index} className={'doom-selectable w-full rounded-xl border px-4 py-3.5 text-left transition-colors ' + (activeRelationship === index ? 'border-emerald-300/50 bg-emerald-400/10' : 'border-white/10 bg-[#0D1510]')}><span className="block text-sm text-white">{person.name}</span><span className="mt-1 block text-[10px] text-[#8FA295]">{person.role}</span></button>)}
               </div>
               <div className="rounded-2xl border border-white/10 bg-[#0D1510] p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-[10px] uppercase tracking-[.2em] text-[#91B69B]">Relationship file</span><StatusTag tone={relationships[activeRelationship].tone === 'RIVAL' ? 'theory' : 'neutral'}>{relationships[activeRelationship].tone}</StatusTag></div>
@@ -453,7 +453,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
               <article className="rounded-xl border border-emerald-200/20 bg-emerald-100/[.04] p-6"><div className="flex items-center gap-2"><CheckCircle2 size={16} className="text-emerald-200" /><StatusTag tone="official">Confirmed</StatusTag></div><h3 className="mt-4 text-lg text-white">What we can say</h3><ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#B7C2B9] list-disc pl-5"><li>Robert Downey Jr. has been announced as Victor von Doom.</li><li>The film brings heroes from three distinct universes into an existential conflict, according to the official synopsis.</li><li>Doom is a major character focus for this dossier.</li></ul></article>
               <article className="rounded-xl border border-amber-200/20 bg-amber-100/[.035] p-6"><div className="flex items-center gap-2"><Sparkles size={16} className="text-amber-200" /><StatusTag tone="theory">Not confirmed</StatusTag></div><h3 className="mt-4 text-lg text-white">What remains unknown</h3><ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#B7C2B9] list-disc pl-5"><li>Whether Doom is connected to Tony Stark in-story.</li><li>His exact MCU origin and home universe.</li><li>His full motivation and the film’s ending.</li><li>Whether Battleworld will appear in the same form as the comics.</li></ul></article>
             </div>
-            <button onClick={() => setSpoilersVisible((v) => !v)} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs text-[#D4DDD5] hover:border-emerald-200/40"><ChevronDown size={14} className={spoilersVisible ? 'rotate-180' : ''} /> {spoilersVisible ? 'Hide spoiler policy' : 'Show spoiler policy'}</button>
+            <button onClick={() => setSpoilersVisible((v) => !v)} className="doom-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs text-[#D4DDD5]"><ChevronDown size={14} className={spoilersVisible ? 'rotate-180' : ''} /> {spoilersVisible ? 'Hide spoiler policy' : 'Show spoiler policy'}</button>
             {spoilersVisible && <div className="rounded-xl border border-white/10 bg-[#0D1510] p-5 text-sm leading-relaxed text-[#AAB5AD]">This dossier currently focuses on public announcements and comic-book context. Future trailer observations and post-release plot explanations will be placed behind explicit spoiler warnings and labelled with their source and publication date.</div>}
           </section>
 
@@ -487,7 +487,7 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/10 pt-8">
             <div><p className="text-[10px] uppercase tracking-[.2em] text-[#91B69B]">End of dossier</p><p className="mt-2 text-sm text-[#AAB5AD]">You now know the man behind the mask. Explore the wider multiverse next.</p></div>
-            <button onClick={onBack} className="inline-flex items-center gap-2 rounded-md border border-white/15 px-5 py-3 text-sm text-white hover:bg-white/10">Return to MARVELVERSE <ArrowUpRight size={15} /></button>
+            <button onClick={onBack} className="doom-secondary inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm text-white">Return to MARVELVERSE <ArrowUpRight size={15} /></button>
           </div>
         </div>
       </div>
