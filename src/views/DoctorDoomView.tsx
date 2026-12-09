@@ -19,6 +19,9 @@ import {
 } from 'lucide-react';
 import './doctor-doom-theme.css';
 import gothicBackdrop from '../assets/images/backdrop_gothic_dark_dimension_1795411803622.jpg';
+import astralPortrait from '../assets/images/portrait_astral_sorcerer_1795349852564.jpg';
+import titaniumPortrait from '../assets/images/portrait_titanium_vanguard_1795349998416.jpg';
+import pantherPortrait from '../assets/images/portrait_wakanda_panther_1795358292473.jpg';
 
 type Chapter = {
   title: string;
@@ -231,6 +234,11 @@ export function DoctorDoomView({ onBack }: { onBack: () => void }) {
           <div className="absolute inset-0">
             <img src={gothicBackdrop} alt="" className="w-full h-full object-cover object-center opacity-45" />
             <div className="doom-steam-layer" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
+            <div className="doom-character-floaters" aria-hidden="true">
+              <img src={astralPortrait} alt="" className="doom-character-floater doom-character-floater--one" />
+              <img src={titaniumPortrait} alt="" className="doom-character-floater doom-character-floater--two" />
+              <img src={pantherPortrait} alt="" className="doom-character-floater doom-character-floater--three" />
+            </div>
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,9,6,.98)_0%,rgba(4,9,6,.84)_48%,rgba(4,9,6,.38)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(0deg,#070B09_0%,transparent_44%,rgba(3,7,5,.22)_100%)]" />
             <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 72% 34%, rgba(132,183,145,.34), transparent 2px)', backgroundSize: '34px 34px' }} />
