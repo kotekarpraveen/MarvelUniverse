@@ -82,7 +82,7 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
       const el = target.closest<HTMLElement>('a,button,[role="button"],[data-analytics-event]');
       if (!el) return;
       const label = (el.dataset.analyticsLabel || el.getAttribute('aria-label') || el.textContent || 'interactive_element')
-        .trim().replace(/\\s+/g, ' ').slice(0, 80);
+        .trim().replace(/\s+/g, ' ').slice(0, 80);
       trackEvent(el.dataset.analyticsEvent || 'engagement_click', {
         element_label: label,
         element_type: el.tagName.toLowerCase(),
@@ -118,7 +118,7 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
       const section = entry.target as HTMLElement;
       trackEvent('section_view', {
         section_name: (section.dataset.analyticsSection || section.id || section.querySelector('h1,h2,h3')?.textContent || 'content_section')
-          .trim().replace(/\\s+/g, ' ').slice(0, 80),
+          .trim().replace(/\s+/g, ' ').slice(0, 80),
         page_route: routeKey,
       });
     }), { threshold: 0.45 });
