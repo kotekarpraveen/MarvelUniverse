@@ -66,7 +66,7 @@ type ConsentChoice = 'granted' | 'denied';
 
 function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
   const [consent, setConsent] = useState<ConsentChoice | null>(() => getAnalyticsConsent());
-  const [bannerOpen, setBannerOpen] = useState(() => getAnalyticsConsent() === null);
+  const [bannerOpen, setBannerOpen] = useState(false);
 
   useEffect(() => {
     if (consent !== 'granted') return;
@@ -137,35 +137,35 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
 
   return (
     <div className="fixed bottom-4 left-4 z-[100] max-w-[min(92vw,26rem)] text-sm">
-      {bannerOpen ? (
+      <button
+        type="button"
+        onClick={() => setBannerOpen((open) => !open)}
+        className="rounded-full border border-white/15 bg-[#101522]/90 px-3 py-2 text-[11px] font-medium text-white/75 shadow-lg backdrop-blur-xl transition hover:text-white"
+        aria-label="Open analytics privacy settings"
+        aria-expanded={bannerOpen}
+      >
+        Privacy settings
+      </button>
+      {bannerOpen && (
         <section
           role="dialog"
           aria-label="Analytics privacy choices"
           aria-describedby="analytics-consent-description"
-          className="rounded-2xl border border-white/15 bg-[#101522]/95 p-4 text-white shadow-2xl backdrop-blur-xl"
+          className="mb-3 rounded-2xl border border-white/15 bg-[#101522]/95 p-4 text-white shadow-2xl backdrop-blur-xl"
         >
-          <p className="font-semibold tracking-wide">Your privacy matters</p>
+          <p className="font-semibold tracking-wide">Analytics preferences</p>
           <p id="analytics-consent-description" className="mt-2 text-xs leading-5 text-white/70">
-            Allow optional analytics to help us understand visits and improve MARVELVERSE. Analytics stays off unless you choose to accept. You can change this choice anytime.
+            Optional analytics help us understand visits and improve MARVELVERSE. Analytics stays off unless you choose to accept.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => chooseConsent('granted')} className="rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500">
+            <button type="button" onClick={() => { chooseConsent('granted'); setBannerOpen(false); }} className="rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500">
               Accept analytics
             </button>
-            <button type="button" onClick={() => chooseConsent('denied')} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white/90 transition hover:bg-white/10">
+            <button type="button" onClick={() => { chooseConsent('denied'); setBannerOpen(false); }} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white/90 transition hover:bg-white/10">
               Decline
             </button>
           </div>
         </section>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setBannerOpen(true)}
-          className="rounded-full border border-white/15 bg-[#101522]/90 px-3 py-2 text-[11px] font-medium text-white/75 shadow-lg backdrop-blur-xl transition hover:text-white"
-          aria-label="Open analytics privacy settings"
-        >
-          Privacy settings
-        </button>
       )}
     </div>
   );
