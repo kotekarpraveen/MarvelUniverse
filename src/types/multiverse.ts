@@ -171,6 +171,8 @@ export interface Character {
   universeId: string;
   continuityCategory: ContinuityCategory;
   firstAppearanceMovieId: string;
+  /** Series ID when the character first appears in a television series. */
+  firstAppearanceSeriesId?: string | null;
   firstAppearanceLabel: string;
   role: string;
   summary: string;
