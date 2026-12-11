@@ -598,5 +598,77 @@
     "source": "tmdb",
     "sourceMovieId": "177572",
     "licenseStatus": "authorized-licensed"
+  },
+  {
+    "movieId": "howard-the-duck-1986",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "captain-america-1990",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "generation-x-1996",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "nick-fury-agent-of-shield-1998",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "elektra-2005",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "man-thing-2005",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "punisher-war-zone-2008",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "ghost-rider-spirit-of-vengeance-2012",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
   }
 ]
