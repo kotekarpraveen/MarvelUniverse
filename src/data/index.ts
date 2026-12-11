@@ -389,7 +389,7 @@ export function getMcuChronologyEntries(includeSeries: boolean): McuChronologyEn
   }));
 
   const mcuSeries: McuChronologyEntry[] = includeSeries
-    ? SERIES.map((s) => ({
+    ? SERIES.filter((s) => s.continuityCategory === 'Marvel Cinematic Universe').map((s) => ({
         kind: 'series',
         id: s.id,
         chronologyOrder: s.chronologyOrder,
