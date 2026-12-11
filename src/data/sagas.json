@@ -304,7 +304,7 @@
     "id": "independent-pioneer-era",
     "name": "Blade & Independent Marvel Adaptations",
     "continuityCategory": "Other Marvel Film Continuities",
-    "span": "1998 – 2014 (8 Standalone Realities)",
+    "span": "1986 – 2014 (16 Standalone & Animated Adaptations)",
     "description": "The gothic Blade trilogy that ignited modern superhero cinema alongside standalone pre-MCU dramas (Ang Lee's Hulk, Daredevil, The Punisher, Ghost Rider) and Disney Animation's Marvel-inspired Big Hero 6.",
     "keyThemes": [
       "Nocturnal Pioneers",
@@ -323,15 +323,26 @@
         "focus": "Eric Brooks' war against Deacon Frost, Prague Reapers, and Drake."
       },
       {
-        "name": "Standalone Theatrical & Animated Adaptations (2003 – 2014)",
+        "name": "Standalone TV, Theatrical & Animated Adaptations (1986 – 2014)",
         "movieIds": [
+          "howard-the-duck-1986",
+          "captain-america-1990",
+          "generation-x-1996",
+          "nick-fury-agent-of-shield-1998",
+          "blade-1998",
+          "blade-2-2002",
           "daredevil-2003",
           "hulk-2003",
           "the-punisher-2004",
+          "blade-trinity-2004",
+          "elektra-2005",
+          "man-thing-2005",
           "ghost-rider-2007",
+          "punisher-war-zone-2008",
+          "ghost-rider-spirit-of-vengeance-2012",
           "big-hero-6-2014"
         ],
-        "focus": "Independent Marvel theatrical realities preserved cleanly outside MCU canon."
+        "focus": "Standalone Marvel theatrical releases and television films preserved outside MCU canon."
       }
     ],
     "keyCharacterIds": [
