@@ -35,6 +35,7 @@ const NAV_ITEMS: {
   { label: 'Watch Guide', route: 'timelines', defaultTimelineMode: 'guide' },
   { label: 'Universes', route: 'universes' },
   { label: 'Movies', route: 'movies' },
+  { label: 'Series', route: 'series' },
   { label: 'Characters', route: 'characters' },
   { label: 'Relationship Graph', route: 'relationship-graph' },
   { label: 'Doomsday Prep', route: 'doomsday-prep' },

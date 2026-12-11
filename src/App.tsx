@@ -34,6 +34,7 @@ const UniverseDetailView = lazy(() => import('./views/UniverseDetailView').then(
 const CharacterExplorerView = lazy(() => import('./views/CharacterExplorerView').then((m) => ({ default: m.CharacterExplorerView })));
 const CharacterDetailView = lazy(() => import('./views/CharacterDetailView').then((m) => ({ default: m.CharacterDetailView })));
 const MovieExplorerView = lazy(() => import('./views/MovieExplorerView').then((m) => ({ default: m.MovieExplorerView })));
+const SeriesExplorerView = lazy(() => import('./views/SeriesExplorerView').then((m) => ({ default: m.SeriesExplorerView })));
 const MovieDetailView = lazy(() => import('./views/MovieDetailView').then((m) => ({ default: m.MovieDetailView })));
 const TimelineExplorerView = lazy(() => import('./views/TimelineExplorerView').then((m) => ({ default: m.TimelineExplorerView })));
 const WatchlistView = lazy(() => import('./views/WatchlistView').then((m) => ({ default: m.WatchlistView })));
@@ -1140,6 +1141,10 @@ export default function App() {
           onToggleAudio={handleToggleAudio}
           onOpenWatchGuide={() => navigate({ name: 'timelines', timelineMode: 'guide' })}
         />
+      )}
+
+      {route.name === 'series' && (
+        <SeriesExplorerView initialQuery={route.query} onOpenCharacter={handleOpenCharacterWithTransition} />
       )}
 
       {route.name === 'movie-detail' && (

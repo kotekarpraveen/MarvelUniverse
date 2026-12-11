@@ -30,7 +30,30 @@
       "mister-fantastic",
       "daredevil",
       "yelena-belova",
-      "punisher"
+      "punisher",
+      "bucky-barnes",
+      "sam-wilson",
+      "vision",
+      "kamala-khan",
+      "maya-lopez",
+      "marc-spector",
+      "kate-bishop",
+      "riri-williams",
+      "agatha-harkness",
+      "jessica-jones",
+      "luke-cage",
+      "iron-fist",
+      "groot",
+      "okoye",
+      "wong",
+      "monica-rambeau",
+      "frank-castle",
+      "shuri",
+      "john-walker",
+      "sharon-carter",
+      "wonder-man",
+      "jack-russell",
+      "peggy-carter"
     ],
     "movieIds": [
       "iron-man-2008",
@@ -108,7 +131,10 @@
     "characterIds": [
       "wolverine",
       "deadpool",
-      "professor-x"
+      "professor-x",
+      "david-haller",
+      "lauren-strucker",
+      "andy-strucker"
     ],
     "movieIds": [
       "x-men-2000",
@@ -250,7 +276,12 @@
       "scarlet-witch",
       "doctor-strange",
       "loki",
-      "professor-x"
+      "professor-x",
+      "lunella-lafayette",
+      "devil-dinosaur",
+      "hiro-hamada",
+      "baymax",
+      "modok-character"
     ],
     "movieIds": [
       "fantastic-four-2005",
@@ -290,14 +321,26 @@
     "continuityCategory": "Other Marvel Film Continuities",
     "shortTagline": "The Blade trilogy, pre-MCU standalone classics, and Walt Disney Animation's Big Hero 6.",
     "description": "Before shared cinematic universes became standard—and alongside them—standalone theatrical Marvel adaptations including the Blade trilogy (1998–2004), Ang Lee's Hulk, Daredevil, The Punisher, Ghost Rider, and animated Big Hero 6 forged distinct non-MCU realms.",
-    "eraSpan": "1998 – 2014 (Independent & Animated Realities)",
+    "eraSpan": "1986 – 2014 (Standalone & Animated Adaptations)",
     "canonNote": "Standalone non-MCU continuities maintained strictly separately so historical Marvel cinema is honored without mislabeling it as MCU canon.",
     "featuredCharacterId": "blade",
     "characterIds": [
       "blade",
       "daredevil",
       "hulk",
-      "punisher"
+      "punisher",
+      "daisy-johnson",
+      "phil-coulson",
+      "melinda-may",
+      "leo-fitz",
+      "jemma-simmons",
+      "black-bolt",
+      "medusa",
+      "nico-minoru",
+      "karolina-dean",
+      "alex-wilder",
+      "tandy-bowen",
+      "tyrone-johnson"
     ],
     "movieIds": [
       "blade-1998",
@@ -307,7 +350,23 @@
       "the-punisher-2004",
       "blade-trinity-2004",
       "ghost-rider-2007",
-      "big-hero-6-2014"
+      "big-hero-6-2014",
+      "howard-the-duck-1986",
+      "captain-america-1990",
+      "generation-x-1996",
+      "nick-fury-agent-of-shield-1998",
+      "elektra-2005",
+      "man-thing-2005",
+      "punisher-war-zone-2008",
+      "ghost-rider-spirit-of-vengeance-2012",
+      "ultimate-avengers-2006",
+      "ultimate-avengers-2-2006",
+      "invincible-iron-man-2007",
+      "doctor-strange-sorcerer-supreme-2007",
+      "next-avengers-2008",
+      "hulk-vs-2009",
+      "planet-hulk-2010",
+      "thor-tales-of-asgard-2011"
     ],
     "relatedUniverseIds": [
       "alternate-realities-nexus",

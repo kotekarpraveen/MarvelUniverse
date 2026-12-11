@@ -85,6 +85,7 @@ export type RouteName =
   | 'characters'
   | 'character-detail'
   | 'movies'
+  | 'series'
   | 'movie-detail'
   | 'timelines'
   | 'watchlist'
@@ -108,7 +109,7 @@ export type VisualQuality = 'high' | 'balanced' | 'performance';
 
 export type MovieType = 'live-action' | 'animated';
 
-export type DecadeBucket = '1990s' | '2000s' | '2010s' | '2020s';
+export type DecadeBucket = '1980s' | '1990s' | '2000s' | '2010s' | '2020s';
 
 export interface RouteState {
   name: RouteName;
@@ -171,6 +172,8 @@ export interface Character {
   universeId: string;
   continuityCategory: ContinuityCategory;
   firstAppearanceMovieId: string;
+  /** Series ID when the character first appears in a television series. */
+  firstAppearanceSeriesId?: string | null;
   firstAppearanceLabel: string;
   role: string;
   summary: string;

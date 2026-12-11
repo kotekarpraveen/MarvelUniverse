@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, GitFork, Heart } from 'lucide-react';
 import {
   getCharacterConnections,
   MOVIE_BY_ID,
+  SERIES,
   UNIVERSE_BY_ID,
 } from '../data';
 import {
@@ -39,6 +40,9 @@ export function CharacterDetailView({
     .map((id) => MOVIE_BY_ID[id])
     .filter(Boolean);
   const relationships = getCharacterConnections(character.id);
+  const connectedSeries = SERIES
+    .filter((series) => series.mainCharacterIds.includes(character.id))
+    .sort((a, b) => a.releaseYear - b.releaseYear || a.chronologyOrder - b.chronologyOrder);
 
   return (
     <main className="relative z-10 min-h-screen pt-24 pb-20 px-4 sm:px-8">
@@ -258,6 +262,7 @@ export function CharacterDetailView({
                       )}
                       <div className="space-y-2 max-w-2xl min-w-0">
                         <div className="flex items-center gap-2 text-xs text-[#A8B3C7] font-mono-tabular">
+                          <span className="text-[10px] uppercase tracking-[0.14em] text-[#8B98B0]">Story timeline</span>
                           <span style={{ color: character.accentHex }}>{m.year}</span>
                           <span aria-hidden="true">·</span>
                           <span>{movie?.title ?? m.movieId}</span>
@@ -368,6 +373,75 @@ export function CharacterDetailView({
             )}
           </div>
         </section>
+
+        {/* Connected Television Series */}
+        {connectedSeries.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-3">
+              <div>
+                <h2 className="font-display text-xl text-white tracking-wide">
+                  TV Series Appearances ({connectedSeries.length})
+                </h2>
+                <p className="text-xs text-[#A8B3C7] mt-1">
+                  Television stories featuring {character.name}, with season details and continuity context.
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {connectedSeries.map((series) => {
+                const seriesMovies = series.connectedMovieIds
+                  .map((id) => MOVIE_BY_ID[id])
+                  .filter(Boolean);
+                return (
+                  <article
+                    key={series.id}
+                    className="portal-realm-card p-5 rounded-xl bg-[#070C18]/90 border border-white/10 space-y-3"
+                    style={portalVars(series.accentHex, character.secondaryHex)}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="space-y-1">
+                        <p className="text-[11px] uppercase tracking-[0.16em] text-[#8B98B0]">
+                          {series.releaseYear} · {series.phaseLabel}
+                        </p>
+                        <h3 className="font-display text-lg font-semibold text-white">
+                          {series.title}
+                        </h3>
+                      </div>
+                      <span className="text-xs rounded-full px-2.5 py-1 border border-white/12 bg-white/[0.04] text-[#D5DDEB]">
+                        {series.seasons}
+                      </span>
+                    </div>
+                    <p className="text-sm text-[#C1CCDF] leading-relaxed">
+                      {series.storySummary}
+                    </p>
+                    <div className="text-xs text-[#9AA8C0] space-y-1">
+                      <p><span className="text-[#D5DDEB]">Continuity:</span> {series.continuityCategory}</p>
+                      <p><span className="text-[#D5DDEB]">Timeline:</span> {series.chronologyEra}</p>
+                      <p className="leading-relaxed">{series.chronologyNote}</p>
+                    </div>
+                    {seriesMovies.length > 0 && (
+                      <div className="pt-3 border-t border-white/10 space-y-2">
+                        <p className="text-[11px] uppercase tracking-[0.14em] text-[#8B98B0]">Connected films</p>
+                        <div className="flex flex-wrap gap-2">
+                          {seriesMovies.map((movie) => (
+                            <button
+                              key={movie.id}
+                              type="button"
+                              onClick={() => onOpenMovie(movie.id)}
+                              className="text-xs px-2.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.04] text-[#D5DDEB] hover:text-white hover:border-[#38BDF8]/50 transition-colors"
+                            >
+                              {movie.title}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Connected Filmography Strip with 2:3 Posters */}
         <section className="space-y-4">

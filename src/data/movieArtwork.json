@@ -598,5 +598,149 @@
     "source": "tmdb",
     "sourceMovieId": "177572",
     "licenseStatus": "authorized-licensed"
+  },
+  {
+    "movieId": "howard-the-duck-1986",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "captain-america-1990",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "generation-x-1996",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "nick-fury-agent-of-shield-1998",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "elektra-2005",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "man-thing-2005",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "punisher-war-zone-2008",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "ghost-rider-spirit-of-vengeance-2012",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "No verified licensed poster/backdrop is attached yet. The title is listed with a neutral fallback until artwork is verified and properly attributed."
+  },
+  {
+    "movieId": "ultimate-avengers-2006",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting verified, correctly attributed licensed poster and backdrop. Do not substitute artwork from another title."
+  },
+  {
+    "movieId": "ultimate-avengers-2-2006",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting verified, correctly attributed licensed poster and backdrop. Do not substitute artwork from another title."
+  },
+  {
+    "movieId": "invincible-iron-man-2007",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting verified, correctly attributed licensed poster and backdrop. Do not substitute artwork from another title."
+  },
+  {
+    "movieId": "doctor-strange-sorcerer-supreme-2007",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting verified, correctly attributed licensed poster and backdrop. Do not substitute artwork from another title."
+  },
+  {
+    "movieId": "next-avengers-2008",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting verified, correctly attributed licensed poster and backdrop. Do not substitute artwork from another title."
+  },
+  {
+    "movieId": "hulk-vs-2009",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting verified, correctly attributed licensed poster and backdrop. Do not substitute artwork from another title."
+  },
+  {
+    "movieId": "planet-hulk-2010",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting verified, correctly attributed licensed poster and backdrop. Do not substitute artwork from another title."
+  },
+  {
+    "movieId": "thor-tales-of-asgard-2011",
+    "posterPath": null,
+    "backdropPath": null,
+    "source": null,
+    "sourceMovieId": null,
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting verified, correctly attributed licensed poster and backdrop. Do not substitute artwork from another title."
   }
 ]

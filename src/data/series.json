@@ -7,30 +7,44 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Four",
-    "chronologyOrder": 23.2,
+    "chronologyOrder": 25,
     "chronologyEra": "Late 2023 · Westview Anomaly",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Begins three weeks after the Battle of Earth in Avengers: Endgame and directly sets up Doctor Strange in the Multiverse of Madness and The Marvels.",
     "storySummary": "Overwhelmed by grief after Endgame, Wanda Maximoff unconsciously creates a sitcom-shaped Chaos Magic reality around Westview, New Jersey, awakening as the Scarlet Witch.",
-    "mainCharacterIds": ["scarlet-witch"],
-    "connectedMovieIds": ["avengers-endgame-2019", "doctor-strange-multiverse-of-madness-2022", "the-marvels-2023"],
+    "mainCharacterIds": [
+      "scarlet-witch",
+      "vision",
+      "monica-rambeau"
+    ],
+    "connectedMovieIds": [
+      "avengers-endgame-2019",
+      "doctor-strange-multiverse-of-madness-2022",
+      "the-marvels-2023"
+    ],
     "accentHex": "#C81E3A"
   },
   {
     "id": "series-loki",
-    "title": "Loki",
+    "title": "Loki — Season 1",
     "releaseYear": 2021,
-    "seasons": "2 Seasons (12 Episodes)",
+    "seasons": "1 Season (6 Episodes)",
     "universeId": "alternate-realities-nexus",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Four & Five",
-    "chronologyOrder": 23.3,
+    "chronologyOrder": 24,
     "chronologyEra": "Outside Linear Time · TVA & Citadel",
     "chronologyConfidence": "disputed",
-    "chronologyNote": "Follows the 2012 Endgame variant directly outside normal time; its Season 1 finale frees the multiverse, enabling Phase Four–Six crossovers.",
+    "chronologyNote": "Season 1 follows the 2012 variant who escaped during the events of The Avengers; the TVA operates outside linear time.",
     "storySummary": "Captured by the Time Variance Authority after escaping 2012 New York with the Tesseract, Loki uncovers the truth behind the Sacred Timeline and ultimately weaves the multiverse into a living tree.",
-    "mainCharacterIds": ["loki"],
-    "connectedMovieIds": ["avengers-endgame-2019", "ant-man-quantumania-2023", "deadpool-and-wolverine-2024"],
+    "mainCharacterIds": [
+      "loki"
+    ],
+    "connectedMovieIds": [
+      "avengers-endgame-2019",
+      "ant-man-quantumania-2023",
+      "deadpool-and-wolverine-2024"
+    ],
     "accentHex": "#10B981"
   },
   {
@@ -41,13 +55,19 @@
     "universeId": "alternate-realities-nexus",
     "continuityCategory": "Alternate Realities & Crossovers",
     "phaseLabel": "Phase Four & Five (Animated)",
-    "chronologyOrder": 23.4,
+    "chronologyOrder": 24.2,
     "chronologyEra": "Branching Multiverse · Watcher's Vantage",
     "chronologyConfidence": "disputed",
     "chronologyNote": "Animated anthology spanning divergent timelines after the fracturing of the Sacred Timeline.",
     "storySummary": "Observed by the Watcher, pivotal MCU moments diverge into alternate realities featuring Captain Carter, Star-Lord T'Challa, and Strange Supreme.",
-    "mainCharacterIds": ["doctor-strange", "captain-america", "black-panther"],
-    "connectedMovieIds": ["doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "doctor-strange",
+      "captain-america",
+      "black-panther"
+    ],
+    "connectedMovieIds": [
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "accentHex": "#9333EA"
   },
   {
@@ -58,13 +78,21 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Four",
-    "chronologyOrder": 23.6,
+    "chronologyOrder": 27,
     "chronologyEra": "Spring 2024 · Inheriting the Shield",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set six months after Endgame; establishes Sam Wilson as Captain America ahead of Captain America: Brave New World and introduces U.S. Agent ahead of Thunderbolts*.",
     "storySummary": "Grappling with Steve Rogers' legacy, Sam Wilson and Bucky Barnes confront the Flag Smashers and John Walker before Sam steps fully into the mantle of Captain America.",
-    "mainCharacterIds": ["captain-america"],
-    "connectedMovieIds": ["avengers-endgame-2019", "captain-america-brave-new-world-2025", "thunderbolts-2025"],
+    "mainCharacterIds": [
+      "captain-america",
+      "sam-wilson",
+      "bucky-barnes"
+    ],
+    "connectedMovieIds": [
+      "avengers-endgame-2019",
+      "captain-america-brave-new-world-2025",
+      "thunderbolts-2025"
+    ],
     "accentHex": "#38BDF8"
   },
   {
@@ -75,13 +103,21 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Four",
-    "chronologyOrder": 27.5,
+    "chronologyOrder": 32,
     "chronologyEra": "December 2024 · New York Holiday",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set in December 2024 immediately overlapping the epilogue of Spider-Man: No Way Home; introduces Kate Bishop and bridges Yelena Belova's post-Black Widow arc.",
     "storySummary": "Trying to make it home for Christmas, Clint Barton mentors young archer Kate Bishop while confronting ghosts of his Ronin past, Yelena Belova, and Wilson Fisk.",
-    "mainCharacterIds": ["hawkeye", "black-widow"],
-    "connectedMovieIds": ["avengers-endgame-2019", "black-widow-2021", "spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "hawkeye",
+      "kate-bishop",
+      "maya-lopez"
+    ],
+    "connectedMovieIds": [
+      "avengers-endgame-2019",
+      "black-widow-2021",
+      "spider-man-no-way-home-2021"
+    ],
     "accentHex": "#A855F7"
   },
   {
@@ -92,13 +128,17 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Four",
-    "chronologyOrder": 28.5,
+    "chronologyOrder": 33,
     "chronologyEra": "Spring 2025 · Egyptian Pantheon",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Placed in spring 2025 in Marvel Studios' official chronology, largely self-contained within supernatural MCU lore.",
     "storySummary": "Mild-mannered museum employee Steven Grant discovers he shares a body with mercenary Marc Spector, avatar of Egyptian moon god Khonshu.",
-    "mainCharacterIds": [],
-    "connectedMovieIds": ["doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "marc-spector"
+    ],
+    "connectedMovieIds": [
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "accentHex": "#E2E8F0"
   },
   {
@@ -109,13 +149,18 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Four",
-    "chronologyOrder": 29.5,
+    "chronologyOrder": 37,
     "chronologyEra": "Autumn 2025 · Jersey City",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Concludes with Kamala Khan swapping places with Carol Danvers directly leading into The Marvels.",
     "storySummary": "Jersey City teenager and Avengers superfan Kamala Khan unlocks cosmic hard-light powers through a family bangle linked to the Noor dimension and her mutant heritage.",
-    "mainCharacterIds": ["captain-marvel"],
-    "connectedMovieIds": ["the-marvels-2023"],
+    "mainCharacterIds": [
+      "kamala-khan",
+      "captain-marvel"
+    ],
+    "connectedMovieIds": [
+      "the-marvels-2023"
+    ],
     "accentHex": "#F59E0B"
   },
   {
@@ -126,13 +171,19 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Four",
-    "chronologyOrder": 29.8,
+    "chronologyOrder": 36,
     "chronologyEra": "2025 · Superhuman Law Division",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Features Bruce Banner, Wong, Emil Blonsky, and Matt Murdock (Daredevil), bridging Phase Four street and cosmic threads.",
     "storySummary": "After cross-contamination with her cousin Bruce Banner's gamma blood, attorney Jennifer Walters leads a superhuman law division while clashing and teaming with Daredevil.",
-    "mainCharacterIds": ["hulk", "daredevil"],
-    "connectedMovieIds": ["the-incredible-hulk-2008", "shang-chi-2021"],
+    "mainCharacterIds": [
+      "hulk",
+      "daredevil"
+    ],
+    "connectedMovieIds": [
+      "the-incredible-hulk-2008",
+      "shang-chi-2021"
+    ],
     "accentHex": "#34D399"
   },
   {
@@ -143,13 +194,18 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Five",
-    "chronologyOrder": 32.5,
+    "chronologyOrder": 44,
     "chronologyEra": "Late 2026 · Skrull Insurgency",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set prior to Nick Fury's orbital command in The Marvels.",
     "storySummary": "Nick Fury returns to Earth to uncover a covert faction of shapeshifting Skrulls led by Gravik infiltrating global leadership.",
-    "mainCharacterIds": ["nick-fury"],
-    "connectedMovieIds": ["captain-marvel-2019", "the-marvels-2023"],
+    "mainCharacterIds": [
+      "nick-fury"
+    ],
+    "connectedMovieIds": [
+      "captain-marvel-2019",
+      "the-marvels-2023"
+    ],
     "accentHex": "#94A3B8"
   },
   {
@@ -160,13 +216,18 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Five",
-    "chronologyOrder": 29.2,
+    "chronologyOrder": 35,
     "chronologyEra": "May 2025 · Oklahoma Homecoming",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set five months after Hawkeye; launches the Marvel Spotlight street-level banner.",
     "storySummary": "Pursued by Wilson Fisk's criminal empire, Maya Lopez returns to her Choctaw hometown in Oklahoma to confront her past and awaken ancestral strength.",
-    "mainCharacterIds": ["daredevil"],
-    "connectedMovieIds": ["spider-man-no-way-home-2021"],
+    "mainCharacterIds": [
+      "maya-lopez",
+      "daredevil"
+    ],
+    "connectedMovieIds": [
+      "spider-man-no-way-home-2021"
+    ],
     "accentHex": "#C81E3A"
   },
   {
@@ -177,13 +238,18 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Five",
-    "chronologyOrder": 34.5,
+    "chronologyOrder": 47,
     "chronologyEra": "2026 · The Witches' Road",
     "chronologyConfidence": "confirmed",
     "chronologyNote": "Set three years after WandaVision, continuing the Maximoff mystical lineage.",
     "storySummary": "Freed from Wanda Maximoff's spell in Westview, powerless witch Agatha Harkness assembles a desperate coven with a mysterious teenager to walk the legendary Witches' Road.",
-    "mainCharacterIds": ["scarlet-witch"],
-    "connectedMovieIds": ["doctor-strange-multiverse-of-madness-2022"],
+    "mainCharacterIds": [
+      "agatha-harkness",
+      "scarlet-witch"
+    ],
+    "connectedMovieIds": [
+      "doctor-strange-multiverse-of-madness-2022"
+    ],
     "accentHex": "#9333EA"
   },
   {
@@ -194,13 +260,950 @@
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Five",
-    "chronologyOrder": 35.5,
+    "chronologyOrder": 48,
     "chronologyEra": "2026 – 2027 · Hell's Kitchen",
     "chronologyConfidence": "approximate",
     "chronologyNote": "Integrates Matt Murdock and Mayor Wilson Fisk directly into contemporary Phase Five MCU New York.",
     "storySummary": "Blind attorney Matt Murdock fights for justice in New York's courts and shadows as former crime boss Wilson Fisk pursues political power as Mayor.",
-    "mainCharacterIds": ["daredevil"],
-    "connectedMovieIds": ["spider-man-no-way-home-2021", "thunderbolts-2025"],
+    "mainCharacterIds": [
+      "daredevil",
+      "punisher"
+    ],
+    "connectedMovieIds": [
+      "spider-man-no-way-home-2021",
+      "thunderbolts-2025"
+    ],
     "accentHex": "#C81E3A"
+  },
+  {
+    "id": "series-eyes-of-wakanda",
+    "title": "Eyes of Wakanda",
+    "releaseYear": 2025,
+    "seasons": "1 Season (4 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Five & Six",
+    "chronologyOrder": 0.5,
+    "chronologyEra": "1260 BCE–1896 · Wakandan history",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Anthology spans multiple historical eras; Disney+ places it first in the complete MCU timeline.",
+    "storySummary": "Wakandan War Dogs retrieve stolen vibranium artifacts across centuries.",
+    "mainCharacterIds": [
+      "black-panther",
+      "okoye"
+    ],
+    "connectedMovieIds": [
+      "black-panther-2018",
+      "black-panther-wakanda-forever-2022"
+    ],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-agent-carter",
+    "title": "Agent Carter",
+    "releaseYear": 2015,
+    "seasons": "2 Seasons (18 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Legacy MCU / Marvel Television",
+    "chronologyOrder": 1.5,
+    "chronologyEra": "1946 · Post-war SSR",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "The television series follows Peggy Carter after World War II; placed between The First Avenger and Captain Marvel.",
+    "storySummary": "Peggy Carter continues her work for the Strategic Scientific Reserve after World War II.",
+    "mainCharacterIds": [
+      "captain-america",
+      "peggy-carter"
+    ],
+    "connectedMovieIds": [
+      "captain-america-the-first-avenger-2011"
+    ],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-i-am-groot",
+    "title": "I Am Groot",
+    "releaseYear": 2022,
+    "seasons": "2 Seasons (10 Shorts)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Four",
+    "chronologyOrder": 12.5,
+    "chronologyEra": "After Guardians of the Galaxy Vol. 2",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "I Am Groot expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "groot"
+    ],
+    "connectedMovieIds": [
+      "guardians-of-the-galaxy-2014",
+      "guardians-of-the-galaxy-vol-2-2017",
+      "guardians-of-the-galaxy-vol-3-2023"
+    ],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-daredevil",
+    "title": "Daredevil",
+    "releaseYear": 2015,
+    "seasons": "3 Seasons (39 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Legacy MCU / Marvel Television",
+    "chronologyOrder": 12.6,
+    "chronologyEra": "Mid-2010s · Hell's Kitchen",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "Daredevil expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "daredevil",
+      "punisher"
+    ],
+    "connectedMovieIds": [
+      "spider-man-no-way-home-2021"
+    ],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-jessica-jones",
+    "title": "Jessica Jones",
+    "releaseYear": 2015,
+    "seasons": "3 Seasons (39 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Legacy MCU / Marvel Television",
+    "chronologyOrder": 12.7,
+    "chronologyEra": "Mid-2010s · New York",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "Jessica Jones expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "jessica-jones"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-luke-cage",
+    "title": "Luke Cage",
+    "releaseYear": 2016,
+    "seasons": "2 Seasons (26 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Legacy MCU / Marvel Television",
+    "chronologyOrder": 14.1,
+    "chronologyEra": "Mid-2010s · Harlem",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "Luke Cage expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "luke-cage"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-iron-fist",
+    "title": "Iron Fist",
+    "releaseYear": 2017,
+    "seasons": "2 Seasons (23 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Legacy MCU / Marvel Television",
+    "chronologyOrder": 14.2,
+    "chronologyEra": "Mid-2010s · New York",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "Iron Fist expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "iron-fist"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-defenders",
+    "title": "The Defenders",
+    "releaseYear": 2017,
+    "seasons": "1 Season (8 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Legacy MCU / Marvel Television",
+    "chronologyOrder": 14.3,
+    "chronologyEra": "Mid-2010s · New York",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "The Defenders expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "daredevil",
+      "jessica-jones",
+      "luke-cage",
+      "iron-fist"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-punisher",
+    "title": "The Punisher",
+    "releaseYear": 2017,
+    "seasons": "2 Seasons (26 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Legacy MCU / Marvel Television",
+    "chronologyOrder": 17.5,
+    "chronologyEra": "After Daredevil Season 2 · New York",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "The Punisher expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "punisher"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-werewolf-by-night",
+    "title": "Werewolf by Night",
+    "releaseYear": 2022,
+    "seasons": "Special Presentation",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Four",
+    "chronologyOrder": 40,
+    "chronologyEra": "2025 · Bloodstone hunt",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "Werewolf by Night expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "jack-russell"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-guardians-holiday-special",
+    "title": "The Guardians of the Galaxy Holiday Special",
+    "releaseYear": 2022,
+    "seasons": "Special Presentation",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Four",
+    "chronologyOrder": 41,
+    "chronologyEra": "Christmas 2025 · Knowhere",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "The Guardians of the Galaxy Holiday Special expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "star-lord",
+      "groot"
+    ],
+    "connectedMovieIds": [
+      "guardians-of-the-galaxy-vol-3-2023"
+    ],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-ironheart",
+    "title": "Ironheart",
+    "releaseYear": 2025,
+    "seasons": "1 Season (6 Episodes)",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Five & Six",
+    "chronologyOrder": 39,
+    "chronologyEra": "2025 · Chicago and technology",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "Ironheart expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "riri-williams"
+    ],
+    "connectedMovieIds": [
+      "black-panther-wakanda-forever-2022"
+    ],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-wonder-man",
+    "title": "Wonder Man",
+    "releaseYear": 2026,
+    "seasons": "1 Season",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Five & Six",
+    "chronologyOrder": 52,
+    "chronologyEra": "2026–2027 · Hollywood",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "Wonder Man expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "wonder-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-punisher-one-last-kill",
+    "title": "The Punisher: One Last Kill",
+    "releaseYear": 2026,
+    "seasons": "Special Presentation",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Five & Six",
+    "chronologyOrder": 53,
+    "chronologyEra": "2027 · Frank Castle's next chapter",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "The Punisher: One Last Kill expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "punisher"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-visionquest",
+    "title": "VisionQuest",
+    "releaseYear": 2026,
+    "seasons": "1 Season",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Five & Six",
+    "chronologyOrder": 54,
+    "chronologyEra": "After Agatha All Along · White Vision",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "Disney+ complete MCU story-order placement checked December 2026; episode-level overlaps remain approximate.",
+    "storySummary": "VisionQuest expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "vision"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-marvel-zombies",
+    "title": "Marvel Zombies",
+    "releaseYear": 2025,
+    "seasons": "1 Season (Animated)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Phase Five & Six",
+    "chronologyOrder": 24.3,
+    "chronologyEra": "Alternate reality · Zombie multiverse",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "Alternate-universe animated story; excluded from linear MCU chronology.",
+    "storySummary": "Marvel Zombies expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-x-men-97",
+    "title": "X-Men '97",
+    "releaseYear": 2024,
+    "seasons": "1 Season (10 Episodes)",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Phase Five & Six",
+    "chronologyOrder": 60,
+    "chronologyEra": "Animated X-Men continuity",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "Animated continuation of the 1990s X-Men series; not the MCU's Earth-616 chronology.",
+    "storySummary": "X-Men '97 expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-your-friendly-neighborhood-spider-man",
+    "title": "Your Friendly Neighborhood Spider-Man",
+    "releaseYear": 2025,
+    "seasons": "1 Season (10 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Phase Five & Six",
+    "chronologyOrder": 61,
+    "chronologyEra": "Alternate Spider-Man reality",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "Alternate-universe Spider-Man story; excluded from linear MCU chronology.",
+    "storySummary": "Your Friendly Neighborhood Spider-Man expands the Marvel story through its featured characters and connected events.",
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-loki-season-2",
+    "title": "Loki — Season 2",
+    "releaseYear": 2023,
+    "seasons": "1 Season (6 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Four & Five",
+    "chronologyOrder": 45.5,
+    "chronologyEra": "TVA · Outside linear time · Season 2",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "Season 2 is placed after The Marvels in Disney+'s complete timeline ordering; events occur outside ordinary linear time.",
+    "storySummary": "Loki and the TVA confront the collapsing branches of the multiverse as Loki searches for a way to save the timelines.",
+    "mainCharacterIds": [
+      "loki"
+    ],
+    "connectedMovieIds": [
+      "avengers-endgame-2019",
+      "ant-man-quantumania-2023",
+      "the-marvels-2023",
+      "deadpool-and-wolverine-2024"
+    ],
+    "accentHex": "#10B981"
+  },
+  {
+    "id": "series-agents-of-shield",
+    "title": "Agents of S.H.I.E.L.D.",
+    "releaseYear": 2013,
+    "seasons": "7 Seasons (136 Episodes)",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "An elite S.H.I.E.L.D. team investigates extraordinary threats and the hidden world of espionage.",
+    "mainCharacterIds": [
+      "nick-fury",
+      "daisy-johnson",
+      "phil-coulson",
+      "melinda-may",
+      "leo-fitz",
+      "jemma-simmons"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-inhumans",
+    "title": "Marvel's Inhumans",
+    "releaseYear": 2017,
+    "seasons": "1 Season (8 Episodes)",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "The Inhuman royal family is forced from Attilan and must find a way to reclaim its future.",
+    "mainCharacterIds": [
+      "black-bolt",
+      "medusa"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-runaways",
+    "title": "Marvel's Runaways",
+    "releaseYear": 2017,
+    "seasons": "3 Seasons (33 Episodes)",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Six teenagers discover their parents belong to a secret criminal organization and uncover their own powers.",
+    "mainCharacterIds": [
+      "nico-minoru",
+      "karolina-dean",
+      "alex-wilder"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-cloak-and-dagger",
+    "title": "Cloak & Dagger",
+    "releaseYear": 2018,
+    "seasons": "2 Seasons (20 Episodes)",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Tandy Bowen and Tyrone Johnson discover complementary light and dark powers after a shared childhood tragedy.",
+    "mainCharacterIds": [
+      "tandy-bowen",
+      "tyrone-johnson"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-helstrom",
+    "title": "Helstrom",
+    "releaseYear": 2020,
+    "seasons": "1 Season (10 Episodes)",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Daimon and Ana Helstrom confront supernatural threats and their family's dark legacy.",
+    "mainCharacterIds": [],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-legion",
+    "title": "Legion",
+    "releaseYear": 2017,
+    "seasons": "3 Seasons (27 Episodes)",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "David Haller, a mutant diagnosed with schizophrenia, discovers that his extraordinary experiences may be real.",
+    "mainCharacterIds": [
+      "professor-x",
+      "david-haller"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-the-gifted",
+    "title": "The Gifted",
+    "releaseYear": 2017,
+    "seasons": "2 Seasons (29 Episodes)",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "A family goes on the run after their children manifest mutant abilities in a world hostile to mutants.",
+    "mainCharacterIds": [
+      "lauren-strucker",
+      "andy-strucker"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-blade-the-series",
+    "title": "Blade: The Series",
+    "releaseYear": 2006,
+    "seasons": "1 Season (12 Episodes)",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Vampire hunter Blade battles the House of Chthon and other supernatural enemies.",
+    "mainCharacterIds": [
+      "blade"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-amazing-spider-man-tv",
+    "title": "The Amazing Spider-Man (1977)",
+    "releaseYear": 1977,
+    "seasons": "2 Seasons (13 Episodes)",
+    "universeId": "spider-continuities",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "The live-action television adventures of Peter Parker as Spider-Man.",
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-incredible-hulk-tv",
+    "title": "The Incredible Hulk (1977)",
+    "releaseYear": 1977,
+    "seasons": "5 Seasons (80 Episodes)",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Dr. David Banner travels in search of a cure while struggling with his transformations into the Hulk.",
+    "mainCharacterIds": [
+      "hulk"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-marvel-super-heroes-1966",
+    "title": "The Marvel Super Heroes",
+    "releaseYear": 1966,
+    "seasons": "1 Series (65 Segments)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "A landmark 1960s animated anthology featuring Captain America, Iron Man, Thor, Hulk and Sub-Mariner.",
+    "mainCharacterIds": [],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-spider-man-1967",
+    "title": "Spider-Man (1967)",
+    "releaseYear": 1967,
+    "seasons": "2 Seasons (52 Episodes)",
+    "universeId": "spider-continuities",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "The classic animated adventures of Peter Parker, including the series that introduced its famous theme song.",
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-fantastic-four-1967",
+    "title": "Fantastic Four (1967)",
+    "releaseYear": 1967,
+    "seasons": "1 Season (20 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "The first animated television adaptation of Marvel's Fantastic Four.",
+    "mainCharacterIds": [],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-x-men-animated-series",
+    "title": "X-Men: The Animated Series",
+    "releaseYear": 1992,
+    "seasons": "5 Seasons (76 Episodes)",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "The X-Men defend a world that fears and distrusts mutants.",
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-spider-man-1994",
+    "title": "Spider-Man: The Animated Series",
+    "releaseYear": 1994,
+    "seasons": "5 Seasons (65 Episodes)",
+    "universeId": "spider-continuities",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Peter Parker balances life in New York with his responsibilities as Spider-Man.",
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-iron-man-1994",
+    "title": "Iron Man (1994)",
+    "releaseYear": 1994,
+    "seasons": "2 Seasons (26 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Tony Stark leads Force Works and battles threats using advanced armor.",
+    "mainCharacterIds": [
+      "iron-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-fantastic-four-1994",
+    "title": "Fantastic Four (1994)",
+    "releaseYear": 1994,
+    "seasons": "2 Seasons (26 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Animated adventures of Reed Richards, Sue Storm, Johnny Storm and Ben Grimm.",
+    "mainCharacterIds": [],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-x-men-evolution",
+    "title": "X-Men: Evolution",
+    "releaseYear": 2000,
+    "seasons": "4 Seasons (52 Episodes)",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "A younger generation of mutants learns to control their powers while facing growing threats.",
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-spectacular-spider-man",
+    "title": "The Spectacular Spider-Man",
+    "releaseYear": 2008,
+    "seasons": "2 Seasons (26 Episodes)",
+    "universeId": "spider-continuities",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "A young Peter Parker faces iconic enemies while balancing school, friendships and heroism.",
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-wolverine-x-men",
+    "title": "Wolverine and the X-Men",
+    "releaseYear": 2009,
+    "seasons": "1 Season (26 Episodes)",
+    "universeId": "xmen-earth-10005",
+    "continuityCategory": "X-Men Film Continuity",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Wolverine reunites the scattered X-Men after a catastrophic future vision.",
+    "mainCharacterIds": [
+      "wolverine",
+      "professor-x"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-avengers-earths-mightiest-heroes",
+    "title": "The Avengers: Earth's Mightiest Heroes",
+    "releaseYear": 2010,
+    "seasons": "2 Seasons (52 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Marvel's classic animated Avengers team faces a coordinated wave of supervillain threats.",
+    "mainCharacterIds": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "hulk",
+      "black-widow",
+      "hawkeye"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-ultimate-spider-man",
+    "title": "Ultimate Spider-Man",
+    "releaseYear": 2012,
+    "seasons": "4 Seasons (104 Episodes)",
+    "universeId": "spider-continuities",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Peter Parker trains with S.H.I.E.L.D. while learning to work with a team of young heroes.",
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-guardians-of-the-galaxy-animated",
+    "title": "Guardians of the Galaxy (2015)",
+    "releaseYear": 2015,
+    "seasons": "3 Seasons (78 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "The animated Guardians travel across the cosmos protecting the galaxy from powerful enemies.",
+    "mainCharacterIds": [
+      "star-lord",
+      "groot"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-spider-man-2017",
+    "title": "Marvel's Spider-Man (2017)",
+    "releaseYear": 2017,
+    "seasons": "3 Seasons (58 Episodes)",
+    "universeId": "spider-continuities",
+    "continuityCategory": "Spider-Man Film Continuities",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "A new animated take on Peter Parker's early years as Spider-Man.",
+    "mainCharacterIds": [
+      "spider-man"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-big-hero-6-series",
+    "title": "Big Hero 6: The Series",
+    "releaseYear": 2017,
+    "seasons": "3 Seasons (56 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Hiro, Baymax and their friends continue protecting San Fransokyo.",
+    "mainCharacterIds": [
+      "hiro-hamada",
+      "baymax"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-modok",
+    "title": "M.O.D.O.K.",
+    "releaseYear": 2021,
+    "seasons": "1 Season (10 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "A stop-motion adult animated comedy following the megalomaniacal supervillain M.O.D.O.K.",
+    "mainCharacterIds": [
+      "modok-character"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-hit-monkey",
+    "title": "Hit-Monkey",
+    "releaseYear": 2021,
+    "seasons": "2 Seasons (20 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "A Japanese macaque assassin teams up with the ghost of an American hitman.",
+    "mainCharacterIds": [],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
+  },
+  {
+    "id": "series-moon-girl-devil-dinosaur",
+    "title": "Moon Girl and Devil Dinosaur",
+    "releaseYear": 2023,
+    "seasons": "2 Seasons (30 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Alternate Realities & Crossovers",
+    "phaseLabel": "Legacy / Standalone Marvel Television",
+    "chronologyOrder": 0,
+    "chronologyEra": "Separate continuity · release order only",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
+    "storySummary": "Teen genius Lunella Lafayette and Devil Dinosaur protect New York's Lower East Side.",
+    "mainCharacterIds": [
+      "lunella-lafayette",
+      "devil-dinosaur"
+    ],
+    "connectedMovieIds": [],
+    "accentHex": "#64748B"
   }
 ]
