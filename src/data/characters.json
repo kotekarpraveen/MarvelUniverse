@@ -1611,7 +1611,7 @@
     "alias": "Matthew Michael 'Matt' Murdock",
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
-    "firstAppearanceMovieId": "daredevil-2003",
+    "firstAppearanceMovieId": "",
     "firstAppearanceLabel": "Daredevil (2015 series; MCU continuity)",
     "role": "The Man Without Fear · Hell's Kitchen Guardian",
     "summary": "Defense attorney by day and radar-sensed vigilante by night, Matt Murdock spans both 2003's standalone theatrical adaptation (Earth-701306) and the MCU's street-level legal and heroic frontier.",
@@ -1857,8 +1857,7 @@
     "imageAlt": "Editorial placeholder for Sam Wilson",
     "portraitPath": null,
     "portrayedBy": null,
-    "artworkSourcePersonId": null,
-    "firstAppearanceSeriesId": "series-falcon-winter-soldier"
+    "artworkSourcePersonId": null
   },
   {
     "id": "vision",
@@ -1891,8 +1890,7 @@
     "imageAlt": "Editorial placeholder for Vision",
     "portraitPath": null,
     "portrayedBy": null,
-    "artworkSourcePersonId": null,
-    "firstAppearanceSeriesId": "series-wandavision"
+    "artworkSourcePersonId": null
   },
   {
     "id": "kamala-khan",
@@ -1900,7 +1898,7 @@
     "alias": "Ms. Marvel",
     "universeId": "mcu-earth-199999",
     "continuityCategory": "Marvel Cinematic Universe",
-    "firstAppearanceMovieId": "the-marvels-2023",
+    "firstAppearanceMovieId": "",
     "firstAppearanceLabel": "Ms. Marvel (2022 series)",
     "role": "A Jersey City teenager who discovers extraordinary powers and a connection to her family's history.",
     "summary": "A Jersey City teenager who discovers extraordinary powers and a connection to her family's history.",
@@ -2040,8 +2038,7 @@
     "imageAlt": "Editorial placeholder for Riri Williams",
     "portraitPath": null,
     "portrayedBy": null,
-    "artworkSourcePersonId": null,
-    "firstAppearanceSeriesId": "series-ironheart"
+    "artworkSourcePersonId": null
   },
   {
     "id": "agatha-harkness",
@@ -2294,8 +2291,7 @@
     "imageAlt": "Editorial placeholder for Monica Rambeau",
     "portraitPath": null,
     "portrayedBy": null,
-    "artworkSourcePersonId": null,
-    "firstAppearanceSeriesId": "series-wandavision"
+    "artworkSourcePersonId": null
   },
   {
     "id": "frank-castle",
@@ -2421,8 +2417,7 @@
     "imageAlt": "Editorial placeholder for Sharon Carter",
     "portraitPath": null,
     "portrayedBy": null,
-    "artworkSourcePersonId": null,
-    "firstAppearanceSeriesId": "series-falcon-winter-soldier"
+    "artworkSourcePersonId": null
   },
   {
     "id": "wonder-man",
@@ -2481,5 +2476,35 @@
     "portrayedBy": null,
     "artworkSourcePersonId": null,
     "firstAppearanceSeriesId": "series-werewolf-by-night"
+  },
+  {
+    "id": "peggy-carter",
+    "name": "Peggy Carter",
+    "alias": "Margaret Elizabeth Carter / Agent Carter",
+    "universeId": "mcu-earth-199999",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "firstAppearanceMovieId": "captain-america-the-first-avenger-2011",
+    "firstAppearanceLabel": "Captain America: The First Avenger (2011)",
+    "role": "Strategic Scientific Reserve agent and founding S.H.I.E.L.D. figure.",
+    "summary": "A resourceful intelligence officer who helped shape the Strategic Scientific Reserve and the early history of S.H.I.E.L.D.",
+    "portraitUrl": "",
+    "artworkType": "original-placeholder",
+    "artworkCreditNote": "No verified actor portrait is attached. A neutral fallback is shown until a verified, properly attributed portrait is available.",
+    "accentHex": "#C9A66B",
+    "secondaryHex": "#E2B76E",
+    "environmentPreset": "earth-metropolis",
+    "connectedMovieIds": [
+      "captain-america-the-first-avenger-2011"
+    ],
+    "storyArcs": [],
+    "alternateVersions": [],
+    "milestones": [],
+    "heroBackdropUrl": "",
+    "artworkSource": "Awaiting verified portrait",
+    "artworkLicenseStatus": "awaiting-licensed-key-art",
+    "imageAlt": "Editorial placeholder for Peggy Carter",
+    "portraitPath": null,
+    "portrayedBy": null,
+    "artworkSourcePersonId": null
   }
 ]
