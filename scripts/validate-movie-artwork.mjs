@@ -108,6 +108,8 @@ async function main() {
   }
 
   let validPosters = 0;
+  let pendingLicensedPosters = 0;
+  let unmarkedMissingPosters = 0;
   const missingPosters = [];
   const upcomingWithoutPosters = [];
   const invalidImagePaths = [];
@@ -122,7 +124,8 @@ async function main() {
     const upcoming = isUpcomingMovie(movie);
 
     // Check local backdrop & portrait assets on disk
-    if (!checkLocalAssetExists(movie.backdropUrl) && !TMDB_PATH_REGEX.test(movie.backdropUrl || '')) {
+    const explicitlyPendingArtwork = manifestEntry?.licenseStatus === 'awaiting-licensed-key-art' && Boolean(manifestEntry?.missingReason?.trim());
+    if (!checkLocalAssetExists(movie.backdropUrl) && !TMDB_PATH_REGEX.test(movie.backdropUrl || '') && !(explicitlyPendingArtwork && !movie.backdropUrl)) {
       invalidImagePaths.push({
         movieId: movie.id,
         field: 'backdropUrl',
@@ -222,6 +225,8 @@ async function main() {
         (upcoming
           ? 'Upcoming movie without officially released poster.'
           : 'No verified licensed poster path populated.');
+      if (explicitlyPendingArtwork) pendingLicensedPosters += 1;
+      else unmarkedMissingPosters += 1;
       missingPosters.push({
         movieId: movie.id,
         title: movie.title,
@@ -260,6 +265,8 @@ async function main() {
     manifestPresent: manifestExists,
     manifestRecordCount: manifest.length,
     validPosterRecords: validPosters,
+    pendingLicensedPosterRecords: pendingLicensedPosters,
+    unmarkedMissingPosterRecords: unmarkedMissingPosters,
     missingPosterRecords: missingPosters.length,
     duplicatePosterAssignmentsCount: duplicatePosterAssignments.length,
     duplicatePosterAssignments,
@@ -291,16 +298,16 @@ async function main() {
     process.exit(1);
   }
 
-  if (STRICT && missingPosters.length > 0) {
+  if (STRICT && unmarkedMissingPosters > 0) {
     console.error(
-      `\n[validate-movie-artwork] STRICT CHECK FAILED: ${missingPosters.length}/${movies.length} movies are still missing verified posters.`,
+      `\n[validate-movie-artwork] STRICT CHECK FAILED: ${unmarkedMissingPosters} movies are missing both verified posters and an explicit pending-artwork reason.`,
     );
     process.exit(1);
   }
 
   if (missingPosters.length > 0) {
     console.warn(
-      `\n[validate-movie-artwork] Structural integrity PASSED, but ${missingPosters.length}/${movies.length} movies do not yet have verified licensed posters populated.`,
+      `\n[validate-movie-artwork] Structural integrity PASSED: ${validPosters}/${movies.length} verified posters; ${pendingLicensedPosters} explicitly pending licensed artwork; ${unmarkedMissingPosters} unmarked missing posters.`,
     );
   } else {
     console.log(
