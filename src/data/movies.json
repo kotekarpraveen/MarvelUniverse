@@ -21,9 +21,9 @@
     ],
     "storySummary": "After surviving captivity in Afghanistan by engineering an armored prototype, industrialist Tony Stark dismantles Stark Industries' weapons division and publicly claims the identity of Iron Man.",
     "chronologyOrder": 3,
-    "chronologyEra": "2008 · MCU Genesis",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Officially placed in 2008 by Marvel Studios' timeline guide, though earlier dialogue created minor year offsets with Phase One sequels.",
+    "chronologyEra": "2010 · Stark's first armor",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -77,9 +77,9 @@
     ],
     "storySummary": "Fugitive scientist Bruce Banner searches for a cure to his gamma-induced transformations while hunted by General Thaddeus Ross and the monstrous Abomination across Brazil and Harlem.",
     "chronologyOrder": 5,
-    "chronologyEra": "2010 · Fury's Big Week",
+    "chronologyEra": "2011 · Fury's Big Week",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Events unfold concurrently with Iron Man 2 and Thor during S.H.I.E.L.D.'s 'Fury's Big Week' sequence.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
@@ -132,9 +132,9 @@
     ],
     "storySummary": "Confronting palladium poisoning from his arc reactor and pressure to surrender his armor, Tony Stark encounters Natasha Romanoff, Nick Fury, and vengeful physicist Ivan Vanko.",
     "chronologyOrder": 4,
-    "chronologyEra": "2010 · Fury's Big Week",
+    "chronologyEra": "2011 · Fury's Big Week",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Set six months after Iron Man; introduces Black Widow and links directly into Thor via Agent Coulson's departure to New Mexico.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -188,9 +188,9 @@
     ],
     "storySummary": "Stripped of his godly power and banished to New Mexico by Odin, Asgard's prince must learn humility to reclaim Mjölnir and halt Loki's scheme against the Nine Realms.",
     "chronologyOrder": 6,
-    "chronologyEra": "2010 · Nine Realms Convergence",
+    "chronologyEra": "2011 · New Mexico incident",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Occurs alongside the climax of Iron Man 2 and introduces Asgardian cosmology and the Tesseract.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
@@ -242,9 +242,9 @@
     ],
     "storySummary": "Transformed by Dr. Abraham Erskine's Super Soldier Serum during World War II, Brooklyn's Steve Rogers battles Hydra and the Red Skull over the Tesseract before sacrificing himself in the Arctic ice.",
     "chronologyOrder": 1,
-    "chronologyEra": "1942 – 1945 · World War II Foundation",
+    "chronologyEra": "1943–1945 · World War II",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Earliest main-narrative MCU film chronologically, framing the origin of the Tesseract and S.H.I.E.L.D.'s founders.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -305,9 +305,9 @@
     ],
     "storySummary": "When Loki seizes the Tesseract and opens a wormhole above Manhattan for the Chitauri armada, Nick Fury unites Earth's six founding heroes into the Avengers.",
     "chronologyOrder": 7,
-    "chronologyEra": "May 2012 · Battle of New York",
+    "chronologyEra": "2012 · Battle of New York",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Primary chronological anchor for the entire MCU; later revisited directly during Endgame's Time Heist.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=eOrNdBpGMv8",
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
@@ -361,10 +361,10 @@
       "shang-chi-2021"
     ],
     "storySummary": "Haunted by trauma from the Battle of New York, Tony Stark confronts Aldrich Killian's Extremis conspiracy after his Malibu home is destroyed, rediscovering his identity beyond the suit.",
-    "chronologyOrder": 8,
-    "chronologyEra": "December 2012 / 2013 · Post-Invasion Reckoning",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Set during the holiday season following the Battle of New York; opens Phase Two.",
+    "chronologyOrder": 9,
+    "chronologyEra": "2012–2013 · After New York",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -415,10 +415,10 @@
       "avengers-endgame-2019"
     ],
     "storySummary": "When Jane Foster absorbs the Reality Stone known as the Aether, Thor must forge an uneasy alliance with imprisoned Loki to stop Malekith and the Dark Elves during the Convergence.",
-    "chronologyOrder": 9,
-    "chronologyEra": "2013 · The Nine Realms Convergence",
+    "chronologyOrder": 8,
+    "chronologyEra": "2013 · Convergence",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Introduces the Reality Stone (Aether) and Loki's covert takeover of Asgard's throne.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_trickster_sovereign_1795358291599.jpg",
     "visualExperience": {
@@ -463,7 +463,10 @@
       "captain-america",
       "black-widow",
       "nick-fury",
-      "scarlet-witch"
+      "scarlet-witch",
+      "bucky-barnes",
+      "sam-wilson",
+      "sharon-carter"
     ],
     "connectedMovieIds": [
       "captain-america-the-first-avenger-2011",
@@ -472,9 +475,9 @@
     ],
     "storySummary": "Uncovering a Hydra conspiracy rooted inside S.H.I.E.L.D. since World War II, Steve Rogers and Natasha Romanoff go on the run while confronting the lethal assassin known as the Winter Soldier.",
     "chronologyOrder": 10,
-    "chronologyEra": "2014 · Collapse of S.H.I.E.L.D.",
+    "chronologyEra": "2014 · Fall of S.H.I.E.L.D.",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Dismantles S.H.I.E.L.D., introduces Sam Wilson, and sets up the Hydra remnants pursued in Age of Ultron.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
@@ -526,9 +529,9 @@
     ],
     "storySummary": "Space outlaw Peter Quill unites with Gamora, Drax, Rocket, and Groot to keep the Power Stone out of Ronan the Accuser's hands above Xandar.",
     "chronologyOrder": 11,
-    "chronologyEra": "2014 · Andromeda Cosmic Frontier",
+    "chronologyEra": "2014 · Cosmic frontier",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Expands the MCU into deep space and reveals the full lore of the six Infinity Stones and Thanos.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
@@ -580,7 +583,8 @@
       "hawkeye",
       "scarlet-witch",
       "nick-fury",
-      "thanos"
+      "thanos",
+      "vision"
     ],
     "connectedMovieIds": [
       "the-avengers-2012",
@@ -589,9 +593,9 @@
     ],
     "storySummary": "When Tony Stark and Bruce Banner's peacekeeping AI Ultron turns genocidal in Sokovia, the Avengers fight alongside newly awakened twins Wanda and Pietro Maximoff and the Mind Stone-forged Vision.",
     "chronologyOrder": 13,
-    "chronologyEra": "2015 · The Sokovia Crisis",
+    "chronologyEra": "2015 · Sokovia crisis",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Introduces Scarlet Witch and Vision; Sokovia's destruction triggers the Sokovia Accords in Civil War.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
@@ -642,9 +646,9 @@
     ],
     "storySummary": "Ex-convict engineer Scott Lang is recruited by Dr. Hank Pym and Hope van Dyne to don the Pym Particle suit and pull off a heist to stop Darren Cross's Yellowjacket weapon.",
     "chronologyOrder": 14,
-    "chronologyEra": "2015 · Quantum Threshold",
+    "chronologyEra": "2015 · Quantum debut",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Concludes Phase Two and introduces the Quantum Realm, which later unlocks Endgame's Time Heist.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -693,7 +697,10 @@
       "scarlet-witch",
       "ant-man",
       "black-panther",
-      "spider-man"
+      "spider-man",
+      "bucky-barnes",
+      "sam-wilson",
+      "sharon-carter"
     ],
     "connectedMovieIds": [
       "avengers-age-of-ultron-2015",
@@ -704,9 +711,9 @@
     ],
     "storySummary": "Global oversight under the Sokovia Accords and Helmut Zemo's hidden vengeance fracture the Avengers into opposing camps led by Steve Rogers and Tony Stark, introducing T'Challa and Peter Parker.",
     "chronologyOrder": 15,
-    "chronologyEra": "2016 · The Avengers Schism",
+    "chronologyEra": "2016 · Avengers schism",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Launches Phase Three and marks the MCU debuts of both Black Panther and Spider-Man.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=43NWzay3W4s",
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
@@ -750,7 +757,8 @@
     "director": "Scott Derrickson",
     "mainCharacterIds": [
       "doctor-strange",
-      "thor"
+      "thor",
+      "wong"
     ],
     "connectedMovieIds": [
       "thor-ragnarok-2017",
@@ -759,9 +767,9 @@
     ],
     "storySummary": "After a devastating accident ends his surgical career, Dr. Stephen Strange journeys to Kamar-Taj, mastering the Mystic Arts and the Time Stone to trap Dormammu in an eternal time loop.",
     "chronologyOrder": 19,
-    "chronologyEra": "2016 – 2017 · Mystic Awakening",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Narrative spans several months of training between early 2016 and early 2017, concluding ahead of Thor: Ragnarok.",
+    "chronologyEra": "2016–2017 · Mystic awakening",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_astral_sorcerer_1795349852564.jpg",
     "visualExperience": {
@@ -812,9 +820,9 @@
     ],
     "storySummary": "Months after defending Xandar, Peter Quill discovers his Celestial parentage in Ego the Living Planet while Yondu, Rocket, Gamora, and Nebula confront what family truly means.",
     "chronologyOrder": 12,
-    "chronologyEra": "Late 2014 · Celestial Expansion",
+    "chronologyEra": "2014 · Shortly after the first Guardians",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Explicitly takes place only a few months after the first Guardians film in late 2014 despite its 2017 theatrical release.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
@@ -867,9 +875,9 @@
     ],
     "storySummary": "Balancing Queens high school life with Tony Stark's mentorship, young Peter Parker uncovers Adrian Toomes' black-market alien weapons ring and learns who he is without a high-tech suit.",
     "chronologyOrder": 18,
-    "chronologyEra": "Autumn 2016 · Queens Vigil",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Takes place two months after Civil War in fall 2016; the film's '8 Years Later' title card was later acknowledged by Marvel Studios as a continuity error.",
+    "chronologyEra": "2016 · Queens",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
@@ -923,9 +931,9 @@
     ],
     "storySummary": "Following Odin's passing and Hela's shattering of Mjölnir, Thor is stranded on Sakaar's gladiator world alongside Hulk and Loki before racing home to evacuate Asgard's people.",
     "chronologyOrder": 20,
-    "chronologyEra": "Late 2017 · Fall of Asgard",
+    "chronologyEra": "2017 · Fall of Asgard",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Post-credits encounter with Thanos's Sanctuary II leads directly into the opening scene of Avengers: Infinity War.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
@@ -967,7 +975,9 @@
     "runtimeMinutes": 134,
     "director": "Ryan Coogler",
     "mainCharacterIds": [
-      "black-panther"
+      "black-panther",
+      "okoye",
+      "shuri"
     ],
     "connectedMovieIds": [
       "captain-america-civil-war-2016",
@@ -976,9 +986,9 @@
     ],
     "storySummary": "Returning to the hidden vibranium nation of Wakanda to assume the throne after his father's death, King T'Challa faces Erik Killmonger's challenge to Wakanda's isolationist legacy.",
     "chronologyOrder": 17,
-    "chronologyEra": "2016 · Wakanda's Reckoning",
+    "chronologyEra": "2016 · Wakanda",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Begins roughly one week after the events of Captain America: Civil War.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=xjDjIWPwcPU",
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
@@ -1035,7 +1045,13 @@
       "black-panther",
       "star-lord",
       "loki",
-      "nick-fury"
+      "nick-fury",
+      "vision",
+      "bucky-barnes",
+      "sam-wilson",
+      "okoye",
+      "wong",
+      "groot"
     ],
     "connectedMovieIds": [
       "thor-ragnarok-2017",
@@ -1046,7 +1062,7 @@
     "chronologyOrder": 22,
     "chronologyEra": "2018 · The Snap",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Establishes the Blip baseline that defines the MCU's five-year jump into 2023.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=6ZfuNTqbHE8",
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_titan_1795358289678.jpg",
     "visualExperience": {
@@ -1100,9 +1116,9 @@
     ],
     "storySummary": "Under house arrest after Civil War, Scott Lang teams with Hope van Dyne and Hank Pym to rescue Janet van Dyne from the Quantum Realm before Thanos's Snap strands Scott in subatomic space.",
     "chronologyOrder": 21,
-    "chronologyEra": "2018 · Quantum Rescue",
+    "chronologyEra": "2018 · Quantum rescue",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Main plot occurs just before Infinity War; mid-credits scene occurs simultaneously with Thanos's Snap.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -1154,9 +1170,9 @@
     ],
     "storySummary": "Crash-landing on 1995 Earth amid a Kree-Skrull conflict, Kree Starforce warrior Vers uncovers her true past as USAF pilot Carol Danvers and inspires Nick Fury to conceive the Avengers Initiative.",
     "chronologyOrder": 2,
-    "chronologyEra": "1995 · Cosmic Awakening",
+    "chronologyEra": "1995 · Kree–Skrull conflict",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Second earliest MCU film chronologically (1995), though its mid-credits scene leaps directly to post-Snap 2018.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
@@ -1213,7 +1229,12 @@
       "star-lord",
       "loki",
       "thanos",
-      "nick-fury"
+      "nick-fury",
+      "bucky-barnes",
+      "sam-wilson",
+      "okoye",
+      "wong",
+      "groot"
     ],
     "connectedMovieIds": [
       "avengers-infinity-war-2018",
@@ -1222,9 +1243,9 @@
     ],
     "storySummary": "Five years after the Blip, Scott Lang's return from the Quantum Realm unlocks a Time Heist across MCU history—culminating in an all-out battle for the universe and Tony Stark's final sacrifice.",
     "chronologyOrder": 23,
-    "chronologyEra": "2023 · The Time Heist & Return",
+    "chronologyEra": "2018–2023 · Time Heist and return",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Establishes the MCU's branching-timeline physics and spawns the 2012 Loki variant branch.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=TcMBFSGVi1c",
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -1277,10 +1298,10 @@
       "spider-man-no-way-home-2021"
     ],
     "storySummary": "Grieving Tony Stark during a European school trip, Peter Parker is drawn into Quentin Beck's illusory Mysterio plot—ending with Spider-Man's secret identity broadcast to the world.",
-    "chronologyOrder": 26,
-    "chronologyEra": "Summer 2024 · Epilogue to Infinity",
+    "chronologyOrder": 28,
+    "chronologyEra": "2024 · Post-Blip school trip",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Set eight months after Endgame, serving as the epilogue to the Infinity Saga and direct prelude to No Way Home.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
@@ -1332,9 +1353,9 @@
     ],
     "storySummary": "On the run after Civil War, Natasha Romanoff reunites with Yelena Belova, Alexei Shostakov, and Melina Vostokoff to dismantle Dreykov's airborne Red Room program once and for all.",
     "chronologyOrder": 16,
-    "chronologyEra": "2016 · Between Civil War & Infinity War",
+    "chronologyEra": "2016 · After Civil War",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Released to launch Phase Four in 2021, but takes place chronologically in 2016 immediately after Captain America: Civil War.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
@@ -1386,10 +1407,10 @@
       "doctor-strange-multiverse-of-madness-2022"
     ],
     "storySummary": "Drawn back into the shadow of his immortal father Wenwu's Ten Rings organization, Shang-Chi journeys to the mystical realm of Ta Lo to awaken his heritage and stop the Dweller-in-Darkness.",
-    "chronologyOrder": 24,
-    "chronologyEra": "Spring 2024 · Realm of Ta Lo",
+    "chronologyOrder": 26,
+    "chronologyEra": "2024 · Ta Lo",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Set around Qingming Festival in early 2024; post-credits links the Ten Rings beacon directly to Bruce Banner, Carol Danvers, and Wong.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=8YjFbMbfXaQ",
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
@@ -1439,10 +1460,10 @@
       "captain-america-brave-new-world-2025"
     ],
     "storySummary": "Immortal beings shaped by the Celestials reunite after millennia in hiding when the energy of the reversed Blip accelerates the Emergence of Tiamut from inside Earth's core.",
-    "chronologyOrder": 25,
-    "chronologyEra": "5000 BCE – 2024 · Celestial Emergence",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Present-day story unfolds in 2024 after Endgame; Tiamut's frozen Celestial island later becomes the global geopolitics focal point in Brave New World.",
+    "chronologyOrder": 29,
+    "chronologyEra": "Ancient history–2024 · Celestial emergence",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_titan_1795358289678.jpg",
     "visualExperience": {
@@ -1487,7 +1508,8 @@
       "spider-man",
       "doctor-strange",
       "daredevil",
-      "venom"
+      "venom",
+      "wong"
     ],
     "connectedMovieIds": [
       "spider-man-far-from-home-2019",
@@ -1497,10 +1519,10 @@
       "spider-man-brand-new-day-2026"
     ],
     "storySummary": "When a fractured Runes of Kof-Kol spell cracks the multiverse, villains and two alternate Peter Parkers from Earth-96283 and Earth-120703 cross into MCU New York, forcing Peter's ultimate sacrifice.",
-    "chronologyOrder": 27,
-    "chronologyEra": "Late 2024 · Multiversal Rift",
+    "chronologyOrder": 30,
+    "chronologyEra": "2024 · Multiversal fracture",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Bridges the Raimi and Webb Spider-Man continuities directly into MCU canon.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=JfVOs4VSpmA",
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
@@ -1548,7 +1570,8 @@
       "doctor-strange",
       "scarlet-witch",
       "professor-x",
-      "mister-fantastic"
+      "mister-fantastic",
+      "wong"
     ],
     "connectedMovieIds": [
       "doctor-strange-2016",
@@ -1556,10 +1579,10 @@
       "deadpool-and-wolverine-2024"
     ],
     "storySummary": "Protecting dimensional traveler America Chavez from a Darkhold-corrupted Scarlet Witch, Stephen Strange crosses into Earth-838 and an incursion-shattered universe to confront his own variants.",
-    "chronologyOrder": 28,
-    "chronologyEra": "Late 2024 · Earth-838 & Wundagore",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Unfolds across Earth-616, Earth-838, and an incursion-collapsed world shortly after No Way Home.",
+    "chronologyOrder": 31,
+    "chronologyEra": "2025 · Earth-838 and Wundagore",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=aWzlQ2N6qqg",
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
@@ -1611,10 +1634,10 @@
       "guardians-of-the-galaxy-vol-3-2023"
     ],
     "storySummary": "Seeking inner peace alongside the Guardians, Thor returns to New Asgard where Jane Foster wields a reforged Mjölnir as the Mighty Thor against Gorr the God Butcher's quest for Eternity.",
-    "chronologyOrder": 29,
-    "chronologyEra": "2025 · Shadow Realm & Eternity",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Takes place after Thor's brief travels with the Guardians following Endgame.",
+    "chronologyOrder": 38,
+    "chronologyEra": "2025 · Shadow Realm and Eternity",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
@@ -1656,7 +1679,10 @@
     "runtimeMinutes": 161,
     "director": "Ryan Coogler",
     "mainCharacterIds": [
-      "black-panther"
+      "black-panther",
+      "shuri",
+      "riri-williams",
+      "okoye"
     ],
     "connectedMovieIds": [
       "black-panther-2018",
@@ -1664,10 +1690,10 @@
       "thunderbolts-2025"
     ],
     "storySummary": "Mourning the passing of King T'Challa, Queen Ramonda, Shuri, Okoye, and M'Baku defend Wakanda from global powers and Namor's hidden underwater kingdom of Talokan.",
-    "chronologyOrder": 30,
-    "chronologyEra": "2025 · Legacy of the Panther",
+    "chronologyOrder": 34,
+    "chronologyEra": "2025 · Wakanda's succession",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Concludes Phase Four theatrical releases and passes the Black Panther mantle to Shuri.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=_Z3QKkl1WyM",
     "featuredPortraitUrl": "/src/assets/images/portrait_wakanda_panther_1795358292473.jpg",
     "visualExperience": {
@@ -1719,10 +1745,10 @@
       "deadpool-and-wolverine-2024"
     ],
     "storySummary": "Pulled deep into the Quantum Realm by Cassie Lang's subatomic signal, Scott, Hope, Hank, and Janet confront Kang the Conqueror and a hidden empire beneath space-time.",
-    "chronologyOrder": 31,
-    "chronologyEra": "2026 · Quantum Empire",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Opens Phase Five and introduces the Council of Kangs across multiversal branches.",
+    "chronologyOrder": 42,
+    "chronologyEra": "2026 · Quantum Realm",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -1772,10 +1798,10 @@
       "thor-love-and-thunder-2022"
     ],
     "storySummary": "When Adam Warlock's assault on Knowhere leaves Rocket critically wounded, Peter Quill leads the Guardians on a final mission against the High Evolutionary to save their friend's life.",
-    "chronologyOrder": 32,
-    "chronologyEra": "2026 · Knowhere Farewell",
+    "chronologyOrder": 43,
+    "chronologyEra": "2026 · Knowhere and Counter-Earth",
     "chronologyConfidence": "confirmed",
-    "chronologyNote": "Concludes the original Guardians trilogy arc and returns Peter Quill to Earth.",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_obsidian_wanderer_1795349995491.jpg",
     "visualExperience": {
@@ -1818,17 +1844,19 @@
     "director": "Nia DaCosta",
     "mainCharacterIds": [
       "captain-marvel",
-      "nick-fury"
+      "nick-fury",
+      "kamala-khan",
+      "monica-rambeau"
     ],
     "connectedMovieIds": [
       "captain-marvel-2019",
       "deadpool-and-wolverine-2024"
     ],
     "storySummary": "When Kree leader Dar-Benn fractures jump-point space-time, Carol Danvers, Monica Rambeau, and Kamala Khan become light-entangled—culminating in an incursion tear into an alternate mutant reality.",
-    "chronologyOrder": 33,
-    "chronologyEra": "2026 · Jump-Point Tear",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Mid-credits scene strands Monica Rambeau in a parallel reality inhabited by X-Men characters.",
+    "chronologyOrder": 45,
+    "chronologyEra": "2026 · Jump-point crisis",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "/src/assets/images/portrait_cosmic_thunderer_1795349850569.jpg",
     "visualExperience": {
@@ -1881,10 +1909,10 @@
       "doctor-strange-multiverse-of-madness-2022"
     ],
     "storySummary": "Summoned by the Time Variance Authority as Earth-10005 decays following Logan's death, Wade Wilson recruits a broken alternate Wolverine across the Void alongside exiled legacy heroes.",
-    "chronologyOrder": 34,
-    "chronologyEra": "2024 / The Void (Outside Time)",
-    "chronologyConfidence": "disputed",
-    "chronologyNote": "Takes place primarily across Earth-10005 and the timeless Void, bridging Fox's X-Men and Blade continuities directly into Phase Five of the MCU.",
+    "chronologyOrder": 46,
+    "chronologyEra": "TVA / outside linear time",
+    "chronologyConfidence": "approximate",
+    "chronologyNote": "The TVA and Void operate outside ordinary linear time; this is a viewing-order placement, not a precise calendar date.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=73_1biulkYk",
     "featuredPortraitUrl": "/src/assets/images/portrait_crimson_mercenary_1795358293475.jpg",
     "visualExperience": {
@@ -1937,10 +1965,10 @@
       "thunderbolts-2025"
     ],
     "storySummary": "Wielding the shield as Captain America, Sam Wilson navigates an international crisis over Celestial Island's adamantium deposits while uncovering Samuel Sterns' conspiracy against President Thaddeus Ross.",
-    "chronologyOrder": 35,
-    "chronologyEra": "2026 – 2027 · Adamantium Accord",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Directly resolves plot threads from The Incredible Hulk (2008) and Eternals (2021) within Phase Five.",
+    "chronologyOrder": 49,
+    "chronologyEra": "2027 · Global political crisis",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=t2BVzqHT-5s",
     "featuredPortraitUrl": "/src/assets/images/portrait_titanium_vanguard_1795349998416.jpg",
     "visualExperience": {
@@ -1983,7 +2011,10 @@
     "runtimeMinutes": 127,
     "director": "Jake Schreier",
     "mainCharacterIds": [
-      "yelena-belova"
+      "yelena-belova",
+      "bucky-barnes",
+      "sam-wilson",
+      "john-walker"
     ],
     "connectedMovieIds": [
       "black-widow-2021",
@@ -1992,10 +2023,10 @@
       "spider-man-brand-new-day-2026"
     ],
     "storySummary": "Caught in a covert death trap orchestrated by Valentina Allegra de Fontaine, disillusioned operatives Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and U.S. Agent confront the Void inside Sentry.",
-    "chronologyOrder": 36,
-    "chronologyEra": "2027 · The New Assembly",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Concludes MCU Phase Five and bridges directly toward the arrival of Phase Six.",
+    "chronologyOrder": 50,
+    "chronologyEra": "2027 · New team formation",
+    "chronologyConfidence": "confirmed",
+    "chronologyNote": "Cross-checked against the Disney+ complete MCU story-order listing available in December 2026. Some stories overlap and do not have day-level timestamps.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=Y7m-w9z1GpQ",
     "featuredPortraitUrl": "/src/assets/images/portrait_scarlet_nexus_1795349852452.jpg",
     "visualExperience": {
@@ -2046,10 +2077,10 @@
       "spider-man-brand-new-day-2026"
     ],
     "storySummary": "Set on a retro-futuristic 1960s alternate Earth, Reed Richards, Sue Storm, Johnny Storm, and Ben Grimm face the cosmic threat of Galactus and the Silver Surfer to launch MCU Phase Six.",
-    "chronologyOrder": 37,
-    "chronologyEra": "Retro-1960s Alternate Earth · Phase Six Launch",
+    "chronologyOrder": 51,
+    "chronologyEra": "Retro-1960s · Separate universe",
     "chronologyConfidence": "approximate",
-    "chronologyNote": "Launches MCU Phase Six inside an alternate retro-1960s reality prior to Earth-616 multiversal convergence; official theatrical runtime verified at 114 minutes.",
+    "chronologyNote": "Set in a retro-1960s alternate universe; included in the Disney+ MCU viewing timeline but not as a linear Earth-616 event.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=NkxNJ5xAcYE",
     "featuredPortraitUrl": "/src/assets/images/portrait_stellar_explorer_1795411804321.jpg",
     "visualExperience": {
@@ -2097,7 +2128,8 @@
       "spider-man",
       "punisher",
       "yelena-belova",
-      "hulk"
+      "hulk",
+      "frank-castle"
     ],
     "connectedMovieIds": [
       "spider-man-no-way-home-2021",
@@ -2106,10 +2138,10 @@
       "shang-chi-2021"
     ],
     "storySummary": "Four years after the world forgot Peter Parker, Spider-Man operates alone as New York’s street-level protector—until an escalating criminal conspiracy and colliding factions pull him into an uneasy crossroads with Frank Castle (The Punisher), Bruce Banner, and Yelena Belova on the eve of Phase Six’s convergence.",
-    "chronologyOrder": 38,
-    "chronologyEra": "2028 · Phase Six · New York",
-    "chronologyConfidence": "approximate",
-    "chronologyNote": "Second theatrical film of MCU Phase Six, set roughly four years after Spider-Man: No Way Home (2024) as MJ and Ned graduate from MIT and prior to Avengers: Doomsday.",
+    "chronologyOrder": 55,
+    "chronologyEra": "Post-No Way Home · Exact placement unconfirmed",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "Released after No Way Home; Marvel/Disney+ has not published a definitive in-universe slot. Displayed after the confirmed timeline as a provisional placement.",
     "officialTrailerUrl": "https://www.youtube.com/watch?v=62bIsvRcPv0",
     "featuredPortraitUrl": "/src/assets/images/portrait_kinetic_acrobat_1795349992896.jpg",
     "visualExperience": {
