@@ -19,7 +19,7 @@ const CONTINUITIES = [
 
 export function SeriesExplorerView({ initialQuery = '', onOpenCharacter }: SeriesExplorerViewProps) {
   const [query, setQuery] = useState(initialQuery);
-  const [continuity, setContinuity] = useState<(typeof CONTINUITIES)[number]>('All');
+  const [continuity, setContinuity] = useState<(typeof CONTINUITIES)[number]>('Marvel Cinematic Universe');
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -48,11 +48,11 @@ export function SeriesExplorerView({ initialQuery = '', onOpenCharacter }: Serie
     <main className="relative z-10 min-h-screen pt-24 pb-20 px-4 sm:px-8">
       <div className="mx-auto max-w-[1180px] space-y-8">
         <header className="space-y-4">
-          <p className="text-xs tracking-[0.22em] uppercase text-[#38BDF8]">Marvel television index</p>
+          <p className="text-xs tracking-[0.22em] uppercase text-[#38BDF8]">MCU first · Other Marvel adaptations separately</p>
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <h1 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide">Series & Specials</h1>
-              <p className="mt-3 text-sm text-[#A8B3C7] max-w-2xl">Browse Marvel live-action and animated television across separate continuities. A listing here does not automatically mean MCU canon.</p>
+              <p className="mt-3 text-sm text-[#A8B3C7] max-w-2xl">Start with official MCU series and specials. Switch continuity to explore other verified Marvel adaptations without mixing them into MCU canon.</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-[#070C18]/90 px-4 py-3">
               <div className="text-2xl font-semibold font-mono-tabular text-white">{SERIES.length}</div>
