@@ -582,6 +582,7 @@ export type SearchCategory =
   | 'stones'
   | 'characters'
   | 'movies'
+  | 'series'
   | 'universes'
   | 'sagas'
   | 'events';
@@ -595,6 +596,7 @@ export interface SearchResultItem {
   routeName:
     | 'character-detail'
     | 'movie-detail'
+    | 'series'
     | 'universe-detail'
     | 'timelines'
     | 'infinity-stones';
@@ -714,6 +716,27 @@ export function searchMultiverse(
           meta: `${m.continuityCategory} · ${m.runtimeMinutes ? `${m.runtimeMinutes} min` : 'Runtime unverified'}`,
           routeName: 'movie-detail',
           targetId: m.id,
+          score,
+        });
+      }
+    }
+  }
+
+  if (category === 'all' || category === 'series') {
+    for (const s of SERIES) {
+      const score = matchScore(
+        s.title,
+        `${s.releaseYear} ${s.seasons} ${s.storySummary} ${s.continuityCategory} ${s.phaseLabel}`,
+      );
+      if (score > 0) {
+        results.push({
+          id: `series-${s.id}`,
+          category: 'series',
+          title: s.title,
+          subtitle: `${s.releaseYear} · ${s.seasons}`,
+          meta: s.continuityCategory,
+          routeName: 'series',
+          targetId: s.id,
           score,
         });
       }
