@@ -54,56 +54,29 @@ import type {
 } from './types/multiverse';
 
 
-declare global {
-  interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; }
-}
+import {
+  getAnalyticsConsent,
+  initializeAnalytics,
+  isAnalyticsConfigured,
+  setAnalyticsConsent,
+  trackEvent,
+  trackPageView,
+} from './utils/analytics';
 
-const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() ?? '';
-
-function initializeGoogleAnalytics(): void {
-  if (!GA_ID || typeof window === 'undefined' || window.gtag) return;
-  window.dataLayer = window.dataLayer ?? [];
-  window.gtag = function () { window.dataLayer?.push(arguments); };
-  window.gtag('js', new Date());
-  // Analytics is enabled by default. Advertising-related storage and signals stay disabled.
-  window.gtag('consent', 'default', {
-    analytics_storage: 'granted',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-  });
-  window.gtag('config', GA_ID, {
-    send_page_view: false,
-    anonymize_ip: true,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
-  document.head.appendChild(script);
-}
-
-function sendAnalyticsEvent(name: string, params: Record<string, string | number> = {}): void {
-  if (!GA_ID || typeof window === 'undefined') return;
-  initializeGoogleAnalytics();
-  window.gtag?.('event', name, params);
-}
+type ConsentChoice = 'granted' | 'denied';
 
 function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
-  useEffect(() => {
-    if (!GA_ID) return;
-    initializeGoogleAnalytics();
-    const title = routeKey.replace(/-/g, ' ');
-    window.gtag?.('event', 'page_view', {
-      page_title: title,
-      page_path: window.location.pathname + window.location.search,
-      page_location: window.location.href,
-    });
-  }, [routeKey]);
+  const [consent, setConsent] = useState<ConsentChoice | null>(() => getAnalyticsConsent());
+  const [bannerOpen, setBannerOpen] = useState(false);
 
   useEffect(() => {
-    if (!GA_ID) return;
+    initializeAnalytics();
+    const title = routeKey.replace(/-/g, ' ');
+    trackPageView(window.location.pathname + window.location.search, title);
+  }, [routeKey, consent]);
+
+  useEffect(() => {
+    if (!isAnalyticsConfigured()) return;
     const click = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -111,7 +84,7 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
       if (!el) return;
       const label = (el.dataset.analyticsLabel || el.getAttribute('aria-label') || el.textContent || 'interactive_element')
         .trim().replace(/\s+/g, ' ').slice(0, 80);
-      sendAnalyticsEvent(el.dataset.analyticsEvent || 'engagement_click', {
+      trackEvent(el.dataset.analyticsEvent || 'engagement_click', {
         element_label: label,
         element_type: el.tagName.toLowerCase(),
         page_route: routeKey,
@@ -125,7 +98,7 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
         const key = `mv_scroll_${routeKey}_${step}`;
         if (depth >= step && !sessionStorage.getItem(key)) {
           sessionStorage.setItem(key, '1');
-          sendAnalyticsEvent('scroll_depth', { percent_scrolled: step, page_route: routeKey });
+          trackEvent('scroll_depth', { percent_scrolled: step, page_route: routeKey });
         }
       });
     };
@@ -138,13 +111,13 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
   }, [routeKey]);
 
   useEffect(() => {
-    if (!GA_ID) return;
+    if (!isAnalyticsConfigured()) return;
     const seen = new WeakSet<Element>();
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (!entry.isIntersecting || seen.has(entry.target)) return;
       seen.add(entry.target);
       const section = entry.target as HTMLElement;
-      sendAnalyticsEvent('section_view', {
+      trackEvent('section_view', {
         section_name: (section.dataset.analyticsSection || section.id || section.querySelector('h1,h2,h3')?.textContent || 'content_section')
           .trim().replace(/\s+/g, ' ').slice(0, 80),
         page_route: routeKey,
@@ -155,7 +128,48 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
     return () => observer.disconnect();
   }, [routeKey]);
 
-  return null;
+  const chooseConsent = (choice: ConsentChoice) => {
+    setAnalyticsConsent(choice);
+    setConsent(choice);
+    setBannerOpen(false);
+  };
+
+  if (!isAnalyticsConfigured()) return null;
+
+  return (
+    <div className="fixed bottom-4 left-4 z-[100] max-w-[min(92vw,26rem)] text-sm">
+      <button
+        type="button"
+        onClick={() => setBannerOpen((open) => !open)}
+        className="rounded-full border border-white/15 bg-[#101522]/90 px-3 py-2 text-[11px] font-medium text-white/75 shadow-lg backdrop-blur-xl transition hover:text-white"
+        aria-label="Open analytics privacy settings"
+        aria-expanded={bannerOpen}
+      >
+        Privacy settings
+      </button>
+      {bannerOpen && (
+        <section
+          role="dialog"
+          aria-label="Analytics privacy choices"
+          aria-describedby="analytics-consent-description"
+          className="mb-3 rounded-2xl border border-white/15 bg-[#101522]/95 p-4 text-white shadow-2xl backdrop-blur-xl"
+        >
+          <p className="font-semibold tracking-wide">Analytics preferences</p>
+          <p id="analytics-consent-description" className="mt-2 text-xs leading-5 text-white/70">
+            MARVELVERSE uses limited cookieless measurement by default. If you accept, analytics storage is enabled for more complete visit and engagement reporting. You can change this choice anytime.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={() => { chooseConsent('granted'); setBannerOpen(false); }} className="rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500">
+              Accept full analytics
+            </button>
+            <button type="button" onClick={() => { chooseConsent('denied'); setBannerOpen(false); }} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white/90 transition hover:bg-white/10">
+              Keep cookieless measurement
+            </button>
+          </div>
+        </section>
+      )}
+    </div>
+  );
 }
 
 function DoomsdayTransitionLoader() {
