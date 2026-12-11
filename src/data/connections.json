@@ -2023,5 +2023,23 @@
     "targetId": "captain-america-civil-war-2016",
     "relationship": "appears-in",
     "description": "Sharon Carter appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-elektra-2005-daredevil-2003",
+    "sourceType": "movie",
+    "sourceId": "elektra-2005",
+    "targetType": "movie",
+    "targetId": "daredevil-2003",
+    "relationship": "related-standalone-continuity",
+    "description": "Elektra is connected to the earlier Daredevil film continuity."
+  },
+  {
+    "id": "rel-ghost-rider-spirit-of-vengeance-2012-ghost-rider-2007",
+    "sourceType": "movie",
+    "sourceId": "ghost-rider-spirit-of-vengeance-2012",
+    "targetType": "movie",
+    "targetId": "ghost-rider-2007",
+    "relationship": "related-standalone-continuity",
+    "description": "Ghost Rider: Spirit of Vengeance is connected to the earlier Ghost Rider film continuity."
   }
 ]
