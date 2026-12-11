@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, Tv } from 'lucide-react';
-import { SERIES, type SeriesItem } from '../data';
-import type { RouteState } from '../types/multiverse';
+import { SERIES } from '../data';
+import type { SeriesItem } from '../types/multiverse';
 
 interface SeriesExplorerViewProps {
   initialQuery?: string;
