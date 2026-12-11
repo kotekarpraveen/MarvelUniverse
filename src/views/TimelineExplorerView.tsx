@@ -152,7 +152,7 @@ const MODE_TABS: {
 
 const MCU_SERIES_COUNT = SERIES.filter((series) => series.continuityCategory === 'Marvel Cinematic Universe').length;
 
-const DECADE_OPTIONS: ('all' | DecadeBucket)[] = ['all', '1990s', '2000s', '2010s', '2020s'];
+const DECADE_OPTIONS: ('all' | DecadeBucket)[] = ['all', '1980s', '1990s', '2000s', '2010s', '2020s'];
 const TYPE_OPTIONS: { id: 'all' | MovieType; label: string }[] = [
   { id: 'all', label: 'All Formats' },
   { id: 'live-action', label: 'Live-Action' },
