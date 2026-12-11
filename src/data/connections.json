@@ -295,5 +295,1733 @@
     "targetId": "daredevil",
     "relationship": "Ideological Street-Level Foils",
     "description": "Both operate on New York’s gritty street-level frontier across standalone adaptations and MCU continuity, divided by the line between justice and execution."
+  },
+  {
+    "id": "rel-doctor-strange-doctor-strange-2016",
+    "sourceType": "character",
+    "sourceId": "doctor-strange",
+    "targetType": "movie",
+    "targetId": "doctor-strange-2016",
+    "relationship": "appears-in",
+    "description": "Doctor Strange appears in Doctor Strange."
+  },
+  {
+    "id": "rel-doctor-strange-thor-ragnarok-2017",
+    "sourceType": "character",
+    "sourceId": "doctor-strange",
+    "targetType": "movie",
+    "targetId": "thor-ragnarok-2017",
+    "relationship": "appears-in",
+    "description": "Doctor Strange appears in Thor: Ragnarok."
+  },
+  {
+    "id": "rel-doctor-strange-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "doctor-strange",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Doctor Strange appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-doctor-strange-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "doctor-strange",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Doctor Strange appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-doctor-strange-spider-man-no-way-home-2021",
+    "sourceType": "character",
+    "sourceId": "doctor-strange",
+    "targetType": "movie",
+    "targetId": "spider-man-no-way-home-2021",
+    "relationship": "appears-in",
+    "description": "Doctor Strange appears in Spider-Man: No Way Home."
+  },
+  {
+    "id": "rel-doctor-strange-doctor-strange-multiverse-of-madness-2022",
+    "sourceType": "character",
+    "sourceId": "doctor-strange",
+    "targetType": "movie",
+    "targetId": "doctor-strange-multiverse-of-madness-2022",
+    "relationship": "appears-in",
+    "description": "Doctor Strange appears in Doctor Strange in the Multiverse of Madness."
+  },
+  {
+    "id": "rel-iron-man-iron-man-2008",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "movie",
+    "targetId": "iron-man-2008",
+    "relationship": "appears-in",
+    "description": "Iron Man appears in Iron Man."
+  },
+  {
+    "id": "rel-iron-man-the-incredible-hulk-2008",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "movie",
+    "targetId": "the-incredible-hulk-2008",
+    "relationship": "appears-in",
+    "description": "Iron Man appears in The Incredible Hulk."
+  },
+  {
+    "id": "rel-iron-man-iron-man-2-2010",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "movie",
+    "targetId": "iron-man-2-2010",
+    "relationship": "appears-in",
+    "description": "Iron Man appears in Iron Man 2."
+  },
+  {
+    "id": "rel-iron-man-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Iron Man appears in The Avengers."
+  },
+  {
+    "id": "rel-iron-man-iron-man-3-2013",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "movie",
+    "targetId": "iron-man-3-2013",
+    "relationship": "appears-in",
+    "description": "Iron Man appears in Iron Man 3."
+  },
+  {
+    "id": "rel-iron-man-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Iron Man appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-iron-man-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Iron Man appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-iron-man-spider-man-homecoming-2017",
+    "sourceType": "character",
+    "sourceId": "iron-man",
+    "targetType": "movie",
+    "targetId": "spider-man-homecoming-2017",
+    "relationship": "appears-in",
+    "description": "Iron Man appears in Spider-Man: Homecoming."
+  },
+  {
+    "id": "rel-captain-america-captain-america-the-first-avenger-2011",
+    "sourceType": "character",
+    "sourceId": "captain-america",
+    "targetType": "movie",
+    "targetId": "captain-america-the-first-avenger-2011",
+    "relationship": "appears-in",
+    "description": "Captain America appears in Captain America: The First Avenger."
+  },
+  {
+    "id": "rel-captain-america-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "captain-america",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Captain America appears in The Avengers."
+  },
+  {
+    "id": "rel-captain-america-captain-america-the-winter-soldier-2014",
+    "sourceType": "character",
+    "sourceId": "captain-america",
+    "targetType": "movie",
+    "targetId": "captain-america-the-winter-soldier-2014",
+    "relationship": "appears-in",
+    "description": "Captain America appears in Captain America: The Winter Soldier."
+  },
+  {
+    "id": "rel-captain-america-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "captain-america",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Captain America appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-captain-america-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "captain-america",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Captain America appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-captain-america-spider-man-homecoming-2017",
+    "sourceType": "character",
+    "sourceId": "captain-america",
+    "targetType": "movie",
+    "targetId": "spider-man-homecoming-2017",
+    "relationship": "appears-in",
+    "description": "Captain America appears in Spider-Man: Homecoming."
+  },
+  {
+    "id": "rel-captain-america-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "captain-america",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Captain America appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-captain-america-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "captain-america",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Captain America appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-thor-thor-2011",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "movie",
+    "targetId": "thor-2011",
+    "relationship": "appears-in",
+    "description": "Thor appears in Thor."
+  },
+  {
+    "id": "rel-thor-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Thor appears in The Avengers."
+  },
+  {
+    "id": "rel-thor-thor-the-dark-world-2013",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "movie",
+    "targetId": "thor-the-dark-world-2013",
+    "relationship": "appears-in",
+    "description": "Thor appears in Thor: The Dark World."
+  },
+  {
+    "id": "rel-thor-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Thor appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-thor-doctor-strange-2016",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "movie",
+    "targetId": "doctor-strange-2016",
+    "relationship": "appears-in",
+    "description": "Thor appears in Doctor Strange."
+  },
+  {
+    "id": "rel-thor-thor-ragnarok-2017",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "movie",
+    "targetId": "thor-ragnarok-2017",
+    "relationship": "appears-in",
+    "description": "Thor appears in Thor: Ragnarok."
+  },
+  {
+    "id": "rel-thor-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Thor appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-thor-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "thor",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Thor appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-hulk-the-incredible-hulk-2008",
+    "sourceType": "character",
+    "sourceId": "hulk",
+    "targetType": "movie",
+    "targetId": "the-incredible-hulk-2008",
+    "relationship": "appears-in",
+    "description": "Hulk appears in The Incredible Hulk."
+  },
+  {
+    "id": "rel-hulk-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "hulk",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Hulk appears in The Avengers."
+  },
+  {
+    "id": "rel-hulk-iron-man-3-2013",
+    "sourceType": "character",
+    "sourceId": "hulk",
+    "targetType": "movie",
+    "targetId": "iron-man-3-2013",
+    "relationship": "appears-in",
+    "description": "Hulk appears in Iron Man 3."
+  },
+  {
+    "id": "rel-hulk-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "hulk",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Hulk appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-hulk-thor-ragnarok-2017",
+    "sourceType": "character",
+    "sourceId": "hulk",
+    "targetType": "movie",
+    "targetId": "thor-ragnarok-2017",
+    "relationship": "appears-in",
+    "description": "Hulk appears in Thor: Ragnarok."
+  },
+  {
+    "id": "rel-hulk-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "hulk",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Hulk appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-hulk-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "hulk",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Hulk appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-hulk-shang-chi-2021",
+    "sourceType": "character",
+    "sourceId": "hulk",
+    "targetType": "movie",
+    "targetId": "shang-chi-2021",
+    "relationship": "appears-in",
+    "description": "Hulk appears in Shang-Chi and the Legend of the Ten Rings."
+  },
+  {
+    "id": "rel-black-widow-iron-man-2-2010",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "movie",
+    "targetId": "iron-man-2-2010",
+    "relationship": "appears-in",
+    "description": "Black Widow appears in Iron Man 2."
+  },
+  {
+    "id": "rel-black-widow-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Black Widow appears in The Avengers."
+  },
+  {
+    "id": "rel-black-widow-captain-america-the-winter-soldier-2014",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "movie",
+    "targetId": "captain-america-the-winter-soldier-2014",
+    "relationship": "appears-in",
+    "description": "Black Widow appears in Captain America: The Winter Soldier."
+  },
+  {
+    "id": "rel-black-widow-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Black Widow appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-black-widow-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Black Widow appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-black-widow-black-widow-2021",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "movie",
+    "targetId": "black-widow-2021",
+    "relationship": "appears-in",
+    "description": "Black Widow appears in Black Widow."
+  },
+  {
+    "id": "rel-black-widow-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Black Widow appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-black-widow-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "black-widow",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Black Widow appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-hawkeye-thor-2011",
+    "sourceType": "character",
+    "sourceId": "hawkeye",
+    "targetType": "movie",
+    "targetId": "thor-2011",
+    "relationship": "appears-in",
+    "description": "Hawkeye appears in Thor."
+  },
+  {
+    "id": "rel-hawkeye-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "hawkeye",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Hawkeye appears in The Avengers."
+  },
+  {
+    "id": "rel-hawkeye-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "hawkeye",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Hawkeye appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-hawkeye-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "hawkeye",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Hawkeye appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-hawkeye-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "hawkeye",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Hawkeye appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-loki-thor-2011",
+    "sourceType": "character",
+    "sourceId": "loki",
+    "targetType": "movie",
+    "targetId": "thor-2011",
+    "relationship": "appears-in",
+    "description": "Loki appears in Thor."
+  },
+  {
+    "id": "rel-loki-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "loki",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Loki appears in The Avengers."
+  },
+  {
+    "id": "rel-loki-thor-the-dark-world-2013",
+    "sourceType": "character",
+    "sourceId": "loki",
+    "targetType": "movie",
+    "targetId": "thor-the-dark-world-2013",
+    "relationship": "appears-in",
+    "description": "Loki appears in Thor: The Dark World."
+  },
+  {
+    "id": "rel-loki-thor-ragnarok-2017",
+    "sourceType": "character",
+    "sourceId": "loki",
+    "targetType": "movie",
+    "targetId": "thor-ragnarok-2017",
+    "relationship": "appears-in",
+    "description": "Loki appears in Thor: Ragnarok."
+  },
+  {
+    "id": "rel-loki-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "loki",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Loki appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-loki-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "loki",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Loki appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-loki-ant-man-quantumania-2023",
+    "sourceType": "character",
+    "sourceId": "loki",
+    "targetType": "movie",
+    "targetId": "ant-man-quantumania-2023",
+    "relationship": "appears-in",
+    "description": "Loki appears in Ant-Man and the Wasp: Quantumania."
+  },
+  {
+    "id": "rel-nick-fury-captain-marvel-2019",
+    "sourceType": "character",
+    "sourceId": "nick-fury",
+    "targetType": "movie",
+    "targetId": "captain-marvel-2019",
+    "relationship": "appears-in",
+    "description": "Nick Fury appears in Captain Marvel."
+  },
+  {
+    "id": "rel-nick-fury-iron-man-2008",
+    "sourceType": "character",
+    "sourceId": "nick-fury",
+    "targetType": "movie",
+    "targetId": "iron-man-2008",
+    "relationship": "appears-in",
+    "description": "Nick Fury appears in Iron Man."
+  },
+  {
+    "id": "rel-nick-fury-iron-man-2-2010",
+    "sourceType": "character",
+    "sourceId": "nick-fury",
+    "targetType": "movie",
+    "targetId": "iron-man-2-2010",
+    "relationship": "appears-in",
+    "description": "Nick Fury appears in Iron Man 2."
+  },
+  {
+    "id": "rel-nick-fury-thor-2011",
+    "sourceType": "character",
+    "sourceId": "nick-fury",
+    "targetType": "movie",
+    "targetId": "thor-2011",
+    "relationship": "appears-in",
+    "description": "Nick Fury appears in Thor."
+  },
+  {
+    "id": "rel-nick-fury-captain-america-the-first-avenger-2011",
+    "sourceType": "character",
+    "sourceId": "nick-fury",
+    "targetType": "movie",
+    "targetId": "captain-america-the-first-avenger-2011",
+    "relationship": "appears-in",
+    "description": "Nick Fury appears in Captain America: The First Avenger."
+  },
+  {
+    "id": "rel-nick-fury-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "nick-fury",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Nick Fury appears in The Avengers."
+  },
+  {
+    "id": "rel-nick-fury-captain-america-the-winter-soldier-2014",
+    "sourceType": "character",
+    "sourceId": "nick-fury",
+    "targetType": "movie",
+    "targetId": "captain-america-the-winter-soldier-2014",
+    "relationship": "appears-in",
+    "description": "Nick Fury appears in Captain America: The Winter Soldier."
+  },
+  {
+    "id": "rel-nick-fury-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "nick-fury",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Nick Fury appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-star-lord-guardians-of-the-galaxy-2014",
+    "sourceType": "character",
+    "sourceId": "star-lord",
+    "targetType": "movie",
+    "targetId": "guardians-of-the-galaxy-2014",
+    "relationship": "appears-in",
+    "description": "Star-Lord appears in Guardians of the Galaxy."
+  },
+  {
+    "id": "rel-star-lord-guardians-of-the-galaxy-vol-2-2017",
+    "sourceType": "character",
+    "sourceId": "star-lord",
+    "targetType": "movie",
+    "targetId": "guardians-of-the-galaxy-vol-2-2017",
+    "relationship": "appears-in",
+    "description": "Star-Lord appears in Guardians of the Galaxy Vol. 2."
+  },
+  {
+    "id": "rel-star-lord-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "star-lord",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Star-Lord appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-star-lord-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "star-lord",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Star-Lord appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-star-lord-thor-love-and-thunder-2022",
+    "sourceType": "character",
+    "sourceId": "star-lord",
+    "targetType": "movie",
+    "targetId": "thor-love-and-thunder-2022",
+    "relationship": "appears-in",
+    "description": "Star-Lord appears in Thor: Love and Thunder."
+  },
+  {
+    "id": "rel-star-lord-guardians-of-the-galaxy-vol-3-2023",
+    "sourceType": "character",
+    "sourceId": "star-lord",
+    "targetType": "movie",
+    "targetId": "guardians-of-the-galaxy-vol-3-2023",
+    "relationship": "appears-in",
+    "description": "Star-Lord appears in Guardians of the Galaxy Vol. 3."
+  },
+  {
+    "id": "rel-scarlet-witch-captain-america-the-winter-soldier-2014",
+    "sourceType": "character",
+    "sourceId": "scarlet-witch",
+    "targetType": "movie",
+    "targetId": "captain-america-the-winter-soldier-2014",
+    "relationship": "appears-in",
+    "description": "Scarlet Witch appears in Captain America: The Winter Soldier."
+  },
+  {
+    "id": "rel-scarlet-witch-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "scarlet-witch",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Scarlet Witch appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-scarlet-witch-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "scarlet-witch",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Scarlet Witch appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-scarlet-witch-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "scarlet-witch",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Scarlet Witch appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-scarlet-witch-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "scarlet-witch",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Scarlet Witch appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-scarlet-witch-doctor-strange-multiverse-of-madness-2022",
+    "sourceType": "character",
+    "sourceId": "scarlet-witch",
+    "targetType": "movie",
+    "targetId": "doctor-strange-multiverse-of-madness-2022",
+    "relationship": "appears-in",
+    "description": "Scarlet Witch appears in Doctor Strange in the Multiverse of Madness."
+  },
+  {
+    "id": "rel-ant-man-ant-man-2015",
+    "sourceType": "character",
+    "sourceId": "ant-man",
+    "targetType": "movie",
+    "targetId": "ant-man-2015",
+    "relationship": "appears-in",
+    "description": "Ant-Man appears in Ant-Man."
+  },
+  {
+    "id": "rel-ant-man-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "ant-man",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Ant-Man appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-ant-man-ant-man-and-the-wasp-2018",
+    "sourceType": "character",
+    "sourceId": "ant-man",
+    "targetType": "movie",
+    "targetId": "ant-man-and-the-wasp-2018",
+    "relationship": "appears-in",
+    "description": "Ant-Man appears in Ant-Man and the Wasp."
+  },
+  {
+    "id": "rel-ant-man-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "ant-man",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Ant-Man appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-ant-man-ant-man-quantumania-2023",
+    "sourceType": "character",
+    "sourceId": "ant-man",
+    "targetType": "movie",
+    "targetId": "ant-man-quantumania-2023",
+    "relationship": "appears-in",
+    "description": "Ant-Man appears in Ant-Man and the Wasp: Quantumania."
+  },
+  {
+    "id": "rel-spider-man-spider-man-2002",
+    "sourceType": "character",
+    "sourceId": "spider-man",
+    "targetType": "movie",
+    "targetId": "spider-man-2002",
+    "relationship": "appears-in",
+    "description": "Spider-Man appears in Spider-Man."
+  },
+  {
+    "id": "rel-spider-man-spider-man-2-2004",
+    "sourceType": "character",
+    "sourceId": "spider-man",
+    "targetType": "movie",
+    "targetId": "spider-man-2-2004",
+    "relationship": "appears-in",
+    "description": "Spider-Man appears in Spider-Man 2."
+  },
+  {
+    "id": "rel-spider-man-spider-man-3-2007",
+    "sourceType": "character",
+    "sourceId": "spider-man",
+    "targetType": "movie",
+    "targetId": "spider-man-3-2007",
+    "relationship": "appears-in",
+    "description": "Spider-Man appears in Spider-Man 3."
+  },
+  {
+    "id": "rel-spider-man-the-amazing-spider-man-2012",
+    "sourceType": "character",
+    "sourceId": "spider-man",
+    "targetType": "movie",
+    "targetId": "the-amazing-spider-man-2012",
+    "relationship": "appears-in",
+    "description": "Spider-Man appears in The Amazing Spider-Man."
+  },
+  {
+    "id": "rel-spider-man-the-amazing-spider-man-2-2014",
+    "sourceType": "character",
+    "sourceId": "spider-man",
+    "targetType": "movie",
+    "targetId": "the-amazing-spider-man-2-2014",
+    "relationship": "appears-in",
+    "description": "Spider-Man appears in The Amazing Spider-Man 2."
+  },
+  {
+    "id": "rel-spider-man-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "spider-man",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Spider-Man appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-spider-man-spider-man-homecoming-2017",
+    "sourceType": "character",
+    "sourceId": "spider-man",
+    "targetType": "movie",
+    "targetId": "spider-man-homecoming-2017",
+    "relationship": "appears-in",
+    "description": "Spider-Man appears in Spider-Man: Homecoming."
+  },
+  {
+    "id": "rel-spider-man-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "spider-man",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Spider-Man appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-black-panther-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "black-panther",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Black Panther appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-black-panther-black-panther-2018",
+    "sourceType": "character",
+    "sourceId": "black-panther",
+    "targetType": "movie",
+    "targetId": "black-panther-2018",
+    "relationship": "appears-in",
+    "description": "Black Panther appears in Black Panther."
+  },
+  {
+    "id": "rel-black-panther-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "black-panther",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Black Panther appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-black-panther-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "black-panther",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Black Panther appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-black-panther-black-panther-wakanda-forever-2022",
+    "sourceType": "character",
+    "sourceId": "black-panther",
+    "targetType": "movie",
+    "targetId": "black-panther-wakanda-forever-2022",
+    "relationship": "appears-in",
+    "description": "Black Panther appears in Black Panther: Wakanda Forever."
+  },
+  {
+    "id": "rel-thanos-the-avengers-2012",
+    "sourceType": "character",
+    "sourceId": "thanos",
+    "targetType": "movie",
+    "targetId": "the-avengers-2012",
+    "relationship": "appears-in",
+    "description": "Thanos appears in The Avengers."
+  },
+  {
+    "id": "rel-thanos-guardians-of-the-galaxy-2014",
+    "sourceType": "character",
+    "sourceId": "thanos",
+    "targetType": "movie",
+    "targetId": "guardians-of-the-galaxy-2014",
+    "relationship": "appears-in",
+    "description": "Thanos appears in Guardians of the Galaxy."
+  },
+  {
+    "id": "rel-thanos-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "thanos",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Thanos appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-thanos-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "thanos",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Thanos appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-thanos-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "thanos",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Thanos appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-captain-marvel-captain-marvel-2019",
+    "sourceType": "character",
+    "sourceId": "captain-marvel",
+    "targetType": "movie",
+    "targetId": "captain-marvel-2019",
+    "relationship": "appears-in",
+    "description": "Captain Marvel appears in Captain Marvel."
+  },
+  {
+    "id": "rel-captain-marvel-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "captain-marvel",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Captain Marvel appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-captain-marvel-shang-chi-2021",
+    "sourceType": "character",
+    "sourceId": "captain-marvel",
+    "targetType": "movie",
+    "targetId": "shang-chi-2021",
+    "relationship": "appears-in",
+    "description": "Captain Marvel appears in Shang-Chi and the Legend of the Ten Rings."
+  },
+  {
+    "id": "rel-captain-marvel-the-marvels-2023",
+    "sourceType": "character",
+    "sourceId": "captain-marvel",
+    "targetType": "movie",
+    "targetId": "the-marvels-2023",
+    "relationship": "appears-in",
+    "description": "Captain Marvel appears in The Marvels."
+  },
+  {
+    "id": "rel-shang-chi-shang-chi-2021",
+    "sourceType": "character",
+    "sourceId": "shang-chi",
+    "targetType": "movie",
+    "targetId": "shang-chi-2021",
+    "relationship": "appears-in",
+    "description": "Shang-Chi appears in Shang-Chi and the Legend of the Ten Rings."
+  },
+  {
+    "id": "rel-wolverine-x-men-2000",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "movie",
+    "targetId": "x-men-2000",
+    "relationship": "appears-in",
+    "description": "Wolverine appears in X-Men."
+  },
+  {
+    "id": "rel-wolverine-x2-2003",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "movie",
+    "targetId": "x2-2003",
+    "relationship": "appears-in",
+    "description": "Wolverine appears in X2."
+  },
+  {
+    "id": "rel-wolverine-x-men-the-last-stand-2006",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "movie",
+    "targetId": "x-men-the-last-stand-2006",
+    "relationship": "appears-in",
+    "description": "Wolverine appears in X-Men: The Last Stand."
+  },
+  {
+    "id": "rel-wolverine-x-men-origins-wolverine-2009",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "movie",
+    "targetId": "x-men-origins-wolverine-2009",
+    "relationship": "appears-in",
+    "description": "Wolverine appears in X-Men Origins: Wolverine."
+  },
+  {
+    "id": "rel-wolverine-x-men-first-class-2011",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "movie",
+    "targetId": "x-men-first-class-2011",
+    "relationship": "appears-in",
+    "description": "Wolverine appears in X-Men: First Class."
+  },
+  {
+    "id": "rel-wolverine-the-wolverine-2013",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "movie",
+    "targetId": "the-wolverine-2013",
+    "relationship": "appears-in",
+    "description": "Wolverine appears in The Wolverine."
+  },
+  {
+    "id": "rel-wolverine-x-men-days-of-future-past-2014",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "movie",
+    "targetId": "x-men-days-of-future-past-2014",
+    "relationship": "appears-in",
+    "description": "Wolverine appears in X-Men: Days of Future Past."
+  },
+  {
+    "id": "rel-wolverine-x-men-apocalypse-2016",
+    "sourceType": "character",
+    "sourceId": "wolverine",
+    "targetType": "movie",
+    "targetId": "x-men-apocalypse-2016",
+    "relationship": "appears-in",
+    "description": "Wolverine appears in X-Men: Apocalypse."
+  },
+  {
+    "id": "rel-deadpool-x-men-origins-wolverine-2009",
+    "sourceType": "character",
+    "sourceId": "deadpool",
+    "targetType": "movie",
+    "targetId": "x-men-origins-wolverine-2009",
+    "relationship": "appears-in",
+    "description": "Deadpool appears in X-Men Origins: Wolverine."
+  },
+  {
+    "id": "rel-deadpool-deadpool-2016",
+    "sourceType": "character",
+    "sourceId": "deadpool",
+    "targetType": "movie",
+    "targetId": "deadpool-2016",
+    "relationship": "appears-in",
+    "description": "Deadpool appears in Deadpool."
+  },
+  {
+    "id": "rel-deadpool-deadpool-2-2018",
+    "sourceType": "character",
+    "sourceId": "deadpool",
+    "targetType": "movie",
+    "targetId": "deadpool-2-2018",
+    "relationship": "appears-in",
+    "description": "Deadpool appears in Deadpool 2."
+  },
+  {
+    "id": "rel-deadpool-deadpool-and-wolverine-2024",
+    "sourceType": "character",
+    "sourceId": "deadpool",
+    "targetType": "movie",
+    "targetId": "deadpool-and-wolverine-2024",
+    "relationship": "appears-in",
+    "description": "Deadpool appears in Deadpool & Wolverine."
+  },
+  {
+    "id": "rel-blade-blade-1998",
+    "sourceType": "character",
+    "sourceId": "blade",
+    "targetType": "movie",
+    "targetId": "blade-1998",
+    "relationship": "appears-in",
+    "description": "Blade appears in Blade."
+  },
+  {
+    "id": "rel-blade-blade-2-2002",
+    "sourceType": "character",
+    "sourceId": "blade",
+    "targetType": "movie",
+    "targetId": "blade-2-2002",
+    "relationship": "appears-in",
+    "description": "Blade appears in Blade II."
+  },
+  {
+    "id": "rel-blade-blade-trinity-2004",
+    "sourceType": "character",
+    "sourceId": "blade",
+    "targetType": "movie",
+    "targetId": "blade-trinity-2004",
+    "relationship": "appears-in",
+    "description": "Blade appears in Blade: Trinity."
+  },
+  {
+    "id": "rel-blade-eternals-2021",
+    "sourceType": "character",
+    "sourceId": "blade",
+    "targetType": "movie",
+    "targetId": "eternals-2021",
+    "relationship": "appears-in",
+    "description": "Blade appears in Eternals."
+  },
+  {
+    "id": "rel-blade-deadpool-and-wolverine-2024",
+    "sourceType": "character",
+    "sourceId": "blade",
+    "targetType": "movie",
+    "targetId": "deadpool-and-wolverine-2024",
+    "relationship": "appears-in",
+    "description": "Blade appears in Deadpool & Wolverine."
+  },
+  {
+    "id": "rel-mister-fantastic-fantastic-four-2005",
+    "sourceType": "character",
+    "sourceId": "mister-fantastic",
+    "targetType": "movie",
+    "targetId": "fantastic-four-2005",
+    "relationship": "appears-in",
+    "description": "Mister Fantastic appears in Fantastic Four."
+  },
+  {
+    "id": "rel-mister-fantastic-fantastic-four-rise-of-the-silver-surfer-2007",
+    "sourceType": "character",
+    "sourceId": "mister-fantastic",
+    "targetType": "movie",
+    "targetId": "fantastic-four-rise-of-the-silver-surfer-2007",
+    "relationship": "appears-in",
+    "description": "Mister Fantastic appears in Fantastic Four: Rise of the Silver Surfer."
+  },
+  {
+    "id": "rel-mister-fantastic-fantastic-four-2015",
+    "sourceType": "character",
+    "sourceId": "mister-fantastic",
+    "targetType": "movie",
+    "targetId": "fantastic-four-2015",
+    "relationship": "appears-in",
+    "description": "Mister Fantastic appears in Fantastic Four (2015)."
+  },
+  {
+    "id": "rel-mister-fantastic-doctor-strange-multiverse-of-madness-2022",
+    "sourceType": "character",
+    "sourceId": "mister-fantastic",
+    "targetType": "movie",
+    "targetId": "doctor-strange-multiverse-of-madness-2022",
+    "relationship": "appears-in",
+    "description": "Mister Fantastic appears in Doctor Strange in the Multiverse of Madness."
+  },
+  {
+    "id": "rel-mister-fantastic-fantastic-four-first-steps-2025",
+    "sourceType": "character",
+    "sourceId": "mister-fantastic",
+    "targetType": "movie",
+    "targetId": "fantastic-four-first-steps-2025",
+    "relationship": "appears-in",
+    "description": "Mister Fantastic appears in The Fantastic Four: First Steps."
+  },
+  {
+    "id": "rel-venom-spider-man-3-2007",
+    "sourceType": "character",
+    "sourceId": "venom",
+    "targetType": "movie",
+    "targetId": "spider-man-3-2007",
+    "relationship": "appears-in",
+    "description": "Venom appears in Spider-Man 3."
+  },
+  {
+    "id": "rel-venom-venom-2018",
+    "sourceType": "character",
+    "sourceId": "venom",
+    "targetType": "movie",
+    "targetId": "venom-2018",
+    "relationship": "appears-in",
+    "description": "Venom appears in Venom."
+  },
+  {
+    "id": "rel-venom-venom-let-there-be-carnage-2021",
+    "sourceType": "character",
+    "sourceId": "venom",
+    "targetType": "movie",
+    "targetId": "venom-let-there-be-carnage-2021",
+    "relationship": "appears-in",
+    "description": "Venom appears in Venom: Let There Be Carnage."
+  },
+  {
+    "id": "rel-venom-spider-man-no-way-home-2021",
+    "sourceType": "character",
+    "sourceId": "venom",
+    "targetType": "movie",
+    "targetId": "spider-man-no-way-home-2021",
+    "relationship": "appears-in",
+    "description": "Venom appears in Spider-Man: No Way Home."
+  },
+  {
+    "id": "rel-venom-venom-the-last-dance-2024",
+    "sourceType": "character",
+    "sourceId": "venom",
+    "targetType": "movie",
+    "targetId": "venom-the-last-dance-2024",
+    "relationship": "appears-in",
+    "description": "Venom appears in Venom: The Last Dance."
+  },
+  {
+    "id": "rel-professor-x-x-men-2000",
+    "sourceType": "character",
+    "sourceId": "professor-x",
+    "targetType": "movie",
+    "targetId": "x-men-2000",
+    "relationship": "appears-in",
+    "description": "Professor X appears in X-Men."
+  },
+  {
+    "id": "rel-professor-x-x2-2003",
+    "sourceType": "character",
+    "sourceId": "professor-x",
+    "targetType": "movie",
+    "targetId": "x2-2003",
+    "relationship": "appears-in",
+    "description": "Professor X appears in X2."
+  },
+  {
+    "id": "rel-professor-x-x-men-the-last-stand-2006",
+    "sourceType": "character",
+    "sourceId": "professor-x",
+    "targetType": "movie",
+    "targetId": "x-men-the-last-stand-2006",
+    "relationship": "appears-in",
+    "description": "Professor X appears in X-Men: The Last Stand."
+  },
+  {
+    "id": "rel-professor-x-x-men-origins-wolverine-2009",
+    "sourceType": "character",
+    "sourceId": "professor-x",
+    "targetType": "movie",
+    "targetId": "x-men-origins-wolverine-2009",
+    "relationship": "appears-in",
+    "description": "Professor X appears in X-Men Origins: Wolverine."
+  },
+  {
+    "id": "rel-professor-x-x-men-first-class-2011",
+    "sourceType": "character",
+    "sourceId": "professor-x",
+    "targetType": "movie",
+    "targetId": "x-men-first-class-2011",
+    "relationship": "appears-in",
+    "description": "Professor X appears in X-Men: First Class."
+  },
+  {
+    "id": "rel-professor-x-the-wolverine-2013",
+    "sourceType": "character",
+    "sourceId": "professor-x",
+    "targetType": "movie",
+    "targetId": "the-wolverine-2013",
+    "relationship": "appears-in",
+    "description": "Professor X appears in The Wolverine."
+  },
+  {
+    "id": "rel-professor-x-x-men-days-of-future-past-2014",
+    "sourceType": "character",
+    "sourceId": "professor-x",
+    "targetType": "movie",
+    "targetId": "x-men-days-of-future-past-2014",
+    "relationship": "appears-in",
+    "description": "Professor X appears in X-Men: Days of Future Past."
+  },
+  {
+    "id": "rel-professor-x-x-men-apocalypse-2016",
+    "sourceType": "character",
+    "sourceId": "professor-x",
+    "targetType": "movie",
+    "targetId": "x-men-apocalypse-2016",
+    "relationship": "appears-in",
+    "description": "Professor X appears in X-Men: Apocalypse."
+  },
+  {
+    "id": "rel-daredevil-spider-man-no-way-home-2021",
+    "sourceType": "character",
+    "sourceId": "daredevil",
+    "targetType": "movie",
+    "targetId": "spider-man-no-way-home-2021",
+    "relationship": "appears-in",
+    "description": "Daredevil appears in Spider-Man: No Way Home."
+  },
+  {
+    "id": "rel-yelena-belova-black-widow-2021",
+    "sourceType": "character",
+    "sourceId": "yelena-belova",
+    "targetType": "movie",
+    "targetId": "black-widow-2021",
+    "relationship": "appears-in",
+    "description": "Yelena Belova appears in Black Widow."
+  },
+  {
+    "id": "rel-yelena-belova-thunderbolts-2025",
+    "sourceType": "character",
+    "sourceId": "yelena-belova",
+    "targetType": "movie",
+    "targetId": "thunderbolts-2025",
+    "relationship": "appears-in",
+    "description": "Yelena Belova appears in Thunderbolts*."
+  },
+  {
+    "id": "rel-yelena-belova-spider-man-brand-new-day-2026",
+    "sourceType": "character",
+    "sourceId": "yelena-belova",
+    "targetType": "movie",
+    "targetId": "spider-man-brand-new-day-2026",
+    "relationship": "appears-in",
+    "description": "Yelena Belova appears in Spider-Man: Brand New Day."
+  },
+  {
+    "id": "rel-punisher-spider-man-brand-new-day-2026",
+    "sourceType": "character",
+    "sourceId": "punisher",
+    "targetType": "movie",
+    "targetId": "spider-man-brand-new-day-2026",
+    "relationship": "appears-in",
+    "description": "The Punisher appears in Spider-Man: Brand New Day."
+  },
+  {
+    "id": "rel-bucky-barnes-captain-america-the-first-avenger-2011",
+    "sourceType": "character",
+    "sourceId": "bucky-barnes",
+    "targetType": "movie",
+    "targetId": "captain-america-the-first-avenger-2011",
+    "relationship": "appears-in",
+    "description": "Bucky Barnes appears in Captain America: The First Avenger."
+  },
+  {
+    "id": "rel-bucky-barnes-captain-america-the-winter-soldier-2014",
+    "sourceType": "character",
+    "sourceId": "bucky-barnes",
+    "targetType": "movie",
+    "targetId": "captain-america-the-winter-soldier-2014",
+    "relationship": "appears-in",
+    "description": "Bucky Barnes appears in Captain America: The Winter Soldier."
+  },
+  {
+    "id": "rel-bucky-barnes-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "bucky-barnes",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Bucky Barnes appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-bucky-barnes-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "bucky-barnes",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Bucky Barnes appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-bucky-barnes-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "bucky-barnes",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Bucky Barnes appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-bucky-barnes-thunderbolts-2025",
+    "sourceType": "character",
+    "sourceId": "bucky-barnes",
+    "targetType": "movie",
+    "targetId": "thunderbolts-2025",
+    "relationship": "appears-in",
+    "description": "Bucky Barnes appears in Thunderbolts*."
+  },
+  {
+    "id": "rel-sam-wilson-captain-america-the-winter-soldier-2014",
+    "sourceType": "character",
+    "sourceId": "sam-wilson",
+    "targetType": "movie",
+    "targetId": "captain-america-the-winter-soldier-2014",
+    "relationship": "appears-in",
+    "description": "Sam Wilson appears in Captain America: The Winter Soldier."
+  },
+  {
+    "id": "rel-sam-wilson-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "sam-wilson",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Sam Wilson appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-sam-wilson-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "sam-wilson",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Sam Wilson appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-sam-wilson-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "sam-wilson",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Sam Wilson appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-sam-wilson-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "sam-wilson",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Sam Wilson appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-sam-wilson-captain-america-brave-new-world-2025",
+    "sourceType": "character",
+    "sourceId": "sam-wilson",
+    "targetType": "movie",
+    "targetId": "captain-america-brave-new-world-2025",
+    "relationship": "appears-in",
+    "description": "Sam Wilson appears in Captain America: Brave New World."
+  },
+  {
+    "id": "rel-sam-wilson-thunderbolts-2025",
+    "sourceType": "character",
+    "sourceId": "sam-wilson",
+    "targetType": "movie",
+    "targetId": "thunderbolts-2025",
+    "relationship": "appears-in",
+    "description": "Sam Wilson appears in Thunderbolts*."
+  },
+  {
+    "id": "rel-vision-avengers-age-of-ultron-2015",
+    "sourceType": "character",
+    "sourceId": "vision",
+    "targetType": "movie",
+    "targetId": "avengers-age-of-ultron-2015",
+    "relationship": "appears-in",
+    "description": "Vision appears in Avengers: Age of Ultron."
+  },
+  {
+    "id": "rel-vision-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "vision",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Vision appears in Captain America: Civil War."
+  },
+  {
+    "id": "rel-vision-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "vision",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Vision appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-vision-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "vision",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Vision appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-kamala-khan-the-marvels-2023",
+    "sourceType": "character",
+    "sourceId": "kamala-khan",
+    "targetType": "movie",
+    "targetId": "the-marvels-2023",
+    "relationship": "appears-in",
+    "description": "Kamala Khan appears in The Marvels."
+  },
+  {
+    "id": "rel-riri-williams-black-panther-wakanda-forever-2022",
+    "sourceType": "character",
+    "sourceId": "riri-williams",
+    "targetType": "movie",
+    "targetId": "black-panther-wakanda-forever-2022",
+    "relationship": "appears-in",
+    "description": "Riri Williams appears in Black Panther: Wakanda Forever."
+  },
+  {
+    "id": "rel-agatha-harkness-doctor-strange-multiverse-of-madness-2022",
+    "sourceType": "character",
+    "sourceId": "agatha-harkness",
+    "targetType": "movie",
+    "targetId": "doctor-strange-multiverse-of-madness-2022",
+    "relationship": "appears-in",
+    "description": "Agatha Harkness appears in Doctor Strange in the Multiverse of Madness."
+  },
+  {
+    "id": "rel-groot-guardians-of-the-galaxy-2014",
+    "sourceType": "character",
+    "sourceId": "groot",
+    "targetType": "movie",
+    "targetId": "guardians-of-the-galaxy-2014",
+    "relationship": "appears-in",
+    "description": "Groot appears in Guardians of the Galaxy."
+  },
+  {
+    "id": "rel-groot-guardians-of-the-galaxy-vol-2-2017",
+    "sourceType": "character",
+    "sourceId": "groot",
+    "targetType": "movie",
+    "targetId": "guardians-of-the-galaxy-vol-2-2017",
+    "relationship": "appears-in",
+    "description": "Groot appears in Guardians of the Galaxy Vol. 2."
+  },
+  {
+    "id": "rel-groot-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "groot",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Groot appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-groot-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "groot",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Groot appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-groot-guardians-of-the-galaxy-vol-3-2023",
+    "sourceType": "character",
+    "sourceId": "groot",
+    "targetType": "movie",
+    "targetId": "guardians-of-the-galaxy-vol-3-2023",
+    "relationship": "appears-in",
+    "description": "Groot appears in Guardians of the Galaxy Vol. 3."
+  },
+  {
+    "id": "rel-okoye-black-panther-2018",
+    "sourceType": "character",
+    "sourceId": "okoye",
+    "targetType": "movie",
+    "targetId": "black-panther-2018",
+    "relationship": "appears-in",
+    "description": "Okoye appears in Black Panther."
+  },
+  {
+    "id": "rel-okoye-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "okoye",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Okoye appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-okoye-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "okoye",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Okoye appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-okoye-black-panther-wakanda-forever-2022",
+    "sourceType": "character",
+    "sourceId": "okoye",
+    "targetType": "movie",
+    "targetId": "black-panther-wakanda-forever-2022",
+    "relationship": "appears-in",
+    "description": "Okoye appears in Black Panther: Wakanda Forever."
+  },
+  {
+    "id": "rel-wong-doctor-strange-2016",
+    "sourceType": "character",
+    "sourceId": "wong",
+    "targetType": "movie",
+    "targetId": "doctor-strange-2016",
+    "relationship": "appears-in",
+    "description": "Wong appears in Doctor Strange."
+  },
+  {
+    "id": "rel-wong-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "wong",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Wong appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-wong-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "wong",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Wong appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-wong-shang-chi-2021",
+    "sourceType": "character",
+    "sourceId": "wong",
+    "targetType": "movie",
+    "targetId": "shang-chi-2021",
+    "relationship": "appears-in",
+    "description": "Wong appears in Shang-Chi and the Legend of the Ten Rings."
+  },
+  {
+    "id": "rel-wong-spider-man-no-way-home-2021",
+    "sourceType": "character",
+    "sourceId": "wong",
+    "targetType": "movie",
+    "targetId": "spider-man-no-way-home-2021",
+    "relationship": "appears-in",
+    "description": "Wong appears in Spider-Man: No Way Home."
+  },
+  {
+    "id": "rel-wong-doctor-strange-multiverse-of-madness-2022",
+    "sourceType": "character",
+    "sourceId": "wong",
+    "targetType": "movie",
+    "targetId": "doctor-strange-multiverse-of-madness-2022",
+    "relationship": "appears-in",
+    "description": "Wong appears in Doctor Strange in the Multiverse of Madness."
+  },
+  {
+    "id": "rel-wong-the-marvels-2023",
+    "sourceType": "character",
+    "sourceId": "wong",
+    "targetType": "movie",
+    "targetId": "the-marvels-2023",
+    "relationship": "appears-in",
+    "description": "Wong appears in The Marvels."
+  },
+  {
+    "id": "rel-monica-rambeau-captain-marvel-2019",
+    "sourceType": "character",
+    "sourceId": "monica-rambeau",
+    "targetType": "movie",
+    "targetId": "captain-marvel-2019",
+    "relationship": "appears-in",
+    "description": "Monica Rambeau appears in Captain Marvel."
+  },
+  {
+    "id": "rel-monica-rambeau-the-marvels-2023",
+    "sourceType": "character",
+    "sourceId": "monica-rambeau",
+    "targetType": "movie",
+    "targetId": "the-marvels-2023",
+    "relationship": "appears-in",
+    "description": "Monica Rambeau appears in The Marvels."
+  },
+  {
+    "id": "rel-frank-castle-spider-man-brand-new-day-2026",
+    "sourceType": "character",
+    "sourceId": "frank-castle",
+    "targetType": "movie",
+    "targetId": "spider-man-brand-new-day-2026",
+    "relationship": "appears-in",
+    "description": "Frank Castle appears in Spider-Man: Brand New Day."
+  },
+  {
+    "id": "rel-shuri-black-panther-2018",
+    "sourceType": "character",
+    "sourceId": "shuri",
+    "targetType": "movie",
+    "targetId": "black-panther-2018",
+    "relationship": "appears-in",
+    "description": "Shuri appears in Black Panther."
+  },
+  {
+    "id": "rel-shuri-avengers-infinity-war-2018",
+    "sourceType": "character",
+    "sourceId": "shuri",
+    "targetType": "movie",
+    "targetId": "avengers-infinity-war-2018",
+    "relationship": "appears-in",
+    "description": "Shuri appears in Avengers: Infinity War."
+  },
+  {
+    "id": "rel-shuri-avengers-endgame-2019",
+    "sourceType": "character",
+    "sourceId": "shuri",
+    "targetType": "movie",
+    "targetId": "avengers-endgame-2019",
+    "relationship": "appears-in",
+    "description": "Shuri appears in Avengers: Endgame."
+  },
+  {
+    "id": "rel-shuri-black-panther-wakanda-forever-2022",
+    "sourceType": "character",
+    "sourceId": "shuri",
+    "targetType": "movie",
+    "targetId": "black-panther-wakanda-forever-2022",
+    "relationship": "appears-in",
+    "description": "Shuri appears in Black Panther: Wakanda Forever."
+  },
+  {
+    "id": "rel-john-walker-thunderbolts-2025",
+    "sourceType": "character",
+    "sourceId": "john-walker",
+    "targetType": "movie",
+    "targetId": "thunderbolts-2025",
+    "relationship": "appears-in",
+    "description": "John Walker appears in Thunderbolts*."
+  },
+  {
+    "id": "rel-sharon-carter-captain-america-the-winter-soldier-2014",
+    "sourceType": "character",
+    "sourceId": "sharon-carter",
+    "targetType": "movie",
+    "targetId": "captain-america-the-winter-soldier-2014",
+    "relationship": "appears-in",
+    "description": "Sharon Carter appears in Captain America: The Winter Soldier."
+  },
+  {
+    "id": "rel-sharon-carter-captain-america-civil-war-2016",
+    "sourceType": "character",
+    "sourceId": "sharon-carter",
+    "targetType": "movie",
+    "targetId": "captain-america-civil-war-2016",
+    "relationship": "appears-in",
+    "description": "Sharon Carter appears in Captain America: Civil War."
   }
 ]
