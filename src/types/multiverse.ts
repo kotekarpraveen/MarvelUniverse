@@ -85,6 +85,7 @@ export type RouteName =
   | 'characters'
   | 'character-detail'
   | 'movies'
+  | 'series'
   | 'movie-detail'
   | 'timelines'
   | 'watchlist'
