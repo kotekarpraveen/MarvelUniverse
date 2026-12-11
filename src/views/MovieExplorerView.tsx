@@ -66,7 +66,7 @@ type PhaseFilterId =
   | 'independent';
 
 const PHASE_FILTERS: { id: PhaseFilterId; label: string }[] = [
-  { id: 'all', label: 'All Realms' },
+  { id: 'all', label: 'All Marvel Universes' },
   { id: 'mcu-all', label: 'MCU Phases 1–6' },
   { id: 'Phase One', label: 'Phase One' },
   { id: 'Phase Two', label: 'Phase Two' },
@@ -170,7 +170,7 @@ export function MovieExplorerView({
   onToggleAudio,
   onOpenWatchGuide,
 }: MovieExplorerViewProps) {
-  const [filter, setFilter] = useState<PhaseFilterId>('all');
+  const [filter, setFilter] = useState<PhaseFilterId>('mcu-all');
   const [decadeFilter, setDecadeFilter] = useState<'all' | DecadeBucket>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | MovieType>('all');
   const [viewMode, setViewMode] = useState<'cinematic' | 'directory'>('cinematic');
