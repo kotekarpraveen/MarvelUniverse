@@ -676,7 +676,12 @@
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "An elite S.H.I.E.L.D. team investigates extraordinary threats and the hidden world of espionage.",
     "mainCharacterIds": [
-      "nick-fury"
+      "nick-fury",
+      "daisy-johnson",
+      "phil-coulson",
+      "melinda-may",
+      "leo-fitz",
+      "jemma-simmons"
     ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
@@ -694,7 +699,10 @@
     "chronologyConfidence": "disputed",
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "The Inhuman royal family is forced from Attilan and must find a way to reclaim its future.",
-    "mainCharacterIds": [],
+    "mainCharacterIds": [
+      "black-bolt",
+      "medusa"
+    ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
   },
@@ -711,7 +719,11 @@
     "chronologyConfidence": "disputed",
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "Six teenagers discover their parents belong to a secret criminal organization and uncover their own powers.",
-    "mainCharacterIds": [],
+    "mainCharacterIds": [
+      "nico-minoru",
+      "karolina-dean",
+      "alex-wilder"
+    ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
   },
@@ -728,7 +740,10 @@
     "chronologyConfidence": "disputed",
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "Tandy Bowen and Tyrone Johnson discover complementary light and dark powers after a shared childhood tragedy.",
-    "mainCharacterIds": [],
+    "mainCharacterIds": [
+      "tandy-bowen",
+      "tyrone-johnson"
+    ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
   },
@@ -763,7 +778,8 @@
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "David Haller, a mutant diagnosed with schizophrenia, discovers that his extraordinary experiences may be real.",
     "mainCharacterIds": [
-      "professor-x"
+      "professor-x",
+      "david-haller"
     ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
@@ -781,7 +797,10 @@
     "chronologyConfidence": "disputed",
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "A family goes on the run after their children manifest mutant abilities in a world hostile to mutants.",
-    "mainCharacterIds": [],
+    "mainCharacterIds": [
+      "lauren-strucker",
+      "andy-strucker"
+    ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
   },
@@ -1124,7 +1143,10 @@
     "chronologyConfidence": "disputed",
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "Hiro, Baymax and their friends continue protecting San Fransokyo.",
-    "mainCharacterIds": [],
+    "mainCharacterIds": [
+      "hiro-hamada",
+      "baymax"
+    ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
   },
@@ -1141,7 +1163,9 @@
     "chronologyConfidence": "disputed",
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "A stop-motion adult animated comedy following the megalomaniacal supervillain M.O.D.O.K.",
-    "mainCharacterIds": [],
+    "mainCharacterIds": [
+      "modok-character"
+    ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
   },
@@ -1175,7 +1199,10 @@
     "chronologyConfidence": "disputed",
     "chronologyNote": "This series is catalogued as a separate adaptation continuity. It is not inserted into the linear MCU chronology; continuity relationships require title-specific review.",
     "storySummary": "Teen genius Lunella Lafayette and Devil Dinosaur protect New York's Lower East Side.",
-    "mainCharacterIds": [],
+    "mainCharacterIds": [
+      "lunella-lafayette",
+      "devil-dinosaur"
+    ],
     "connectedMovieIds": [],
     "accentHex": "#64748B"
   }
