@@ -26,16 +26,16 @@
   },
   {
     "id": "series-loki",
-    "title": "Loki",
+    "title": "Loki — Season 1",
     "releaseYear": 2021,
-    "seasons": "2 Seasons (12 Episodes)",
+    "seasons": "1 Season (6 Episodes)",
     "universeId": "alternate-realities-nexus",
     "continuityCategory": "Marvel Cinematic Universe",
     "phaseLabel": "Phase Four & Five",
     "chronologyOrder": 24,
     "chronologyEra": "Outside Linear Time · TVA & Citadel",
     "chronologyConfidence": "disputed",
-    "chronologyNote": "Follows the 2012 Endgame variant directly outside normal time; its Season 1 finale frees the multiverse, enabling Phase Four–Six crossovers.",
+    "chronologyNote": "Season 1 follows the 2012 variant who escaped during the events of The Avengers; the TVA operates outside linear time.",
     "storySummary": "Captured by the Time Variance Authority after escaping 2012 New York with the Tesseract, Loki uncovers the truth behind the Sacred Timeline and ultimately weaves the multiverse into a living tree.",
     "mainCharacterIds": [
       "loki"
@@ -312,7 +312,8 @@
     "chronologyNote": "The television series follows Peggy Carter after World War II; placed between The First Avenger and Captain Marvel.",
     "storySummary": "Peggy Carter continues her work for the Strategic Scientific Reserve after World War II.",
     "mainCharacterIds": [
-      "captain-america"
+      "captain-america",
+      "peggy-carter"
     ],
     "connectedMovieIds": [
       "captain-america-the-first-avenger-2011"
@@ -636,5 +637,29 @@
     ],
     "connectedMovieIds": [],
     "accentHex": "#38BDF8"
+  },
+  {
+    "id": "series-loki-season-2",
+    "title": "Loki — Season 2",
+    "releaseYear": 2023,
+    "seasons": "1 Season (6 Episodes)",
+    "universeId": "alternate-realities-nexus",
+    "continuityCategory": "Marvel Cinematic Universe",
+    "phaseLabel": "Phase Four & Five",
+    "chronologyOrder": 45.5,
+    "chronologyEra": "TVA · Outside linear time · Season 2",
+    "chronologyConfidence": "disputed",
+    "chronologyNote": "Season 2 is placed after The Marvels in Disney+'s complete timeline ordering; events occur outside ordinary linear time.",
+    "storySummary": "Loki and the TVA confront the collapsing branches of the multiverse as Loki searches for a way to save the timelines.",
+    "mainCharacterIds": [
+      "loki"
+    ],
+    "connectedMovieIds": [
+      "avengers-endgame-2019",
+      "ant-man-quantumania-2023",
+      "the-marvels-2023",
+      "deadpool-and-wolverine-2024"
+    ],
+    "accentHex": "#10B981"
   }
 ]
