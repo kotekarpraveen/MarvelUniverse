@@ -548,5 +548,17 @@
     "referenceMovieId": null,
     "licenseStatus": "awaiting-licensed-key-art",
     "missingReason": "Awaiting a verified and properly attributed TMDB actor portrait; profile intentionally uses the built-in neutral fallback."
+  },
+  {
+    "characterId": "peggy-carter",
+    "portraitPath": null,
+    "portrayedBy": null,
+    "creditedRole": "Peggy Carter",
+    "source": null,
+    "sourcePersonId": null,
+    "sourceMovieId": null,
+    "referenceMovieId": "captain-america-the-first-avenger-2011",
+    "licenseStatus": "awaiting-licensed-key-art",
+    "missingReason": "Awaiting a verified and properly attributed TMDB actor portrait; profile intentionally uses the built-in neutral fallback."
   }
 ]
