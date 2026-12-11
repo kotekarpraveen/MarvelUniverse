@@ -150,6 +150,8 @@ const MODE_TABS: {
   },
 ];
 
+const MCU_SERIES_COUNT = SERIES.filter((series) => series.continuityCategory === 'Marvel Cinematic Universe').length;
+
 const DECADE_OPTIONS: ('all' | DecadeBucket)[] = ['all', '1990s', '2000s', '2010s', '2020s'];
 const TYPE_OPTIONS: { id: 'all' | MovieType; label: string }[] = [
   { id: 'all', label: 'All Formats' },
@@ -356,7 +358,7 @@ export function TimelineExplorerView({
         <header className="space-y-5">
           <div>
             <p className="text-xs tracking-[0.22em] uppercase text-[#38BDF8]">
-              MCU Watch Guide, Separate Continuities & Multiverse Map · {releaseMovies.length} Films & {SERIES.length} Optional MCU Series
+              MCU Watch Guide, Separate Continuities & Multiverse Map · {releaseMovies.length} Films & {MCU_SERIES_COUNT} Optional MCU Series
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-semibold text-white tracking-wide mt-1">
               Watch Guide & Timelines
@@ -805,8 +807,8 @@ export function TimelineExplorerView({
                 <Tv className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
                   {includeDisneySeries
-                    ? `Disney+ Series Included (+${SERIES.length})`
-                    : `Include Disney+ Series (${SERIES.length})`}
+                    ? `Disney+ Series Included (+${MCU_SERIES_COUNT})`
+                    : `Include Disney+ Series (${MCU_SERIES_COUNT})`}
                 </span>
               </button>
             </div>
@@ -1172,7 +1174,7 @@ export function TimelineExplorerView({
         )}
 
         {/* ================================================================
-            C. CHARACTER TIMELINE — All 24 Figures with Milestones & Variants
+            C. CHARACTER TIMELINE — All Characters with Milestones & Variants
            ================================================================ */}
         {mode === 'character' && (
           <section className="space-y-6" aria-label="Character Narrative Timeline">
