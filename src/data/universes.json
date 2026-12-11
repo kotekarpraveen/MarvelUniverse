@@ -313,7 +313,7 @@
     "continuityCategory": "Other Marvel Film Continuities",
     "shortTagline": "The Blade trilogy, pre-MCU standalone classics, and Walt Disney Animation's Big Hero 6.",
     "description": "Before shared cinematic universes became standard—and alongside them—standalone theatrical Marvel adaptations including the Blade trilogy (1998–2004), Ang Lee's Hulk, Daredevil, The Punisher, Ghost Rider, and animated Big Hero 6 forged distinct non-MCU realms.",
-    "eraSpan": "1998 – 2014 (Independent & Animated Realities)",
+    "eraSpan": "1986 – 2014 (Standalone & Animated Adaptations)",
     "canonNote": "Standalone non-MCU continuities maintained strictly separately so historical Marvel cinema is honored without mislabeling it as MCU canon.",
     "featuredCharacterId": "blade",
     "characterIds": [
@@ -330,7 +330,15 @@
       "the-punisher-2004",
       "blade-trinity-2004",
       "ghost-rider-2007",
-      "big-hero-6-2014"
+      "big-hero-6-2014",
+      "howard-the-duck-1986",
+      "captain-america-1990",
+      "generation-x-1996",
+      "nick-fury-agent-of-shield-1998",
+      "elektra-2005",
+      "man-thing-2005",
+      "punisher-war-zone-2008",
+      "ghost-rider-spirit-of-vengeance-2012"
     ],
     "relatedUniverseIds": [
       "alternate-realities-nexus",
