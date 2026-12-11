@@ -18,15 +18,9 @@ function ensureGtag(): void {
   window.dataLayer = window.dataLayer ?? [];
   window.gtag = (...args: unknown[]) => window.dataLayer?.push(args);
   window.gtag('js', new Date());
-  // Start denied before loading Google Analytics, then grant only after explicit opt-in.
+  // Advanced Consent Mode: default to denied storage; limited cookieless pings may still be sent.
   window.gtag('consent', 'default', {
     analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-  });
-  window.gtag('consent', 'update', {
-    analytics_storage: 'granted',
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
@@ -36,12 +30,23 @@ function ensureGtag(): void {
     anonymize_ip: true,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+    url_passthrough: false,
   });
 
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
   document.head.appendChild(script);
+
+  // Restore an earlier opt-in only after the denied default has been established.
+  if (getAnalyticsConsent() === 'granted') {
+    window.gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+  }
 }
 
 export function getAnalyticsConsent(): ConsentChoice | null {
@@ -74,7 +79,8 @@ export function setAnalyticsConsent(choice: ConsentChoice): void {
     return;
   }
 
-  if (choice === 'denied' && initialized && typeof window !== 'undefined') {
+  if (choice === 'denied') {
+    ensureGtag();
     window.gtag?.('consent', 'update', {
       analytics_storage: 'denied',
       ad_storage: 'denied',
@@ -84,8 +90,12 @@ export function setAnalyticsConsent(choice: ConsentChoice): void {
   }
 }
 
+export function initializeAnalytics(): void {
+  ensureGtag();
+}
+
 export function trackPageView(path: string, title: string): void {
-  if (getAnalyticsConsent() !== 'granted' || !MEASUREMENT_ID) return;
+  if (!MEASUREMENT_ID) return;
   ensureGtag();
   window.gtag?.('event', 'page_view', {
     page_title: title,
@@ -98,7 +108,7 @@ export function trackEvent(
   eventName: string,
   parameters: Record<string, string | number | boolean> = {},
 ): void {
-  if (getAnalyticsConsent() !== 'granted' || !MEASUREMENT_ID) return;
+  if (!MEASUREMENT_ID) return;
   ensureGtag();
   window.gtag?.('event', eventName, parameters);
 }
