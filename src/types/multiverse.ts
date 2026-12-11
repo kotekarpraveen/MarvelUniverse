@@ -108,7 +108,7 @@ export type VisualQuality = 'high' | 'balanced' | 'performance';
 
 export type MovieType = 'live-action' | 'animated';
 
-export type DecadeBucket = '1990s' | '2000s' | '2010s' | '2020s';
+export type DecadeBucket = '1980s' | '1990s' | '2000s' | '2010s' | '2020s';
 
 export interface RouteState {
   name: RouteName;
