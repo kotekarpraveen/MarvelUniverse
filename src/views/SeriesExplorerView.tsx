@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Search, Tv } from 'lucide-react';
-import { SERIES } from '../data';
+import { CHARACTER_BY_ID, SERIES } from '../data';
 import type { SeriesItem } from '../types/multiverse';
 
 interface SeriesExplorerViewProps {
@@ -106,7 +106,7 @@ export function SeriesExplorerView({ initialQuery = '', onOpenCharacter }: Serie
                     <div className="flex flex-wrap gap-2 pt-1">
                       {item.mainCharacterIds.map((id) => (
                         <button key={id} type="button" onClick={() => onOpenCharacter(id)} className="rounded-md border border-[#38BDF8]/25 bg-[#38BDF8]/8 px-2.5 py-1.5 text-[11px] text-[#DCEBFF] hover:bg-[#38BDF8]/18 transition-colors">
-                          {id.replace(/-/g, ' ')}
+                          {CHARACTER_BY_ID[id]?.name ?? id.replace(/-/g, ' ')}
                         </button>
                       ))}
                     </div>
