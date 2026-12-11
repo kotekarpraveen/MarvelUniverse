@@ -131,7 +131,10 @@
     "characterIds": [
       "wolverine",
       "deadpool",
-      "professor-x"
+      "professor-x",
+      "david-haller",
+      "lauren-strucker",
+      "andy-strucker"
     ],
     "movieIds": [
       "x-men-2000",
@@ -273,7 +276,12 @@
       "scarlet-witch",
       "doctor-strange",
       "loki",
-      "professor-x"
+      "professor-x",
+      "lunella-lafayette",
+      "devil-dinosaur",
+      "hiro-hamada",
+      "baymax",
+      "modok-character"
     ],
     "movieIds": [
       "fantastic-four-2005",
@@ -320,7 +328,19 @@
       "blade",
       "daredevil",
       "hulk",
-      "punisher"
+      "punisher",
+      "daisy-johnson",
+      "phil-coulson",
+      "melinda-may",
+      "leo-fitz",
+      "jemma-simmons",
+      "black-bolt",
+      "medusa",
+      "nico-minoru",
+      "karolina-dean",
+      "alex-wilder",
+      "tandy-bowen",
+      "tyrone-johnson"
     ],
     "movieIds": [
       "blade-1998",
