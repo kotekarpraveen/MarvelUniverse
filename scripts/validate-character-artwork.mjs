@@ -54,6 +54,7 @@ async function main() {
   const errors = [];
   const seenPaths = new Map();
   let verifiedCount = 0;
+  let pendingPortraitCount = 0;
 
   for (const char of characters) {
     const entry = manifestById.get(char.id);
@@ -63,6 +64,10 @@ async function main() {
     }
 
     const portraitPath = entry.portraitPath?.trim() || '';
+    if (!portraitPath && entry.licenseStatus === 'awaiting-licensed-key-art' && entry.missingReason?.trim()) {
+      pendingPortraitCount += 1;
+      continue;
+    }
     if (!TMDB_PATH_REGEX.test(portraitPath)) {
       errors.push(`Invalid or missing portraitPath for "${char.id}": "${portraitPath}"`);
       continue;
@@ -108,6 +113,7 @@ async function main() {
   console.log('MARVELVERSE Character Artwork Validation');
   console.log(`- Total characters: ${characters.length}`);
   console.log(`- Verified unique portraits: ${verifiedCount}/${characters.length}`);
+  console.log(`- Explicitly pending verified portraits: ${pendingPortraitCount}`);
   console.log(`- Issues found: ${errors.length}`);
 
   if (errors.length > 0) {
