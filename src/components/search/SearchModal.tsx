@@ -25,6 +25,7 @@ const CATEGORIES: { id: SearchCategory; label: string }[] = [
   { id: 'stones', label: 'Infinity Stones' },
   { id: 'characters', label: 'Characters' },
   { id: 'movies', label: 'Movies' },
+  { id: 'series', label: 'Series' },
   { id: 'universes', label: 'Universes' },
   { id: 'sagas', label: 'Sagas' },
   { id: 'events', label: 'Events' },
@@ -56,7 +57,9 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
 
   const activateResult = (item: SearchResultItem) => {
     onClose();
-    if (item.routeName === 'timelines') {
+    if (item.routeName === 'series') {
+      onNavigate({ name: 'series', query: item.title });
+    } else if (item.routeName === 'timelines') {
       onNavigate({ name: 'timelines', timelineMode: item.timelineMode });
     } else if (item.routeName === 'infinity-stones') {
       onNavigate({
@@ -116,7 +119,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search characters, films, universes, sagas, or timeline events..."
+            placeholder="Search characters, films, series, universes, sagas, or timeline events..."
             className="flex-1 bg-transparent text-white placeholder-[#7C8AA3] text-base focus:outline-none"
             aria-label="Search query"
           />
