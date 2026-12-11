@@ -56,6 +56,7 @@ import type {
 
 import {
   getAnalyticsConsent,
+  initializeAnalytics,
   isAnalyticsConfigured,
   setAnalyticsConsent,
   trackEvent,
@@ -69,7 +70,7 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
   const [bannerOpen, setBannerOpen] = useState(false);
 
   useEffect(() => {
-    if (consent !== 'granted') return;
+    initializeAnalytics();
     const title = routeKey.replace(/-/g, ' ');
     trackPageView(window.location.pathname + window.location.search, title);
   }, [routeKey, consent]);
@@ -155,14 +156,14 @@ function AnalyticsPrivacy({ routeKey }: { routeKey: string }) {
         >
           <p className="font-semibold tracking-wide">Analytics preferences</p>
           <p id="analytics-consent-description" className="mt-2 text-xs leading-5 text-white/70">
-            Optional analytics help us understand visits and improve MARVELVERSE. Analytics stays off unless you choose to accept.
+            MARVELVERSE uses limited cookieless measurement by default. If you accept, analytics storage is enabled for more complete visit and engagement reporting. You can change this choice anytime.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" onClick={() => { chooseConsent('granted'); setBannerOpen(false); }} className="rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500">
-              Accept analytics
+              Accept full analytics
             </button>
             <button type="button" onClick={() => { chooseConsent('denied'); setBannerOpen(false); }} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white/90 transition hover:bg-white/10">
-              Decline
+              Keep cookieless measurement
             </button>
           </div>
         </section>
