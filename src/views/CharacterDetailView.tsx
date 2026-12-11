@@ -262,6 +262,7 @@ export function CharacterDetailView({
                       )}
                       <div className="space-y-2 max-w-2xl min-w-0">
                         <div className="flex items-center gap-2 text-xs text-[#A8B3C7] font-mono-tabular">
+                          <span className="text-[10px] uppercase tracking-[0.14em] text-[#8B98B0]">Story timeline</span>
                           <span style={{ color: character.accentHex }}>{m.year}</span>
                           <span aria-hidden="true">·</span>
                           <span>{movie?.title ?? m.movieId}</span>
