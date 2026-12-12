@@ -20,18 +20,18 @@ const API_KEY = process.env.TMDB_API_KEY?.trim() || '';
 
 const CAST = {
   'bucky-barnes': { actor: 'Sebastian Stan', roles: ['Bucky Barnes', 'James Buchanan Barnes', 'Winter Soldier'] },
-  'sam-wilson': { actor: 'Anthony Mackie', roles: ['Sam Wilson', 'Falcon', 'Captain America'] },
+  'sam-wilson': { actor: 'Anthony Mackie', roles: ['Sam Wilson', 'Falcon', 'Captain America', 'Sam Wilson / Captain America', 'Sam Wilson / Falcon', 'Falcon / Captain America'] },
   'vision': { actor: 'Paul Bettany', roles: ['Vision', 'The Vision', 'White Vision'] },
   'kamala-khan': { actor: 'Iman Vellani', roles: ['Kamala Khan', 'Ms. Marvel'] },
   'maya-lopez': { actor: 'Alaqua Cox', roles: ['Maya Lopez', 'Echo'] },
-  'marc-spector': { actor: 'Oscar Isaac', roles: ['Marc Spector', 'Steven Grant', 'Moon Knight', 'Jake Lockley'] },
+  'marc-spector': { actor: 'Oscar Isaac', roles: ['Marc Spector', 'Steven Grant', 'Moon Knight', 'Jake Lockley', 'Marc Spector / Steven Grant / Moon Knight', 'Steven Grant / Marc Spector', 'Marc Spector / Moon Knight'] },
   'kate-bishop': { actor: 'Hailee Steinfeld', roles: ['Kate Bishop'] },
   'riri-williams': { actor: 'Dominique Thorne', roles: ['Riri Williams', 'Ironheart'] },
-  'agatha-harkness': { actor: 'Kathryn Hahn', roles: ['Agatha Harkness', 'Agatha'] },
+  'agatha-harkness': { actor: 'Kathryn Hahn', roles: ['Agatha Harkness', 'Agatha', 'Agnes', 'Agatha Harkness / Agnes', 'Agatha Harkness / Agnes O Connor'] },
   'jessica-jones': { actor: 'Krysten Ritter', roles: ['Jessica Jones'] },
   'luke-cage': { actor: 'Mike Colter', roles: ['Luke Cage', 'Carl Lucas'] },
   'iron-fist': { actor: 'Finn Jones', roles: ['Danny Rand', 'Iron Fist'] },
-  'groot': { actor: 'Vin Diesel', roles: ['Groot'] },
+  'groot': { actor: 'Vin Diesel', roles: ['Groot', 'Groot (voice)', 'Groot (uncredited)'] },
   'okoye': { actor: 'Danai Gurira', roles: ['Okoye'] },
   'wong': { actor: 'Benedict Wong', roles: ['Wong'] },
   'monica-rambeau': { actor: 'Teyonah Parris', roles: ['Monica Rambeau', 'Photon', 'Spectrum'] },
@@ -41,7 +41,7 @@ const CAST = {
   'wonder-man': { actor: 'Yahya Abdul-Mateen II', roles: ['Simon Williams', 'Wonder Man'] },
   'jack-russell': { actor: 'Gael García Bernal', roles: ['Jack Russell', 'Werewolf by Night'] },
   'peggy-carter': { actor: 'Hayley Atwell', roles: ['Peggy Carter', 'Margaret Carter'] },
-  'daisy-johnson': { actor: 'Chloe Bennet', roles: ['Daisy Johnson', 'Quake'] },
+  'daisy-johnson': { actor: 'Chloe Bennet', roles: ['Daisy Johnson', 'Quake', 'Skye', 'Daisy Johnson / Quake'] },
   'phil-coulson': { actor: 'Clark Gregg', roles: ['Phil Coulson', 'Agent Coulson'] },
   'melinda-may': { actor: 'Ming-Na Wen', roles: ['Melinda May', 'The Cavalry'] },
   'leo-fitz': { actor: 'Iain De Caestecker', roles: ['Leo Fitz', 'Leopold Fitz'] },
@@ -53,14 +53,14 @@ const CAST = {
   'alex-wilder': { actor: 'Rhenzy Feliz', roles: ['Alex Wilder'] },
   'tandy-bowen': { actor: 'Olivia Holt', roles: ['Tandy Bowen', 'Dagger'] },
   'tyrone-johnson': { actor: 'Aubrey Joseph', roles: ['Tyrone Johnson', 'Cloak'] },
-  'david-haller': { actor: 'Dan Stevens', roles: ['David Haller', 'Legion'] },
+  'david-haller': { actor: 'Dan Stevens', roles: ['David Haller', 'Legion', 'David', 'David Haller / Legion'] },
   'lauren-strucker': { actor: 'Natalie Alyn Lind', roles: ['Lauren Strucker'] },
   'andy-strucker': { actor: 'Percy Hynes White', roles: ['Andy Strucker'] },
-  'lunella-lafayette': { actor: 'Diamond White', roles: ['Lunella Lafayette', 'Moon Girl'] },
-  'devil-dinosaur': { actor: 'Fred Tatasciore', roles: ['Devil Dinosaur'] },
-  'hiro-hamada': { actor: 'Ryan Potter', roles: ['Hiro Hamada'] },
-  'baymax': { actor: 'Scott Adsit', roles: ['Baymax'] },
-  'modok-character': { actor: 'Patton Oswalt', roles: ['M.O.D.O.K.', 'MODOK', 'George Tarleton'] },
+  'lunella-lafayette': { actor: 'Diamond White', roles: ['Lunella Lafayette', 'Moon Girl', 'Lunella Lafayette (voice)', 'Moon Girl (voice)'] },
+  'devil-dinosaur': { actor: 'Fred Tatasciore', roles: ['Devil Dinosaur', 'Devil Dinosaur (voice)'] },
+  'hiro-hamada': { actor: 'Ryan Potter', roles: ['Hiro Hamada', 'Hiro Hamada (voice)'] },
+  'baymax': { actor: 'Scott Adsit', roles: ['Baymax', 'Baymax (voice)'] },
+  'modok-character': { actor: 'Patton Oswalt', roles: ['M.O.D.O.K.', 'MODOK', 'George Tarleton', 'M.O.D.O.K. (voice)', 'MODOK (voice)'] },
   'eternal-sersi': { actor: 'Gemma Chan', roles: ['Sersi'] },
   'eternal-ikaris': { actor: 'Richard Madden', roles: ['Ikaris'] },
   'eternal-ajak': { actor: 'Salma Hayek', roles: ['Ajak'] },
@@ -117,7 +117,7 @@ async function main() {
       }
       if (!person) {
         const search = await tmdb('/search/person?query=' + encodeURIComponent(cast.actor) + '&include_adult=false&language=en-US&page=1');
-        person = (search.results || []).find(result => normalize(result.name) === normalize(cast.actor)) || null;
+        person = (search.results || []).find(result => normalize(result.name) === normalize(cast.actor) || normalize(result.name).startsWith(normalize(cast.actor) + ' ')) || null;
       }
       if (!person) {
         audit.push({ characterId: character.id, actor: cast.actor, status: 'actor-not-found' });
