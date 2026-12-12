@@ -4,7 +4,8 @@ export type ContinuityCategory =
   | 'Spider-Man Film Continuities'
   | 'Sony Spider-Man Universe'
   | 'Alternate Realities & Crossovers'
-  | 'Other Marvel Film Continuities';
+  | 'Other Marvel Film Continuities'
+  | 'X-Men Animated Continuities';
 
 export type ArtworkLicenseStatus =
   | 'authorized-licensed'
