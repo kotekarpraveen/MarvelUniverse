@@ -765,15 +765,17 @@
     "characterId": "david-haller",
     "portraitPath": "/fFsgginZKH527o38ZfdDxuzx7Ew.jpg",
     "portrayedBy": "Dan Stevens",
-    "creditedRole": "'David'",
+    "creditedRole": "David Haller",
     "source": "tmdb",
     "sourcePersonId": "221018",
-    "sourceMovieId": "241848",
+    "sourceMovieId": null,
     "referenceMovieId": null,
     "licenseStatus": "authorized-actor-portrait",
-    "missingReason": "Awaiting verified, correctly attributed licensed portrait. Do not substitute another character's artwork.",
-    "sourceCreditId": "241848",
-    "sourceMediaType": "movie"
+    "missingReason": null,
+    "sourceCreditId": null,
+    "sourceMediaType": "tv",
+    "sourceCreditSource": "FX official cast page",
+    "sourceCreditUrl": "https://www.fxnetworks.com/shows/legion/cast/dan-stevens-david-haller"
   },
   {
     "characterId": "lauren-strucker",
