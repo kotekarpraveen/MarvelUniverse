@@ -1453,7 +1453,16 @@
     "runtimeMinutes": 156,
     "director": "Chloé Zhao",
     "mainCharacterIds": [
-      "blade"
+      "eternal-sersi",
+      "eternal-ikaris",
+      "eternal-ajak",
+      "eternal-kingo",
+      "eternal-thena",
+      "eternal-gilgamesh",
+      "eternal-makkari",
+      "eternal-phastos",
+      "eternal-sprite",
+      "eternal-druig"
     ],
     "connectedMovieIds": [
       "avengers-endgame-2019",
@@ -2128,8 +2137,7 @@
       "spider-man",
       "punisher",
       "yelena-belova",
-      "hulk",
-      "frank-castle"
+      "hulk"
     ],
     "connectedMovieIds": [
       "spider-man-no-way-home-2021",
@@ -4093,11 +4101,10 @@
     "runtimeMinutes": 102,
     "director": "Don Hall & Chris Williams",
     "mainCharacterIds": [
-      "iron-man"
+      "hiro-hamada",
+      "baymax"
     ],
-    "connectedMovieIds": [
-      "spider-man-into-the-spider-verse-2018"
-    ],
+    "connectedMovieIds": [],
     "storySummary": "In futuristic San Fransokyo, robotics prodigy Hiro Hamada and his compassionate inflatable healthcare companion Baymax assemble a high-tech team of friends to uncover a microbot conspiracy.",
     "chronologyOrder": 67,
     "chronologyEra": "2014 · Animated Marvel Continuity (Earth-14123)",

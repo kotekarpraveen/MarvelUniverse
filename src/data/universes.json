@@ -47,13 +47,22 @@
       "okoye",
       "wong",
       "monica-rambeau",
-      "frank-castle",
       "shuri",
       "john-walker",
       "sharon-carter",
       "wonder-man",
       "jack-russell",
-      "peggy-carter"
+      "peggy-carter",
+      "eternal-sersi",
+      "eternal-ikaris",
+      "eternal-ajak",
+      "eternal-kingo",
+      "eternal-thena",
+      "eternal-gilgamesh",
+      "eternal-makkari",
+      "eternal-phastos",
+      "eternal-sprite",
+      "eternal-druig"
     ],
     "movieIds": [
       "iron-man-2008",
@@ -388,5 +397,69 @@
       ]
     },
     "audioProfile": "violet-multiverse"
+  },
+  {
+    "id": "xmen-animated-continuity",
+    "designation": "Animated continuity · 1992 series / X-Men '97",
+    "name": "X-Men: The Animated Series & X-Men '97",
+    "continuityCategory": "X-Men Animated Continuities",
+    "shortTagline": "The original 1990s animated saga continued by X-Men '97.",
+    "description": "The original X-Men: The Animated Series and its direct continuation X-Men '97 share one animated continuity, separate from the Fox live-action films.",
+    "eraSpan": "1992 – Present",
+    "canonNote": "Separate animated continuity. Do not merge with the Fox live-action X-Men film timeline or assign an unverified Earth number.",
+    "featuredCharacterId": "wolverine",
+    "characterIds": [],
+    "movieIds": [],
+    "relatedUniverseIds": [
+      "xmen-earth-10005"
+    ],
+    "visualTheme": {
+      "environment": "celestial-cosmos",
+      "archetype": "astral-frontier",
+      "primaryHex": "#9333EA",
+      "secondaryHex": "#38BDF8",
+      "fogHex": "#090512",
+      "ambientIntensity": 0.84,
+      "particleIntensity": 0.95,
+      "portalStyle": "Fractured cosmic-violet astral ring with silver planetary resonance",
+      "portalPosition": [
+        -3.4,
+        0.55,
+        -6.2
+      ]
+    },
+    "audioProfile": "golden-celestial"
+  },
+  {
+    "id": "other-animated-xmen-continuities",
+    "designation": "Independent animated continuities",
+    "name": "Other X-Men Animated Continuities",
+    "continuityCategory": "X-Men Animated Continuities",
+    "shortTagline": "Distinct animated X-Men interpretations outside the 1990s animated continuity.",
+    "description": "X-Men: Evolution and Wolverine and the X-Men are independent animated adaptations; this grouping does not imply they share a single story timeline.",
+    "eraSpan": "2000s – 2010s",
+    "canonNote": "Separate animated continuity. Do not merge with the Fox live-action X-Men film timeline or assign an unverified Earth number.",
+    "featuredCharacterId": "wolverine",
+    "characterIds": [],
+    "movieIds": [],
+    "relatedUniverseIds": [
+      "xmen-earth-10005"
+    ],
+    "visualTheme": {
+      "environment": "celestial-cosmos",
+      "archetype": "astral-frontier",
+      "primaryHex": "#9333EA",
+      "secondaryHex": "#38BDF8",
+      "fogHex": "#090512",
+      "ambientIntensity": 0.84,
+      "particleIntensity": 0.95,
+      "portalStyle": "Fractured cosmic-violet astral ring with silver planetary resonance",
+      "portalPosition": [
+        -3.4,
+        0.55,
+        -6.2
+      ]
+    },
+    "audioProfile": "golden-celestial"
   }
 ]

@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Bookmark, Check, Star } from 'lucide-react';
 import {
   CHARACTER_BY_ID,
   MOVIE_BY_ID,
+  SERIES,
   UNIVERSE_BY_ID,
 } from '../data';
 import {
@@ -42,6 +43,7 @@ export function UniverseDetailView({
     .map((id) => CHARACTER_BY_ID[id])
     .filter(Boolean);
   const movies = universe.movieIds.map((id) => MOVIE_BY_ID[id]).filter(Boolean);
+  const series = SERIES.filter((item) => item.universeId === universe.id).sort((a, b) => a.releaseYear - b.releaseYear || a.title.localeCompare(b.title));
   const relatedUniverses = universe.relatedUniverseIds
     .map((id) => UNIVERSE_BY_ID[id])
     .filter(Boolean);
@@ -109,7 +111,7 @@ export function UniverseDetailView({
         </section>
 
         {/* Characters in this Reality */}
-        <section className="space-y-5">
+        {characters.length > 0 && <section className="space-y-5">
           <div className="flex items-baseline justify-between border-b border-white/10 pb-3">
             <h2 className="font-display text-xl sm:text-2xl text-white tracking-wide">
               Key Figures in {universe.name}
@@ -160,7 +162,7 @@ export function UniverseDetailView({
               </button>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Connected Films in this Reality */}
         <section className="space-y-5">
@@ -261,6 +263,28 @@ export function UniverseDetailView({
             })}
           </div>
         </section>
+
+        {/* Series in this Reality */}
+        {series.length > 0 && (
+          <section className="space-y-5">
+            <div className="flex items-baseline justify-between border-b border-white/10 pb-3">
+              <h2 className="font-display text-xl sm:text-2xl text-white tracking-wide">Series in this Continuity</h2>
+              <span className="text-xs font-mono-tabular text-[#8B98B0]">{series.length} entries</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {series.map((item) => (
+                <article key={item.id} className="rounded-xl bg-[#070C18]/90 border border-white/10 p-5 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#8B98B0] font-mono-tabular">
+                    <span>{item.releaseYear}</span><span aria-hidden="true">·</span><span>{item.seasons}</span>
+                  </div>
+                  <h3 className="font-display text-lg text-white">{item.title}</h3>
+                  <p className="text-sm text-[#A8B3C7] leading-relaxed">{item.storySummary}</p>
+                  <p className="text-[11px] text-[#8B98B0]">{item.phaseLabel} · {item.continuityCategory}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Cross-Reality Bridges */}
         {relatedUniverses.length > 0 && (
