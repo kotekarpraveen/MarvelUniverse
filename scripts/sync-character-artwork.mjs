@@ -24,10 +24,10 @@ const CAST = {
   'vision': { actor: 'Paul Bettany', roles: ['Vision', 'The Vision', 'White Vision'] },
   'kamala-khan': { actor: 'Iman Vellani', roles: ['Kamala Khan', 'Ms. Marvel'] },
   'maya-lopez': { actor: 'Alaqua Cox', roles: ['Maya Lopez', 'Echo'] },
-  'marc-spector': { actor: 'Oscar Isaac', roles: ['Marc Spector', 'Steven Grant', 'Moon Knight', 'Jake Lockley', 'Marc Spector / Steven Grant / Moon Knight', 'Steven Grant / Marc Spector', 'Marc Spector / Moon Knight'] },
+  'marc-spector': { actor: 'Oscar Isaac', roles: ['Marc Spector', 'Steven Grant', 'Moon Knight', 'Jake Lockley', 'Marc Spector / Steven Grant / Moon Knight', 'Steven Grant / Marc Spector', 'Marc Spector / Moon Knight', 'Marc Spector / Steven Grant / Jake Lockley', 'Marc Spector / Steven Grant / Moon Knight (archive footage)'] },
   'kate-bishop': { actor: 'Hailee Steinfeld', roles: ['Kate Bishop'] },
   'riri-williams': { actor: 'Dominique Thorne', roles: ['Riri Williams', 'Ironheart'] },
-  'agatha-harkness': { actor: 'Kathryn Hahn', roles: ['Agatha Harkness', 'Agatha', 'Agnes', 'Agatha Harkness / Agnes', 'Agatha Harkness / Agnes O Connor'] },
+  'agatha-harkness': { actor: 'Kathryn Hahn', roles: ['Agatha Harkness', 'Agatha', 'Agnes', 'Agatha Harkness / Agnes', 'Agatha Harkness / Agnes O Connor', 'Agnes / Agatha Harkness (archive footage)'] },
   'jessica-jones': { actor: 'Krysten Ritter', roles: ['Jessica Jones'] },
   'luke-cage': { actor: 'Mike Colter', roles: ['Luke Cage', 'Carl Lucas'] },
   'iron-fist': { actor: 'Finn Jones', roles: ['Danny Rand', 'Iron Fist'] },
@@ -60,7 +60,7 @@ const CAST = {
   'devil-dinosaur': { actor: 'Fred Tatasciore', roles: ['Devil Dinosaur', 'Devil Dinosaur (voice)'] },
   'hiro-hamada': { actor: 'Ryan Potter', roles: ['Hiro Hamada', 'Hiro Hamada (voice)'] },
   'baymax': { actor: 'Scott Adsit', roles: ['Baymax', 'Baymax (voice)'] },
-  'modok-character': { actor: 'Patton Oswalt', roles: ['M.O.D.O.K.', 'MODOK', 'George Tarleton', 'M.O.D.O.K. (voice)', 'MODOK (voice)'] },
+  'modok-character': { actor: 'Patton Oswalt', roles: ['M.O.D.O.K.', 'MODOK', 'George Tarleton', 'M.O.D.O.K. (voice)', 'MODOK (voice)', 'M.O.D.O.K. / George Tarleton', 'M.O.D.O.K. / George Tarleton (voice)', 'MODOK / George Tarleton'] },
   'eternal-sersi': { actor: 'Gemma Chan', roles: ['Sersi'] },
   'eternal-ikaris': { actor: 'Richard Madden', roles: ['Ikaris'] },
   'eternal-ajak': { actor: 'Salma Hayek', roles: ['Ajak'] },
@@ -134,7 +134,9 @@ async function main() {
       if (!matchedCredit || !person.profile_path) {
         audit.push({ characterId: character.id, actor: cast.actor, personId: String(person.id),
           status: !matchedCredit ? 'character-credit-not-verified' : 'no-profile-image',
-          creditSamples: !matchedCredit ? (credits.cast || []).slice(0, 30).map(credit => ({
+          creditSamples: !matchedCredit ? (character.id === 'modok-character'
+            ? (credits.cast || []).filter(credit => /modok|m\.o\.d\.o\.k/i.test((credit.title || credit.name || '') + ' ' + (credit.character || '') + ' ' + (credit.roles || []).map(role => role.character).join(' ')))
+            : (credits.cast || []).slice(0, 30)).map(credit => ({
             title: credit.title || credit.name,
             mediaType: credit.media_type,
             character: credit.character || null,
