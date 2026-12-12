@@ -802,7 +802,7 @@
     "missingReason": "Awaiting verified, correctly attributed licensed portrait. Do not substitute another character's artwork."
   },
   {
-    "characterId": "sersi",
+    "characterId": "eternal-sersi",
     "portraitPath": null,
     "portrayedBy": "Gemma Chan",
     "creditedRole": "Sersi",
@@ -814,7 +814,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "ikaris",
+    "characterId": "eternal-ikaris",
     "portraitPath": null,
     "portrayedBy": "Richard Madden",
     "creditedRole": "Ikaris",
@@ -826,7 +826,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "ajak",
+    "characterId": "eternal-ajak",
     "portraitPath": null,
     "portrayedBy": "Salma Hayek",
     "creditedRole": "Ajak",
@@ -838,7 +838,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "kingo",
+    "characterId": "eternal-kingo",
     "portraitPath": null,
     "portrayedBy": "Kumail Nanjiani",
     "creditedRole": "Kingo",
@@ -850,7 +850,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "thena",
+    "characterId": "eternal-thena",
     "portraitPath": null,
     "portrayedBy": "Angelina Jolie",
     "creditedRole": "Thena",
@@ -862,7 +862,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "gilgamesh",
+    "characterId": "eternal-gilgamesh",
     "portraitPath": null,
     "portrayedBy": "Don Lee",
     "creditedRole": "Gilgamesh",
@@ -874,7 +874,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "makkari",
+    "characterId": "eternal-makkari",
     "portraitPath": null,
     "portrayedBy": "Lauren Ridloff",
     "creditedRole": "Makkari",
@@ -886,7 +886,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "phastos",
+    "characterId": "eternal-phastos",
     "portraitPath": null,
     "portrayedBy": "Brian Tyree Henry",
     "creditedRole": "Phastos",
@@ -898,7 +898,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "sprite",
+    "characterId": "eternal-sprite",
     "portraitPath": null,
     "portrayedBy": "Lia McHugh",
     "creditedRole": "Sprite",
@@ -910,7 +910,7 @@
     "missingReason": "Cast attribution is verified from Disney's official Eternals film page; awaiting a verified, properly attributed portrait asset."
   },
   {
-    "characterId": "druig",
+    "characterId": "eternal-druig",
     "portraitPath": null,
     "portrayedBy": "Barry Keoghan",
     "creditedRole": "Druig",
