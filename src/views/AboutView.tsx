@@ -263,9 +263,26 @@ export function AboutView({ onNavigate }: AboutViewProps) {
             <p>
               MARVELVERSE is an independent fan-created discovery platform. It is <strong className="text-white">not</strong> affiliated with, endorsed by, sponsored by, or connected to Marvel Entertainment, Marvel Studios, Sony Pictures, 20th Century Studios, or The Walt Disney Company.
             </p>
-            <p>
-              This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability data is provided by JustWatch.
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg border border-white/10 bg-[#0B1222] p-4">
+              <a
+                href="https://www.themoviedb.org/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="The Movie Database (TMDB)"
+                className="inline-flex w-fit items-center rounded-md bg-white px-3 py-2"
+              >
+                <img
+                  src="https://www.themoviedb.org/assets/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg"
+                  alt="The Movie Database (TMDB)"
+                  className="h-7 w-auto max-w-[150px]"
+                />
+              </a>
+              <p className="text-xs text-[#B8C4D8] leading-relaxed">
+                This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and actor metadata and images are attributed to TMDB. The TMDB logo is displayed under its official attribution guidelines. TMDB's free developer API is for non-commercial use; if MARVELVERSE's primary purpose becomes revenue generation, a separate written commercial agreement is required before monetizing TMDB-powered content. TMDB does not claim ownership of underlying images or data, and API attribution is not a separate copyright licence for each asset.
+                Streaming availability data is provided by JustWatch.
+                <a href="https://www.themoviedb.org/about/logos-attribution" target="_blank" rel="noreferrer" className="ml-1 text-[#38BDF8] hover:underline">TMDB logo & attribution guidelines</a>.
+              </p>
+            </div>
             <p>
               Character dossiers display {report.verifiedCharacterPortraitsCount} verified TMDB actor portraits (transparently labeled as actor likenesses rather than official studio character key art{report.conceptCharacterPortraitsCount > 0 ? `, with ${report.conceptCharacterPortraitsCount} original concept fallback portraits` : ''}), theatrical film cards display {report.authorizedMoviePostersCount} verified TMDB movie posters{report.conceptMoviePostersCount > 0 ? ` and ${report.conceptMoviePostersCount} editorial concept posters` : ''}, and the 9 widescreen 16:9 environmental backdrops are original MARVELVERSE concept artworks. All 6 continuous universe soundscapes and 16 movie motif audio previews are original MARVELVERSE compositions stored in <code className="text-[#7DD3FC]">/audio/</code> with zero copyrighted studio film scores; the audio catalog includes optional <code className="text-[#7DD3FC]">licensedPreviewUrl</code> configuration fields for future licensed soundtrack integration.
             </p>
