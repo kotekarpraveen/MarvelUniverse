@@ -60,7 +60,7 @@ const CAST = {
   'devil-dinosaur': { actor: 'Fred Tatasciore', roles: ['Devil Dinosaur', 'Devil Dinosaur (voice)'] },
   'hiro-hamada': { actor: 'Ryan Potter', roles: ['Hiro Hamada', 'Hiro Hamada (voice)'] },
   'baymax': { actor: 'Scott Adsit', roles: ['Baymax', 'Baymax (voice)'] },
-  'modok-character': { actor: 'Patton Oswalt', roles: ['M.O.D.O.K.', 'MODOK', 'George Tarleton', 'M.O.D.O.K. (voice)', 'MODOK (voice)', 'M.O.D.O.K. / George Tarleton', 'M.O.D.O.K. / George Tarleton (voice)', 'MODOK / George Tarleton'] },
+  'modok-character': { actor: 'Patton Oswalt', roles: ['M.O.D.O.K.', 'MODOK', 'George Tarleton', 'M.O.D.O.K. (voice)', 'MODOK (voice)', 'M.O.D.O.K. / George Tarleton', 'M.O.D.O.K. / George Tarleton (voice)', 'MODOK / George Tarleton', 'George Tarleton / M.O.D.O.K. (voice)'] },
   'eternal-sersi': { actor: 'Gemma Chan', roles: ['Sersi'] },
   'eternal-ikaris': { actor: 'Richard Madden', roles: ['Ikaris'] },
   'eternal-ajak': { actor: 'Salma Hayek', roles: ['Ajak'] },
