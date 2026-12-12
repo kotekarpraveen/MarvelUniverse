@@ -1452,7 +1452,18 @@
     "phaseLabel": "Phase Four",
     "runtimeMinutes": 156,
     "director": "Chloé Zhao",
-    "mainCharacterIds": [],
+    "mainCharacterIds": [
+      "eternal-sersi",
+      "eternal-ikaris",
+      "eternal-ajak",
+      "eternal-kingo",
+      "eternal-thena",
+      "eternal-gilgamesh",
+      "eternal-makkari",
+      "eternal-phastos",
+      "eternal-sprite",
+      "eternal-druig"
+    ],
     "connectedMovieIds": [
       "avengers-endgame-2019",
       "captain-america-brave-new-world-2025"
