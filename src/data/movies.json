@@ -4492,7 +4492,7 @@
     "chronologyNote": "Standalone Marvel film or television-film adaptation outside the MCU. The catalogue places it by release date; it is not part of the MCU story chronology.",
     "officialTrailerUrl": null,
     "featuredPortraitUrl": "",
-    "backdropUrl": "",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/cPzyhThnrsmn0t0CxOggBeGrNwn.jpg",
     "visualExperience": {
       "environment": "dark-dimension",
       "lighting": "nocturnal",
@@ -4514,7 +4514,7 @@
     "imageAlt": "Ghost Rider: Spirit of Vengeance (2012) theatrical movie poster",
     "trailerVerificationStatus": "unavailable",
     "posterPath": "/fUJOWsjjE8u1r4YOLYe1RLYy7bm.jpg",
-    "backdropPath": null,
+    "backdropPath": "/cPzyhThnrsmn0t0CxOggBeGrNwn.jpg",
     "artworkSourceMovieId": "71676"
   },
   {
