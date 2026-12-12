@@ -133,7 +133,13 @@ async function main() {
       matchedCredit = candidates.find(credit => credit.media_type === 'movie' || credit.media_type === 'tv') || null;
       if (!matchedCredit || !person.profile_path) {
         audit.push({ characterId: character.id, actor: cast.actor, personId: String(person.id),
-          status: !matchedCredit ? 'character-credit-not-verified' : 'no-profile-image' });
+          status: !matchedCredit ? 'character-credit-not-verified' : 'no-profile-image',
+          creditSamples: !matchedCredit ? (credits.cast || []).slice(0, 30).map(credit => ({
+            title: credit.title || credit.name,
+            mediaType: credit.media_type,
+            character: credit.character || null,
+            roles: (credit.roles || []).map(role => role.character)
+          })) : [] });
         if (!byId.has(character.id)) { manifest.push(entry); byId.set(character.id, entry); }
         continue;
       }
