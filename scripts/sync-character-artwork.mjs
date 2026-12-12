@@ -13,7 +13,6 @@ dotenv.config();
 const ROOT = process.cwd();
 const CHARACTERS_FILE = path.join(ROOT, 'src/data/characters.json');
 const MANIFEST_FILE = path.join(ROOT, 'src/data/characterArtwork.json');
-const AUDIT_FILE = path.join(ROOT, 'public/_character-artwork-audit.json');
 const TMDB_API_BASE = 'https://api.themoviedb.org/3';
 const TOKEN = process.env.TMDB_READ_ACCESS_TOKEN?.trim() || '';
 const API_KEY = process.env.TMDB_API_KEY?.trim() || '';
@@ -133,15 +132,7 @@ async function main() {
       matchedCredit = candidates.find(credit => credit.media_type === 'movie' || credit.media_type === 'tv') || null;
       if (!matchedCredit || !person.profile_path) {
         audit.push({ characterId: character.id, actor: cast.actor, personId: String(person.id),
-          status: !matchedCredit ? 'character-credit-not-verified' : 'no-profile-image',
-          creditSamples: !matchedCredit ? (character.id === 'modok-character'
-            ? (credits.cast || []).filter(credit => /modok|m\.o\.d\.o\.k/i.test((credit.title || credit.name || '') + ' ' + (credit.character || '') + ' ' + (credit.roles || []).map(role => role.character).join(' ')))
-            : (credits.cast || []).slice(0, 30)).map(credit => ({
-            title: credit.title || credit.name,
-            mediaType: credit.media_type,
-            character: credit.character || null,
-            roles: (credit.roles || []).map(role => role.character)
-          })) : [] });
+          status: !matchedCredit ? 'character-credit-not-verified' : 'no-profile-image' });
         if (!byId.has(character.id)) { manifest.push(entry); byId.set(character.id, entry); }
         continue;
       }
@@ -185,18 +176,6 @@ async function main() {
   });
   fs.writeFileSync(MANIFEST_FILE, JSON.stringify(updatedManifest, null, 2) + '\n');
   fs.writeFileSync(CHARACTERS_FILE, JSON.stringify(finalCharacters, null, 2) + '\n');
-  fs.mkdirSync(path.dirname(AUDIT_FILE), { recursive: true });
-  fs.writeFileSync(AUDIT_FILE, JSON.stringify({
-    generatedAt: new Date().toISOString(),
-    totalCharacters: finalCharacters.length,
-    verifiedPortraits: updatedManifest.filter(entry => entry.portraitPath && entry.sourcePersonId).length,
-    pending: updatedManifest.filter(entry => !entry.portraitPath || !entry.sourcePersonId).map(entry => ({
-      characterId: entry.characterId, creditedRole: entry.creditedRole, reason: entry.missingReason || 'No exact actor/character credit with a profile image was verified.'
-    })),
-    audit,
-    artworkManifest: updatedManifest,
-    characters: finalCharacters
-  }, null, 2) + '\n');
   console.log('Verified ' + updatedManifest.filter(entry => entry.portraitPath && entry.sourcePersonId).length +
     '/' + finalCharacters.length + ' character actor portraits. Removed orphan manifest records: ' +
     (original.length - updatedManifest.length) + '.');
