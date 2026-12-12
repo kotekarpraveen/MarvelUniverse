@@ -1735,7 +1735,7 @@
     "firstAppearanceMovieId": "",
     "firstAppearanceLabel": "Daredevil Season 2 (2016 series)",
     "role": "Relentless Street-Level Vigilante",
-    "summary": "A decorated Marine veteran driven by the murder of his family, Frank Castle wages an uncompromising one-man war on organized crime—spanning independent theatrical cinema (2004) and his official MCU theatrical crossover in Spider-Man: Brand New Day (2026).",
+    "summary": "A decorated Marine veteran driven by the murder of his family, Frank Castle wages an uncompromising one-man war on organized crime. This profile follows Jon Bernthal’s MCU portrayal; the 2004 Thomas Jane film is a separate screen adaptation, not the same continuity.",
     "portraitUrl": "https://image.tmdb.org/t/p/w500/aSH27tGD4PJoCO54RQnARSSSIQy.jpg",
     "portraitPath": "/aSH27tGD4PJoCO54RQnARSSSIQy.jpg",
     "portrayedBy": "Jon Bernthal",
@@ -1758,32 +1758,32 @@
     ],
     "alternateVersions": [
       {
-        "name": "Earth-58732 Frank Castle (2004)",
+        "name": "2004 theatrical film version",
         "universeId": "other-marvel-continuities",
-        "universeLabel": "Standalone Lionsgate Continuity",
-        "note": "Portrayed by Thomas Jane in the 2004 Tampa-set adaptation—separate from MCU canon."
+        "universeLabel": "Standalone 2004 film continuity",
+        "note": "Portrayed by Thomas Jane in The Punisher (2004); a separate adaptation, not the MCU Frank Castle."
       },
       {
-        "name": "Earth-616 Frank Castle (MCU)",
+        "name": "MCU Frank Castle",
         "universeId": "mcu-earth-199999",
-        "universeLabel": "Earth-616 (MCU)",
-        "note": "Portrayed by Jon Bernthal, transitioning from New York street-level series into MCU theatrical cinema in Spider-Man: Brand New Day (2026)."
+        "universeLabel": "Marvel Cinematic Universe",
+        "note": "Portrayed by Jon Bernthal, first appearing in Daredevil Season 2 (2016) and later appearing in Spider-Man: Brand New Day (2026)."
       }
     ],
     "milestones": [
       {
         "year": "2004",
         "movieId": "the-punisher-2004",
-        "title": "Tampa Reckoning (Standalone Continuity)",
-        "eventSummary": "After his family is massacred by Howard Saint’s cartel, Frank Castle systematically dismantles Saint’s criminal empire.",
-        "turningPoint": "Established the character’s modern theatrical skull-emblem iconography outside the MCU."
+        "title": "The Punisher (2004) — Separate Film Continuity",
+        "eventSummary": "The Thomas Jane adaptation follows a distinct screen version of Frank Castle after his family is murdered by Howard Saint’s criminal organization.",
+        "turningPoint": "A standalone theatrical adaptation outside the Marvel Cinematic Universe."
       },
       {
-        "year": "Unconfirmed",
+        "year": "2026",
         "movieId": "spider-man-brand-new-day-2026",
-        "title": "Collision Course in New York",
-        "eventSummary": "Frank Castle’s lethal pursuit of New York’s underworld collides directly with Spider-Man’s no-kill code during Phase Six.",
-        "turningPoint": "Marks The Punisher’s first official MCU theatrical feature appearance."
+        "title": "Spider-Man: Brand New Day — MCU Theatrical Crossover",
+        "eventSummary": "Jon Bernthal’s MCU Frank Castle enters Spider-Man’s story; Sony’s official film guide describes their initially hostile relationship evolving into an unlikely alliance.",
+        "turningPoint": "The Punisher’s first confirmed MCU theatrical feature appearance."
       }
     ],
     "firstAppearanceSeriesId": "series-daredevil"
