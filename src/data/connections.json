@@ -1386,15 +1386,6 @@
     "description": "Blade appears in Blade: Trinity."
   },
   {
-    "id": "rel-blade-eternals-2021",
-    "sourceType": "character",
-    "sourceId": "blade",
-    "targetType": "movie",
-    "targetId": "eternals-2021",
-    "relationship": "appears-in",
-    "description": "Blade appears in Eternals."
-  },
-  {
     "id": "rel-blade-deadpool-and-wolverine-2024",
     "sourceType": "character",
     "sourceId": "blade",
@@ -1782,15 +1773,6 @@
     "description": "Riri Williams appears in Black Panther: Wakanda Forever."
   },
   {
-    "id": "rel-agatha-harkness-doctor-strange-multiverse-of-madness-2022",
-    "sourceType": "character",
-    "sourceId": "agatha-harkness",
-    "targetType": "movie",
-    "targetId": "doctor-strange-multiverse-of-madness-2022",
-    "relationship": "appears-in",
-    "description": "Agatha Harkness appears in Doctor Strange in the Multiverse of Madness."
-  },
-  {
     "id": "rel-groot-guardians-of-the-galaxy-2014",
     "sourceType": "character",
     "sourceId": "groot",
@@ -1951,15 +1933,6 @@
     "targetId": "the-marvels-2023",
     "relationship": "appears-in",
     "description": "Monica Rambeau appears in The Marvels."
-  },
-  {
-    "id": "rel-frank-castle-spider-man-brand-new-day-2026",
-    "sourceType": "character",
-    "sourceId": "frank-castle",
-    "targetType": "movie",
-    "targetId": "spider-man-brand-new-day-2026",
-    "relationship": "appears-in",
-    "description": "Frank Castle appears in Spider-Man: Brand New Day."
   },
   {
     "id": "rel-shuri-black-panther-2018",
