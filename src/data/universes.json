@@ -407,11 +407,8 @@
     "description": "The original X-Men: The Animated Series and its direct continuation X-Men '97 share one animated continuity, separate from the Fox live-action films.",
     "eraSpan": "1992 – Present",
     "canonNote": "Separate animated continuity. Do not merge with the Fox live-action X-Men film timeline or assign an unverified Earth number.",
-    "featuredCharacterId": "wolverine",
-    "characterIds": [
-      "wolverine",
-      "professor-x"
-    ],
+    "featuredCharacterId": "",
+    "characterIds": [],
     "movieIds": [],
     "relatedUniverseIds": [
       "xmen-earth-10005"
@@ -442,11 +439,8 @@
     "description": "X-Men: Evolution and Wolverine and the X-Men are independent animated adaptations; this grouping does not imply they share a single story timeline.",
     "eraSpan": "2000s – 2010s",
     "canonNote": "Separate animated continuity. Do not merge with the Fox live-action X-Men film timeline or assign an unverified Earth number.",
-    "featuredCharacterId": "wolverine",
-    "characterIds": [
-      "wolverine",
-      "professor-x"
-    ],
+    "featuredCharacterId": "",
+    "characterIds": [],
     "movieIds": [],
     "relatedUniverseIds": [
       "xmen-earth-10005"
