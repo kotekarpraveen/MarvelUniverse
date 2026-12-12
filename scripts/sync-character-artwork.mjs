@@ -52,7 +52,7 @@ const CAST = {
   'alex-wilder': { actor: 'Rhenzy Feliz', roles: ['Alex Wilder'] },
   'tandy-bowen': { actor: 'Olivia Holt', roles: ['Tandy Bowen', 'Dagger'] },
   'tyrone-johnson': { actor: 'Aubrey Joseph', roles: ['Tyrone Johnson', 'Cloak'] },
-  'david-haller': { actor: 'Dan Stevens', roles: ['David Haller', 'Legion', 'David', 'David Haller / Legion'] },
+  // david-haller is a manually verified FX official-cast override; do not infer from unrelated 'David' credits.
   'lauren-strucker': { actor: 'Natalie Alyn Lind', roles: ['Lauren Strucker'] },
   'andy-strucker': { actor: 'Percy Hynes White', roles: ['Andy Strucker'] },
   'lunella-lafayette': { actor: 'Diamond White', roles: ['Lunella Lafayette', 'Moon Girl', 'Lunella Lafayette (voice)', 'Moon Girl (voice)'] },
