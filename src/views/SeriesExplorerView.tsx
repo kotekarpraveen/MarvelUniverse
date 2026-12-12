@@ -12,6 +12,7 @@ const CONTINUITIES = [
   'All',
   'Marvel Cinematic Universe',
   'X-Men Film Continuity',
+  'X-Men Animated Continuities',
   'Spider-Man Film Continuities',
   'Alternate Realities & Crossovers',
   'Other Marvel Film Continuities',
@@ -56,7 +57,7 @@ export function SeriesExplorerView({ initialQuery = '', onOpenCharacter }: Serie
             </div>
             <div className="rounded-xl border border-white/10 bg-[#070C18]/90 px-4 py-3">
               <div className="text-2xl font-semibold font-mono-tabular text-white">{SERIES.length}</div>
-              <div className="text-[10px] uppercase tracking-widest text-[#8B98B0]">Series records</div>
+              <div className="text-[10px] uppercase tracking-widest text-[#8B98B0]">Series & special records</div>
             </div>
           </div>
           <div className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-[#070C18]/94 border border-white/14 focus-within:border-[#38BDF8]">
