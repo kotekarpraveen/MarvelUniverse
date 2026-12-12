@@ -3061,7 +3061,7 @@
     "firstAppearanceSeriesId": "series-modok"
   },
   {
-    "id": "sersi",
+    "id": "eternal-sersi",
     "name": "Sersi",
     "alias": "Sersi",
     "universeId": "mcu-earth-199999",
@@ -3091,7 +3091,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "ikaris",
+    "id": "eternal-ikaris",
     "name": "Ikaris",
     "alias": "Ikaris",
     "universeId": "mcu-earth-199999",
@@ -3121,7 +3121,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "ajak",
+    "id": "eternal-ajak",
     "name": "Ajak",
     "alias": "Ajak",
     "universeId": "mcu-earth-199999",
@@ -3151,7 +3151,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "kingo",
+    "id": "eternal-kingo",
     "name": "Kingo",
     "alias": "Kingo",
     "universeId": "mcu-earth-199999",
@@ -3181,7 +3181,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "thena",
+    "id": "eternal-thena",
     "name": "Thena",
     "alias": "Thena",
     "universeId": "mcu-earth-199999",
@@ -3211,7 +3211,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "gilgamesh",
+    "id": "eternal-gilgamesh",
     "name": "Gilgamesh",
     "alias": "Gilgamesh",
     "universeId": "mcu-earth-199999",
@@ -3241,7 +3241,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "makkari",
+    "id": "eternal-makkari",
     "name": "Makkari",
     "alias": "Makkari",
     "universeId": "mcu-earth-199999",
@@ -3271,7 +3271,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "phastos",
+    "id": "eternal-phastos",
     "name": "Phastos",
     "alias": "Phastos",
     "universeId": "mcu-earth-199999",
@@ -3301,7 +3301,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "sprite",
+    "id": "eternal-sprite",
     "name": "Sprite",
     "alias": "Sprite",
     "universeId": "mcu-earth-199999",
@@ -3331,7 +3331,7 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "druig",
+    "id": "eternal-druig",
     "name": "Druig",
     "alias": "Druig",
     "universeId": "mcu-earth-199999",
