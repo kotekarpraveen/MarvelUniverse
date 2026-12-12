@@ -278,7 +278,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
                 />
               </a>
               <p className="text-xs text-[#B8C4D8] leading-relaxed">
-                This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and actor metadata and images are attributed to TMDB. The TMDB logo is displayed under its official attribution guidelines.
+                This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and actor metadata and images are attributed to TMDB. The TMDB logo is displayed under its official attribution guidelines. TMDB's free developer API is for non-commercial use; if MARVELVERSE's primary purpose becomes revenue generation, a separate written commercial agreement is required before monetizing TMDB-powered content. TMDB does not claim ownership of underlying images or data, and API attribution is not a separate copyright licence for each asset.
                 Streaming availability data is provided by JustWatch.
                 <a href="https://www.themoviedb.org/about/logos-attribution" target="_blank" rel="noreferrer" className="ml-1 text-[#38BDF8] hover:underline">TMDB logo & attribution guidelines</a>.
               </p>
