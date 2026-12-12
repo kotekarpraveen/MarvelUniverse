@@ -193,7 +193,9 @@ async function main() {
     pending: updatedManifest.filter(entry => !entry.portraitPath || !entry.sourcePersonId).map(entry => ({
       characterId: entry.characterId, creditedRole: entry.creditedRole, reason: entry.missingReason || 'No exact actor/character credit with a profile image was verified.'
     })),
-    audit
+    audit,
+    artworkManifest: updatedManifest,
+    characters: finalCharacters
   }, null, 2) + '\n');
   console.log('Verified ' + updatedManifest.filter(entry => entry.portraitPath && entry.sourcePersonId).length +
     '/' + finalCharacters.length + ' character actor portraits. Removed orphan manifest records: ' +
