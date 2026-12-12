@@ -52,7 +52,17 @@
       "sharon-carter",
       "wonder-man",
       "jack-russell",
-      "peggy-carter"
+      "peggy-carter",
+      "eternal-sersi",
+      "eternal-ikaris",
+      "eternal-ajak",
+      "eternal-kingo",
+      "eternal-thena",
+      "eternal-gilgamesh",
+      "eternal-makkari",
+      "eternal-phastos",
+      "eternal-sprite",
+      "eternal-druig"
     ],
     "movieIds": [
       "iron-man-2008",
@@ -421,11 +431,7 @@
         -6.2
       ]
     },
-    "audioProfile": "golden-celestial",
-    "seriesIds": [
-      "series-x-men-animated-series",
-      "series-x-men-97"
-    ]
+    "audioProfile": "golden-celestial"
   },
   {
     "id": "other-animated-xmen-continuities",
@@ -460,10 +466,6 @@
         -6.2
       ]
     },
-    "audioProfile": "golden-celestial",
-    "seriesIds": [
-      "series-x-men-evolution",
-      "series-wolverine-x-men"
-    ]
+    "audioProfile": "golden-celestial"
   }
 ]
