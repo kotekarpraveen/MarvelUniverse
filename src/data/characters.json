@@ -2294,37 +2294,6 @@
     "artworkSourcePersonId": null
   },
   {
-    "id": "frank-castle",
-    "name": "Frank Castle",
-    "alias": "The Punisher",
-    "universeId": "mcu-earth-199999",
-    "continuityCategory": "Marvel Cinematic Universe",
-    "firstAppearanceMovieId": "",
-    "firstAppearanceLabel": "Daredevil Season 2 (2016 series)",
-    "role": "A former Marine who wages a personal war on violent criminal organizations.",
-    "summary": "A former Marine who wages a personal war on violent criminal organizations.",
-    "portraitUrl": "",
-    "artworkType": "original-placeholder",
-    "artworkCreditNote": "No verified actor portrait is attached. A neutral fallback is shown until a verified, properly attributed portrait is available.",
-    "accentHex": "#6B7280",
-    "secondaryHex": "#E2B76E",
-    "environmentPreset": "earth-metropolis",
-    "connectedMovieIds": [
-      "spider-man-brand-new-day-2026"
-    ],
-    "storyArcs": [],
-    "alternateVersions": [],
-    "milestones": [],
-    "heroBackdropUrl": "",
-    "artworkSource": "Awaiting verified portrait",
-    "artworkLicenseStatus": "awaiting-licensed-key-art",
-    "imageAlt": "Editorial placeholder for Frank Castle",
-    "portraitPath": null,
-    "portrayedBy": null,
-    "artworkSourcePersonId": null,
-    "firstAppearanceSeriesId": "series-daredevil"
-  },
-  {
     "id": "shuri",
     "name": "Shuri",
     "alias": "Black Panther / Princess of Wakanda",
@@ -3004,10 +2973,10 @@
     "id": "hiro-hamada",
     "name": "Hiro Hamada",
     "alias": "Big Hero 6 inventor",
-    "universeId": "alternate-realities-nexus",
-    "continuityCategory": "Alternate Realities & Crossovers",
-    "firstAppearanceMovieId": "",
-    "firstAppearanceLabel": "Big Hero 6: The Series",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "firstAppearanceMovieId": "big-hero-6-2014",
+    "firstAppearanceLabel": "Big Hero 6 (2014)",
     "role": "Big Hero 6 inventor",
     "summary": "Young robotics prodigy and leader of Big Hero 6.",
     "portraitUrl": "",
@@ -3016,7 +2985,9 @@
     "accentHex": "#38BDF8",
     "secondaryHex": "#E2B76E",
     "environmentPreset": "violet-multiverse",
-    "connectedMovieIds": [],
+    "connectedMovieIds": [
+      "big-hero-6-2014"
+    ],
     "storyArcs": [],
     "alternateVersions": [],
     "milestones": [],
@@ -3027,16 +2998,16 @@
     "portraitPath": null,
     "portrayedBy": null,
     "artworkSourcePersonId": null,
-    "firstAppearanceSeriesId": "series-big-hero-6-series"
+    "firstAppearanceSeriesId": ""
   },
   {
     "id": "baymax",
     "name": "Baymax",
     "alias": "Healthcare companion robot",
-    "universeId": "alternate-realities-nexus",
-    "continuityCategory": "Alternate Realities & Crossovers",
-    "firstAppearanceMovieId": "",
-    "firstAppearanceLabel": "Big Hero 6: The Series",
+    "universeId": "other-marvel-continuities",
+    "continuityCategory": "Other Marvel Film Continuities",
+    "firstAppearanceMovieId": "big-hero-6-2014",
+    "firstAppearanceLabel": "Big Hero 6 (2014)",
     "role": "Healthcare companion robot",
     "summary": "Healthcare companion robot who becomes a heroic member of Big Hero 6.",
     "portraitUrl": "",
@@ -3045,7 +3016,9 @@
     "accentHex": "#38BDF8",
     "secondaryHex": "#E2B76E",
     "environmentPreset": "violet-multiverse",
-    "connectedMovieIds": [],
+    "connectedMovieIds": [
+      "big-hero-6-2014"
+    ],
     "storyArcs": [],
     "alternateVersions": [],
     "milestones": [],
@@ -3056,7 +3029,7 @@
     "portraitPath": null,
     "portrayedBy": null,
     "artworkSourcePersonId": null,
-    "firstAppearanceSeriesId": "series-big-hero-6-series"
+    "firstAppearanceSeriesId": ""
   },
   {
     "id": "modok-character",
