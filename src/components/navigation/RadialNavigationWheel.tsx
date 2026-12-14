@@ -29,47 +29,77 @@ export function RadialNavigationWheel({ currentRoute, onNavigate }: Props) {
   const activeIndex = Math.max(0, items.findIndex((item) => item.route === currentRoute.name));
   const focused = items[selected] ?? items[0];
 
-  const playHoverTone = () => {
-    // A short, quiet synthesized shimmer; no external audio asset or autoplay.
+  const getAudioContext = () => {
+    if (typeof window === 'undefined' || !('AudioContext' in window)) return null;
+    const AudioContextClass = window.AudioContext;
+    const context = audioRef.current ?? new AudioContextClass();
+    audioRef.current = context;
+    if (context.state === 'suspended') void context.resume();
+    return context;
+  };
+
+  const playCinematicTone = (kind: 'hover' | 'select' = 'hover') => {
+    // Layered, very short synthesized UI cue. No external audio files or autoplay.
     const now = Date.now();
-    if (now - lastSoundRef.current < 110) return;
+    const cooldown = kind === 'hover' ? 150 : 90;
+    if (kind === 'hover' && now - lastSoundRef.current < cooldown) return;
     lastSoundRef.current = now;
     try {
-      const AudioContextClass = window.AudioContext;
-      if (!AudioContextClass) return;
-      const context = audioRef.current ?? new AudioContextClass();
-      audioRef.current = context;
-      if (context.state === 'suspended') void context.resume();
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(660, context.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(990, context.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.0001, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.018, context.currentTime + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.14);
-      oscillator.connect(gain);
-      gain.connect(context.destination);
-      oscillator.start();
-      oscillator.stop(context.currentTime + 0.15);
+      const context = getAudioContext();
+      if (!context) return;
+      const time = context.currentTime;
+      const master = context.createGain();
+      master.gain.setValueAtTime(0.0001, time);
+      master.gain.exponentialRampToValueAtTime(kind === 'hover' ? 0.012 : 0.019, time + 0.025);
+      master.gain.exponentialRampToValueAtTime(0.0001, time + (kind === 'hover' ? 0.19 : 0.32));
+      const filter = context.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(kind === 'hover' ? 2600 : 1900, time);
+      filter.Q.setValueAtTime(0.7, time);
+      filter.connect(master);
+      master.connect(context.destination);
+
+      const shimmer = context.createOscillator();
+      const shimmerGain = context.createGain();
+      shimmer.type = 'sine';
+      shimmer.frequency.setValueAtTime(kind === 'hover' ? 720 : 520, time);
+      shimmer.frequency.exponentialRampToValueAtTime(kind === 'hover' ? 1180 : 880, time + (kind === 'hover' ? 0.12 : 0.2));
+      shimmerGain.gain.setValueAtTime(0.7, time);
+      shimmer.connect(shimmerGain);
+      shimmerGain.connect(filter);
+      shimmer.start(time);
+      shimmer.stop(time + (kind === 'hover' ? 0.2 : 0.33));
+
+      const body = context.createOscillator();
+      const bodyGain = context.createGain();
+      body.type = 'triangle';
+      body.frequency.setValueAtTime(kind === 'hover' ? 180 : 130, time);
+      body.frequency.exponentialRampToValueAtTime(kind === 'hover' ? 110 : 82, time + 0.16);
+      bodyGain.gain.setValueAtTime(kind === 'hover' ? 0.16 : 0.24, time);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0001, time + (kind === 'hover' ? 0.17 : 0.29));
+      body.connect(bodyGain);
+      bodyGain.connect(filter);
+      body.start(time);
+      body.stop(time + (kind === 'hover' ? 0.18 : 0.3));
     } catch {
       // Audio is optional; navigation remains fully usable if the browser blocks it.
     }
   };
 
   const focusItem = (index: number) => {
-    if (selected !== index) playHoverTone();
+    if (selected !== index) playCinematicTone('hover');
     setSelected(index);
   };
 
   const navigate = (index: number) => {
     const item = items[index];
     setSelected(index);
+    playCinematicTone('select');
     onNavigate(item.timeline ? { name: item.route, timelineMode: item.timeline } : { name: item.route });
   };
 
   return (
-    <aside aria-label="Holographic Marvelverse navigation" className="fixed right-0 top-1/2 z-50 hidden -translate-y-1/2 xl:block">
+    <aside onPointerDown={() => { try { getAudioContext(); } catch { /* Audio remains optional. */ } }} aria-label="Holographic Marvelverse navigation" className="fixed right-0 top-1/2 z-50 hidden -translate-y-1/2 xl:block">
       <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}
         className={`absolute top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-emerald-300/55 bg-[#03120E]/95 text-emerald-200 shadow-[0_0_18px_rgba(16,185,129,.42)] backdrop-blur-xl transition-all duration-500 hover:scale-110 hover:shadow-[0_0_26px_rgba(52,211,153,.7)] ${open ? '-left-7' : 'right-3'}`}>
         {open ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
