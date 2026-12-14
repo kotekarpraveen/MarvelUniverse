@@ -102,6 +102,7 @@ export function TopNavigation({
   };
 
   return (
+    <>
     <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto border-b border-white/10 bg-[#04060B]/85 backdrop-blur-2xl">
       <div className="mx-auto flex min-h-16 max-w-[1600px] items-center gap-3 px-4 sm:px-6 lg:px-8">
         <button
@@ -293,5 +294,6 @@ export function TopNavigation({
         </nav>
         <div className="relative mt-2 h-px bg-gradient-to-r from-transparent via-emerald-300/30 to-transparent" />
       </aside>
+    </>
   );
 }
