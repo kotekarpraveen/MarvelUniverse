@@ -99,6 +99,7 @@ export function RadialNavigationWheel({ currentRoute, onNavigate }: Props) {
   };
 
   return (
+    <>
     <aside onPointerDown={() => { try { getAudioContext(); } catch { /* Audio remains optional. */ } }} aria-label="Holographic Marvelverse navigation" className="fixed right-0 top-1/2 z-50 hidden -translate-y-1/2 xl:block">
       <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}
         className={`absolute top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-emerald-300/55 bg-[#03120E]/95 text-emerald-200 shadow-[0_0_18px_rgba(16,185,129,.42)] backdrop-blur-xl transition-all duration-500 hover:scale-110 hover:shadow-[0_0_26px_rgba(52,211,153,.7)] ${open ? '-left-7' : 'right-3'}`}>
@@ -166,5 +167,114 @@ export function RadialNavigationWheel({ currentRoute, onNavigate }: Props) {
         }
       `}</style>
     </aside>
+    <MobileRadialNavigation currentRoute={currentRoute} onNavigate={onNavigate} />
+    </>
+  );
+}
+
+
+/** Compact touch-first navigation companion for phones and small tablets. */
+function MobileRadialNavigation({ currentRoute, onNavigate }: Props) {
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState(() =>
+    Math.max(0, items.findIndex((item) => item.route === currentRoute.name)),
+  );
+  const audioRef = useRef<AudioContext | null>(null);
+  const activeIndex = Math.max(0, items.findIndex((item) => item.route === currentRoute.name));
+  const activeItem = items[activeIndex] ?? items[0];
+
+  const playTouchTone = (kind: 'open' | 'select') => {
+    try {
+      if (typeof window === 'undefined' || !('AudioContext' in window)) return;
+      const AudioContextClass = window.AudioContext;
+      const context = audioRef.current ?? new AudioContextClass();
+      audioRef.current = context;
+      if (context.state === 'suspended') void context.resume();
+      const time = context.currentTime;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const filter = context.createBiquadFilter();
+      oscillator.type = kind === 'open' ? 'sine' : 'triangle';
+      oscillator.frequency.setValueAtTime(kind === 'open' ? 620 : 420, time);
+      oscillator.frequency.exponentialRampToValueAtTime(kind === 'open' ? 980 : 240, time + 0.14);
+      filter.type = 'lowpass';
+      filter.frequency.value = 2200;
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.exponentialRampToValueAtTime(kind === 'open' ? 0.009 : 0.014, time + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.2);
+      oscillator.connect(filter);
+      filter.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(time);
+      oscillator.stop(time + 0.21);
+    } catch {
+      // Touch navigation must never depend on audio support.
+    }
+  };
+
+  const toggle = () => {
+    setOpen((value) => {
+      playTouchTone(value ? 'select' : 'open');
+      return !value;
+    });
+  };
+
+  const navigate = (index: number) => {
+    const item = items[index];
+    setSelected(index);
+    playTouchTone('select');
+    setOpen(false);
+    onNavigate(item.timeline ? { name: item.route, timelineMode: item.timeline } : { name: item.route });
+  };
+
+  return (
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-[60] xl:hidden">
+      {open && (
+        <div
+          className="mb-3 w-[218px] rounded-2xl border border-emerald-300/30 bg-[#020D0B]/95 p-2.5 shadow-[0_0_28px_rgba(16,185,129,.24)] backdrop-blur-2xl"
+          role="dialog"
+          aria-label="Marvelverse quick navigation"
+        >
+          <div className="mb-2 flex items-center justify-between border-b border-emerald-200/15 px-1 pb-2">
+            <div className="min-w-0">
+              <div className="text-[8px] font-bold uppercase tracking-[.24em] text-emerald-300/70">Marvelverse</div>
+              <div className="truncate text-[11px] font-semibold text-emerald-50">{items[selected]?.label ?? activeItem.label}</div>
+            </div>
+            <span className="rounded-full border border-emerald-300/20 px-2 py-0.5 text-[7px] uppercase tracking-wider text-emerald-200/60">Explore</span>
+          </div>
+          <div className="grid grid-cols-3 gap-1">
+            {items.map((item, index) => {
+              const Icon = item.icon;
+              const active = index === selected || index === activeIndex;
+              return (
+                <button
+                  key={item.route}
+                  type="button"
+                  onClick={() => navigate(index)}
+                  aria-label={item.label}
+                  aria-current={index === activeIndex ? 'page' : undefined}
+                  className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 transition active:scale-95 ${active
+                    ? 'border-lime-300/70 bg-emerald-300/15 text-lime-200 shadow-[0_0_12px_rgba(16,185,129,.2)]'
+                    : 'border-emerald-200/10 bg-emerald-950/30 text-emerald-100/75 active:bg-emerald-300/10'}`}
+                >
+                  <Icon size={16} strokeWidth={1.8} />
+                  <span className="max-w-full truncate text-[7px] leading-none">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={open ? 'Close Marvelverse quick navigation' : 'Open Marvelverse quick navigation'}
+        aria-expanded={open}
+        className="ml-auto flex h-12 w-12 items-center justify-center rounded-full border border-emerald-300/65 bg-[#03120E]/95 text-emerald-200 shadow-[0_0_18px_rgba(16,185,129,.42),inset_0_0_12px_rgba(16,185,129,.12)] backdrop-blur-xl transition duration-300 active:scale-90"
+      >
+        {open ? <ChevronRight size={20} className="rotate-90" /> : <Gem size={21} />}
+        <span className="sr-only">{open ? 'Close navigation' : 'Open navigation'}</span>
+      </button>
+    </div>
   );
 }
