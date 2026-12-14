@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bookmark, Menu, Search, X, Gem, BookOpen, Globe2, Film, Tv, Users, Network, Shield, Zap, Clapperboard, Info } from 'lucide-react';
 import { AudioControlPanel } from '../audio/AudioControlPanel';
+import { RadialNavigationWheel } from './RadialNavigationWheel';
 import type {
   RouteName,
   RouteState,
@@ -270,30 +271,8 @@ export function TopNavigation({
         </div>
       )}
     </header>
-      <aside aria-label="Multiverse navigation dock" className="fixed right-3 top-1/2 z-50 hidden w-[184px] -translate-y-1/2 overflow-hidden rounded-2xl border border-emerald-300/25 bg-[#04110D]/80 p-2 shadow-[0_0_22px_rgba(16,185,129,0.16),inset_0_0_24px_rgba(16,185,129,0.08)] backdrop-blur-2xl xl:block 2xl:right-5 2xl:w-[196px]">
-        <div aria-hidden="true" className="pointer-events-none absolute -inset-8 animate-pulse rounded-full bg-[radial-gradient(ellipse_at_70%_20%,rgba(52,211,153,0.20),transparent_58%),radial-gradient(ellipse_at_15%_85%,rgba(16,185,129,0.14),transparent_55%)] blur-2xl motion-reduce:animate-none" />
-        <div className="relative mb-2 border-b border-emerald-300/15 px-2 pb-2">
-          <div className="text-[9px] font-semibold uppercase tracking-[0.22em] text-emerald-200/80">Multiverse</div>
-          <div className="text-[11px] font-bold tracking-[0.16em] text-emerald-50">CONTROL DOCK</div>
-        </div>
-        <nav className="relative flex flex-col gap-0.5" aria-label="Explore Marvelverse">
-          {NAV_ITEMS.map((item, index) => {
-            const Icon = navIcons[index];
-            const active = isActive(item.route);
-            return (
-              <button key={item.route} type="button" onClick={() => navigateToItem(item)} aria-current={active ? 'page' : undefined}
-                className={`group flex min-h-[30px] w-full items-center gap-2 rounded-lg border px-2 text-left text-[10px] font-medium transition-all duration-300 hover:-translate-x-0.5 hover:border-emerald-300/35 hover:bg-emerald-300/10 hover:text-emerald-50 2xl:min-h-[32px] 2xl:text-[11px] ${
-                  active ? 'border-emerald-300/35 bg-emerald-300/12 text-emerald-100 shadow-[inset_2px_0_0_rgba(110,231,183,0.9)]' : 'border-transparent text-emerald-50/75'
-                }`}>
-                <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-emerald-200' : 'text-emerald-400/75'}`} aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                {active && <span className="h-1 w-1 shrink-0 rounded-full bg-emerald-200 shadow-[0_0_7px_rgba(110,231,183,0.9)]" />}
-              </button>
-            );
-          })}
-        </nav>
-        <div className="relative mt-2 h-px bg-gradient-to-r from-transparent via-emerald-300/30 to-transparent" />
-      </aside>
+      <RadialNavigationWheel currentRoute={currentRoute} onNavigate={onNavigate} />
+
     </>
   );
 }
