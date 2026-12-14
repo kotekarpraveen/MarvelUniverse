@@ -86,25 +86,83 @@ export function TopNavigation({
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto">
-      <div className="mx-auto max-w-[1440px] px-3 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6 lg:gap-8 bg-gradient-to-b from-[#04060B]/92 via-[#04060B]/70 to-transparent">
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => {
-            setMobileOpen(false);
-            onNavigate({ name: 'home' });
-          }}
-          className="font-display text-base sm:text-xl font-semibold tracking-[0.14em] sm:tracking-[0.22em] text-white hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          aria-label="MARVELVERSE Home"
-        >
-          MARVELVERSE
-        </button>
+    <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto border-b border-white/10 bg-[#04060B]/90 backdrop-blur-xl">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        {/* Primary row: brand and utility controls */}
+        <div className="min-h-16 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onNavigate({ name: 'home' });
+            }}
+            className="font-display text-base sm:text-xl font-semibold tracking-[0.14em] sm:tracking-[0.22em] text-white hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            aria-label="MARVELVERSE Home"
+          >
+            MARVELVERSE
+          </button>
 
-        {/* Zone 2: Clean single-line text navigation links */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="w-9 h-9 sm:w-auto sm:h-10 sm:px-3 flex items-center justify-center sm:justify-start gap-2 rounded-md text-xs font-medium text-[#D5DDEB] bg-[#0B1120]/85 border border-white/10 hover:border-[#38BDF8]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              aria-label="Search multiverse"
+              title="Search (⌘K)"
+            >
+              <Search className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+              <span className="hidden sm:inline">Search</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate({ name: 'watchlist' })}
+              className={`h-9 px-2 sm:h-10 sm:px-3 flex items-center justify-center gap-1 sm:gap-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                currentRoute.name === 'watchlist'
+                  ? 'bg-[#38BDF8]/18 border-[#38BDF8]/70 text-white'
+                  : 'bg-[#0B1120]/85 border-white/10 text-[#D5DDEB] hover:border-white/25 hover:text-white'
+              }`}
+              aria-label={`Watchlist and preferences (${watchlistCount} saved)`}
+            >
+              <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Watchlist</span>
+              {watchlistCount > 0 && (
+                <span className="font-mono-tabular text-[11px] text-[#38BDF8]">{watchlistCount}</span>
+              )}
+            </button>
+
+            <AudioControlPanel
+              backgroundMusicEnabled={backgroundMusicEnabled}
+              moviePreviewsEnabled={moviePreviewsEnabled}
+              backgroundVolume={backgroundVolume}
+              previewVolume={previewVolume}
+              selectedSoundscape={selectedSoundscape}
+              onEnableOrToggleMute={onEnableOrToggleMute}
+              onToggleMuteAll={onToggleMuteAll}
+              onToggleBackgroundMusic={onToggleBackgroundMusic}
+              onToggleMoviePreviews={onToggleMoviePreviews}
+              onChangeBackgroundVolume={onChangeBackgroundVolume}
+              onChangePreviewVolume={onChangePreviewVolume}
+              onSelectSoundscape={onSelectSoundscape}
+            />
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="xl:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md bg-[#0B1120]/90 border border-white/10 text-white shrink-0 cursor-pointer"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-primary-navigation"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Full-width desktop navigation row; enough room for every destination */}
         <nav
           aria-label="Primary Multiverse Navigation"
-          className="hidden md:flex items-center gap-4 lg:gap-6 text-xs lg:text-sm font-medium tracking-wide"
+          className="hidden xl:flex min-h-11 flex-wrap items-center justify-center gap-x-5 2xl:gap-x-7 gap-y-2 border-t border-white/5 py-2 text-xs 2xl:text-sm font-medium tracking-wide"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.route);
@@ -115,14 +173,12 @@ export function TopNavigation({
                 onClick={() =>
                   onNavigate(
                     item.defaultTimelineMode
-                      ? {
-                          name: item.route,
-                          timelineMode: item.defaultTimelineMode,
-                        }
+                      ? { name: item.route, timelineMode: item.defaultTimelineMode }
                       : { name: item.route },
                   )
                 }
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                aria-current={active ? 'page' : undefined}
+                className={`relative py-1 whitespace-nowrap transition-colors cursor-pointer ${
                   active ? 'text-white' : 'text-[#A8B3C7] hover:text-white'
                 }`}
               >
@@ -137,76 +193,11 @@ export function TopNavigation({
             );
           })}
         </nav>
-
-        {/* Zone 3: Compact functional controls (Search, Watchlist, Audio Panel, Mobile Drawer) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="w-9 h-9 sm:w-auto sm:h-10 sm:px-3 flex items-center justify-center sm:justify-start gap-2 rounded-md text-xs font-medium text-[#D5DDEB] bg-[#0B1120]/85 border border-white/10 hover:border-[#38BDF8]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            aria-label="Search multiverse"
-            title="Search (⌘K)"
-          >
-            <Search
-              className="w-3.5 h-3.5 text-[#38BDF8]"
-              aria-hidden="true"
-            />
-            <span className="hidden sm:inline">Search</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigate({ name: 'watchlist' })}
-            className={`h-9 px-2 sm:h-10 sm:px-3 flex items-center justify-center gap-1 sm:gap-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              currentRoute.name === 'watchlist'
-                ? 'bg-[#38BDF8]/18 border-[#38BDF8]/70 text-white'
-                : 'bg-[#0B1120]/85 border-white/10 text-[#D5DDEB] hover:border-white/25 hover:text-white'
-            }`}
-            aria-label={`Watchlist and preferences (${watchlistCount} saved)`}
-          >
-            <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="hidden lg:inline">Watchlist</span>
-            {watchlistCount > 0 && (
-              <span className="font-mono-tabular text-[11px] text-[#38BDF8]">
-                {watchlistCount}
-              </span>
-            )}
-          </button>
-
-          <AudioControlPanel
-            backgroundMusicEnabled={backgroundMusicEnabled}
-            moviePreviewsEnabled={moviePreviewsEnabled}
-            backgroundVolume={backgroundVolume}
-            previewVolume={previewVolume}
-            selectedSoundscape={selectedSoundscape}
-            onEnableOrToggleMute={onEnableOrToggleMute}
-            onToggleMuteAll={onToggleMuteAll}
-            onToggleBackgroundMusic={onToggleBackgroundMusic}
-            onToggleMoviePreviews={onToggleMoviePreviews}
-            onChangeBackgroundVolume={onChangeBackgroundVolume}
-            onChangePreviewVolume={onChangePreviewVolume}
-            onSelectSoundscape={onSelectSoundscape}
-          />
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md bg-[#0B1120]/90 border border-white/10 text-white shrink-0 cursor-pointer"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
-        </div>
       </div>
 
-      {/* Dedicated Mobile Navigation Sheet */}
+      {/* Tablet and mobile navigation drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#060913]/96 border-b border-white/10 px-6 py-5 space-y-1">
+        <div id="mobile-primary-navigation" className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#060913]/98 border-t border-white/10 px-6 py-4 space-y-1 shadow-2xl">
           <button
             type="button"
             onClick={() => {
@@ -225,10 +216,7 @@ export function TopNavigation({
                 setMobileOpen(false);
                 onNavigate(
                   item.defaultTimelineMode
-                    ? {
-                        name: item.route,
-                        timelineMode: item.defaultTimelineMode,
-                      }
+                    ? { name: item.route, timelineMode: item.defaultTimelineMode }
                     : { name: item.route },
                 );
               }}
