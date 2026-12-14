@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Gem, BookOpen, Globe2, Film, Tv, Users, Network, Shield, Zap, Clapperboard, Info, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Gem, BookOpen, Globe2, Film, Tv, Users, Network, Shield, Zap, Clapperboard, Info, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { RouteName, RouteState } from '../../types/multiverse';
 
 interface Props {
@@ -24,8 +24,44 @@ const items: { label: string; route: RouteName; icon: typeof Gem; hint: string; 
 export function RadialNavigationWheel({ currentRoute, onNavigate }: Props) {
   const [open, setOpen] = useState(true);
   const [selected, setSelected] = useState(() => Math.max(0, items.findIndex((item) => item.route === currentRoute.name)));
+  const audioRef = useRef<AudioContext | null>(null);
+  const lastSoundRef = useRef(0);
   const activeIndex = Math.max(0, items.findIndex((item) => item.route === currentRoute.name));
   const focused = items[selected] ?? items[0];
+
+  const playHoverTone = () => {
+    // A short, quiet synthesized shimmer; no external audio asset or autoplay.
+    const now = Date.now();
+    if (now - lastSoundRef.current < 110) return;
+    lastSoundRef.current = now;
+    try {
+      const AudioContextClass = window.AudioContext;
+      if (!AudioContextClass) return;
+      const context = audioRef.current ?? new AudioContextClass();
+      audioRef.current = context;
+      if (context.state === 'suspended') void context.resume();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(660, context.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(990, context.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.0001, context.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.018, context.currentTime + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.14);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start();
+      oscillator.stop(context.currentTime + 0.15);
+    } catch {
+      // Audio is optional; navigation remains fully usable if the browser blocks it.
+    }
+  };
+
+  const focusItem = (index: number) => {
+    if (selected !== index) playHoverTone();
+    setSelected(index);
+  };
+
   const navigate = (index: number) => {
     const item = items[index];
     setSelected(index);
@@ -35,39 +71,70 @@ export function RadialNavigationWheel({ currentRoute, onNavigate }: Props) {
   return (
     <aside aria-label="Holographic Marvelverse navigation" className="fixed right-0 top-1/2 z-50 hidden -translate-y-1/2 xl:block">
       <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}
-        className="absolute -left-10 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-emerald-300/50 bg-[#03120E]/95 text-emerald-200 shadow-[0_0_22px_rgba(16,185,129,.45)] backdrop-blur-xl hover:bg-emerald-900/80">
-        {open ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+        className={`absolute top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-emerald-300/55 bg-[#03120E]/95 text-emerald-200 shadow-[0_0_18px_rgba(16,185,129,.42)] backdrop-blur-xl transition-all duration-500 hover:scale-110 hover:shadow-[0_0_26px_rgba(52,211,153,.7)] ${open ? '-left-7' : 'right-3'}`}>
+        {open ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
         <span className="sr-only">{open ? 'Collapse navigation wheel' : 'Open navigation wheel'}</span>
       </button>
-      <div className={`relative h-[510px] w-[330px] origin-right transition-all duration-500 ${open ? 'translate-x-0 opacity-100' : 'translate-x-[275px] opacity-70'}`}>
-        <div className="absolute inset-y-8 right-[-150px] w-[480px] rounded-full border border-emerald-300/15 bg-[radial-gradient(circle,rgba(2,20,15,.94)_0%,rgba(2,12,12,.84)_55%,rgba(0,0,0,0)_72%)] shadow-[0_0_45px_rgba(16,185,129,.14)]" />
-        <div className="absolute inset-y-12 right-[-112px] w-[405px] rounded-full border border-emerald-300/25 shadow-[inset_0_0_28px_rgba(16,185,129,.12),0_0_24px_rgba(16,185,129,.13)]" />
-        <div className="absolute inset-y-[78px] right-[-78px] w-[335px] rounded-full border border-dashed border-emerald-200/20 motion-safe:animate-[spin_90s_linear_infinite]" />
-        <div className="absolute right-0 top-1/2 z-10 flex h-[220px] w-[220px] -translate-y-1/2 flex-col items-center justify-center rounded-full border border-emerald-200/45 bg-[#020A09]/95 px-7 text-center shadow-[0_0_0_8px_rgba(16,185,129,.05),0_0_42px_rgba(16,185,129,.28),inset_0_0_30px_rgba(16,185,129,.12)] backdrop-blur-xl">
-          <div className="mb-2 text-[9px] font-bold uppercase tracking-[.35em] text-emerald-300/80">Marvelverse interface</div>
-          <div className="mb-2 h-px w-20 bg-gradient-to-r from-transparent via-emerald-300 to-transparent" />
-          <div className="text-lg font-semibold tracking-wide text-emerald-50">{focused.label}</div>
-          <p className="mt-2 max-w-[150px] text-[10px] leading-relaxed text-emerald-100/60">{focused.hint}</p>
-          <button type="button" onClick={() => navigate(selected)} className="mt-4 rounded-full border border-emerald-300/50 bg-emerald-300/10 px-4 py-1.5 text-[9px] font-bold uppercase tracking-[.2em] text-emerald-100 transition hover:bg-emerald-300/20">Enter section</button>
+
+      <div className={`relative h-[410px] w-[260px] origin-right transition-all duration-500 ease-out ${open ? 'translate-x-0 scale-100 opacity-100' : 'pointer-events-none translate-x-[265px] scale-95 opacity-0'}`}>
+        <div className="cosmic-wheel absolute inset-y-5 right-[-110px] w-[365px] rounded-full border border-emerald-300/20 bg-[radial-gradient(circle,rgba(2,20,15,.91)_0%,rgba(2,12,12,.78)_52%,rgba(0,0,0,0)_73%)] shadow-[0_0_34px_rgba(16,185,129,.17)]" />
+        <div className="cosmic-wheel-ring absolute inset-y-10 right-[-82px] w-[310px] rounded-full border border-emerald-300/30 shadow-[inset_0_0_24px_rgba(16,185,129,.12),0_0_20px_rgba(16,185,129,.16)]" />
+        <div className="cosmic-wheel-mist pointer-events-none absolute inset-y-14 right-[-68px] w-[280px] rounded-full" />
+        <div className="absolute inset-y-[62px] right-[-57px] w-[260px] rounded-full border border-dashed border-emerald-200/20 motion-safe:animate-[spin_90s_linear_infinite]" />
+
+        <div className="absolute right-0 top-1/2 z-10 flex h-[164px] w-[164px] -translate-y-1/2 flex-col items-center justify-center rounded-full border border-emerald-200/50 bg-[#020A09]/95 px-5 text-center shadow-[0_0_0_6px_rgba(16,185,129,.05),0_0_30px_rgba(16,185,129,.27),inset_0_0_24px_rgba(16,185,129,.14)] backdrop-blur-xl">
+          <div className="mb-1 text-[8px] font-bold uppercase tracking-[.28em] text-emerald-300/80">Marvelverse</div>
+          <div className="mb-1 h-px w-14 bg-gradient-to-r from-transparent via-emerald-300 to-transparent" />
+          <div className="text-sm font-semibold tracking-wide text-emerald-50">{focused.label}</div>
+          <p className="mt-1.5 max-w-[125px] text-[9px] leading-relaxed text-emerald-100/60">{focused.hint}</p>
+          <button type="button" onClick={() => navigate(selected)} className="mt-3 rounded-full border border-emerald-300/50 bg-emerald-300/10 px-3 py-1 text-[8px] font-bold uppercase tracking-[.18em] text-emerald-100 transition hover:bg-emerald-300/20">Enter section</button>
         </div>
+
         {items.map((item, index) => {
           const angle = (-132 + index * (264 / (items.length - 1))) * Math.PI / 180;
-          const x = 164 + Math.cos(angle) * 132;
-          const y = 255 + Math.sin(angle) * 220;
+          const x = 130 + Math.cos(angle) * 105;
+          const y = 205 + Math.sin(angle) * 174;
           const Icon = item.icon;
           const active = index === selected || index === activeIndex;
           return (
-            <button key={item.route} type="button" onMouseEnter={() => setSelected(index)} onFocus={() => setSelected(index)} onClick={() => navigate(index)}
+            <button key={item.route} type="button" onMouseEnter={() => focusItem(index)} onFocus={() => focusItem(index)} onClick={() => navigate(index)}
               aria-label={item.label} aria-current={index === activeIndex ? 'page' : undefined}
               style={{ left: x, top: y }}
-              className={`absolute z-20 flex h-[54px] w-[54px] -translate-x-1/2 -translate-y-1/2 rotate-[-12deg] items-center justify-center rounded-xl border backdrop-blur-lg transition-all duration-300 hover:scale-110 hover:rotate-0 ${active ? 'border-lime-300/90 bg-emerald-400/20 text-lime-200 shadow-[0_0_22px_rgba(163,230,53,.42)]' : 'border-emerald-300/25 bg-[#061510]/90 text-emerald-100/65 hover:border-emerald-200/70 hover:text-emerald-100'}`}>
-              <Icon size={21} strokeWidth={1.7} />
+              className={`cosmic-wheel-tile absolute z-20 flex h-[44px] w-[44px] -translate-x-1/2 -translate-y-1/2 rotate-[-12deg] items-center justify-center rounded-xl border backdrop-blur-lg transition-all duration-300 hover:scale-110 hover:rotate-0 ${active ? 'is-selected border-lime-300/90 bg-emerald-400/20 text-lime-200' : 'border-emerald-300/30 bg-[#061510]/95 text-emerald-100/70 hover:border-emerald-200/80 hover:text-emerald-100'}`}>
+              <Icon size={18} strokeWidth={1.7} />
               <span className="sr-only">{item.label}</span>
             </button>
           );
         })}
-        <div className="pointer-events-none absolute bottom-2 right-5 text-[8px] font-semibold uppercase tracking-[.32em] text-emerald-300/45">Select a destination</div>
+        <div className="pointer-events-none absolute bottom-1 right-4 text-[7px] font-semibold uppercase tracking-[.28em] text-emerald-300/45">Select destination</div>
       </div>
+
+      <style>{`
+        .cosmic-wheel { animation: cosmic-breathe 5s ease-in-out infinite; }
+        .cosmic-wheel-ring { animation: cosmic-ring-pulse 3.8s ease-in-out infinite; }
+        .cosmic-wheel-mist {
+          background:
+            radial-gradient(ellipse at 30% 25%, rgba(110,255,210,.19), transparent 42%),
+            radial-gradient(ellipse at 72% 62%, rgba(16,185,129,.2), transparent 48%),
+            radial-gradient(ellipse at 40% 82%, rgba(52,211,153,.13), transparent 45%);
+          filter: blur(13px);
+          opacity: .45;
+          animation: cosmic-mist-drift 8s ease-in-out infinite alternate;
+        }
+        .cosmic-wheel-tile:hover, .cosmic-wheel-tile:focus-visible {
+          box-shadow: 0 0 12px rgba(52,211,153,.65), 0 0 28px rgba(16,185,129,.42), inset 0 0 14px rgba(167,243,208,.18);
+          filter: drop-shadow(0 0 8px rgba(52,211,153,.7));
+        }
+        .cosmic-wheel-tile.is-selected {
+          box-shadow: 0 0 12px rgba(163,230,53,.55), 0 0 24px rgba(16,185,129,.38), inset 0 0 12px rgba(167,243,208,.2);
+        }
+        @keyframes cosmic-breathe { 0%,100% { filter: brightness(.9); } 50% { filter: brightness(1.22); } }
+        @keyframes cosmic-ring-pulse { 0%,100% { box-shadow: inset 0 0 18px rgba(16,185,129,.1), 0 0 12px rgba(16,185,129,.1); } 50% { box-shadow: inset 0 0 30px rgba(16,185,129,.2), 0 0 25px rgba(16,185,129,.3); } }
+        @keyframes cosmic-mist-drift { from { transform: translate3d(-5px,4px,0) scale(.96); opacity:.28; } to { transform: translate3d(7px,-5px,0) scale(1.05); opacity:.62; } }
+        @media (prefers-reduced-motion: reduce) {
+          .cosmic-wheel, .cosmic-wheel-ring, .cosmic-wheel-mist { animation: none !important; }
+        }
+      `}</style>
     </aside>
   );
 }
