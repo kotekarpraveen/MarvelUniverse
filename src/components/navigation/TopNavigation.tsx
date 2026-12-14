@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bookmark, Menu, Search, X, Gem, BookOpen, Globe2, Film, Tv, Users, Network, Shield, Zap, Clapperboard, Info } from 'lucide-react';
+import { Bookmark, Menu, Search, X } from 'lucide-react';
 import { AudioControlPanel } from '../audio/AudioControlPanel';
 import { RadialNavigationWheel } from './RadialNavigationWheel';
 import type {
@@ -26,8 +26,6 @@ interface TopNavigationProps {
   onChangePreviewVolume: (volume: number) => void;
   onSelectSoundscape: (selection: SoundscapeSelection) => void;
 }
-
-const navIcons = [Gem, BookOpen, Globe2, Film, Tv, Users, Network, Shield, Zap, Clapperboard, Info];
 
 const NAV_ITEMS: {
   label: string;
