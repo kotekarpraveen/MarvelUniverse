@@ -85,52 +85,128 @@ export function TopNavigation({
     return currentRoute.name === route;
   };
 
+  const primaryItems = NAV_ITEMS.filter((item) =>
+    ['timelines', 'universes', 'movies', 'series', 'characters'].includes(item.route),
+  );
+  const secondaryItems = NAV_ITEMS.filter((item) => !primaryItems.includes(item));
+
+  const navigateToItem = (item: (typeof NAV_ITEMS)[number]) => {
+    setMobileOpen(false);
+    onNavigate(
+      item.defaultTimelineMode
+        ? { name: item.route, timelineMode: item.defaultTimelineMode }
+        : { name: item.route },
+    );
+  };
+
   return (
-    <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto border-b border-white/10 bg-[#04060B]/90 backdrop-blur-xl">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        {/* Primary row: brand and utility controls */}
-        <div className="min-h-16 flex items-center justify-between gap-3">
+    <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto border-b border-white/10 bg-[#04060B]/85 backdrop-blur-2xl">
+      <div className="mx-auto flex min-h-16 max-w-[1600px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => {
+            setMobileOpen(false);
+            onNavigate({ name: 'home' });
+          }}
+          className="shrink-0 whitespace-nowrap font-display text-base font-semibold tracking-[0.14em] text-white transition-colors hover:text-[#38BDF8] sm:text-lg xl:text-xl"
+          aria-label="MARVELVERSE Home"
+        >
+          MARVELVERSE
+        </button>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5"
+        >
+          {primaryItems.map((item) => {
+            const active = isActive(item.route);
+            return (
+              <button
+                key={item.route}
+                type="button"
+                onClick={() => navigateToItem(item)}
+                aria-current={active ? 'page' : undefined}
+                className={`relative shrink-0 whitespace-nowrap py-2 text-[11px] font-medium tracking-wide transition-colors 2xl:text-xs ${
+                  active ? 'text-white' : 'text-[#A8B3C7] hover:text-white'
+                }`}
+              >
+                {item.label}
+                {active && <span className="absolute inset-x-0 -bottom-0.5 h-px bg-[#38BDF8]" aria-hidden="true" />}
+              </button>
+            );
+          })}
+
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-expanded={mobileOpen}
+              aria-haspopup="menu"
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[11px] font-medium tracking-wide transition-colors 2xl:text-xs ${
+                secondaryItems.some((item) => isActive(item.route)) || mobileOpen
+                  ? 'bg-[#38BDF8]/10 text-white'
+                  : 'text-[#A8B3C7] hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              Explore More
+              <span aria-hidden="true" className={`transition-transform duration-200 ${mobileOpen ? 'rotate-180' : ''}`}>⌄</span>
+            </button>
+            {mobileOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-full z-50 mt-3 min-w-56 overflow-hidden rounded-xl border border-white/10 bg-[#080D18]/95 p-2 shadow-2xl shadow-black/50 backdrop-blur-2xl"
+              >
+                {secondaryItems.map((item) => (
+                  <button
+                    key={item.route}
+                    type="button"
+                    role="menuitem"
+                    onClick={() => navigateToItem(item)}
+                    className={`block w-full rounded-lg px-3 py-2.5 text-left text-xs transition-colors ${
+                      isActive(item.route)
+                        ? 'bg-[#38BDF8]/12 text-[#7DD3FC]'
+                        : 'text-[#D5DDEB] hover:bg-white/5 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </nav>
+
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-white/10 bg-[#0B1120]/85 text-[#D5DDEB] transition-colors hover:border-[#38BDF8]/60 hover:text-white sm:h-10 sm:w-auto sm:justify-start sm:gap-2 sm:px-3"
+            aria-label="Search multiverse"
+            title="Search (⌘K)"
+          >
+            <Search className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+            <span className="hidden text-xs sm:inline">Search</span>
+          </button>
+
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
-              onNavigate({ name: 'home' });
+              onNavigate({ name: 'watchlist' });
             }}
-            className="font-display text-base sm:text-xl font-semibold tracking-[0.14em] sm:tracking-[0.22em] text-white hover:text-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            aria-label="MARVELVERSE Home"
+            className={`flex h-9 items-center justify-center gap-1.5 rounded-md border px-2 text-xs transition-colors sm:h-10 sm:px-3 ${
+              currentRoute.name === 'watchlist'
+                ? 'border-[#38BDF8]/70 bg-[#38BDF8]/15 text-white'
+                : 'border-white/10 bg-[#0B1120]/85 text-[#D5DDEB] hover:border-white/25 hover:text-white'
+            }`}
+            aria-label={`Watchlist and preferences (${watchlistCount} saved)`}
           >
-            MARVELVERSE
+            <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Watchlist</span>
+            {watchlistCount > 0 && <span className="font-mono-tabular text-[11px] text-[#38BDF8]">{watchlistCount}</span>}
           </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              className="w-9 h-9 sm:w-auto sm:h-10 sm:px-3 flex items-center justify-center sm:justify-start gap-2 rounded-md text-xs font-medium text-[#D5DDEB] bg-[#0B1120]/85 border border-white/10 hover:border-[#38BDF8]/60 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              aria-label="Search multiverse"
-              title="Search (⌘K)"
-            >
-              <Search className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
-              <span className="hidden sm:inline">Search</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigate({ name: 'watchlist' })}
-              className={`h-9 px-2 sm:h-10 sm:px-3 flex items-center justify-center gap-1 sm:gap-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                currentRoute.name === 'watchlist'
-                  ? 'bg-[#38BDF8]/18 border-[#38BDF8]/70 text-white'
-                  : 'bg-[#0B1120]/85 border-white/10 text-[#D5DDEB] hover:border-white/25 hover:text-white'
-              }`}
-              aria-label={`Watchlist and preferences (${watchlistCount} saved)`}
-            >
-              <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Watchlist</span>
-              {watchlistCount > 0 && (
-                <span className="font-mono-tabular text-[11px] text-[#38BDF8]">{watchlistCount}</span>
-              )}
-            </button>
-
+          <div className="hidden sm:block">
             <AudioControlPanel
               backgroundMusicEnabled={backgroundMusicEnabled}
               moviePreviewsEnabled={moviePreviewsEnabled}
@@ -145,83 +221,34 @@ export function TopNavigation({
               onChangePreviewVolume={onChangePreviewVolume}
               onSelectSoundscape={onSelectSoundscape}
             />
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              className="xl:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-md bg-[#0B1120]/90 border border-white/10 text-white shrink-0 cursor-pointer"
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-primary-navigation"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
-        </div>
 
-        {/* Full-width desktop navigation row; enough room for every destination */}
-        <nav
-          aria-label="Primary Multiverse Navigation"
-          className="hidden xl:flex min-h-11 flex-wrap items-center justify-center gap-x-5 2xl:gap-x-7 gap-y-2 border-t border-white/5 py-2 text-xs 2xl:text-sm font-medium tracking-wide"
-        >
-          {NAV_ITEMS.map((item) => {
-            const active = isActive(item.route);
-            return (
-              <button
-                key={item.route}
-                type="button"
-                onClick={() =>
-                  onNavigate(
-                    item.defaultTimelineMode
-                      ? { name: item.route, timelineMode: item.defaultTimelineMode }
-                      : { name: item.route },
-                  )
-                }
-                aria-current={active ? 'page' : undefined}
-                className={`relative py-1 whitespace-nowrap transition-colors cursor-pointer ${
-                  active ? 'text-white' : 'text-[#A8B3C7] hover:text-white'
-                }`}
-              >
-                {item.label}
-                {active && (
-                  <span
-                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#38BDF8]"
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-
-      {/* Tablet and mobile navigation drawer */}
-      {mobileOpen && (
-        <div id="mobile-primary-navigation" className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#060913]/98 border-t border-white/10 px-6 py-4 space-y-1 shadow-2xl">
           <button
             type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onNavigate({ name: 'home' });
-            }}
-            className="w-full text-left py-3 text-base font-medium text-white border-b border-white/5"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-white/10 bg-[#0B1120]/90 text-white transition-colors hover:border-[#38BDF8]/50 xl:hidden sm:h-10 sm:w-10"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-primary-navigation"
           >
-            Home
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          {NAV_ITEMS.map((item) => (
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div
+          id="mobile-primary-navigation"
+          className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-[#060913]/98 px-5 py-3 shadow-2xl backdrop-blur-2xl"
+        >
+          {[...primaryItems, ...secondaryItems].map((item) => (
             <button
               key={item.route}
               type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onNavigate(
-                  item.defaultTimelineMode
-                    ? { name: item.route, timelineMode: item.defaultTimelineMode }
-                    : { name: item.route },
-                );
-              }}
-              className={`w-full text-left py-3 text-base font-medium border-b border-white/5 ${
-                isActive(item.route) ? 'text-[#38BDF8]' : 'text-[#D5DDEB]'
+              onClick={() => navigateToItem(item)}
+              aria-current={isActive(item.route) ? 'page' : undefined}
+              className={`block w-full border-b border-white/5 py-3 text-left text-sm font-medium transition-colors ${
+                isActive(item.route) ? 'text-[#7DD3FC]' : 'text-[#D5DDEB] hover:text-white'
               }`}
             >
               {item.label}
@@ -233,7 +260,7 @@ export function TopNavigation({
               setMobileOpen(false);
               onNavigate({ name: 'watchlist' });
             }}
-            className="w-full text-left py-3 text-base font-medium text-[#D5DDEB]"
+            className="block w-full py-3 text-left text-sm font-medium text-[#D5DDEB]"
           >
             Watchlist & Preferences ({watchlistCount})
           </button>
