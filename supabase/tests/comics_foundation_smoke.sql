@@ -82,6 +82,13 @@ BEGIN
     RAISE EXCEPTION 'Asset lifecycle guard trigger is missing';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgname = 'on_auth_user_created_comic_profile' AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Creator profile bootstrap trigger is missing';
+  END IF;
+
   RAISE NOTICE 'MARVELVERSE Comics schema, RLS, and Storage smoke checks passed.';
 END;
 $$;
