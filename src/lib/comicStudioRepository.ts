@@ -39,7 +39,7 @@ export function isStudioBackendConfigured(): boolean {
   return Boolean(SUPABASE_URL && SUPABASE_KEY);
 }
 
-function authHeaders(accessToken?: string): HeadersInit {
+function authHeaders(accessToken?: string): Record<string, string> {
   if (!SUPABASE_KEY) throw new Error('Supabase publishable key is not configured.');
   return {
     apikey: SUPABASE_KEY,
