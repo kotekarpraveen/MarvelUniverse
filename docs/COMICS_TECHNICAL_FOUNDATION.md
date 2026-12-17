@@ -46,7 +46,7 @@ The Supabase project has been provisioned and its URL plus publishable key are c
 - `comic_bookmarks`: per-user saved issue/page locations.
 - `comic_audit_events`: immutable event trail for important creator/publishing actions.
 
-The schema is defined in `supabase/migrations/0001_comics_core.sql`. Supabase Auth foreign keys and initial RLS policies are in `0002_supabase_auth_rls.sql`; additional triggers in `0003_comics_privilege_guards.sql` prevent client-side owner-role tampering, direct series/issue publishing, and asset lifecycle/metadata changes. Authenticated clients can create only pending private asset records; the server-only service role validates and processes assets and performs publishing transitions. The private artwork bucket and ownership-scoped Storage policies are in `0004_comics_storage_policies.sql`. Apply migrations in numeric order only after reviewing and validating them in a non-production Supabase project.
+The schema is defined in `supabase/migrations/0001_comics_core.sql`. Supabase Auth foreign keys and initial RLS policies are in `0002_supabase_auth_rls.sql`; additional triggers in `0003_comics_privilege_guards.sql` prevent client-side owner-role tampering, direct series/issue publishing, and asset lifecycle/metadata changes. Authenticated clients can create only pending private asset records; the server-only service role validates and processes assets and performs publishing transitions. The private artwork bucket and ownership-scoped Storage policies are in `0004_comics_storage_policies.sql`. Migration `0005_creator_profile_bootstrap.sql` creates a public creator profile automatically when a Supabase Auth user signs up, using validated metadata or a generated fallback handle. Apply migrations in numeric order only after reviewing and validating them in a non-production Supabase project.
 
 ## API contract outline
 
@@ -105,8 +105,9 @@ The API must never trust a client-supplied creator ID, role, publication status,
 
 - Supabase project URL and publishable key are configured in Vercel Preview for the Comics UI feature branch only.
 - No production environment variables have been changed.
-- Migrations `0001`, `0002`, and `0003` are committed to the foundation branch; none has been applied to the live database.
-- Migration `0004_comics_storage_policies.sql` defines the private `comics-artwork` bucket, MIME/size limits, owner-scoped uploads/deletes, and public reads only for assets marked published.
+- Migrations `0001` through `0005` are committed to the foundation branch; none has been applied to the live database.
+- Migration `0004_comics_storage_policies.sql` defines the private `comics-artwork` bucket, MIME/size limits, owner-scoped uploads/deletes, and reads only for assets marked published.
+- Migration `0005_creator_profile_bootstrap.sql` provisions a creator profile when a new Supabase Auth account is created.
 - The bucket and policies are committed but have not been created in the live Supabase project.
 - Browser auth integration, creator account UI, upload flow, and end-to-end database validation remain pending.
 - The publishable key is safe to expose in a browser bundle by design. Never expose a Supabase `service_role` key or database password in client code, Vite variables, Git, or chat.
