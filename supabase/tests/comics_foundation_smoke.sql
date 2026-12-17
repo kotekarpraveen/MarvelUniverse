@@ -1,4 +1,4 @@
--- Run in the Supabase SQL Editor after migrations 0001–0004.
+-- Run in the Supabase SQL Editor after migrations 0001–0005.
 -- These checks validate that expected security objects exist; they do not
 -- replace authenticated-user authorization tests in a staging project.
 
