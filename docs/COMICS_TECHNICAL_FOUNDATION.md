@@ -46,7 +46,7 @@ The Supabase project has been provisioned and its URL plus publishable key are c
 - `comic_bookmarks`: per-user saved issue/page locations.
 - `comic_audit_events`: immutable event trail for important creator/publishing actions.
 
-The schema is defined in `supabase/migrations/0001_comics_core.sql`. Supabase Auth foreign keys and initial RLS policies are in `0002_supabase_auth_rls.sql`; additional triggers in `0003_comics_privilege_guards.sql` prevent client-side owner-role, rights, publication, and asset-visibility escalation while reserving trusted administrative publishing operations for a server-only service role. The private artwork bucket and ownership-scoped Storage policies are in `0004_comics_storage_policies.sql`. Apply migrations in numeric order only after reviewing and validating them in a non-production Supabase project.
+The schema is defined in `supabase/migrations/0001_comics_core.sql`. Supabase Auth foreign keys and initial RLS policies are in `0002_supabase_auth_rls.sql`; additional triggers in `0003_comics_privilege_guards.sql` prevent client-side owner-role tampering, direct series/issue publishing, and asset lifecycle/metadata changes. Authenticated clients can create only pending private asset records; the server-only service role validates and processes assets and performs publishing transitions. The private artwork bucket and ownership-scoped Storage policies are in `0004_comics_storage_policies.sql`. Apply migrations in numeric order only after reviewing and validating them in a non-production Supabase project.
 
 ## API contract outline
 
