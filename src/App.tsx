@@ -1235,7 +1235,7 @@ export default function App() {
 
       {route.name === 'comics' && <ComicsExplorerView />}
 
-      {route.name === 'about' && <AboutView onNavigate={navigate} />
+      {route.name === 'about' && <AboutView onNavigate={navigate} />}
 
       </Suspense>
 
