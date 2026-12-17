@@ -86,6 +86,14 @@ BEGIN
   END IF;
 
   IF (
+    (NEW.status IS DISTINCT FROM OLD.status
+      AND (NEW.status = 'published' OR OLD.status = 'published'))
+    OR NEW.published_at IS DISTINCT FROM OLD.published_at
+  ) THEN
+    RAISE EXCEPTION 'Publishing and unpublishing require the trusted server workflow';
+  END IF;
+
+  IF (
     NEW.status IS DISTINCT FROM OLD.status
     OR NEW.content_category IS DISTINCT FROM OLD.content_category
     OR NEW.rights_holder IS DISTINCT FROM OLD.rights_holder
@@ -108,24 +116,40 @@ FOR EACH ROW EXECUTE FUNCTION public.guard_comic_series_update();
 
 -- Asset visibility and processing state are controlled by a trusted publishing
 -- pipeline, never by a browser client. Storage identity is immutable as well.
+CREATE OR REPLACE FUNCTION public.guard_comic_issue_update()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $
+BEGIN
+  IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
+
+  IF (
+    NEW.status IS DISTINCT FROM OLD.status
+      AND (NEW.status = 'published' OR OLD.status = 'published')
+  ) OR NEW.published_at IS DISTINCT FROM OLD.published_at THEN
+    RAISE EXCEPTION 'Issue publishing and unpublishing require the trusted server workflow';
+  END IF;
+
+  RETURN NEW;
+END;
+$;
+
+DROP TRIGGER IF EXISTS guard_comic_issue_update ON public.comic_issues;
+CREATE TRIGGER guard_comic_issue_update
+BEFORE UPDATE ON public.comic_issues
+FOR EACH ROW EXECUTE FUNCTION public.guard_comic_issue_update();
+
 CREATE OR REPLACE FUNCTION public.guard_comic_asset_update()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = public, pg_temp
-AS $$
+AS $
 BEGIN
   -- Publishing and asset processing are trusted server-side workflows only.
   IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
 
-  IF NEW.owner_user_id IS DISTINCT FROM OLD.owner_user_id
-     OR NEW.storage_provider IS DISTINCT FROM OLD.storage_provider
-     OR NEW.bucket_name IS DISTINCT FROM OLD.bucket_name
-     OR NEW.object_key IS DISTINCT FROM OLD.object_key
-     OR NEW.visibility IS DISTINCT FROM OLD.visibility
-     OR NEW.processing_status IS DISTINCT FROM OLD.processing_status THEN
-    RAISE EXCEPTION 'Asset ownership, storage identity, visibility, and processing state are server-managed';
-  END IF;
-  RETURN NEW;
+  RAISE EXCEPTION 'Asset metadata and lifecycle updates require the trusted server workflow';
 END;
 $$;
 
@@ -133,5 +157,9 @@ DROP TRIGGER IF EXISTS guard_comic_asset_update ON public.comic_assets;
 CREATE TRIGGER guard_comic_asset_update
 BEFORE UPDATE ON public.comic_assets
 FOR EACH ROW EXECUTE FUNCTION public.guard_comic_asset_update();
+
+-- Browser clients can create private asset metadata rows but cannot mutate
+-- metadata after insertion. The trusted server workflow performs processing.
+REVOKE UPDATE ON public.comic_assets FROM authenticated;
 
 COMMIT;
