@@ -34,6 +34,7 @@ export interface StudioSession {
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL?.trim().replace(/\/+$/, '');
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
 const SESSION_KEY = 'marvelverse.comics.studio.session.v1';
+let memorySession: StudioSession | null = null;
 
 export function isStudioBackendConfigured(): boolean {
   return Boolean(SUPABASE_URL && SUPABASE_KEY);
@@ -86,17 +87,19 @@ function normalizeSession(payload: Record<string, unknown>): StudioSession | nul
 }
 
 function saveSession(session: StudioSession): void {
-  try { window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch { /* private browsing may block storage */ }
+  memorySession = session;
+  try { window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch { /* in-memory session remains usable for this page */ }
 }
 
 function clearSession(): void {
+  memorySession = null;
   try { window.sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore unavailable storage */ }
 }
 
 function readSession(): StudioSession | null {
   try {
     const raw = window.sessionStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
+    if (!raw) return memorySession;
     const value = JSON.parse(raw) as Partial<StudioSession>;
     if (typeof value.access_token !== 'string' ||
         typeof value.refresh_token !== 'string' ||
@@ -193,13 +196,12 @@ async function studioRequest<T>(path: string, session: StudioSession, init: Requ
   if (!currentSession || currentSession.user.id !== session.user.id) {
     throw new Error('Your creator session has expired. Please sign in again.');
   }
+  const headers = new Headers(authHeaders(currentSession.access_token));
+  headers.set('Prefer', 'return=representation');
+  new Headers(init.headers).forEach((value, key) => headers.set(key, value));
   const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
-    headers: {
-      ...authHeaders(currentSession.access_token),
-      Prefer: 'return=representation',
-      ...init.headers,
-    },
+    headers,
     cache: 'no-store',
   });
   if (!response.ok) throw new Error(await readError(response));
