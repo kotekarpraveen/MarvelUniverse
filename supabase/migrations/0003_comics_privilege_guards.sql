@@ -120,7 +120,7 @@ CREATE OR REPLACE FUNCTION public.guard_comic_issue_update()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = public, pg_temp
-AS $
+AS $$
 BEGIN
   IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
 
@@ -140,7 +140,7 @@ BEGIN
 
   RETURN NEW;
 END;
-$;
+$$;
 
 DROP TRIGGER IF EXISTS guard_comic_issue_update ON public.comic_issues;
 CREATE TRIGGER guard_comic_issue_update
