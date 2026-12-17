@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { fetchPublishedComicSeries, type PublishedComicSeries } from '../lib/comicsRepository';
-import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ChevronLeft, ChevronRight, Layers3, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ChevronLeft, ChevronRight, Layers3, Sparkles, WandSparkles } from 'lucide-react';
+import { ComicStudioView } from './ComicStudioView';
 
 type ReaderMode = 'page' | 'scroll';
 type StoryPage = { kicker: string; title: string; copy: string; art: string };
@@ -20,6 +21,7 @@ const SERIES = [
 
 export function ComicsExplorerView() {
   const [activeSeries, setActiveSeries] = useState<string | null>(null);
+  const [studioOpen, setStudioOpen] = useState(false);
   const [readerMode, setReaderMode] = useState<ReaderMode>('page');
   const [pageIndex, setPageIndex] = useState(0);
   const [bookmarked, setBookmarked] = useState(false);
@@ -40,6 +42,8 @@ export function ComicsExplorerView() {
       });
     return () => controller.abort();
   }, []);
+
+  if (studioOpen) return <ComicStudioView onBack={() => setStudioOpen(false)} />;
 
   if (activeSeries === 'fracture') {
     const page = STORY_PAGES[pageIndex];
@@ -78,7 +82,7 @@ export function ComicsExplorerView() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(8,145,178,.22),transparent_65%)]"/>
       <div className="relative mx-auto max-w-7xl">
         <div className="mb-12 grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr]">
-          <div><div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/5 px-3 py-1.5 text-[10px] tracking-[.25em] text-cyan-200"><Sparkles size={12}/> A NEW STORYTELLING FRONTIER</div><p className="text-xs tracking-[.35em] text-slate-500">MARVELVERSE PRESENTS</p><h1 className="mt-4 font-display text-5xl leading-[1.05] sm:text-7xl">COMICS<span className="text-cyan-300">.</span></h1><p className="mt-6 max-w-xl text-base leading-8 text-slate-300">Enter original worlds, follow stories across realities, and experience every issue panel by panel—or in one seamless vertical journey.</p><div className="mt-8 flex flex-wrap gap-3"><button onClick={() => setActiveSeries('fracture')} className="inline-flex items-center gap-2 rounded-lg bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200"><BookOpen size={16}/> Read Issue #001</button><a href="#comic-series" className="rounded-lg border border-white/15 px-5 py-3 text-sm text-white transition hover:bg-white/5">Explore series</a></div><div className="mt-9 flex gap-8 text-xs text-slate-500"><span><strong className="block text-xl text-white">02</strong> Story worlds</span><span><strong className="block text-xl text-white">01</strong> Readable issue</span><span><strong className="block text-xl text-white">02</strong> Reading modes</span></div></div>
+          <div><div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/5 px-3 py-1.5 text-[10px] tracking-[.25em] text-cyan-200"><Sparkles size={12}/> A NEW STORYTELLING FRONTIER</div><p className="text-xs tracking-[.35em] text-slate-500">MARVELVERSE PRESENTS</p><h1 className="mt-4 font-display text-5xl leading-[1.05] sm:text-7xl">COMICS<span className="text-cyan-300">.</span></h1><p className="mt-6 max-w-xl text-base leading-8 text-slate-300">Enter original worlds, follow stories across realities, and experience every issue panel by panel—or in one seamless vertical journey.</p><div className="mt-8 flex flex-wrap gap-3"><button onClick={() => setStudioOpen(true)} className="inline-flex items-center gap-2 rounded-lg border border-violet-300/40 bg-violet-300/10 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-300/20"><WandSparkles size={16}/> Open AI Comic Studio</button><button onClick={() => setActiveSeries('fracture')} className="inline-flex items-center gap-2 rounded-lg bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200"><BookOpen size={16}/> Read Issue #001</button><a href="#comic-series" className="rounded-lg border border-white/15 px-5 py-3 text-sm text-white transition hover:bg-white/5">Explore series</a></div><div className="mt-9 flex gap-8 text-xs text-slate-500"><span><strong className="block text-xl text-white">02</strong> Story worlds</span><span><strong className="block text-xl text-white">01</strong> Readable issue</span><span><strong className="block text-xl text-white">02</strong> Reading modes</span></div></div>
           <div className="relative mx-auto w-full max-w-md"><div className="absolute -inset-8 rounded-full bg-cyan-400/10 blur-3xl"/><div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-cyan-950 via-indigo-950 to-black p-7 shadow-[0_30px_100px_rgba(8,145,178,.18)]"><div className="absolute inset-0 opacity-50" style={{ backgroundImage: 'radial-gradient(circle at 50% 42%, rgba(125,211,252,.6), transparent 18%), radial-gradient(circle at 50% 42%, transparent 0 23%, rgba(125,211,252,.12) 24%, transparent 25%), repeating-radial-gradient(circle at 50% 42%, transparent 0 32px, rgba(255,255,255,.06) 33px 34px)' }}/><div className="relative flex h-full flex-col justify-between"><div className="flex justify-between text-[9px] tracking-[.3em] text-cyan-100"><span>MV · ORIGINALS</span><span>001</span></div><div className="text-center"><div className="font-display text-7xl text-cyan-100/80">✦</div><p className="mt-5 text-[10px] tracking-[.4em] text-cyan-200">THE FRACTURE SAGA</p><h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">BEYOND<br/>THE MULTIVERSE</h2><p className="mt-5 text-[10px] tracking-[.25em] text-slate-300">ISSUE 001 · THE FRACTURE</p></div><div className="flex items-center justify-between border-t border-white/20 pt-4 text-[9px] tracking-[.2em] text-slate-300"><span>AN ORIGINAL STORY</span><span>MARVELVERSE</span></div></div></div></div>
         </div>
         <section id="comic-series" className="scroll-mt-28"><div className="mb-6 flex items-end justify-between"><div><p className="text-[10px] tracking-[.3em] text-cyan-300">DISCOVER YOUR NEXT WORLD</p><h2 className="mt-2 font-display text-3xl sm:text-4xl">Featured series</h2></div><span className="hidden items-center gap-2 text-xs text-slate-500 sm:flex"><Layers3 size={14}/> ORIGINAL UNIVERSE</span></div>
