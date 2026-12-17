@@ -46,12 +46,12 @@ BEGIN
     END IF;
     RETURN NEW;
   ELSIF TG_OP = 'DELETE' THEN
-    IF OLD.role = 'owner' THEN
-      RAISE EXCEPTION 'Owner membership cannot be deleted';
+    IF OLD.role = 'owner' AND pg_trigger_depth() <= 1 THEN
+      RAISE EXCEPTION 'Owner membership cannot be deleted directly';
     END IF;
     RETURN OLD;
   ELSIF TG_OP = 'INSERT' THEN
-    IF NEW.role = 'owner' THEN
+    IF NEW.role = 'owner' AND pg_trigger_depth() <= 1 THEN
       RAISE EXCEPTION 'Owner membership is created only by the series bootstrap trigger';
     END IF;
     RETURN NEW;
