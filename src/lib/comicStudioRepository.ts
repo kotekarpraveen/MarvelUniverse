@@ -189,10 +189,14 @@ async function ensureCreatorProfile(session: StudioSession, suppliedName?: strin
 
 async function studioRequest<T>(path: string, session: StudioSession, init: RequestInit = {}): Promise<T> {
   if (!SUPABASE_URL) throw new Error('Supabase URL is not configured.');
+  const currentSession = await restoreStudioSession();
+  if (!currentSession || currentSession.user.id !== session.user.id) {
+    throw new Error('Your creator session has expired. Please sign in again.');
+  }
   const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
     headers: {
-      ...authHeaders(session.access_token),
+      ...authHeaders(currentSession.access_token),
       Prefer: 'return=representation',
       ...init.headers,
     },
