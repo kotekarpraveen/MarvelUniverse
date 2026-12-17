@@ -105,12 +105,15 @@ ALTER TABLE public.comic_reading_progress ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.comic_bookmarks ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.comic_audit_events ENABLE ROW LEVEL SECURITY;
 
--- Remove prior policies with these names to make this migration safely repeatable.
+-- Creator profiles are private until a deliberate public-profile API is designed.
+-- Do not expose raw Auth user UUIDs or private profile fields to anonymous readers.
 DROP POLICY IF EXISTS creator_profiles_public_read ON public.creator_profiles;
+DROP POLICY IF EXISTS creator_profiles_self_read ON public.creator_profiles;
 DROP POLICY IF EXISTS creator_profiles_self_insert ON public.creator_profiles;
 DROP POLICY IF EXISTS creator_profiles_self_update ON public.creator_profiles;
 DROP POLICY IF EXISTS creator_profiles_self_delete ON public.creator_profiles;
-CREATE POLICY creator_profiles_public_read ON public.creator_profiles FOR SELECT TO anon, authenticated USING (true);
+CREATE POLICY creator_profiles_self_read ON public.creator_profiles FOR SELECT TO authenticated USING (user_id = (SELECT auth.uid()));
+REVOKE SELECT ON public.creator_profiles FROM anon;
 CREATE POLICY creator_profiles_self_insert ON public.creator_profiles FOR INSERT TO authenticated WITH CHECK (user_id = (SELECT auth.uid()));
 CREATE POLICY creator_profiles_self_update ON public.creator_profiles FOR UPDATE TO authenticated USING (user_id = (SELECT auth.uid())) WITH CHECK (user_id = (SELECT auth.uid()));
 CREATE POLICY creator_profiles_self_delete ON public.creator_profiles FOR DELETE TO authenticated USING (user_id = (SELECT auth.uid()));
