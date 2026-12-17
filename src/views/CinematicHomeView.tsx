@@ -5,6 +5,10 @@ import {
   ChevronDown,
   ChevronUp,
   Compass,
+  Clapperboard,
+  Orbit,
+  UserRound,
+  Gem,
   FastForward,
   Sparkles,
   Volume2,
@@ -168,25 +172,28 @@ export function CinematicHomeView({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <button type="button" onClick={onOpenWatchGuide} data-analytics-event="landing_journey_click" data-analytics-label="Start with Watch Guide" className="group min-h-[170px] rounded-xl border border-[#38BDF8]/45 bg-gradient-to-br from-[#10283A]/95 to-[#080E1C]/95 p-4 sm:p-5 text-left shadow-[0_0_30px_rgba(56,189,248,0.10)] transition hover:-translate-y-1 hover:border-[#7DD3FC] hover:shadow-[0_0_32px_rgba(56,189,248,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#38BDF8]/15 text-[#7DD3FC]"><Compass className="h-5 w-5" aria-hidden="true" /></span>
-            <span className="mt-4 block text-base font-semibold text-white">1. Start Watching</span>
-            <span className="mt-1 block text-xs leading-5 text-[#B8C4D8]">New to the MCU? Follow a guided watch order and see what to watch next.</span>
-            <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#7DD3FC]">Open Watch Guide <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+          <button type="button" onClick={onOpenWatchGuide} data-analytics-event="landing_journey_click" data-analytics-label="Start with Watch Guide" className="group relative min-h-[190px] overflow-hidden rounded-xl border border-[#38BDF8]/45 bg-gradient-to-br from-[#10283A]/95 to-[#080E1C]/95 p-4 sm:p-5 text-left shadow-[0_0_30px_rgba(56,189,248,0.10)] transition hover:-translate-y-1 hover:border-[#7DD3FC] hover:shadow-[0_0_32px_rgba(56,189,248,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]">
+            <motion.div aria-hidden="true" className="pointer-events-none absolute right-5 top-5 grid h-24 w-24 place-items-center rounded-full border border-[#38BDF8]/25 bg-[#38BDF8]/[0.06] text-[#7DD3FC] shadow-[0_0_35px_rgba(56,189,248,0.12)]" animate={reducedMotion ? undefined : { y: [0, -7, 0], rotate: [0, 5, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}><div className="absolute inset-2 rounded-full border border-dashed border-[#7DD3FC]/30" /><Clapperboard className="h-10 w-10" strokeWidth={1.2} /><motion.span className="absolute -right-1 top-3 h-2 w-2 rounded-full bg-[#7DD3FC] shadow-[0_0_12px_#7DD3FC]" animate={reducedMotion ? undefined : { scale: [1, 1.7, 1], opacity: [0.6, 1, 0.6] }} transition={{ duration: 2.2, repeat: Infinity }} /></motion.div>
+            <span className="inline-flex relative z-10 h-10 w-10 items-center justify-center rounded-lg bg-[#38BDF8]/15 text-[#7DD3FC]"><Compass className="h-5 w-5" aria-hidden="true" /></span>
+            <span className="relative z-10 mt-4 block max-w-[72%] text-base font-semibold text-white">1. Start Watching</span>
+            <span className="relative z-10 mt-1 block max-w-[78%] text-xs leading-5 text-[#B8C4D8]">New to the MCU? Follow a guided watch order and see what to watch next.</span>
+            <span className="relative z-10 mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#7DD3FC]">Open Watch Guide <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
           </button>
 
-          <button type="button" onClick={onEnterMultiverse} data-analytics-event="landing_journey_click" data-analytics-label="Explore Marvel Universes" className="group min-h-[170px] rounded-xl border border-[#A855F7]/40 bg-gradient-to-br from-[#24163B]/95 to-[#080E1C]/95 p-4 sm:p-5 text-left transition hover:-translate-y-1 hover:border-[#C084FC] hover:shadow-[0_0_32px_rgba(168,85,247,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C084FC]">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#A855F7]/15 text-[#D8B4FE]"><Sparkles className="h-5 w-5" aria-hidden="true" /></span>
-            <span className="mt-4 block text-base font-semibold text-white">2. Explore the Multiverse</span>
-            <span className="mt-1 block text-xs leading-5 text-[#B8C4D8]">Travel across Marvel film universes, discover their movies and see how they connect.</span>
-            <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#D8B4FE]">Explore Universes <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+          <button type="button" onClick={onEnterMultiverse} data-analytics-event="landing_journey_click" data-analytics-label="Explore Marvel Universes" className="group relative min-h-[190px] overflow-hidden rounded-xl border border-[#A855F7]/40 bg-gradient-to-br from-[#24163B]/95 to-[#080E1C]/95 p-4 sm:p-5 text-left transition hover:-translate-y-1 hover:border-[#C084FC] hover:shadow-[0_0_32px_rgba(168,85,247,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C084FC]">
+            <motion.div aria-hidden="true" className="pointer-events-none absolute right-5 top-5 grid h-24 w-24 place-items-center rounded-full border border-[#C084FC]/30 bg-[#A855F7]/[0.07] text-[#D8B4FE] shadow-[0_0_35px_rgba(168,85,247,0.14)]" animate={reducedMotion ? undefined : { rotate: 360 }} transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}><div className="absolute inset-2 rounded-full border border-dashed border-[#D8B4FE]/35" /><div className="absolute inset-5 rounded-full border border-[#D8B4FE]/25" /><Orbit className="h-11 w-11" strokeWidth={1.1} /><span className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#C084FC] shadow-[0_0_12px_#C084FC]" /><span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#7DD3FC] shadow-[0_0_12px_#7DD3FC]" /></motion.div>
+            <span className="inline-flex relative z-10 h-10 w-10 items-center justify-center rounded-lg bg-[#A855F7]/15 text-[#D8B4FE]"><Sparkles className="h-5 w-5" aria-hidden="true" /></span>
+            <span className="relative z-10 mt-4 block max-w-[72%] text-base font-semibold text-white">2. Explore the Multiverse</span>
+            <span className="relative z-10 mt-1 block max-w-[78%] text-xs leading-5 text-[#B8C4D8]">Travel across Marvel film universes, discover their movies and see how they connect.</span>
+            <span className="relative z-10 mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#D8B4FE]">Explore Universes <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
           </button>
 
-          <button type="button" onClick={() => onInspectCharacter(featuredCharacter.id)} data-analytics-event="landing_journey_click" data-analytics-label="Discover Marvel Characters" className="group min-h-[170px] rounded-xl border border-[#E2B76E]/40 bg-gradient-to-br from-[#302515]/90 to-[#080E1C]/95 p-4 sm:p-5 text-left transition hover:-translate-y-1 hover:border-[#FDE68A] hover:shadow-[0_0_32px_rgba(226,183,110,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B76E]">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#E2B76E]/15 text-[#FDE68A]"><Sparkles className="h-5 w-5" aria-hidden="true" /></span>
-            <span className="mt-4 block text-base font-semibold text-white">3. Discover Characters</span>
-            <span className="mt-1 block text-xs leading-5 text-[#B8C4D8]">Meet {featuredCharacter.name}, explore their story and find the films they appear in.</span>
-            <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#FDE68A]">Meet the Heroes <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+          <button type="button" onClick={() => onInspectCharacter(featuredCharacter.id)} data-analytics-event="landing_journey_click" data-analytics-label="Discover Marvel Characters" className="group relative min-h-[190px] overflow-hidden rounded-xl border border-[#E2B76E]/40 bg-gradient-to-br from-[#302515]/90 to-[#080E1C]/95 p-4 sm:p-5 text-left transition hover:-translate-y-1 hover:border-[#FDE68A] hover:shadow-[0_0_32px_rgba(226,183,110,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2B76E]">
+            <motion.div aria-hidden="true" className="pointer-events-none absolute right-5 top-5 grid h-24 w-24 place-items-center rounded-full border border-[#E2B76E]/30 bg-[#E2B76E]/[0.06] text-[#FDE68A] shadow-[0_0_35px_rgba(226,183,110,0.13)]" animate={reducedMotion ? undefined : { y: [0, -6, 0], scale: [1, 1.04, 1] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}><div className="absolute inset-2 rounded-full border border-dashed border-[#FDE68A]/35" /><UserRound className="h-11 w-11" strokeWidth={1.1} /><motion.span className="absolute inset-0 rounded-full border border-[#FDE68A]/25" animate={reducedMotion ? undefined : { scale: [0.82, 1.2], opacity: [0.65, 0] }} transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut' }} /></motion.div>
+            <span className="inline-flex relative z-10 h-10 w-10 items-center justify-center rounded-lg bg-[#E2B76E]/15 text-[#FDE68A]"><Sparkles className="h-5 w-5" aria-hidden="true" /></span>
+            <span className="relative z-10 mt-4 block max-w-[72%] text-base font-semibold text-white">3. Discover Characters</span>
+            <span className="relative z-10 mt-1 block max-w-[78%] text-xs leading-5 text-[#B8C4D8]">Meet {featuredCharacter.name}, explore their story and find the films they appear in.</span>
+            <span className="relative z-10 mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#FDE68A]">Meet the Heroes <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
           </button>
         </div>
 
