@@ -1,0 +1,126 @@
+-- MARVELVERSE Comics: close client-side privilege escalation paths.
+-- Apply after 0002_supabase_auth_rls.sql.
+
+BEGIN;
+
+-- A client may invite/manage non-owner members, but cannot create, alter,
+-- transfer, or delete the series' owner membership.
+DROP POLICY IF EXISTS comic_memberships_owner_manage ON public.creator_memberships;
+CREATE POLICY comic_memberships_owner_insert ON public.creator_memberships
+  FOR INSERT TO authenticated
+  WITH CHECK (
+    role <> 'owner'
+    AND public.has_comic_series_role(series_id, ARRAY['owner'])
+  );
+CREATE POLICY comic_memberships_owner_update ON public.creator_memberships
+  FOR UPDATE TO authenticated
+  USING (
+    role <> 'owner'
+    AND public.has_comic_series_role(series_id, ARRAY['owner'])
+  )
+  WITH CHECK (
+    role <> 'owner'
+    AND public.has_comic_series_role(series_id, ARRAY['owner'])
+  );
+CREATE POLICY comic_memberships_owner_delete ON public.creator_memberships
+  FOR DELETE TO authenticated
+  USING (
+    role <> 'owner'
+    AND public.has_comic_series_role(series_id, ARRAY['owner'])
+  );
+
+CREATE OR REPLACE FUNCTION public.guard_comic_membership_mutation()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF TG_OP = 'UPDATE' THEN
+    IF NEW.series_id IS DISTINCT FROM OLD.series_id
+       OR NEW.user_id IS DISTINCT FROM OLD.user_id THEN
+      RAISE EXCEPTION 'Membership identity cannot be changed';
+    END IF;
+    IF OLD.role = 'owner' OR NEW.role = 'owner' THEN
+      RAISE EXCEPTION 'Owner membership cannot be changed from the client';
+    END IF;
+    RETURN NEW;
+  ELSIF TG_OP = 'DELETE' THEN
+    IF OLD.role = 'owner' THEN
+      RAISE EXCEPTION 'Owner membership cannot be deleted';
+    END IF;
+    RETURN OLD;
+  ELSIF TG_OP = 'INSERT' THEN
+    IF NEW.role = 'owner' THEN
+      RAISE EXCEPTION 'Owner membership is created only by the series bootstrap trigger';
+    END IF;
+    RETURN NEW;
+  END IF;
+  RETURN NULL;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS guard_comic_membership_mutation ON public.creator_memberships;
+CREATE TRIGGER guard_comic_membership_mutation
+BEFORE INSERT OR UPDATE OR DELETE ON public.creator_memberships
+FOR EACH ROW EXECUTE FUNCTION public.guard_comic_membership_mutation();
+
+-- Editors can update editorial metadata, but only the owner can transfer
+-- ownership, change rights/monetization classification, or publish a series.
+CREATE OR REPLACE FUNCTION public.guard_comic_series_update()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF NEW.owner_user_id IS DISTINCT FROM OLD.owner_user_id THEN
+    RAISE EXCEPTION 'Series ownership transfer requires a trusted server workflow';
+  END IF;
+
+  IF (
+    NEW.status IS DISTINCT FROM OLD.status
+    OR NEW.content_category IS DISTINCT FROM OLD.content_category
+    OR NEW.rights_holder IS DISTINCT FROM OLD.rights_holder
+    OR NEW.rights_statement IS DISTINCT FROM OLD.rights_statement
+    OR NEW.rights_verified_at IS DISTINCT FROM OLD.rights_verified_at
+    OR NEW.is_monetizable IS DISTINCT FROM OLD.is_monetizable
+    OR NEW.published_at IS DISTINCT FROM OLD.published_at
+  ) AND NOT public.has_comic_series_role(OLD.id, ARRAY['owner']) THEN
+    RAISE EXCEPTION 'Only the series owner can change publication or rights settings';
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS guard_comic_series_update ON public.comic_series;
+CREATE TRIGGER guard_comic_series_update
+BEFORE UPDATE ON public.comic_series
+FOR EACH ROW EXECUTE FUNCTION public.guard_comic_series_update();
+
+-- Asset visibility and processing state are controlled by a trusted publishing
+-- pipeline, never by a browser client. Storage identity is immutable as well.
+CREATE OR REPLACE FUNCTION public.guard_comic_asset_update()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF NEW.owner_user_id IS DISTINCT FROM OLD.owner_user_id
+     OR NEW.storage_provider IS DISTINCT FROM OLD.storage_provider
+     OR NEW.bucket_name IS DISTINCT FROM OLD.bucket_name
+     OR NEW.object_key IS DISTINCT FROM OLD.object_key
+     OR NEW.visibility IS DISTINCT FROM OLD.visibility
+     OR NEW.processing_status IS DISTINCT FROM OLD.processing_status THEN
+    RAISE EXCEPTION 'Asset ownership, storage identity, visibility, and processing state are server-managed';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS guard_comic_asset_update ON public.comic_assets;
+CREATE TRIGGER guard_comic_asset_update
+BEFORE UPDATE ON public.comic_assets
+FOR EACH ROW EXECUTE FUNCTION public.guard_comic_asset_update();
+
+COMMIT;
