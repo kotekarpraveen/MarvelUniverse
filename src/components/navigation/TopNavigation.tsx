@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bookmark, Menu, Search, X } from 'lucide-react';
 import { AudioControlPanel } from '../audio/AudioControlPanel';
+import { RadialNavigationWheel } from './RadialNavigationWheel';
 import type {
   RouteName,
   RouteState,
@@ -100,6 +101,7 @@ export function TopNavigation({
   };
 
   return (
+    <>
     <header className="fixed top-0 inset-x-0 z-40 pointer-events-auto border-b border-white/10 bg-[#04060B]/85 backdrop-blur-2xl">
       <div className="mx-auto flex min-h-16 max-w-[1600px] items-center gap-3 px-4 sm:px-6 lg:px-8">
         <button
@@ -116,7 +118,7 @@ export function TopNavigation({
 
         <nav
           aria-label="Primary navigation"
-          className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5"
+          className="hidden"
         >
           {primaryItems.map((item) => {
             const active = isActive(item.route);
@@ -267,5 +269,8 @@ export function TopNavigation({
         </div>
       )}
     </header>
+      <RadialNavigationWheel currentRoute={currentRoute} onNavigate={onNavigate} />
+
+    </>
   );
 }
