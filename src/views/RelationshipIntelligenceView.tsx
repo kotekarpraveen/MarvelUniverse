@@ -13,7 +13,7 @@ import {
   resolveMoviePosterSrc,
 } from '../data/visualAssetRegistry';
 import type { ConnectionLink } from '../types/multiverse';
-import { findShortestRelationshipPath, getCommonRelationshipConnections, getRelationshipNeighborhood } from '../data/relationshipGraphAlgorithms';
+import { findShortestRelationshipPath, getCommonRelationshipConnections, getRecurringEnsembleGroups, getRelationshipNeighborhood } from '../data/relationshipGraphAlgorithms';
 
 type EntityType = 'character' | 'movie' | 'series' | 'universe';
 type GraphEntity = {
@@ -320,6 +320,25 @@ export function RelationshipIntelligenceView({
   const commonConnections = commonConnectionIds
     .map((id) => graph.byId.get(id))
     .filter((entity): entity is GraphEntity => Boolean(entity));
+
+  const recurringEnsembles = useMemo(() => getRecurringEnsembleGroups([
+    ...MOVIES.map((movie) => ({
+      id: movie.id, title: movie.title, kind: 'movie' as const,
+      releaseYear: movie.releaseYear, universeId: movie.universeId,
+      characterIds: movie.mainCharacterIds,
+    })),
+    ...SERIES.map((series) => ({
+      id: series.id, title: series.title, kind: 'series' as const,
+      releaseYear: series.releaseYear, universeId: series.universeId,
+      characterIds: series.mainCharacterIds,
+    })),
+  ], 3, 2).map((group) => ({
+    ...group,
+    characters: group.characterIds
+      .map((id) => CHARACTERS.find((character) => character.id === id))
+      .filter((character): character is (typeof CHARACTERS)[number] => Boolean(character)),
+    universe: UNIVERSES.find((universe) => universe.id === group.universeId),
+  })), []);
 
   const copyShareLink = async () => {
     try {
@@ -804,6 +823,53 @@ export function RelationshipIntelligenceView({
                   </div>
                 </div>
               )}
+            </div>
+
+            <div className="rounded-2xl border border-emerald-300/15 bg-[#080D18]/90 p-4 backdrop-blur-xl">
+              <div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-100">
+                <Users size={14} className="text-emerald-300" /> Recurring ensemble discovery
+              </div>
+              <p className="mb-3 text-[9px] leading-4 text-slate-500">
+                Groups of 3+ characters repeatedly listed together in two or more titles within the same universe.
+              </p>
+              {recurringEnsembles.length ? (
+                <div className="space-y-2">
+                  {recurringEnsembles.slice(0, 8).map((group) => (
+                    <div key={group.id} className="rounded-xl border border-white/8 bg-white/[.025] p-3">
+                      <div className="mb-1 flex items-center justify-between gap-2">
+                        <span className="text-[9px] font-semibold text-white">{group.characters.length} shared characters</span>
+                        <span className="shrink-0 text-[8px] uppercase tracking-wider text-emerald-200">{group.sourceCount} titles</span>
+                      </div>
+                      {group.universe && <div className="mb-2 text-[8px] text-slate-500">{group.universe.name}</div>}
+                      <div className="flex flex-wrap gap-1.5">
+                        {group.characters.map((character) => (
+                          <button key={character.id} type="button" onClick={() => selectEntity(entityKey('character', character.id))}
+                            className="rounded-full border border-emerald-300/15 bg-emerald-300/[.04] px-2 py-1 text-[8px] text-emerald-100 hover:border-emerald-300/35">
+                            {character.name}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {group.sourceIds.map((sourceId, index) => {
+                          const movie = MOVIES.find((item) => item.id === sourceId);
+                          const series = SERIES.find((item) => item.id === sourceId);
+                          const title = movie?.title ?? series?.title ?? group.sourceTitles[index];
+                          const type = movie ? 'movie' : 'series';
+                          return (
+                            <button key={sourceId} type="button" onClick={() => selectEntity(entityKey(type, sourceId))}
+                              className="rounded-full border border-white/10 px-2 py-1 text-[8px] text-slate-300 hover:border-cyan-300/30">
+                              {title}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : <p className="text-[9px] leading-4 text-slate-500">No recurring ensemble intersections meet the current evidence threshold.</p>}
+              <p className="mt-3 text-[8px] leading-4 text-slate-600">
+                These are recurring cast-list overlaps derived from project data, not verified official team rosters or proof of a canonical group.
+              </p>
             </div>
 
             <div className="rounded-xl border border-white/8 bg-white/[.025] p-3">

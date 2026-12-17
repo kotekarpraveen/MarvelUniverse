@@ -107,3 +107,89 @@ export function getCommonRelationshipConnections<T extends RelationshipEdgeLike>
   const second = neighborsOf(secondId);
   return [...first].filter((id) => id !== firstId && id !== secondId && second.has(id)).sort();
 }
+
+
+export type EnsembleSourceLike = {
+  id: string;
+  title: string;
+  kind: 'movie' | 'series';
+  releaseYear: number;
+  universeId: string;
+  characterIds: string[];
+};
+
+export type RecurringEnsembleGroup = {
+  id: string;
+  universeId: string;
+  characterIds: string[];
+  sourceIds: string[];
+  sourceTitles: string[];
+  sourceCount: number;
+};
+
+/**
+ * Finds recurring on-screen groups from overlapping cast lists.
+ * A group is reported only when the same 3+ character intersection appears
+ * in at least minSources distinct titles within the same universe.
+ * This is co-appearance evidence, not a canonical team classification.
+ */
+export function getRecurringEnsembleGroups(
+  sources: EnsembleSourceLike[],
+  minMembers = 3,
+  minSources = 2,
+): RecurringEnsembleGroup[] {
+  const groups = new Map<string, {
+    universeId: string;
+    characterIds: string[];
+    sourceIds: Set<string>;
+    sourceTitles: Map<string, string>;
+  }>();
+
+  for (let i = 0; i < sources.length; i += 1) {
+    for (let j = i + 1; j < sources.length; j += 1) {
+      const first = sources[i];
+      const second = sources[j];
+      if (first.universeId !== second.universeId) continue;
+      const secondCast = new Set(second.characterIds);
+      const sharedIds = [...new Set(first.characterIds)]
+        .filter((id) => secondCast.has(id))
+        .sort();
+      if (sharedIds.length < minMembers) continue;
+
+      const key = `${first.universeId}::${sharedIds.join('|')}`;
+      let group = groups.get(key);
+      if (!group) {
+        group = {
+          universeId: first.universeId,
+          characterIds: sharedIds,
+          sourceIds: new Set<string>(),
+          sourceTitles: new Map<string, string>(),
+        };
+        groups.set(key, group);
+      }
+      [first, second].forEach((source) => {
+        group!.sourceIds.add(source.id);
+        group!.sourceTitles.set(source.id, source.title);
+      });
+    }
+  }
+
+  return [...groups.entries()]
+    .map(([id, group]) => {
+      const sourceIds = [...group.sourceIds].sort();
+      return {
+        id,
+        universeId: group.universeId,
+        characterIds: group.characterIds,
+        sourceIds,
+        sourceTitles: sourceIds.map((sourceId) => group.sourceTitles.get(sourceId) ?? sourceId),
+        sourceCount: sourceIds.length,
+      };
+    })
+    .filter((group) => group.sourceCount >= minSources)
+    .sort((a, b) =>
+      b.sourceCount - a.sourceCount ||
+      b.characterIds.length - a.characterIds.length ||
+      a.id.localeCompare(b.id),
+    );
+}

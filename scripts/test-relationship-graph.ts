@@ -4,6 +4,7 @@ import {
   findShortestRelationshipPath,
   getRelationshipNeighborhood,
   getCommonRelationshipConnections,
+  getRecurringEnsembleGroups,
 } from '../src/data/relationshipGraphAlgorithms';
 
 type Edge = { id: string; source: string; target: string };
@@ -55,6 +56,20 @@ assert.deepEqual(
 );
 assert.deepEqual(getCommonRelationshipConnections(edges, 'iron-man', 'iron-man'), []);
 assert.deepEqual(getCommonRelationshipConnections(edges, 'iron-man', 'unreachable'), []);
+
+const recurringGroups = getRecurringEnsembleGroups([
+  { id: 'film-a', title: 'Film A', kind: 'movie', releaseYear: 2012, universeId: 'earth-616', characterIds: ['iron-man', 'thor', 'hulk', 'black-widow'] },
+  { id: 'film-b', title: 'Film B', kind: 'movie', releaseYear: 2015, universeId: 'earth-616', characterIds: ['iron-man', 'thor', 'hulk', 'hawkeye'] },
+  { id: 'film-c', title: 'Film C', kind: 'movie', releaseYear: 2018, universeId: 'alternate', characterIds: ['iron-man', 'thor', 'hulk'] },
+], 3, 2);
+assert.equal(recurringGroups.length, 1, 'recurring groups should be scoped to the same universe');
+assert.deepEqual(recurringGroups[0].characterIds, ['hulk', 'iron-man', 'thor']);
+assert.deepEqual(recurringGroups[0].sourceIds, ['film-a', 'film-b']);
+assert.equal(recurringGroups[0].sourceCount, 2);
+assert.deepEqual(getRecurringEnsembleGroups([
+  { id: 'film-a', title: 'Film A', kind: 'movie', releaseYear: 2012, universeId: 'earth-616', characterIds: ['iron-man', 'thor'] },
+  { id: 'film-b', title: 'Film B', kind: 'movie', releaseYear: 2015, universeId: 'earth-616', characterIds: ['iron-man', 'thor'] },
+]), [], 'two-character overlaps should not be classified as an ensemble');
 
 const movieNeighborhood = getRelationshipNeighborhood(edges, 'iron-man', 2, (id) => types[id], 'movie');
 assert.ok(movieNeighborhood.ids.has('avengers'));
