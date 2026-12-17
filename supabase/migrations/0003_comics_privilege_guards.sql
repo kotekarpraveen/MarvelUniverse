@@ -120,7 +120,7 @@ CREATE OR REPLACE FUNCTION public.guard_comic_issue_update()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = public, pg_temp
-AS $
+AS $$
 BEGIN
   IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
 
@@ -133,7 +133,7 @@ BEGIN
 
   RETURN NEW;
 END;
-$;
+$$;
 
 DROP TRIGGER IF EXISTS guard_comic_issue_update ON public.comic_issues;
 CREATE TRIGGER guard_comic_issue_update
@@ -144,7 +144,7 @@ CREATE OR REPLACE FUNCTION public.guard_comic_asset_update()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = public, pg_temp
-AS $
+AS $$
 BEGIN
   -- Publishing and asset processing are trusted server-side workflows only.
   IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
