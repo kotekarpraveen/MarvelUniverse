@@ -222,7 +222,7 @@ CREATE POLICY comic_audit_owner_read ON public.comic_audit_events FOR SELECT TO 
 -- No direct client INSERT/UPDATE/DELETE policy for audit events.
 
 -- RLS is the row boundary; grants provide only the operations needed by the client.
-GRANT SELECT ON public.creator_profiles, public.comic_assets, public.comic_series,
+GRANT SELECT ON public.comic_assets, public.comic_series,
   public.comic_arcs, public.comic_issues, public.comic_pages, public.comic_panels
   TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.creator_profiles, public.comic_assets,
