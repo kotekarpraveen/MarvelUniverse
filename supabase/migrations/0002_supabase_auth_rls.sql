@@ -123,7 +123,29 @@ DROP POLICY IF EXISTS comic_assets_insert_own ON public.comic_assets;
 DROP POLICY IF EXISTS comic_assets_update_own ON public.comic_assets;
 DROP POLICY IF EXISTS comic_assets_delete_own ON public.comic_assets;
 CREATE POLICY comic_assets_read ON public.comic_assets FOR SELECT TO anon, authenticated
-  USING (visibility = 'published' OR owner_user_id = (SELECT auth.uid()));
+  USING (
+    owner_user_id = (SELECT auth.uid())
+    OR (
+      visibility = 'published'
+      AND (
+        EXISTS (
+          SELECT 1 FROM public.comic_series s
+          WHERE s.cover_asset_id = id AND s.status = 'published'
+        )
+        OR EXISTS (
+          SELECT 1 FROM public.comic_issues i
+          JOIN public.comic_series s ON s.id = i.series_id
+          WHERE i.cover_asset_id = id AND i.status = 'published' AND s.status = 'published'
+        )
+        OR EXISTS (
+          SELECT 1 FROM public.comic_pages p
+          JOIN public.comic_issues i ON i.id = p.issue_id
+          JOIN public.comic_series s ON s.id = i.series_id
+          WHERE p.asset_id = id AND i.status = 'published' AND s.status = 'published'
+        )
+      )
+    )
+  );
 CREATE POLICY comic_assets_insert_own ON public.comic_assets FOR INSERT TO authenticated
   WITH CHECK (owner_user_id = (SELECT auth.uid()) AND visibility = 'private');
 CREATE POLICY comic_assets_update_own ON public.comic_assets FOR UPDATE TO authenticated
