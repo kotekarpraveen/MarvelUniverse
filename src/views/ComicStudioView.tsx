@@ -68,6 +68,7 @@ export function ComicStudioView({ onBack }: ComicStudioViewProps) {
     let active = true;
     if (!session) {
       setProjects([]);
+      setProjectsLoading(false);
       return () => { active = false; };
     }
     setProjectsLoading(true);
