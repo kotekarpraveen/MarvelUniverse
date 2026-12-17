@@ -8,7 +8,7 @@ This runbook covers the Comics schema rollout. The current target is the existin
 2. Take and verify a recoverable database backup/snapshot. Confirm the restore procedure and recovery point before changing the database.
 3. Inventory the existing `public` schema, `auth.users` triggers, Storage buckets, and Storage policies. Confirm there are no name collisions with the Comics tables, functions, triggers, or the `comics-artwork` bucket.
 4. Specifically inspect whether a bucket named `comics-artwork` already exists. Migration 0004 uses `ON CONFLICT DO UPDATE` and will set that bucket to private with a 50 MiB limit and a fixed MIME allow-list. Do not run it if an existing bucket is used by another feature; revise the migration to use a new dedicated bucket ID first.
-5. Review the impact of migration 0005: it installs an `AFTER INSERT ON auth.users` trigger. It will provision a Comics creator profile for every new Auth user in this Supabase project, not only users who visit the Comics feature. Confirm this is intended for the whole application.
+5. Confirm migration 0005 removes the earlier draft's project-wide Auth trigger. Creator profiles are created only during authenticated Comics creator onboarding; ordinary application signups must not create Comics profiles.
 6. Confirm the existing app's Auth signup flow and profile tables do not conflict with the new trigger or the new `creator_profiles` table.
 7. Apply one migration at a time during a low-traffic window. Stop immediately on any error; do not continue to later migrations.
 8. Run the SQL smoke test and the two-account authorization tests below. Do not announce the backend as production-ready until these tests pass.
@@ -24,7 +24,7 @@ Run one migration at a time and confirm it completes before moving to the next:
 2. `supabase/migrations/0002_supabase_auth_rls.sql` — Auth foreign keys, owner bootstrap, RLS and grants.
 3. `supabase/migrations/0003_comics_privilege_guards.sql` — owner, publication and asset lifecycle guardrails.
 4. `supabase/migrations/0004_comics_storage_policies.sql` — private `comics-artwork` bucket and Storage policies.
-5. `supabase/migrations/0005_creator_profile_bootstrap.sql` — creator profile creation on Auth signup.
+5. `supabase/migrations/0005_creator_profile_bootstrap.sql` — remove the draft global Auth trigger; profile creation is deferred to authenticated creator onboarding.
 
 Do not skip a failed migration or continue with later migrations after an error. Capture the exact error message and stop for review.
 
