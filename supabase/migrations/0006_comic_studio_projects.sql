@@ -34,7 +34,7 @@ CREATE INDEX IF NOT EXISTS comic_studio_projects_owner_updated_idx
 
 ALTER TABLE public.comic_studio_projects ENABLE ROW LEVEL SECURITY;
 
-REVOKE ALL ON public.comic_studio_projects FROM anon;
+REVOKE ALL ON public.comic_studio_projects FROM PUBLIC, anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.comic_studio_projects TO authenticated;
 
 DROP POLICY IF EXISTS comic_studio_projects_select_member ON public.comic_studio_projects;
@@ -87,7 +87,7 @@ $$;
 
 DROP TRIGGER IF EXISTS set_comic_studio_project_updated_at ON public.comic_studio_projects;
 CREATE TRIGGER set_comic_studio_project_updated_at
-BEFORE UPDATE ON public.comic_studio_projects
+BEFORE INSERT OR UPDATE ON public.comic_studio_projects
 FOR EACH ROW EXECUTE FUNCTION public.set_comic_studio_project_updated_at();
 
 CREATE OR REPLACE FUNCTION public.guard_comic_studio_project_update()
@@ -97,6 +97,13 @@ SET search_path = public, pg_temp
 AS $$
 BEGIN
   IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.status <> 'brief' THEN
+      RAISE EXCEPTION 'New projects must start in brief status';
+    END IF;
+    RETURN NEW;
+  END IF;
 
   IF NEW.owner_user_id IS DISTINCT FROM OLD.owner_user_id THEN
     RAISE EXCEPTION 'Project ownership transfer requires a trusted server workflow';
