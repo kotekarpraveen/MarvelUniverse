@@ -166,7 +166,7 @@ export function CharacterExplorerView({
 
           {/* Horizontal Scrollable Portal Switcher Strip */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {filteredCharacters.map((char) => {
+            {filteredCharacters.map((char, index) => {
               const active = char.id === focusedCharacter.id;
               return (
                 <button
@@ -184,6 +184,7 @@ export function CharacterExplorerView({
                     <ResilientPortrait
                       src={resolveCharacterPortraitSrc(char, 'w185')}
                       alt={char.imageAlt || char.name}
+                      priority={index < 8}
                       accentHex={char.accentHex}
                       fallbackTitle={char.name}
                       imgClassName="w-full h-full object-cover object-[50%_18%]"
@@ -250,7 +251,7 @@ export function CharacterExplorerView({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {filteredCharacters.map((char) => {
+          {filteredCharacters.map((char, index) => {
             const active = char.id === focusedCharacter.id;
             const fav = favoriteCharacters.includes(char.id);
             const firstMovie = MOVIE_BY_ID[char.firstAppearanceMovieId];
@@ -275,6 +276,7 @@ export function CharacterExplorerView({
                     <ResilientPortrait
                       src={resolveCharacterPortraitSrc(char, 'w342')}
                       alt={char.imageAlt || char.name}
+                      priority={index < 8}
                       accentHex={char.accentHex}
                       fallbackTitle={char.name}
                       caption={getCharacterPortraitCaption(char)}
