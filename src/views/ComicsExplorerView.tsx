@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { fetchPublishedComicSeries, type PublishedComicSeries } from '../lib/comicsRepository';
 import { ArrowLeft, ArrowRight, BookOpen, Bookmark, ChevronLeft, ChevronRight, Layers3, Sparkles } from 'lucide-react';
 
 type ReaderMode = 'page' | 'scroll';
@@ -22,7 +23,23 @@ export function ComicsExplorerView() {
   const [readerMode, setReaderMode] = useState<ReaderMode>('page');
   const [pageIndex, setPageIndex] = useState(0);
   const [bookmarked, setBookmarked] = useState(false);
+  const [catalogueState, setCatalogueState] = useState<'loading' | 'ready' | 'unconfigured' | 'error'>('loading');
+  const [publishedSeries, setPublishedSeries] = useState<PublishedComicSeries[]>([]);
   const selected = useMemo(() => SERIES.find((item) => item.id === activeSeries), [activeSeries]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchPublishedComicSeries(controller.signal)
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        setPublishedSeries(result.series);
+        setCatalogueState(result.configured ? 'ready' : 'unconfigured');
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setCatalogueState('error');
+      });
+    return () => controller.abort();
+  }, []);
 
   if (activeSeries === 'fracture') {
     const page = STORY_PAGES[pageIndex];
@@ -67,6 +84,32 @@ export function ComicsExplorerView() {
         <section id="comic-series" className="scroll-mt-28"><div className="mb-6 flex items-end justify-between"><div><p className="text-[10px] tracking-[.3em] text-cyan-300">DISCOVER YOUR NEXT WORLD</p><h2 className="mt-2 font-display text-3xl sm:text-4xl">Featured series</h2></div><span className="hidden items-center gap-2 text-xs text-slate-500 sm:flex"><Layers3 size={14}/> ORIGINAL UNIVERSE</span></div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{SERIES.map((series) => <article key={series.id} className="group overflow-hidden rounded-xl border border-white/10 bg-[#090F1C] transition hover:-translate-y-1 hover:border-cyan-200/30"><div className={`relative flex aspect-[5/4] flex-col justify-between overflow-hidden bg-gradient-to-br p-6 ${series.art}`}><div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 50% 45%, rgba(255,255,255,.28), transparent 28%), repeating-linear-gradient(135deg, transparent 0 35px, rgba(255,255,255,.04) 36px 37px)' }}/><div className="relative flex justify-between text-[9px] tracking-[.25em] text-white/70"><span>{series.subtitle}</span><span>{series.issue}</span></div><div className="relative text-center"><span className="font-display text-6xl text-white/80">{series.symbol}</span><h3 className="mt-3 font-display text-3xl">{series.title}</h3></div><span className="relative text-[9px] tracking-[.2em] text-white/60">{series.status}</span></div><div className="p-5"><p className="min-h-[72px] text-sm leading-6 text-slate-400">{series.description}</p><button disabled={series.id !== 'fracture'} onClick={() => setActiveSeries(series.id)} className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-cyan-200 transition hover:text-white disabled:cursor-not-allowed disabled:text-slate-600">{series.id === 'fracture' ? 'Open series' : 'Coming soon'}<ArrowRight size={14}/></button></div></article>)}</div>
         </section>
+        {catalogueState === 'ready' && publishedSeries.length > 0 && (
+          <section className="mt-14" aria-labelledby="live-comics-heading">
+            <div className="mb-6">
+              <p className="text-[10px] tracking-[.3em] text-cyan-300">LIVE FROM SUPABASE</p>
+              <h2 id="live-comics-heading" className="mt-2 font-display text-3xl sm:text-4xl">Published stories</h2>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {publishedSeries.map((series) => (
+                <article key={series.id} className="rounded-xl border border-white/10 bg-[#090F1C] p-5">
+                  <p className="text-[9px] tracking-[.2em] text-cyan-200">
+                    {series.content_category === 'fan_fiction' ? 'FAN FICTION · NON-COMMERCIAL' : 'ORIGINAL SERIES'}
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl">{series.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-400">{series.synopsis}</p>
+                  <p className="mt-5 text-[9px] tracking-[.2em] text-emerald-300">PUBLISHED</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        {catalogueState === 'ready' && publishedSeries.length === 0 && (
+          <p className="mt-8 text-center text-xs text-slate-500">Supabase catalogue connected. No published comic series yet.</p>
+        )}
+        {catalogueState === 'error' && (
+          <p role="status" className="mt-8 text-center text-xs text-amber-200/80">Live catalogue is temporarily unavailable. Featured demo stories are still available.</p>
+        )}
         <section className="mt-16 grid gap-4 rounded-2xl border border-white/10 bg-white/[.025] p-6 sm:grid-cols-3 sm:p-8"><div><BookOpen className="text-cyan-300" size={20}/><h3 className="mt-3 font-semibold">Choose your pace</h3><p className="mt-2 text-xs leading-6 text-slate-500">Switch between page-by-page and vertical reading.</p></div><div><Bookmark className="text-cyan-300" size={20}/><h3 className="mt-3 font-semibold">Keep your place</h3><p className="mt-2 text-xs leading-6 text-slate-500">Bookmark an issue and return to the story.</p></div><div><Sparkles className="text-cyan-300" size={20}/><h3 className="mt-3 font-semibold">Original worlds</h3><p className="mt-2 text-xs leading-6 text-slate-500">Creator-owned characters and stories built for MARVELVERSE.</p></div></section>
       </div>
     </main>
