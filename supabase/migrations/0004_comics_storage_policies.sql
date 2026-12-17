@@ -33,8 +33,27 @@ USING (
     WHERE asset.bucket_name = 'comics-artwork'
       AND asset.object_key = storage.objects.name
       AND (
-        asset.visibility = 'published'
-        OR asset.owner_user_id = (SELECT auth.uid())
+        asset.owner_user_id = (SELECT auth.uid())
+        OR (
+          asset.visibility = 'published'
+          AND (
+            EXISTS (
+              SELECT 1 FROM public.comic_series s
+              WHERE s.cover_asset_id = asset.id AND s.status = 'published'
+            )
+            OR EXISTS (
+              SELECT 1 FROM public.comic_issues i
+              JOIN public.comic_series s ON s.id = i.series_id
+              WHERE i.cover_asset_id = asset.id AND i.status = 'published' AND s.status = 'published'
+            )
+            OR EXISTS (
+              SELECT 1 FROM public.comic_pages p
+              JOIN public.comic_issues i ON i.id = p.issue_id
+              JOIN public.comic_series s ON s.id = i.series_id
+              WHERE p.asset_id = asset.id AND i.status = 'published' AND s.status = 'published'
+            )
+          )
+        )
       )
   )
 );
