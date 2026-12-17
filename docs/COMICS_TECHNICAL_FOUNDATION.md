@@ -46,7 +46,7 @@ The Supabase project has been provisioned and its URL plus publishable key are c
 - `comic_bookmarks`: per-user saved issue/page locations.
 - `comic_audit_events`: immutable event trail for important creator/publishing actions.
 
-The schema is defined in `supabase/migrations/0001_comics_core.sql`. Supabase Auth foreign keys and initial RLS policies are in `0002_supabase_auth_rls.sql`; additional triggers in `0003_comics_privilege_guards.sql` prevent client-side owner-role, rights, publication, and asset-visibility escalation. Apply migrations in numeric order only after reviewing and validating them in a non-production Supabase project.
+The schema is defined in `supabase/migrations/0001_comics_core.sql`. Supabase Auth foreign keys and initial RLS policies are in `0002_supabase_auth_rls.sql`; additional triggers in `0003_comics_privilege_guards.sql` prevent client-side owner-role, rights, publication, and asset-visibility escalation while reserving trusted administrative publishing operations for a server-only service role. The private artwork bucket and ownership-scoped Storage policies are in `0004_comics_storage_policies.sql`. Apply migrations in numeric order only after reviewing and validating them in a non-production Supabase project.
 
 ## API contract outline
 
@@ -94,7 +94,7 @@ The API must never trust a client-supplied creator ID, role, publication status,
 
 1. **Foundation (this branch):** architecture, schema, constraints, and domain boundaries.
 2. **Backend slice:** database provider setup, migrations, authenticated API, creator membership checks.
-3. **Asset pipeline:** signed uploads, private drafts, image derivatives, CDN/publication rules.
+3. **Asset pipeline:** private `comics-artwork` bucket, owner-scoped uploads, signed reads, image derivatives, CDN/publication rules.
 4. **Discovery:** series and issue catalogue integrated into existing route/navigation architecture.
 5. **Reader:** page and vertical-scroll modes, progress, bookmarks, resume.
 6. **Creator Studio:** draft editing, preview, issue validation, publishing workflow.
@@ -106,7 +106,9 @@ The API must never trust a client-supplied creator ID, role, publication status,
 - Supabase project URL and publishable key are configured in Vercel Preview for the Comics UI feature branch only.
 - No production environment variables have been changed.
 - Migrations `0001`, `0002`, and `0003` are committed to the foundation branch; none has been applied to the live database.
-- Supabase Storage bucket creation/policies, browser client/auth integration, and end-to-end database validation remain pending.
+- Migration `0004_comics_storage_policies.sql` defines the private `comics-artwork` bucket, MIME/size limits, owner-scoped uploads/deletes, and public reads only for assets marked published.
+- The bucket and policies are committed but have not been created in the live Supabase project.
+- Browser auth integration, creator account UI, upload flow, and end-to-end database validation remain pending.
 - The publishable key is safe to expose in a browser bundle by design. Never expose a Supabase `service_role` key or database password in client code, Vite variables, Git, or chat.
 
 ## Acceptance gates
