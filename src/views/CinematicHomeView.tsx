@@ -8,7 +8,6 @@ import {
   Clapperboard,
   Orbit,
   UserRound,
-  Gem,
   FastForward,
   Sparkles,
   Volume2,
