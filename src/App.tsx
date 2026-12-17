@@ -44,6 +44,7 @@ const RelationshipIntelligenceView = lazy(() => import('./views/RelationshipInte
 const PostCreditIntelligenceView = lazy(() => import('./views/PostCreditIntelligenceView').then((m) => ({ default: m.PostCreditIntelligenceView })));
 const DoomsdayPreparationView = lazy(() => import('./views/DoomsdayPreparationView').then((m) => ({ default: m.DoomsdayPreparationView })));
 const DoctorDoomView = lazy(() => import('./views/DoctorDoomView').then((m) => ({ default: m.DoctorDoomView })));
+const ComicsExplorerView = lazy(() => import('./views/ComicsExplorerView').then((m) => ({ default: m.ComicsExplorerView })));
 import type {
   Character,
   EnvironmentPresetId,
@@ -1231,6 +1232,8 @@ export default function App() {
       )}
 
       {route.name === 'doctor-doom' && <DoctorDoomView onBack={() => navigate({ name: 'home' })} />}
+
+      {route.name === 'comics' && <ComicsExplorerView />}
 
       {route.name === 'about' && <AboutView onNavigate={navigate} />}
 
