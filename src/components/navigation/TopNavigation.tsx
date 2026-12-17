@@ -36,6 +36,7 @@ const NAV_ITEMS: {
   { label: 'Universes', route: 'universes' },
   { label: 'Movies', route: 'movies' },
   { label: 'Series', route: 'series' },
+  { label: 'Comics', route: 'comics' },
   { label: 'Characters', route: 'characters' },
   { label: 'Relationship Graph', route: 'relationship-graph' },
   { label: 'Doomsday Prep', route: 'doomsday-prep' },
@@ -86,7 +87,7 @@ export function TopNavigation({
   };
 
   const primaryItems = NAV_ITEMS.filter((item) =>
-    ['timelines', 'universes', 'movies', 'series', 'characters'].includes(item.route),
+    ['timelines', 'universes', 'movies', 'series', 'comics', 'characters'].includes(item.route),
   );
   const secondaryItems = NAV_ITEMS.filter((item) => !primaryItems.includes(item));
 
