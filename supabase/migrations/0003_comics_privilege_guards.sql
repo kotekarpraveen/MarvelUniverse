@@ -120,9 +120,16 @@ CREATE OR REPLACE FUNCTION public.guard_comic_issue_update()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = public, pg_temp
-AS $$
+AS $
 BEGIN
   IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.status = 'published' OR NEW.published_at IS NOT NULL THEN
+      RAISE EXCEPTION 'Issue publishing requires the trusted server workflow';
+    END IF;
+    RETURN NEW;
+  END IF;
 
   IF (
     NEW.status IS DISTINCT FROM OLD.status
@@ -133,11 +140,11 @@ BEGIN
 
   RETURN NEW;
 END;
-$$;
+$;
 
 DROP TRIGGER IF EXISTS guard_comic_issue_update ON public.comic_issues;
 CREATE TRIGGER guard_comic_issue_update
-BEFORE UPDATE ON public.comic_issues
+BEFORE INSERT OR UPDATE ON public.comic_issues
 FOR EACH ROW EXECUTE FUNCTION public.guard_comic_issue_update();
 
 CREATE OR REPLACE FUNCTION public.guard_comic_asset_update()
@@ -158,8 +165,20 @@ CREATE TRIGGER guard_comic_asset_update
 BEFORE UPDATE ON public.comic_assets
 FOR EACH ROW EXECUTE FUNCTION public.guard_comic_asset_update();
 
--- Browser clients can create private asset metadata rows but cannot mutate
--- metadata after insertion. The trusted server workflow performs processing.
+-- Browser clients can create only pending private assets in the dedicated bucket.
+DROP POLICY IF EXISTS comic_assets_insert_own ON public.comic_assets;
+CREATE POLICY comic_assets_insert_own ON public.comic_assets
+FOR INSERT TO authenticated
+WITH CHECK (
+  owner_user_id = (SELECT auth.uid())
+  AND storage_provider = 'supabase'
+  AND bucket_name = 'comics-artwork'
+  AND visibility = 'private'
+  AND processing_status = 'pending'
+);
+
+-- Browser clients cannot mutate metadata after insertion. The trusted server
+-- workflow validates, processes, and promotes assets.
 REVOKE UPDATE ON public.comic_assets FROM authenticated;
 
 COMMIT;
