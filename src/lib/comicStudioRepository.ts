@@ -107,8 +107,7 @@ function readSession(): StudioSession | null {
         !value.user || typeof value.user.id !== 'string') return null;
     return value as StudioSession;
   } catch {
-    clearSession();
-    return null;
+    return memorySession;
   }
 }
 
