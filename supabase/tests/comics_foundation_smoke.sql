@@ -64,6 +64,24 @@ BEGIN
     RAISE EXCEPTION 'Direct client write policy exists on comic_audit_events';
   END IF;
 
+  IF has_table_privilege('authenticated', 'public.comic_assets', 'UPDATE') THEN
+    RAISE EXCEPTION 'Authenticated clients still have UPDATE privilege on comic_assets';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgname = 'guard_comic_issue_update' AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Issue publishing guard trigger is missing';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+    WHERE tgname = 'guard_comic_asset_update' AND NOT tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Asset lifecycle guard trigger is missing';
+  END IF;
+
   RAISE NOTICE 'MARVELVERSE Comics schema, RLS, and Storage smoke checks passed.';
 END;
 $$;
