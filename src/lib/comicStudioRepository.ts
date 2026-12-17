@@ -24,7 +24,7 @@ interface AuthUser {
   user_metadata?: Record<string, unknown>;
 }
 
-interface AuthSession {
+export interface StudioSession {
   access_token: string;
   refresh_token: string;
   expires_at: number;
@@ -69,7 +69,7 @@ async function authRequest(path: string, body: Record<string, unknown>): Promise
   return await response.json() as Record<string, unknown>;
 }
 
-function normalizeSession(payload: Record<string, unknown>): AuthSession | null {
+function normalizeSession(payload: Record<string, unknown>): StudioSession | null {
   const user = payload.user as AuthUser | undefined;
   if (typeof payload.access_token !== 'string' ||
       typeof payload.refresh_token !== 'string' ||
@@ -85,7 +85,7 @@ function normalizeSession(payload: Record<string, unknown>): AuthSession | null 
   };
 }
 
-function saveSession(session: AuthSession): void {
+function saveSession(session: StudioSession): void {
   try { window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch { /* private browsing may block storage */ }
 }
 
@@ -93,23 +93,23 @@ function clearSession(): void {
   try { window.sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore unavailable storage */ }
 }
 
-function readSession(): AuthSession | null {
+function readSession(): StudioSession | null {
   try {
     const raw = window.sessionStorage.getItem(SESSION_KEY);
     if (!raw) return null;
-    const value = JSON.parse(raw) as Partial<AuthSession>;
+    const value = JSON.parse(raw) as Partial<StudioSession>;
     if (typeof value.access_token !== 'string' ||
         typeof value.refresh_token !== 'string' ||
         typeof value.expires_at !== 'number' ||
         !value.user || typeof value.user.id !== 'string') return null;
-    return value as AuthSession;
+    return value as StudioSession;
   } catch {
     clearSession();
     return null;
   }
 }
 
-export async function restoreStudioSession(): Promise<AuthSession | null> {
+export async function restoreStudioSession(): Promise<StudioSession | null> {
   const session = readSession();
   if (!session) return null;
   if (session.expires_at > Math.floor(Date.now() / 1000) + 60) return session;
@@ -128,7 +128,7 @@ export async function restoreStudioSession(): Promise<AuthSession | null> {
   }
 }
 
-export async function signInStudio(email: string, password: string): Promise<AuthSession> {
+export async function signInStudio(email: string, password: string): Promise<StudioSession> {
   const payload = await authRequest('token?grant_type=password', { email, password });
   const session = normalizeSession(payload);
   if (!session) throw new Error('Sign-in succeeded without an active session. Check your email verification settings.');
@@ -137,7 +137,7 @@ export async function signInStudio(email: string, password: string): Promise<Aut
   return session;
 }
 
-export async function signUpStudio(email: string, password: string, displayName: string): Promise<AuthSession | null> {
+export async function signUpStudio(email: string, password: string, displayName: string): Promise<StudioSession | null> {
   const payload = await authRequest('signup', {
     email,
     password,
@@ -150,7 +150,7 @@ export async function signUpStudio(email: string, password: string, displayName:
   return session;
 }
 
-export async function signOutStudio(session: AuthSession): Promise<void> {
+export async function signOutStudio(session: StudioSession): Promise<void> {
   try {
     if (SUPABASE_URL) {
       await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
@@ -163,7 +163,7 @@ export async function signOutStudio(session: AuthSession): Promise<void> {
   }
 }
 
-async function ensureCreatorProfile(session: AuthSession, suppliedName?: string): Promise<void> {
+async function ensureCreatorProfile(session: StudioSession, suppliedName?: string): Promise<void> {
   if (!SUPABASE_URL) throw new Error('Supabase URL is not configured.');
   const headers = authHeaders(session.access_token);
   const lookup = new URL(`${SUPABASE_URL}/rest/v1/creator_profiles`);
@@ -187,7 +187,7 @@ async function ensureCreatorProfile(session: AuthSession, suppliedName?: string)
   if (!insertResponse.ok) throw new Error(await readError(insertResponse));
 }
 
-async function studioRequest<T>(path: string, session: AuthSession, init: RequestInit = {}): Promise<T> {
+async function studioRequest<T>(path: string, session: StudioSession, init: RequestInit = {}): Promise<T> {
   if (!SUPABASE_URL) throw new Error('Supabase URL is not configured.');
   const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...init,
@@ -203,7 +203,7 @@ async function studioRequest<T>(path: string, session: AuthSession, init: Reques
   return await response.json() as T;
 }
 
-export async function listStudioProjects(session: AuthSession): Promise<StudioProject[]> {
+export async function listStudioProjects(session: StudioSession): Promise<StudioProject[]> {
   const query = new URLSearchParams({
     select: 'id,owner_user_id,title,content_category,reading_format,genre,premise,lead_character,planned_issue_count,status,updated_at',
     order: 'updated_at.desc',
@@ -211,7 +211,7 @@ export async function listStudioProjects(session: AuthSession): Promise<StudioPr
   return studioRequest<StudioProject[]>(`comic_studio_projects?${query.toString()}`, session);
 }
 
-export async function createStudioProject(session: AuthSession, input: StudioProjectInput): Promise<StudioProject> {
+export async function createStudioProject(session: StudioSession, input: StudioProjectInput): Promise<StudioProject> {
   const rows = await studioRequest<StudioProject[]>('comic_studio_projects', session, {
     method: 'POST',
     body: JSON.stringify({ ...input, owner_user_id: session.user.id, status: 'brief' }),
