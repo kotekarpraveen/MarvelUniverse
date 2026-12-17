@@ -47,7 +47,7 @@ flowchart TD
 - Authorization is enforced by PostgreSQL RLS and database triggers, not UI role checks alone.
 
 ## Core domain model
-Existing foundation migrations define creator profiles/memberships, comic series/arcs/issues/assets/pages/panels, reader progress/bookmarks and audit events.
+Existing foundation migrations define creator profiles/memberships, comic series/arcs/issues/assets/pages/panels, reader progress/bookmarks and audit events. Migration `0006_comic_studio_projects.sql` adds private creator workspaces with a structured creative brief, issue count, rights category, reading format and lifecycle status. Creator reads/updates/deletes are owner-scoped; administrators require a trusted `app_metadata.role=admin` claim. Client-editable `user_metadata` must never grant admin privileges.
 
 Recommended next schema additions (review against production before any migration):
 - `comic_projects`: creator workspace metadata, project status, selected workflow and source brief.
@@ -79,7 +79,7 @@ Each stage is resumable and stores input/output hashes. Regenerating a panel mus
 
 ## Delivery plan
 - Slice 1 (started): Studio entry point, project brief UI, explicit provider/storage readiness states.
-- Slice 2: Auth session, creator onboarding, admin/creator roles, project CRUD and RLS tests.
+- Slice 2 (started): Supabase Auth sign-up/sign-in, tab-scoped session refresh, creator profile onboarding, project create/list UI and RLS-protected project storage. Remaining: trusted admin claim provisioning, edit/delete UX and two-account RLS integration tests.
 - Slice 3: Server-side story generation adapter, typed schemas, job queue and script editor.
 - Slice 4: Character bible and reference-image workflow.
 - Slice 5: Image provider adapter, generation worker, private asset pipeline and revisions.
@@ -87,4 +87,4 @@ Each stage is resumable and stores input/output hashes. Regenerating a panel mus
 - Slice 7: Review/publishing service, reader integration, monitoring and production rollout.
 
 ## Current implementation boundary
-The first UI slice prepares and previews a structured brief in the browser. It does not call an AI provider, persist a project, upload artwork or publish content. Those capabilities must only be enabled after their secure backend integrations and tests exist.
+The current UI prepares a structured brief and can create/list private project records after the Auth and `0006_comic_studio_projects.sql` migrations are enabled. It does not call an AI provider, upload artwork or publish content. Project persistence is not operational until the migration is applied to the selected Supabase project. Those capabilities must only be enabled after their secure backend integrations and tests exist.
