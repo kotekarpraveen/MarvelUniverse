@@ -102,7 +102,7 @@ BEGIN
     RAISE EXCEPTION 'Project ownership transfer requires a trusted server workflow';
   END IF;
 
-  IF NEW.status = 'published' AND OLD.status IS DISTINCT FROM 'published' THEN
+  IF (NEW.status = 'published' OR OLD.status = 'published') AND NEW.status IS DISTINCT FROM OLD.status THEN
     RAISE EXCEPTION 'Publishing requires the trusted server workflow';
   END IF;
 
