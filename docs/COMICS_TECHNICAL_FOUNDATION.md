@@ -1,6 +1,6 @@
 # MARVELVERSE Comics — Technical Foundation
 
-**Status:** Phase 1 foundation proposal  
+**Status:** Phase 1 foundation in review; Supabase project provisioned  
 **Target repository:** `kotekarpraveen/MarvelUniverse`  
 **Integration:** Existing React + TypeScript + Vite application
 
@@ -17,13 +17,13 @@
 
 - **Frontend:** Existing React 19, TypeScript, Vite, Tailwind CSS.
 - **Database:** PostgreSQL.
-- **Authentication:** Managed OIDC-compatible identity provider; Supabase Auth is the recommended first option, subject to project-owner approval and account/region configuration.
-- **Artwork:** Private object storage with signed upload/download URLs and CDN delivery. Supabase Storage is the recommended first option if Supabase is selected.
+- **Authentication:** Supabase Auth (selected).
+- **Artwork:** Supabase Storage (selected); private buckets, signed upload/download URLs, and CDN delivery.
 - **API:** Versioned server-side Comics API. The existing Vercel deployment currently has Vercel serverless API handlers; use that deployment model for the first API slice unless local runtime constraints require a separate service.
 - **Validation:** Zod at API boundaries (dependency to be added only when implementation begins).
 - **Testing:** Unit tests for domain rules, API integration tests, permission tests, and existing project build/regression checks.
 
-No provider credentials, database instance, auth tenant, or storage bucket have been verified. Do not put secrets in Vite variables or commit them. Provider selection and provisioning must be confirmed before connecting live services.
+The Supabase project has been provisioned and its URL plus publishable key are configured as encrypted Vercel Preview environment variables for `feat/comics-discovery-reader-ui`. The publishable key is intended for browser use; service-role keys and database passwords must remain server-only and must never use a `VITE_` prefix. The SQL migrations are committed but have not been applied to the live database.
 
 ## Domain boundaries
 
@@ -46,7 +46,7 @@ No provider credentials, database instance, auth tenant, or storage bucket have 
 - `comic_bookmarks`: per-user saved issue/page locations.
 - `comic_audit_events`: immutable event trail for important creator/publishing actions.
 
-The initial SQL migration is in `supabase/migrations/0001_comics_core.sql`. It uses plain PostgreSQL types and constraints; Supabase-specific policies and identity foreign keys are intentionally deferred until provider approval.
+The schema is defined in `supabase/migrations/0001_comics_core.sql`. Supabase Auth foreign keys and initial RLS policies are in `0002_supabase_auth_rls.sql`; additional triggers in `0003_comics_privilege_guards.sql` prevent client-side owner-role, rights, publication, and asset-visibility escalation. Apply migrations in numeric order only after reviewing and validating them in a non-production Supabase project.
 
 ## API contract outline
 
@@ -100,6 +100,14 @@ The API must never trust a client-supplied creator ID, role, publication status,
 6. **Creator Studio:** draft editing, preview, issue validation, publishing workflow.
 7. **Intelligence:** character links, timelines, crossovers, and reading order.
 8. **Hardening:** moderation, accessibility, security, performance, analytics, backup/restore.
+
+## Current provisioning status
+
+- Supabase project URL and publishable key are configured in Vercel Preview for the Comics UI feature branch only.
+- No production environment variables have been changed.
+- Migrations `0001`, `0002`, and `0003` are committed to the foundation branch; none has been applied to the live database.
+- Supabase Storage bucket creation/policies, browser client/auth integration, and end-to-end database validation remain pending.
+- The publishable key is safe to expose in a browser bundle by design. Never expose a Supabase `service_role` key or database password in client code, Vite variables, Git, or chat.
 
 ## Acceptance gates
 
