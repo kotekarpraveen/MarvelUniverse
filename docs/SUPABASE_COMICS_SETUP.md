@@ -1,14 +1,20 @@
 # MARVELVERSE Comics — Supabase setup and validation
 
-This runbook is for a dedicated development/staging Supabase project only. Do not apply these migrations to a production database until the full authorization test matrix passes and a backup/rollback plan is approved.
+This runbook covers the Comics schema rollout. The current target is the existing production Supabase project, so treat every migration as a production database change. Do not run the migration batch until the preflight, backup, and approval gates below are complete.
 
-## Before running migrations
+## Production rollout gates — mandatory
 
-1. Confirm the Supabase project is dedicated to MARVELVERSE Comics development or is an isolated Supabase database branch.
-2. Confirm it contains no application tables that conflict with the Comics schema.
-3. Take a database backup/snapshot if the project contains any data.
-4. Keep the Supabase service-role key and database password out of chat, Git, browser code, and all `VITE_*` variables.
-5. Open the project's SQL Editor while signed in as a project administrator.
+1. Confirm the Supabase project URL matches the intended MARVELVERSE production project.
+2. Take and verify a recoverable database backup/snapshot. Confirm the restore procedure and recovery point before changing the database.
+3. Inventory the existing `public` schema, `auth.users` triggers, Storage buckets, and Storage policies. Confirm there are no name collisions with the Comics tables, functions, triggers, or the `comics-artwork` bucket.
+4. Specifically inspect whether a bucket named `comics-artwork` already exists. Migration 0004 uses `ON CONFLICT DO UPDATE` and will set that bucket to private with a 50 MiB limit and a fixed MIME allow-list. Do not run it if an existing bucket is used by another feature; revise the migration to use a new dedicated bucket ID first.
+5. Review the impact of migration 0005: it installs an `AFTER INSERT ON auth.users` trigger. It will provision a Comics creator profile for every new Auth user in this Supabase project, not only users who visit the Comics feature. Confirm this is intended for the whole application.
+6. Confirm the existing app's Auth signup flow and profile tables do not conflict with the new trigger or the new `creator_profiles` table.
+7. Apply one migration at a time during a low-traffic window. Stop immediately on any error; do not continue to later migrations.
+8. Run the SQL smoke test and the two-account authorization tests below. Do not announce the backend as production-ready until these tests pass.
+9. Keep the existing production website under observation after the rollout. Have a tested rollback/restore plan; do not assume dropping the new tables is a safe rollback after data has been created.
+
+The current tool session does not have a verified database connection, so it cannot inspect the live schema, take a backup, apply SQL, or run database tests. Those steps must be completed in the Supabase Dashboard by an authorized project administrator. Never paste a service-role key or database password into chat.
 
 ## Apply in this exact order
 
