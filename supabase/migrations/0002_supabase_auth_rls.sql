@@ -130,18 +130,18 @@ CREATE POLICY comic_assets_read ON public.comic_assets FOR SELECT TO anon, authe
       AND (
         EXISTS (
           SELECT 1 FROM public.comic_series s
-          WHERE s.cover_asset_id = id AND s.status = 'published'
+          WHERE s.cover_asset_id = comic_assets.id AND s.status = 'published'
         )
         OR EXISTS (
           SELECT 1 FROM public.comic_issues i
           JOIN public.comic_series s ON s.id = i.series_id
-          WHERE i.cover_asset_id = id AND i.status = 'published' AND s.status = 'published'
+          WHERE i.cover_asset_id = comic_assets.id AND i.status = 'published' AND s.status = 'published'
         )
         OR EXISTS (
           SELECT 1 FROM public.comic_pages p
           JOIN public.comic_issues i ON i.id = p.issue_id
           JOIN public.comic_series s ON s.id = i.series_id
-          WHERE p.asset_id = id AND i.status = 'published' AND s.status = 'published'
+          WHERE p.asset_id = comic_assets.id AND i.status = 'published' AND s.status = 'published'
         )
       )
     )
