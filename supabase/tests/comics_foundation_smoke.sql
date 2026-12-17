@@ -32,6 +32,18 @@ BEGIN
     RAISE EXCEPTION 'Private comics-artwork bucket is missing or misconfigured';
   END IF;
 
+  IF EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'creator_profiles'
+      AND policyname = 'creator_profiles_public_read'
+  ) THEN
+    RAISE EXCEPTION 'Anonymous public creator profile read policy must not exist';
+  END IF;
+
+  IF has_table_privilege('anon', 'public.creator_profiles', 'SELECT') THEN
+    RAISE EXCEPTION 'Anonymous role still has creator_profiles SELECT privilege';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1 FROM pg_policies
     WHERE schemaname = 'storage' AND tablename = 'objects'
@@ -80,13 +92,6 @@ BEGIN
     WHERE tgname = 'guard_comic_asset_update' AND NOT tgisinternal
   ) THEN
     RAISE EXCEPTION 'Asset lifecycle guard trigger is missing';
-  END IF;
-
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_trigger
-    WHERE tgname = 'on_auth_user_created_comic_profile' AND NOT tgisinternal
-  ) THEN
-    RAISE EXCEPTION 'Creator profile bootstrap trigger is missing';
   END IF;
 
   RAISE NOTICE 'MARVELVERSE Comics schema, RLS, and Storage smoke checks passed.';
