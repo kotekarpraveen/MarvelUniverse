@@ -34,8 +34,13 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public, pg_temp
-AS $$
+AS $
 BEGIN
+  -- The service role is server-only and may run audited administrative workflows.
+  IF auth.role() = 'service_role' THEN
+    IF TG_OP = 'DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
+  END IF;
+
   IF TG_OP = 'UPDATE' THEN
     IF NEW.series_id IS DISTINCT FROM OLD.series_id
        OR NEW.user_id IS DISTINCT FROM OLD.user_id THEN
@@ -71,8 +76,11 @@ CREATE OR REPLACE FUNCTION public.guard_comic_series_update()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = public, pg_temp
-AS $$
+AS $
 BEGIN
+  -- Never expose the service-role credential to the browser.
+  IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
+
   IF NEW.owner_user_id IS DISTINCT FROM OLD.owner_user_id THEN
     RAISE EXCEPTION 'Series ownership transfer requires a trusted server workflow';
   END IF;
@@ -104,8 +112,11 @@ CREATE OR REPLACE FUNCTION public.guard_comic_asset_update()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = public, pg_temp
-AS $$
+AS $
 BEGIN
+  -- Publishing and asset processing are trusted server-side workflows only.
+  IF auth.role() = 'service_role' THEN RETURN NEW; END IF;
+
   IF NEW.owner_user_id IS DISTINCT FROM OLD.owner_user_id
      OR NEW.storage_provider IS DISTINCT FROM OLD.storage_provider
      OR NEW.bucket_name IS DISTINCT FROM OLD.bucket_name
