@@ -7,8 +7,9 @@
   contain: paint;
   isolation: isolate;
   opacity: .9;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 13%, #000 78%, transparent 100%);
+  /* The clear center is a portal-shaped window: the live Three.js gateway remains visually in front. */
+  -webkit-mask-image: radial-gradient(ellipse 30% 42% at 50% 51%, transparent 0 56%, #000 78%);
+  mask-image: radial-gradient(ellipse 30% 42% at 50% 51%, transparent 0 56%, #000 78%);
 }
 
 .multiverse-collision__scene {
@@ -90,6 +91,10 @@
 @media (max-width: 640px) {
   .multiverse-collision { opacity: .72; }
   .multiverse-collision__scene { width: 150%; left: -25%; }
+  .multiverse-collision {
+    -webkit-mask-image: radial-gradient(ellipse 40% 44% at 50% 51%, transparent 0 56%, #000 80%);
+    mask-image: radial-gradient(ellipse 40% 44% at 50% 51%, transparent 0 56%, #000 80%);
+  }
   .multiverse-collision__vignette {
     background: radial-gradient(ellipse at 50% 50%, transparent 8%, rgba(4, 6, 11, .38) 70%, rgba(4, 6, 11, .88) 100%);
   }
