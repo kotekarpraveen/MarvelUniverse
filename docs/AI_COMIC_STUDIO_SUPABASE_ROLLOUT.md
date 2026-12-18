@@ -18,6 +18,14 @@ It creates `public.comic_studio_projects`, a private workspace table containing:
 
 Provision an administrator claim only through a trusted Supabase administrative workflow. Do not expose the service-role key to the browser or paste it into chat.
 
+## Preview environment isolation
+
+The existing Comics integration documented in PR #35 targets the existing production Supabase project, even though its Vercel variables are scoped to a Preview branch. Preview-only Vercel scope does not make the Supabase database itself a staging database.
+
+Before exercising creator sign-up, profile onboarding, or project writes, provision a separate Supabase staging project and configure this branch's Preview variables with that staging project's URL and publishable key. Do not reuse production Supabase credentials for write-enabled acceptance tests. Never put a service-role key in a `VITE_` variable or browser bundle.
+
+The Vercel integration exposes existing encrypted variable values only as encrypted payloads in this workflow; they cannot be safely copied into a second branch configuration. Set the staging URL and publishable key directly in Vercel Preview settings (branch: `feat/ai-comic-studio`) or provide the public URL and publishable key for configuration. Keep production environment variables untouched.
+
 ## Application configuration
 The Studio frontend uses:
 - `VITE_SUPABASE_URL`
@@ -39,4 +47,4 @@ The current client keeps the short-lived Auth session in tab-scoped `sessionStor
 9. Test sign-up with email confirmation enabled and disabled, sign-in, refresh after token expiry and sign-out.
 
 ## Current status
-Migration 0006 and the frontend integration are committed to the feature branch only. The live Supabase database has not been inspected or changed, and the new migration and smoke test have not been executed. Preview environment variables for this branch have not been configured in this implementation step.
+Migration 0006 and the frontend integration are committed to the feature branch only. The live Supabase database has not been inspected or changed, and the new migration and smoke test have not been executed. This branch has no usable Supabase Preview credentials; blank branch-scoped placeholders are fail-closed. Use a separate staging Supabase project before auth or persistence testing.
