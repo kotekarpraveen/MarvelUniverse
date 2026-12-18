@@ -119,7 +119,7 @@ $$;
 
 DROP TRIGGER IF EXISTS guard_comic_studio_project_update ON public.comic_studio_projects;
 CREATE TRIGGER guard_comic_studio_project_update
-BEFORE UPDATE ON public.comic_studio_projects
+BEFORE INSERT OR UPDATE ON public.comic_studio_projects
 FOR EACH ROW EXECUTE FUNCTION public.guard_comic_studio_project_update();
 
 COMMENT ON TABLE public.comic_studio_projects IS
