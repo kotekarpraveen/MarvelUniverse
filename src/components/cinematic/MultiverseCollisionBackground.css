@@ -1,6 +1,11 @@
 .multiverse-collision {
-  position: absolute;
+  /* Align the collision scene with the fixed Three.js portal viewport.
+     The home <main> grows taller than one screen, so absolute positioning
+     makes this artwork scale/crop against the entire page instead of the hero. */
+  position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100svh;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
