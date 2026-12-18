@@ -66,7 +66,7 @@ export function MultiverseCollisionBackground() {
           <clipPath id="mv-right-clip"><circle cx="0" cy="0" r="254" /></clipPath>
         </defs>
 
-        <g className="mv-planet mv-planet--left" transform="translate(0 0)">
+        <g className="mv-planet mv-planet--left" transform="translate(235 455)">
           <circle r="278" fill="#2dbfff" opacity=".12" filter="url(#mv-energy-glow)" />
           <circle r="260" fill="url(#mv-left-rim)" />
           <g clipPath="url(#mv-left-clip)">
@@ -82,7 +82,7 @@ export function MultiverseCollisionBackground() {
           <circle r="254" fill="none" stroke="#8cddff" strokeWidth="3" opacity=".62" />
         </g>
 
-        <g className="mv-planet mv-planet--right" transform="translate(1600 0)">
+        <g className="mv-planet mv-planet--right" transform="translate(1365 455)">
           <circle r="278" fill="#ff725f" opacity=".13" filter="url(#mv-energy-glow)" />
           <circle r="260" fill="url(#mv-right-rim)" />
           <g clipPath="url(#mv-right-clip)">
