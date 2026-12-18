@@ -127,12 +127,12 @@
   .multiverse-collision__dust { opacity: .22; }
 }
 @keyframes mv-mobile-blue {
-  from { transform: translate(-3%, -50%) scale(.96); }
-  to { transform: translate(4%, -50%) scale(1.04); }
+  from { opacity: .92; }
+  to { opacity: 1; }
 }
 @keyframes mv-mobile-red {
-  from { transform: translate(3%, -50%) scale(.96); }
-  to { transform: translate(-4%, -50%) scale(1.04); }
+  from { opacity: .9; }
+  to { opacity: 1; }
 }
 @keyframes mv-mobile-barrier {
   0%, 100% { opacity: .58; filter: brightness(.85); }
@@ -145,9 +145,9 @@
   .mv-dimensional-barrier,
   .mv-energy-ring,
   .multiverse-collision__dust,
-  .mv-mobile-planet--blue,
-  .mv-mobile-planet--red,
-  .mv-mobile-barrier {
+  .mv-mobile-world--blue,
+  .mv-mobile-world--red,
+  .mv-mobile-rift {
     animation: none !important;
   }
 }
