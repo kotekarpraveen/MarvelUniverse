@@ -56,6 +56,8 @@ BEGIN
     WHERE tgrelid = table_oid
       AND tgname = 'guard_comic_studio_project_update'
       AND NOT tgisinternal
+      AND (tgtype & 4) = 4  -- fires on INSERT
+      AND (tgtype & 16) = 16 -- fires on UPDATE
   ) THEN
     RAISE EXCEPTION 'Missing project ownership/publication guard trigger';
   END IF;
