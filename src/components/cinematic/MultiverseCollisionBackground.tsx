@@ -1,8 +1,10 @@
 import './MultiverseCollisionBackground.css';
 
 /**
- * Atmospheric, DOM/SVG-only multiverse collision layer for the home hero.
- * Kept independent from the Three.js scene so the existing portal remains untouched.
+ * Atmospheric collision layer for the home hero.
+ * Desktop uses the detailed SVG composition; mobile gets a purpose-built
+ * square composition so the two worlds remain inside the narrow viewport.
+ * The live Three.js portal remains untouched beneath the transparent center.
  */
 export function MultiverseCollisionBackground() {
   return (
@@ -68,37 +70,35 @@ export function MultiverseCollisionBackground() {
 
         <g transform="translate(235 455)">
           <g className="mv-planet mv-planet--left">
-          <circle r="278" fill="#2dbfff" opacity=".12" filter="url(#mv-energy-glow)" />
-          <circle r="260" fill="url(#mv-left-rim)" />
-          <g clipPath="url(#mv-left-clip)">
-            <circle r="254" fill="url(#mv-left-atmosphere)" />
-            <path d="M-250 -65 Q-190 -130 -120 -90 T5 -118 T145 -80 T255 -110 L260 -35 Q170 -8 95 -40 T-50 -20 T-250 -10Z" fill="#b5eaff" opacity=".2" filter="url(#mv-cloud-noise)" />
-            <path d="M-255 58 Q-180 5 -100 48 T35 26 T170 60 T255 24 L260 105 Q155 82 75 112 T-90 104 T-255 125Z" fill="#e2f8ff" opacity=".22" filter="url(#mv-cloud-noise)" />
-            <path d="M-170 -190 Q-90 -145 -118 -80 T-62 22 T-125 178" fill="none" stroke="#b4ecff" strokeWidth="19" opacity=".2" filter="url(#mv-cloud-noise)" />
-            <path d="M70 -250 Q15 -150 88 -90 T120 35 T185 185" fill="none" stroke="#e1f8ff" strokeWidth="14" opacity=".17" filter="url(#mv-cloud-noise)" />
-            <circle r="254" fill="transparent" filter="url(#mv-planet-noise)" opacity=".34" />
-            <ellipse cx="-42" cy="-12" rx="232" ry="244" fill="none" stroke="#a7e8ff" strokeWidth="2" opacity=".16" />
-            <path d="M-254 -4 Q-130 -34 -18 -4 T254 -12" fill="none" stroke="#d7f5ff" strokeWidth="3" opacity=".14" />
-          </g>
-          <circle r="254" fill="none" stroke="#8cddff" strokeWidth="3" opacity=".62" />
+            <circle r="278" fill="#2dbfff" opacity=".12" filter="url(#mv-energy-glow)" />
+            <circle r="260" fill="url(#mv-left-rim)" />
+            <g clipPath="url(#mv-left-clip)">
+              <circle r="254" fill="url(#mv-left-atmosphere)" />
+              <path d="M-250 -65 Q-190 -130 -120 -90 T5 -118 T145 -80 T255 -110 L260 -35 Q170 -8 95 -40 T-50 -20 T-250 -10Z" fill="#b5eaff" opacity=".2" filter="url(#mv-cloud-noise)" />
+              <path d="M-255 58 Q-180 5 -100 48 T35 26 T170 60 T255 24 L260 105 Q155 82 75 112 T-90 104 T-255 125Z" fill="#e2f8ff" opacity=".22" filter="url(#mv-cloud-noise)" />
+              <path d="M-170 -190 Q-90 -145 -118 -80 T-62 22 T-125 178" fill="none" stroke="#b4ecff" strokeWidth="19" opacity=".2" filter="url(#mv-cloud-noise)" />
+              <path d="M70 -250 Q15 -150 88 -90 T120 35 T185 185" fill="none" stroke="#e1f8ff" strokeWidth="14" opacity=".17" filter="url(#mv-cloud-noise)" />
+              <circle r="254" fill="transparent" filter="url(#mv-planet-noise)" opacity=".34" />
+              <ellipse cx="-42" cy="-12" rx="232" ry="244" fill="none" stroke="#a7e8ff" strokeWidth="2" opacity=".16" />
+            </g>
+            <circle r="254" fill="none" stroke="#8cddff" strokeWidth="3" opacity=".62" />
           </g>
         </g>
 
         <g transform="translate(1365 455)">
           <g className="mv-planet mv-planet--right">
-          <circle r="278" fill="#ff725f" opacity=".13" filter="url(#mv-energy-glow)" />
-          <circle r="260" fill="url(#mv-right-rim)" />
-          <g clipPath="url(#mv-right-clip)">
-            <circle r="254" fill="url(#mv-right-atmosphere)" />
-            <path d="M-250 -82 Q-160 -142 -82 -90 T48 -118 T180 -70 T255 -108 L260 -28 Q160 -2 74 -38 T-80 -18 T-255 -4Z" fill="#ffd4bd" opacity=".22" filter="url(#mv-cloud-noise)" />
-            <path d="M-255 72 Q-180 10 -100 48 T35 28 T170 58 T255 22 L260 112 Q155 88 75 118 T-90 108 T-255 130Z" fill="#ffe0cb" opacity=".2" filter="url(#mv-cloud-noise)" />
-            <path d="M-165 -190 Q-90 -145 -118 -80 T-62 22 T-125 178" fill="none" stroke="#ffd0b5" strokeWidth="20" opacity=".18" filter="url(#mv-cloud-noise)" />
-            <path d="M70 -250 Q15 -150 88 -90 T120 35 T185 185" fill="none" stroke="#ffe3d0" strokeWidth="15" opacity=".16" filter="url(#mv-cloud-noise)" />
-            <circle r="254" fill="transparent" filter="url(#mv-planet-noise)" opacity=".35" />
-            <ellipse cx="-42" cy="-12" rx="232" ry="244" fill="none" stroke="#ffc5a8" strokeWidth="2" opacity=".14" />
-            <path d="M-254 -4 Q-130 -34 -18 -4 T254 -12" fill="none" stroke="#ffe0ce" strokeWidth="3" opacity=".13" />
-          </g>
-          <circle r="254" fill="none" stroke="#ffb395" strokeWidth="3" opacity=".62" />
+            <circle r="278" fill="#ff725f" opacity=".13" filter="url(#mv-energy-glow)" />
+            <circle r="260" fill="url(#mv-right-rim)" />
+            <g clipPath="url(#mv-right-clip)">
+              <circle r="254" fill="url(#mv-right-atmosphere)" />
+              <path d="M-250 -82 Q-160 -142 -82 -90 T48 -118 T180 -70 T255 -108 L260 -28 Q160 -2 74 -38 T-80 -18 T-255 -4Z" fill="#ffd4bd" opacity=".22" filter="url(#mv-cloud-noise)" />
+              <path d="M-255 72 Q-180 10 -100 48 T35 28 T170 58 T255 22 L260 112 Q155 88 75 118 T-90 108 T-255 130Z" fill="#ffe0cb" opacity=".2" filter="url(#mv-cloud-noise)" />
+              <path d="M-165 -190 Q-90 -145 -118 -80 T-62 22 T-125 178" fill="none" stroke="#ffd0b5" strokeWidth="20" opacity=".18" filter="url(#mv-cloud-noise)" />
+              <path d="M70 -250 Q15 -150 88 -90 T120 35 T185 185" fill="none" stroke="#ffe3d0" strokeWidth="15" opacity=".16" filter="url(#mv-cloud-noise)" />
+              <circle r="254" fill="transparent" filter="url(#mv-planet-noise)" opacity=".35" />
+              <ellipse cx="-42" cy="-12" rx="232" ry="244" fill="none" stroke="#ffc5a8" strokeWidth="2" opacity=".14" />
+            </g>
+            <circle r="254" fill="none" stroke="#ffb395" strokeWidth="3" opacity=".62" />
           </g>
         </g>
 
@@ -111,6 +111,12 @@ export function MultiverseCollisionBackground() {
           <circle cx="800" cy="455" r="138" fill="none" stroke="#ff9d86" strokeWidth="1" opacity=".16" className="mv-energy-ring mv-energy-ring--slow" />
         </g>
       </svg>
+
+      <div className="multiverse-collision__mobile">
+        <div className="mv-mobile-planet mv-mobile-planet--blue"><span /></div>
+        <div className="mv-mobile-planet mv-mobile-planet--red"><span /></div>
+        <div className="mv-mobile-barrier"><i /><b /></div>
+      </div>
       <div className="multiverse-collision__vignette" />
       <div className="multiverse-collision__dust" />
     </div>
