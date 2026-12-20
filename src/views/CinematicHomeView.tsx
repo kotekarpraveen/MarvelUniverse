@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CHARACTERS, MOVIES, UNIVERSE_BY_ID, UNIVERSES } from '../data';
 import { resolveMoviePosterSrc } from '../data/visualAssetRegistry';
+import { MultiverseCollisionBackground } from '../components/cinematic/MultiverseCollisionBackground';
 import type { HoveredPortalInfo } from '../engine/three/MultiverseSceneManager';
 import type { Character } from '../types/multiverse';
 
@@ -93,9 +94,10 @@ export function CinematicHomeView({
   ).filter((c): c is Character => Boolean(c));
 
   return (
-    <main className="relative z-10 min-h-[100svh] flex flex-col justify-start pointer-events-none pt-20 pb-10 sm:pb-12 px-4 sm:px-8">
+    <main className="relative z-10 isolate min-h-[100svh] flex flex-col justify-start pointer-events-none pt-20 pb-10 sm:pb-12 px-4 sm:px-8">
+      <MultiverseCollisionBackground />
       {/* Top Editorial Framing — Keeps Center 3D Portal 100% Unobstructed */}
-      <div className="mx-auto w-full max-w-[1440px] flex flex-col items-center text-center mt-2 sm:mt-4">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] flex flex-col items-center text-center mt-2 sm:mt-4">
         <AnimatePresence>
           {phase < 3 && (
             <motion.button
@@ -136,7 +138,7 @@ export function CinematicHomeView({
       {/* Dedicated hero-animation safe zone. No cards, captions, or buttons may enter this area. */}
       <div
         aria-hidden="true"
-        className="h-[58svh] sm:h-[62svh] shrink-0 pointer-events-none"
+        className="relative z-10 h-[58svh] sm:h-[62svh] shrink-0 pointer-events-none"
       />
 
       {/* Contextual Hover Tooltip strictly when hovering the 3D Portal */}
@@ -160,7 +162,7 @@ export function CinematicHomeView({
       </AnimatePresence>
 
       {/* Bottom Cinematic Action & Collapsible Gateway Selector Dock */}
-      <div className="mx-auto w-full max-w-[900px] flex flex-col items-center gap-3">
+      <div className="relative z-10 mx-auto w-full max-w-[900px] flex flex-col items-center gap-3">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 16 }}
