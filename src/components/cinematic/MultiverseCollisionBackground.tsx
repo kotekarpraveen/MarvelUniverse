@@ -74,6 +74,10 @@ export function MultiverseCollisionBackground() {
             <circle r="260" fill="url(#mv-left-rim)" />
             <g clipPath="url(#mv-left-clip)">
               <circle r="254" fill="url(#mv-left-atmosphere)" />
+              <path d="M-174 -164 L-135 -190 -94 -181 -72 -153 -43 -143 -30 -112 -48 -86 -34 -56 -58 -32 -66 5 -95 22 -108 54 -140 49 -154 20 -181 8 -190 -30 -215 -54 -204 -96Z" fill="#79b9a4" opacity=".7" />
+              <path d="M25 -194 L58 -178 75 -148 111 -137 132 -104 111 -76 122 -47 98 -18 89 12 58 28 34 6 40 -24 17 -48 24 -82 3 -108Z" fill="#5eaa9b" opacity=".72" />
+              <path d="M-22 76 L13 57 48 67 72 96 60 128 28 150 -6 135 -28 109Z" fill="#4c9588" opacity=".7" />
+              <path d="M-185 -38 Q-110 -76 -48 -38 T75 -34 T190 -62 M-184 38 Q-104 0 -32 31 T100 22 T190 4 M-130 128 Q-50 88 30 118 T170 91" fill="none" stroke="#d9f7ff" strokeWidth="12" opacity=".24" />
               <path d="M-250 -65 Q-190 -130 -120 -90 T5 -118 T145 -80 T255 -110 L260 -35 Q170 -8 95 -40 T-50 -20 T-250 -10Z" fill="#b5eaff" opacity=".2" filter="url(#mv-cloud-noise)" />
               <path d="M-255 58 Q-180 5 -100 48 T35 26 T170 60 T255 24 L260 105 Q155 82 75 112 T-90 104 T-255 125Z" fill="#e2f8ff" opacity=".22" filter="url(#mv-cloud-noise)" />
               <path d="M-170 -190 Q-90 -145 -118 -80 T-62 22 T-125 178" fill="none" stroke="#b4ecff" strokeWidth="19" opacity=".2" filter="url(#mv-cloud-noise)" />
@@ -91,6 +95,10 @@ export function MultiverseCollisionBackground() {
             <circle r="260" fill="url(#mv-right-rim)" />
             <g clipPath="url(#mv-right-clip)">
               <circle r="254" fill="url(#mv-right-atmosphere)" />
+              <path d="M-180 -160 L-143 -188 -102 -177 -80 -150 -50 -139 -36 -108 -55 -81 -40 -52 -64 -28 -72 8 -101 25 -114 56 -146 51 -160 22 -188 10 -198 -28 -222 -52 -212 -94Z" fill="#c68c6d" opacity=".68" />
+              <path d="M22 -195 L56 -180 74 -150 110 -138 132 -106 111 -78 122 -48 98 -19 88 12 57 29 33 7 39 -23 16 -47 23 -81 2 -108Z" fill="#b9745c" opacity=".72" />
+              <path d="M-24 78 L12 58 47 69 72 97 59 129 28 151 -7 136 -29 110Z" fill="#a85e50" opacity=".68" />
+              <path d="M-188 -40 Q-110 -78 -48 -39 T76 -35 T192 -64 M-186 39 Q-104 1 -32 32 T100 23 T190 5 M-132 129 Q-50 89 30 119 T170 92" fill="none" stroke="#ffe2cf" strokeWidth="12" opacity=".22" />
               <path d="M-250 -82 Q-160 -142 -82 -90 T48 -118 T180 -70 T255 -108 L260 -28 Q160 -2 74 -38 T-80 -18 T-255 -4Z" fill="#ffd4bd" opacity=".22" filter="url(#mv-cloud-noise)" />
               <path d="M-255 72 Q-180 10 -100 48 T35 28 T170 58 T255 22 L260 112 Q155 88 75 118 T-90 108 T-255 130Z" fill="#ffe0cb" opacity=".2" filter="url(#mv-cloud-noise)" />
               <path d="M-165 -190 Q-90 -145 -118 -80 T-62 22 T-125 178" fill="none" stroke="#ffd0b5" strokeWidth="20" opacity=".18" filter="url(#mv-cloud-noise)" />
