@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ArrowLeft, Bot, BookOpen, CheckCircle2, Clapperboard, FileText, ImagePlus, Layers3, LogIn, LogOut, Sparkles, WandSparkles } from 'lucide-react';
+import { generateStoryOutline, type GeneratedStory } from '../lib/comicStoryEngine';
 import {
   createStudioProject,
   isStudioBackendConfigured,
@@ -27,6 +28,8 @@ export function ComicStudioView({ onBack }: ComicStudioViewProps) {
   const [leadCharacter, setLeadCharacter] = useState('');
   const [issueCount, setIssueCount] = useState(3);
   const [briefReady, setBriefReady] = useState(false);
+  const [storyBusy, setStoryBusy] = useState(false);
+  const [generatedStory, setGeneratedStory] = useState<GeneratedStory | null>(null);
 
   const [session, setSession] = useState<StudioSession | null>(null);
   const [projects, setProjects] = useState<StudioProject[]>([]);
@@ -166,6 +169,18 @@ export function ComicStudioView({ onBack }: ComicStudioViewProps) {
     }
   }
 
+  async function handleGenerateStory() {
+    if (!session) { setError('Sign in as a creator before generating a story.'); return; }
+    if (!title.trim() || premise.trim().length < 20) { setError('Add a series title and a story premise of at least 20 characters.'); return; }
+    setStoryBusy(true); setError(''); setNotice(''); setGeneratedStory(null);
+    try {
+      const result = await generateStoryOutline(session, { title: title.trim(), content_category: contentKind, reading_format: format, genre, premise: premise.trim(), lead_character: leadCharacter.trim(), planned_issue_count: Math.min(12, issueCount) });
+      setGeneratedStory(result.story);
+      setNotice('AI story bible and issue outline generated. Review and refine before proceeding.');
+    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Story generation failed. Please try again.'); }
+    finally { setStoryBusy(false); }
+  }
+
   return (
     <main className="relative z-10 min-h-screen bg-[#04060B] px-4 pb-24 pt-28 text-white sm:px-8">
       <div className="mx-auto max-w-7xl">
@@ -228,7 +243,9 @@ export function ComicStudioView({ onBack }: ComicStudioViewProps) {
             <div className="mt-6 flex flex-wrap gap-3">
               <button onClick={() => setBriefReady(true)} className="inline-flex items-center gap-2 rounded-lg border border-violet-300/40 bg-violet-300/10 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-300/20"><Sparkles size={16}/> Prepare AI creation brief</button>
               <button disabled={!session || busy} onClick={handleSaveProject} className="inline-flex items-center gap-2 rounded-lg bg-violet-300 px-5 py-3 text-sm font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-40">Save project draft</button>
+              <button disabled={!session || storyBusy || busy} onClick={handleGenerateStory} className="inline-flex items-center gap-2 rounded-lg border border-cyan-300/40 bg-cyan-300/10 px-5 py-3 text-sm font-semibold text-cyan-100 disabled:cursor-not-allowed disabled:opacity-40"><Bot size={16}/>{storyBusy ? 'Generating story…' : 'Generate AI story outline'}</button>
             </div>
+            {generatedStory && <section className="mt-5 rounded-xl border border-cyan-300/20 bg-cyan-300/[.04] p-4"><p className="text-[10px] tracking-[.25em] text-cyan-200">AI STORY ENGINE · CREATOR REVIEW DRAFT</p><h3 className="mt-2 font-display text-2xl">{generatedStory.logline}</h3><h4 className="mt-5 text-xs font-semibold uppercase tracking-wider text-cyan-100">Series bible</h4><p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-slate-300">{generatedStory.seriesBible}</p><h4 className="mt-5 text-xs font-semibold uppercase tracking-wider text-cyan-100">Character bible</h4><div className="mt-3 grid gap-3 sm:grid-cols-2">{generatedStory.mainCharacters.map((character) => <article key={character.name} className="rounded-lg border border-white/10 bg-black/20 p-3"><h5 className="text-sm font-semibold text-white">{character.name}</h5><p className="mt-1 text-[10px] uppercase text-cyan-200">{character.role}</p><p className="mt-2 text-xs text-slate-400">{character.motivation}</p><p className="mt-1 text-xs text-slate-400">{character.visualIdentity}</p></article>)}</div><h4 className="mt-5 text-xs font-semibold uppercase tracking-wider text-cyan-100">Issue roadmap</h4><div className="mt-3 space-y-3">{generatedStory.issueOutline.map((issue) => <article key={issue.issueNumber} className="rounded-lg border border-white/10 bg-black/20 p-3"><p className="text-[10px] text-cyan-200">ISSUE {String(issue.issueNumber).padStart(2, '0')}</p><h5 className="mt-1 text-sm font-semibold text-white">{issue.title}</h5><p className="mt-2 text-xs leading-5 text-slate-300">{issue.summary}</p><p className="mt-2 text-xs text-violet-200">Cliffhanger: {issue.cliffhanger}</p></article>)}</div><p className="mt-4 text-[10px] text-slate-500">AI-generated draft for creator review. Story persistence and editing are the next milestone.</p></section>}
             {briefReady && <div className="mt-5 rounded-xl border border-emerald-300/20 bg-emerald-300/5 p-4"><div className="flex items-center gap-2 text-sm font-semibold text-emerald-200"><CheckCircle2 size={16}/> Creative brief prepared</div><p className="mt-2 text-xs leading-5 text-slate-400">This is a structured prompt preview only. The AI story provider has not been connected yet.</p><pre className="mt-4 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-black/30 p-3 text-[11px] leading-5 text-slate-300">{brief}</pre><button onClick={() => navigator.clipboard?.writeText(brief)} className="mt-3 rounded-lg border border-white/15 px-3 py-2 text-xs text-slate-200 hover:bg-white/5">Copy brief</button></div>}
           </section>
           <aside className="space-y-5">
