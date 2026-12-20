@@ -156,36 +156,36 @@ export function MultiverseCollisionBackground() {
             <stop offset=".5" stopColor="#170a15" stopOpacity=".08" />
             <stop offset="1" stopColor="#000" stopOpacity=".82" />
           </linearGradient>
-          <clipPath id="mv-m-blue-clip"><circle r="164" /></clipPath>
+          <clipPath id="mv-m-blue-clip"><circle r="118" /></clipPath>
           <clipPath id="mv-m-red-clip"><circle r="164" /></clipPath>
           <filter id="mv-m-glow" x="-80%" y="-80%" width="260%" height="260%">
             <feGaussianBlur stdDeviation="12" />
           </filter>
         </defs>
 
-        <g className="mv-mobile-world mv-mobile-world--blue" transform="translate(46 584)">
-          <circle r="178" fill="#37bfff" opacity=".22" filter="url(#mv-m-glow)" />
-          <circle r="171" fill="url(#mv-m-blue-rim)" />
+        <g className="mv-mobile-world mv-mobile-world--blue" transform="translate(12 570)">
+          <circle r="132" fill="#37bfff" opacity=".22" filter="url(#mv-m-glow)" />
+          <circle r="124" fill="url(#mv-m-blue-rim)" />
           <g clipPath="url(#mv-m-blue-clip)">
             <circle r="164" fill="url(#mv-m-blue)" />
-            <path d="M-150 -92 L-112 -126 -74 -118 -58 -91 -28 -83 -12 -55 -31 -31 -20 -3 -45 13 -57 42 -92 49 -109 27 -132 15 -142 -19 -163 -42Z" fill="#76b9a5" opacity=".72" />
-            <path d="M18 -140 L54 -126 71 -98 105 -85 119 -51 95 -26 104 2 81 24 68 56 36 64 16 39 22 8 -2 -12 7 -43 -12 -68Z" fill="#5eaa9b" opacity=".72" />
-            <path d="M-4 72 L27 57 58 68 76 96 64 127 34 145 3 130 -18 105Z" fill="#4e9b8e" opacity=".68" />
-            <path d="M-170 -42 Q-98 -78 -44 -37 T68 -34 T170 -58 M-168 30 Q-95 -3 -28 28 T93 18 T170 2 M-120 112 Q-42 78 30 106 T150 84" fill="none" stroke="#d6f4ff" strokeWidth="10" opacity=".3" />
+            <path d="M-113 -68 C-104 -100 -72 -112 -45 -96 C-25 -86 -21 -61 -2 -53 C19 -43 28 -19 15 1 C5 18 -16 20 -21 43 C-28 70 -57 83 -80 66 C-96 54 -94 32 -113 21 C-135 8 -139 -31 -113 -68Z" fill="#6faaa0" opacity=".58" />
+            <path d="M24 -103 C45 -119 74 -104 82 -82 C88 -62 77 -48 91 -31 C109 -9 102 22 80 33 C59 43 42 29 25 43 C7 57 -18 45 -20 22 C-22 2 -4 -13 -9 -32 C-15 -58 1 -87 24 -103Z" fill="#58988f" opacity=".55" />
+            <path d="M-57 83 C-38 65 -7 66 7 83 C23 103 8 129 -13 135 C-34 141 -64 125 -68 106 C-71 96 -66 89 -57 83Z" fill="#4b8d83" opacity=".5" />
+            <path d="M-145 -22 C-103 -52 -75 -35 -49 -21 S8 -4 39 -22 S101 -42 139 -14 M-143 48 C-104 19 -68 37 -39 52 S18 65 52 45 S105 26 143 48" fill="none" stroke="#d6f4ff" strokeWidth="7" opacity=".2" />
             <circle r="164" fill="url(#mv-m-blue-shadow)" />
           </g>
           <circle r="164" fill="none" stroke="#9ce7ff" strokeWidth="2" opacity=".75" />
         </g>
 
-        <g className="mv-mobile-world mv-mobile-world--red" transform="translate(344 584)">
+        <g className="mv-mobile-world mv-mobile-world--red" transform="translate(378 570)">
           <circle r="178" fill="#ff785f" opacity=".2" filter="url(#mv-m-glow)" />
           <circle r="171" fill="url(#mv-m-red-rim)" />
           <g clipPath="url(#mv-m-red-clip)">
             <circle r="164" fill="url(#mv-m-red)" />
-            <path d="M-154 -85 L-126 -121 -91 -111 -72 -81 -42 -72 -28 -42 -48 -13 -36 13 -61 35 -72 67 -105 72 -126 46 -147 30 -159 -8Z" fill="#c58b69" opacity=".66" />
-            <path d="M10 -143 L43 -131 61 -102 96 -91 115 -59 94 -32 106 -3 83 25 72 55 40 67 17 43 20 12 -3 -10 4 -44 -17 -72Z" fill="#bb765c" opacity=".7" />
-            <path d="M-10 79 L21 62 54 72 73 99 62 128 32 146 0 132 -21 106Z" fill="#a96150" opacity=".68" />
-            <path d="M-170 -40 Q-98 -76 -44 -35 T68 -32 T170 -56 M-168 32 Q-95 0 -28 30 T93 20 T170 4 M-120 114 Q-42 80 30 108 T150 86" fill="none" stroke="#ffe4d0" strokeWidth="10" opacity=".25" />
+            <path d="M-111 -72 C-98 -102 -69 -112 -43 -94 C-22 -80 -20 -59 -2 -51 C20 -42 29 -17 15 4 C4 22 -16 23 -22 46 C-30 72 -58 84 -81 66 C-97 54 -95 31 -114 20 C-136 6 -138 -35 -111 -72Z" fill="#bd8064" opacity=".56" />
+            <path d="M25 -104 C47 -120 76 -103 83 -81 C90 -61 77 -46 92 -29 C110 -7 102 23 80 34 C58 44 41 29 24 44 C6 58 -18 45 -20 22 C-22 1 -4 -14 -9 -33 C-15 -59 2 -88 25 -104Z" fill="#aa6657" opacity=".55" />
+            <path d="M-58 83 C-39 65 -8 66 7 83 C23 103 8 129 -13 135 C-34 141 -64 125 -68 106 C-71 96 -66 89 -58 83Z" fill="#9c584d" opacity=".5" />
+            <path d="M-145 -22 C-103 -52 -75 -35 -49 -21 S8 -4 39 -22 S101 -42 139 -14 M-143 48 C-104 19 -68 37 -39 52 S18 65 52 45 S105 26 143 48" fill="none" stroke="#ffe4d0" strokeWidth="7" opacity=".18" />
             <circle r="164" fill="url(#mv-m-red-shadow)" />
           </g>
           <circle r="164" fill="none" stroke="#ffc19e" strokeWidth="2" opacity=".75" />
